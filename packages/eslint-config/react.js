@@ -1,0 +1,84 @@
+const { resolve } = require('node:path')
+
+const project = resolve(process.cwd(), 'tsconfig.json')
+
+/** @type {import("eslint").Linter.Config} */
+module.exports = {
+  extends: [
+    'eslint:recommended',
+    'prettier',
+    'eslint-config-turbo',
+    'plugin:@typescript-eslint/recommended',
+    'next',
+  ],
+  plugins: ['only-warn', 'import', '@typescript-eslint'],
+  globals: {
+    React: true,
+    JSX: true,
+    Text: false,
+  },
+  env: {
+    browser: true,
+    es2021: true,
+  },
+  settings: {
+    'import/resolver': {
+      typescript: {
+        project,
+      },
+    },
+  },
+  ignorePatterns: [
+    // Ignore dotfiles
+    '.*.js',
+    'node_modules/',
+    'dist/',
+  ],
+  overrides: [
+    // Force ESLint to detect .tsx files
+    { files: ['*.js?(x)', '*.ts?(x)'] },
+  ],
+  rules: {
+    indent: ['error', 2],
+    'linebreak-style': ['error', 'unix'],
+    'import/order': [
+      'error',
+      {
+        groups: [
+          'builtin',
+          'external',
+          'type',
+          'internal',
+          'object',
+          'parent',
+          'sibling',
+          'index',
+        ],
+        'newlines-between': 'always',
+      },
+    ],
+    quotes: [
+      'error',
+      'single',
+      { avoidEscape: true, allowTemplateLiterals: true },
+    ],
+    semi: ['error', 'never'],
+    'react/function-component-definition': [
+      2,
+      {
+        namedComponents: 'arrow-function',
+        unnamedComponents: 'arrow-function',
+      },
+    ],
+    '@typescript-eslint/no-explicit-any': 'warn',
+    '@typescript-eslint/no-var-requires': 'error',
+    '@typescript-eslint/prefer-as-const': 'error',
+    'no-redeclare': 'off',
+    'no-unused-vars': 'off',
+    'no-console': ['error', { allow: ['warn', 'error', 'info'] }],
+    'no-debugger': 'warn',
+    'no-lonely-if': 'error',
+    curly: 'error',
+    eqeqeq: 'error',
+  },
+}

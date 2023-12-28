@@ -1,0 +1,23 @@
+{
+  "name": "@roar/design-system",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/index.ts",
+  "scripts": {
+    "lint": "eslint . --max-warnings 0"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@chakra-ui/react": "^2.8.2",
+    "@chakra-ui/system": "^2.6.2",
+    "@fontsource/noto-sans": "^5.0.18"
+  },
+  "devDependencies": {
+    "@roar/eslint-config": "workspace:*",
+    "@roar/typescript-config": "workspace:*",
+    "@types/eslint": "^8.56.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3"
+  }
+}
