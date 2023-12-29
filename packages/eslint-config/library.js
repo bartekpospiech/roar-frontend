@@ -26,6 +26,15 @@ module.exports = {
     'node_modules/',
     'dist/',
   ],
+  rules: {
+    'no-unused-vars': 'off',
+    'turbo/no-undeclared-env-vars': [
+      'error',
+      {
+        allowList: ['^NEXT_PUBLIC_*', '[A-Z]_APP_URL', 'NODE_ENV', 'CI'],
+      },
+    ],
+  },
   overrides: [
     {
       files: ['*.js?(x)', '*.ts?(x)'],
