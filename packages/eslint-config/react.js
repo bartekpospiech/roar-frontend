@@ -61,5 +61,11 @@ module.exports = {
     'no-lonely-if': 'error',
     curly: 'error',
     eqeqeq: 'error',
+    'turbo/no-undeclared-env-vars': [
+      'error',
+      {
+        allowList: ['^NEXT_PUBLIC_*', '[A-Z]_APP_URL', 'NODE_ENV', 'CI'],
+      },
+    ],
   },
 }
