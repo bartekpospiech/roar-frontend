@@ -4,13 +4,7 @@ const project = resolve(process.cwd(), 'tsconfig.json')
 
 /** @type {import("eslint").Linter.Config} */
 module.exports = {
-  extends: [
-    'eslint:recommended',
-    'prettier',
-    'eslint-config-turbo',
-    'plugin:@typescript-eslint/recommended',
-    'next',
-  ],
+  extends: ['eslint:recommended', 'prettier', 'eslint-config-turbo', 'plugin:@typescript-eslint/recommended', 'next'],
   plugins: ['only-warn', 'import', '@typescript-eslint'],
   globals: {
     React: true,
@@ -44,24 +38,11 @@ module.exports = {
     'import/order': [
       'error',
       {
-        groups: [
-          'builtin',
-          'external',
-          'type',
-          'internal',
-          'object',
-          'parent',
-          'sibling',
-          'index',
-        ],
+        groups: ['builtin', 'external', 'type', 'internal', 'object', 'parent', 'sibling', 'index'],
         'newlines-between': 'always',
       },
     ],
-    quotes: [
-      'error',
-      'single',
-      { avoidEscape: true, allowTemplateLiterals: true },
-    ],
+    quotes: ['error', 'single', { avoidEscape: true, allowTemplateLiterals: true }],
     semi: ['error', 'never'],
     'react/function-component-definition': [
       2,

@@ -1,9 +1,4 @@
-import {
-  Switch as ChakraSwitch,
-  SwitchProps as ChakraSwitchProps,
-  Flex,
-  FormLabel,
-} from '@chakra-ui/react'
+import { Switch as ChakraSwitch, SwitchProps as ChakraSwitchProps, Flex, FormLabel } from '@chakra-ui/react'
 
 import { FormControl } from '../form/form-control'
 
@@ -15,14 +10,7 @@ type SwitchProps = {
   isDisabled?: boolean
 } & ChakraSwitchProps
 
-export const Switch = ({
-  id,
-  label,
-  isChecked,
-  isReadOnly,
-  isDisabled,
-  ...ChakraSwitchProps
-}: SwitchProps) => (
+export const Switch = ({ id, label, isChecked, isReadOnly, isDisabled, ...ChakraSwitchProps }: SwitchProps) => (
   <FormControl>
     <Flex justifyContent="flex-start" alignItems="center">
       {label && (

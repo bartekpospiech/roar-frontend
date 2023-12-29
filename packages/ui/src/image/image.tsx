@@ -12,17 +12,7 @@ type ImageProps = {
   onError?: NextImage.ImageProps['onError']
 }
 
-export const Image = ({
-  src,
-  alt,
-  width,
-  height,
-  placeholder,
-  quality,
-  fill,
-  onLoad,
-  onError,
-}: ImageProps) => (
+export const Image = ({ src, alt, width, height, placeholder, quality, fill, onLoad, onError }: ImageProps) => (
   <NextImage.default
     src={src}
     alt={alt}

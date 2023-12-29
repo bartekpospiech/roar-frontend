@@ -1,8 +1,5 @@
 import { ReactNode } from 'react'
-import {
-  Container as ChakraContainer,
-  ContainerProps as ChakraContainerProps,
-} from '@chakra-ui/react'
+import { Container as ChakraContainer, ContainerProps as ChakraContainerProps } from '@chakra-ui/react'
 
 type ContainerProps = {
   children: ReactNode
