@@ -7,12 +7,7 @@ type FormProps = {
   children: ReactNode
 } & FormControlProps
 
-export const Form = ({
-  onSubmit,
-  onReset,
-  children,
-  ...FormControlProps
-}: FormProps) => (
+export const Form = ({ onSubmit, onReset, children, ...FormControlProps }: FormProps) => (
   <chakra.form onSubmit={onSubmit} onReset={onReset} {...FormControlProps}>
     {children}
   </chakra.form>

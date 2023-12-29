@@ -1,4 +1,5 @@
-import { ChangeEvent } from 'react'
+'use client'
+
 import {
   Input as ChakraInput,
   InputProps as ChakraInputProps,
@@ -19,7 +20,7 @@ type InputProps = {
   isRequired?: boolean
   label: string
   touched?: boolean
-  onChange?: (event: ChangeEvent<HTMLInputElement>) => void
+  onChange?: ChakraInputProps['onChange']
 } & ChakraInputProps
 
 export const Input = ({
@@ -36,11 +37,7 @@ export const Input = ({
   onChange,
   ...ChakraInputProps
 }: InputProps) => (
-  <FormControl
-    id={id}
-    isRequired={isRequired}
-    isInvalid={Boolean(error) && touched}
-  >
+  <FormControl id={id} isRequired={isRequired} isInvalid={Boolean(error) && touched}>
     <FormLabel fontSize="sm" color="blackAlpha.800">
       {label}
     </FormLabel>

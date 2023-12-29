@@ -1,8 +1,5 @@
 import { ReactNode } from 'react'
-import {
-  FormControl as ChakraFormControl,
-  FormControlProps as ChakraFormControlProps,
-} from '@chakra-ui/react'
+import { FormControl as ChakraFormControl, FormControlProps as ChakraFormControlProps } from '@chakra-ui/react'
 
 type FormControlProps = {
   children: ReactNode
@@ -18,12 +15,7 @@ export const FormControl = ({
   isReadOnly,
   ...ChakraFormControlProps
 }: FormControlProps) => (
-  <ChakraFormControl
-    isDisabled={isDisabled}
-    isInvalid={isInvalid}
-    isReadOnly={isReadOnly}
-    {...ChakraFormControlProps}
-  >
+  <ChakraFormControl isDisabled={isDisabled} isInvalid={isInvalid} isReadOnly={isReadOnly} {...ChakraFormControlProps}>
     {children}
   </ChakraFormControl>
 )

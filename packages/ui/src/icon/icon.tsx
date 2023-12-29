@@ -1,8 +1,4 @@
-import {
-  As,
-  Icon as ChakraIcon,
-  IconProps as ChakraIconProps,
-} from '@chakra-ui/react'
+import { As, Icon as ChakraIcon, IconProps as ChakraIconProps } from '@chakra-ui/react'
 
 type IconProps = {
   icon: As
