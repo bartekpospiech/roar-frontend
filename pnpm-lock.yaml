@@ -93,6 +93,12 @@ importers:
       '@roar/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@tanstack/react-query':
+        specifier: ^5.15.3
+        version: 5.15.3(react@18.2.0)
+      '@tanstack/react-query-devtools':
+        specifier: ^5.15.3
+        version: 5.15.3(@tanstack/react-query@5.15.3)(react@18.2.0)
       next:
         specifier: 14.0.4
         version: 14.0.4(react-dom@18.2.0)(react@18.2.0)
@@ -139,6 +145,12 @@ importers:
       '@roar/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@tanstack/react-query':
+        specifier: ^5.15.3
+        version: 5.15.3(react@18.2.0)
+      '@tanstack/react-query-devtools':
+        specifier: ^5.15.3
+        version: 5.15.3(@tanstack/react-query@5.15.3)(react@18.2.0)
       next:
         specifier: 14.0.4
         version: 14.0.4(react-dom@18.2.0)(react@18.2.0)
