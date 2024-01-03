@@ -54,15 +54,10 @@ export const Menu = ({
       </MenuButton>
       <MenuList>
         <MenuOptionGroup title={title} type={type} onChange={onChange} value={value}>
-          {options?.map(option => (
-            <MenuItemOption
-              key={option.id}
-              value={option.value}
-              icon={option.icon ? null : <CheckIcon w={4} h={4} />}
-              data-testid={option.testId}
-            >
-              {option.icon && <Icon icon={option.icon} mr={iconMr} />}
-              {option.label}
+          {options?.map(({ id, value, label, icon }) => (
+            <MenuItemOption key={id} value={value} icon={icon ? null : <CheckIcon w={4} h={4} />} data-testid={testId}>
+              {icon && <Icon icon={icon} mr={iconMr} />}
+              {label}
             </MenuItemOption>
           ))}
         </MenuOptionGroup>
