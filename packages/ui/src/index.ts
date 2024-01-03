@@ -13,7 +13,10 @@ export * from './heading/heading'
 export * from './icon/icon'
 export * from './image/image'
 export * from './input/input'
+export * from './input/pin-input'
+export * from './link/link'
 export * from './link-overlay/link-overlay'
+export * from './logo/logo'
 export * from './menu/menu'
 export * from './modal/modal'
 export * from './radio/radio'
@@ -29,8 +32,8 @@ export * from './text/text'
 export * from './visually-hidden/visually-hidden'
 export * from './vertical-stepper/vertical-stepper'
 
-// providers coponent exports
+// providers component export
 export * from './providers'
 
-// hooks exports
+// hooks export
 export * from './stepper/stepper.hooks'

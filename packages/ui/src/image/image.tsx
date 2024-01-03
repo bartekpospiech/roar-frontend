@@ -1,7 +1,7 @@
 import * as NextImage from 'next/image'
 
 type ImageProps = {
-  src: string
+  src: NextImage.ImageProps['src']
   alt: string
   width?: number
   height?: number
