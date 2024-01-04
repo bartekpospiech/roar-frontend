@@ -1,6 +1,6 @@
 {
   "name": "@roar/api",
-  "version": "1.0.0",
+  "version": "0.0.0",
   "description": "API calls for CWM modules",
   "main": "src/index.ts",
   "scripts": {
@@ -14,5 +14,12 @@
     "axios": "^1.6.3",
     "swagger-typescript-api": "^13.0.3",
     "typescript": "^5.3.3"
+  },
+  "publishConfig": {
+    "registry": "https://sourcery.assaabloy.net/api/v4/projects/3877/packages/npm/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@sourcery.assaabloy.net:emeia/cliq/cwm/cwm-frontend.git"
   }
 }
