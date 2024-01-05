@@ -9,10 +9,35 @@ type ButtonProps = {
   isLoading?: boolean
   size?: 'xs' | 'sm' | 'md' | 'lg'
   variant?: 'solid' | 'outline' | 'ghost' | 'link'
+  onClick?: () => void
+  loadingText?: string
+  leftIcon?: ChakraButtonProps['leftIcon']
+  rightIcon?: ChakraButtonProps['rightIcon']
 } & ChakraButtonProps
 
-export const Button = ({ children, isDisabled, isLoading, size, variant, ...ChakraButtonProps }: ButtonProps) => (
-  <ChakraButton isDisabled={isDisabled} isLoading={isLoading} size={size} variant={variant} {...ChakraButtonProps}>
+export const Button = ({
+  children,
+  isDisabled,
+  isLoading,
+  size,
+  variant,
+  leftIcon,
+  rightIcon,
+  onClick,
+  loadingText = undefined,
+  ...ChakraButtonProps
+}: ButtonProps) => (
+  <ChakraButton
+    isDisabled={isDisabled}
+    isLoading={isLoading}
+    loadingText={loadingText}
+    size={size}
+    variant={variant}
+    onClick={onClick}
+    leftIcon={leftIcon}
+    rightIcon={rightIcon}
+    {...ChakraButtonProps}
+  >
     {children}
   </ChakraButton>
 )

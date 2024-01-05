@@ -33,6 +33,7 @@ export const Card = ({
         border="1px solid"
         borderColor="blackAlpha.400"
         borderRadius="2xl"
+        shadow="sm"
         mt={top}
         p={padding}
         h={height}
