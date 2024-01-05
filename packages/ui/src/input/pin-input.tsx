@@ -13,7 +13,7 @@ type PinInputProps = {
 } & Omit<CharkaPinInputProps, 'children'>
 
 export const PinInput = ({
-  gap = 1,
+  gap = 0.5,
   id,
   fields = 4,
   value,
@@ -34,10 +34,8 @@ export const PinInput = ({
     manageFocus={manageFocus}
     {...ChakraPinInputProps}
   >
-    <>
-      {[...Array(fields).keys()].map((_, index) => (
-        <PinInputField key={index} mx={gap} />
-      ))}
-    </>
+    {[...Array(fields).keys()].map((_, index) => (
+      <PinInputField key={index} mx={gap} />
+    ))}
   </ChakraPinInput>
 )
