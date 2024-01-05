@@ -1,7 +1,7 @@
 'use client'
 
-import { ChangeEvent } from 'react'
 import { Checkbox as ChakraCheckbox, CheckboxProps as ChakraCheckboxProps } from '@chakra-ui/react'
+import { ChangeEvent } from 'react'
 
 type CheckboxProps = {
   isChecked?: boolean

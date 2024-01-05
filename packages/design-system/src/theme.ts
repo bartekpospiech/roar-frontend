@@ -1,20 +1,20 @@
-import { extendTheme, theme as baseTheme, type ThemeConfig } from '@chakra-ui/react'
+import { theme as baseTheme, extendTheme, type ThemeConfig } from '@chakra-ui/react'
 
 import { colors } from './colors'
 import {
   Accordion,
   Button,
   Checkbox,
-  Radio,
   Input,
   Menu,
   Modal,
   PinInput,
+  Radio,
   Select,
   Switch,
+  Table,
   Tabs,
   Tag,
-  Table,
 } from './components'
 import { sizes } from './sizes'
 import { typography } from './typography'

@@ -1,5 +1,5 @@
-import { ReactNode } from 'react'
 import { FormControl as ChakraFormControl, FormControlProps as ChakraFormControlProps } from '@chakra-ui/react'
+import { ReactNode } from 'react'
 
 type FormControlProps = {
   children: ReactNode

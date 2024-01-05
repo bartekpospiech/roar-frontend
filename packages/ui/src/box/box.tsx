@@ -1,5 +1,5 @@
-import { ReactNode } from 'react'
 import { Box as ChakraBox, BoxProps as ChakraBoxProps } from '@chakra-ui/react'
+import { ReactNode } from 'react'
 
 type BoxProps = { as?: HTMLElement; children?: ReactNode } & ChakraBoxProps
 

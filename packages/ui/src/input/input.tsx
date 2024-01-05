@@ -2,8 +2,8 @@ import {
   Input as ChakraInput,
   InputProps as ChakraInputProps,
   FormControl,
-  FormLabel,
   FormErrorMessage,
+  FormLabel,
 } from '@chakra-ui/react'
 
 import { Text } from '../text/text'

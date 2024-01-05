@@ -1,4 +1,3 @@
-import { ChangeEvent } from 'react'
 import {
   Select as ChakraSelect,
   SelectProps as ChakraSelectProps,
@@ -6,6 +5,7 @@ import {
   FormErrorMessage,
   FormLabel,
 } from '@chakra-ui/react'
+import { ChangeEvent } from 'react'
 
 import { Text } from '../text/text'
 

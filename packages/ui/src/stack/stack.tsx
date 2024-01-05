@@ -1,5 +1,5 @@
-import { ReactNode } from 'react'
 import { Stack as ChakraStack, StackProps as ChakraStackProps, StackDirection } from '@chakra-ui/react'
+import { ReactNode } from 'react'
 
 export type StackProps = {
   children: ReactNode

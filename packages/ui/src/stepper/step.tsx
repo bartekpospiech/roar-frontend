@@ -1,8 +1,8 @@
 import { BoxProps, useBreakpointValue } from '@chakra-ui/react'
 
+import { Divider } from '../divider/divider'
 import { Stack } from '../stack/stack'
 import { Text } from '../text/text'
-import { Divider } from '../divider/divider'
 
 import { StepCircle } from './step-circle'
 

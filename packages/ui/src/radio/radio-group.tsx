@@ -1,5 +1,5 @@
-import { ReactNode } from 'react'
 import { RadioGroup as ChakraRadioGroup, RadioGroupProps as ChakraRadioGroupProps } from '@chakra-ui/react'
+import { ReactNode } from 'react'
 
 type RadioGroupProps = {
   name: string

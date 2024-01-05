@@ -42,6 +42,13 @@ module.exports = {
         'newlines-between': 'always',
       },
     ],
+    'sort-imports': [
+      'error',
+      {
+        ignoreDeclarationSort: true,
+        ignoreCase: true,
+      },
+    ],
     quotes: ['error', 'single', { avoidEscape: true, allowTemplateLiterals: true }],
     semi: ['error', 'never'],
     'react/function-component-definition': [

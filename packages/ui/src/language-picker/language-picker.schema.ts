@@ -1,4 +1,4 @@
-import { GermanIcon, PolishIcon, SwedishIcon, EnglishIcon, FinnishIcon } from '@roar/icons'
+import { EnglishIcon, FinnishIcon, GermanIcon, PolishIcon, SwedishIcon } from '@roar/icons'
 
 type LanguageOption = {
   label: string

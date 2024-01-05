@@ -1,7 +1,7 @@
 'use client'
 
-import { useState } from 'react'
 import { LanguageIcon } from '@roar/icons'
+import { useState } from 'react'
 
 import { Box } from '../box/box'
 import { Flex } from '../flex/flex'
@@ -28,7 +28,7 @@ export const LanguagePicker = () => {
       >
         <Flex>
           <LanguageIcon color="gray.800" mr={1} />
-          <Text textTransform="uppercase" color="gray.800">
+          <Text textTransform="uppercase" color="gray.800" fontSize="xl">
             {selectedOption}
           </Text>
         </Flex>

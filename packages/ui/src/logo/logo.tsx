@@ -1,8 +1,8 @@
-import { LinkOverlay } from '../link-overlay/link-overlay'
 import { Image } from '../image/image'
+import { LinkOverlay } from '../link/link-overlay'
 
-import logoLight from './logo-light.svg'
 import logoDark from './logo-dark.svg'
+import logoLight from './logo-light.svg'
 
 type LogoProps = {
   theme: 'light' | 'dark'

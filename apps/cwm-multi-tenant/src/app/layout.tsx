@@ -1,5 +1,5 @@
-import { Noto_Sans } from 'next/font/google'
 import { Providers } from '@roar/ui'
+import { Noto_Sans } from 'next/font/google'
 
 import type { Metadata } from 'next'
 

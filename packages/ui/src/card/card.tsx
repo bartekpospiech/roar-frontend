@@ -1,7 +1,7 @@
 'use client'
 
-import { ReactNode, useDeferredValue } from 'react'
 import { chakra, useMediaQuery } from '@chakra-ui/react'
+import { ReactNode, useDeferredValue } from 'react'
 
 import { Stack } from '../stack/stack'
 import { VerticalStepper } from '../vertical-stepper/vertical-stepper'

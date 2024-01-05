@@ -1,10 +1,10 @@
 import {
   PinInput as ChakraPinInput,
   PinInputProps as CharkaPinInputProps,
-  PinInputField,
   FormControl,
-  FormLabel,
   FormErrorMessage,
+  FormLabel,
+  PinInputField,
 } from '@chakra-ui/react'
 
 import { Spinner } from '../spinner/spinner'
