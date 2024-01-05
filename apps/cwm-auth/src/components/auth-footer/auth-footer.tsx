@@ -1,7 +1,7 @@
 import { Box, Link, Text } from '@roar/ui'
 
 export const AuthFooter = () => (
-  <Box mt={40}>
+  <Box mt={12}>
     <Text fontSize="md">
       You need to download CLIQ Connect application to login with Local PD and C-key.
       <Link href="/" color="brand.300" ml={1}>

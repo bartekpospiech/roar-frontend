@@ -12,6 +12,7 @@ export const typography = {
   },
   fontSizes: {
     ...theme.fontSizes,
-    sm: '13px',
+    xs: '13px',
+    sm: '14px',
   },
 }
