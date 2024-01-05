@@ -1,8 +1,9 @@
 import { Flex, LanguagePicker, Link } from '@roar/ui'
 
 export const Footer = () => (
-  <Flex mt="auto" w={32} justify="space-between">
+  <Flex mt="auto" w={52} justify="space-between">
     <LanguagePicker />
-    <Link href="/">Help</Link>
+    <Link href="/">About</Link>
+    <Link href="/">Settings</Link>
   </Flex>
 )
