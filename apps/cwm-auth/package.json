@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint . --max-warnings 0",
     "test": "pnpm playwright test",
+    "test:snapshot": "pnpm playwright test --update-snapshots",
     "test:ci": "pnpm playwright test --project=chromium --workers=2"
   },
   "dependencies": {

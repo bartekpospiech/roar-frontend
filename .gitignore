@@ -15,6 +15,9 @@ node_modules
 
 # Testing
 coverage
+auth.spec.ts-snapshots/
+playwright-report/
+test-results/
 
 # Turbo
 .turbo
