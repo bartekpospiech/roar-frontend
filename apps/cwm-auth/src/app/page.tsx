@@ -1,16 +1,14 @@
-import { Flex, Text } from '@roar/ui'
-import Link from 'next/link'
+import { Box } from '@roar/ui'
+
+import { AuthFooter, AuthForm, AuthTitle } from '@/components'
 
 const Page = (): JSX.Element => (
   <main>
-    <Flex direction="column" justify="space-between" align="center" mt={20}>
-      <Link href="http://localhost:3001" replace>
-        <Text>CWM Multi Tenant</Text>
-      </Link>
-      <Link href="http://localhost:3002" replace>
-        <Text>CWM Standard</Text>
-      </Link>
-    </Flex>
+    <Box h="100%" py={32} mx="auto" maxW="md">
+      <AuthTitle />
+      <AuthForm />
+      <AuthFooter />
+    </Box>
   </main>
 )
 

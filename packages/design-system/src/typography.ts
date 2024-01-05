@@ -1,6 +1,7 @@
 import { theme } from '@chakra-ui/react'
 
 import '@fontsource/noto-sans/400.css'
+import '@fontsource/noto-sans/600.css'
 import '@fontsource/noto-sans/700.css'
 
 export const typography = {

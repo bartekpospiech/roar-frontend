@@ -2,7 +2,7 @@ export const colors = {
   brand: {
     100: '#F1F7F9',
     200: '#E7F0F3',
-    300: '#C8E0EA',
+    300: '#3CA0D3',
     400: '#A7D4E2',
     500: '#7CC1DE',
     600: '#00A0D0',

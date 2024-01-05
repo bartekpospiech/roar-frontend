@@ -1,7 +1,9 @@
 import { Noto_Sans } from 'next/font/google'
-import { Providers } from '@roar/ui'
+import { Box, Providers, Logo, Flex } from '@roar/ui'
 
 import type { Metadata } from 'next'
+
+import { Footer } from '@/components'
 
 import ReactQueryProvider from './react-query-provider'
 
@@ -16,7 +18,14 @@ const RootLayout = ({ children }: { children: React.ReactNode }): JSX.Element =>
   <html lang="en">
     <body className={notoSans.className}>
       <Providers>
-        <ReactQueryProvider>{children}</ReactQueryProvider>
+        <Flex h="screen">
+          <Flex w={['100%', '100%', '75%', '50%']} h="full" p={4} direction="column">
+            <Logo theme="dark" />
+            <ReactQueryProvider>{children}</ReactQueryProvider>
+            <Footer />
+          </Flex>
+          <Box w={[0, 0, '25%', '50%']} bgColor="blackAlpha.100" />
+        </Flex>
       </Providers>
     </body>
   </html>
