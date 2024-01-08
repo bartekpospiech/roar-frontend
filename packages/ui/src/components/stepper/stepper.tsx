@@ -1,11 +1,11 @@
 import { RecoilState } from 'recoil'
 
+import { useStep } from '../../hooks/stepper.hooks'
 import { Box } from '../box/box'
 import { Container } from '../container/container'
 import { Stack } from '../stack/stack'
 
 import { Step } from './step'
-import { useStep } from './stepper.hooks'
 
 type StepperProps = {
   stepState: RecoilState<number>

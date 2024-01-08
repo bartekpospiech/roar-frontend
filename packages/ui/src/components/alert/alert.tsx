@@ -55,7 +55,7 @@ export const Alert = ({
     >
       <AlertDialogOverlay>
         <AlertDialogContent>
-          <AlertDialogCloseButton ref={cancelRef} />
+          <AlertDialogCloseButton ref={cancelRef} size="sm" />
           {alertHeader ? (
             <AlertDialogHeader fontSize="lg" fontWeight="bold">
               <Flex align="center">
