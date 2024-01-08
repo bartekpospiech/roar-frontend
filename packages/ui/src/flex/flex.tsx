@@ -1,5 +1,5 @@
-import { ReactNode } from 'react'
 import { Flex as ChakraFlex, FlexProps as ChakraFlexProps } from '@chakra-ui/react'
+import { ReactNode } from 'react'
 
 type FlexProps = {
   children: ReactNode

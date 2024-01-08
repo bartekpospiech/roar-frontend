@@ -1,5 +1,5 @@
+import { Box, Flex, Logo, Providers } from '@roar/ui'
 import { Noto_Sans } from 'next/font/google'
-import { Box, Providers, Logo, Flex } from '@roar/ui'
 
 import type { Metadata } from 'next'
 

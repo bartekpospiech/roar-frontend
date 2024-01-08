@@ -1,5 +1,5 @@
-import { ReactNode } from 'react'
 import { Grid as ChakraGrid, GridProps as ChakraGridProps, ResponsiveValue } from '@chakra-ui/react'
+import { ReactNode } from 'react'
 
 type GridProps = {
   children: ReactNode

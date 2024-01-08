@@ -1,4 +1,4 @@
-import { Text, Stack } from '@roar/ui'
+import { Stack, Text } from '@roar/ui'
 
 import type { Meta, StoryObj } from '@storybook/react'
 

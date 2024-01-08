@@ -1,4 +1,4 @@
-import { defineStyleConfig, defineStyle } from '@chakra-ui/react'
+import { defineStyle, defineStyleConfig } from '@chakra-ui/react'
 
 type Dict = Record<string, unknown>
 

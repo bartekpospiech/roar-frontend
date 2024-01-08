@@ -1,5 +1,5 @@
-import { ReactNode } from 'react'
 import { Heading as ChakraHeading, HeadingProps as ChakraHeadingProps } from '@chakra-ui/react'
+import { ReactNode } from 'react'
 
 import '@fontsource/noto-sans/400.css'
 import '@fontsource/noto-sans/700.css'

@@ -1,5 +1,5 @@
+import { Tabs as ChakraTabs, TabsProps as ChakraTabsProps, Tab, TabList, TabPanel, TabPanels } from '@chakra-ui/react'
 import { ReactNode } from 'react'
-import { Tabs as ChakraTabs, TabList, TabPanels, Tab, TabPanel, TabsProps as ChakraTabsProps } from '@chakra-ui/react'
 
 type TabsProps = {
   children: ReactNode[]

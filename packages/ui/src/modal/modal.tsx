@@ -1,15 +1,15 @@
-import { ReactNode } from 'react'
 import {
   Modal as ChakraModal,
   ModalProps as ChakraModalProps,
-  ModalOverlay,
-  ModalContent,
-  ModalHeader,
-  ModalFooter,
   ModalBody,
   ModalCloseButton,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  ModalOverlay,
   useBreakpointValue,
 } from '@chakra-ui/react'
+import { ReactNode } from 'react'
 
 import { Button } from '../button/button'
 import { Stack } from '../stack/stack'

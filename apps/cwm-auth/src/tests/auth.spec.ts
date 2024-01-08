@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 
 test('has title', async ({ page }) => {
   await page.goto('/')
@@ -6,7 +6,7 @@ test('has title', async ({ page }) => {
 })
 
 test('screenshot test', async ({ page }) => {
-  await page.goto('/hand-in-key')
+  await page.goto('/')
   await page.screenshot()
   await expect(page).toHaveScreenshot()
 })

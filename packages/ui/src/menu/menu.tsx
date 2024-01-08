@@ -1,14 +1,14 @@
-import { ReactNode } from 'react'
 import {
+  As,
   Menu as ChakraMenu,
-  MenuList,
+  MenuProps as ChakraMenuProps,
   MenuButton,
   MenuItemOption,
-  MenuProps as ChakraMenuProps,
+  MenuList,
   MenuOptionGroup,
-  As,
 } from '@chakra-ui/react'
 import { CheckIcon } from '@roar/icons'
+import { ReactNode } from 'react'
 
 import { Icon } from '../icon/icon'
 

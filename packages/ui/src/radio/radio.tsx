@@ -1,5 +1,5 @@
-import { ChangeEvent } from 'react'
 import { Radio as ChakraRadio, RadioProps as ChakraRadioProps } from '@chakra-ui/react'
+import { ChangeEvent } from 'react'
 
 type RadioProps = {
   isChecked?: boolean

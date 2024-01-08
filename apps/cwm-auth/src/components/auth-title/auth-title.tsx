@@ -1,4 +1,4 @@
-import { Stack, Heading, Text } from '@roar/ui'
+import { Heading, Stack, Text } from '@roar/ui'
 
 export const AuthTitle = () => (
   <Stack spacing={4}>

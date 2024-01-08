@@ -1,5 +1,5 @@
-import { ReactNode } from 'react'
 import { VisuallyHidden as ChakraVisuallyHidden } from '@chakra-ui/react'
+import { ReactNode } from 'react'
 
 type VisuallyHiddenProps = {
   children: ReactNode

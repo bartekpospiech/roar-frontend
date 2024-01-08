@@ -1,5 +1,5 @@
-import { ReactNode } from 'react'
 import { Text as ChakraText, TextProps as ChakraTextProps } from '@chakra-ui/react'
+import { ReactNode } from 'react'
 
 import '@fontsource/noto-sans/400.css'
 import '@fontsource/noto-sans/600.css'
