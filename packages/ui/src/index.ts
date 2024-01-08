@@ -1,3 +1,4 @@
+export * from './alert/alert'
 export * from './box/box'
 export * from './button/button'
 export * from './card/card'
@@ -38,4 +39,5 @@ export * from './visually-hidden/visually-hidden'
 export * from './providers'
 
 // hooks export
+export * from './hooks/chakra-hooks'
 export * from './stepper/stepper.hooks'

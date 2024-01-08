@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 3000",
+    "dev": "next dev --experimental-https -p 3000",
     "build": "next build",
     "start": "next start",
     "lint": "eslint . --max-warnings 0",
@@ -12,6 +12,7 @@
     "test:ci": "pnpm playwright test --project=chromium --workers=2"
   },
   "dependencies": {
+    "@roar/icons": "workspace:*",
     "@roar/ui": "workspace:*",
     "@tanstack/react-query": "^5.15.3",
     "@tanstack/react-query-devtools": "^5.15.3",
