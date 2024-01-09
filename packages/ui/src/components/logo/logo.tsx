@@ -15,6 +15,6 @@ const logo = {
 
 export const Logo = ({ theme = 'dark' }: LogoProps) => (
   <LinkOverlay aria-label="Home">
-    <Image src={theme === 'dark' ? logo['dark'] : logo['light']} alt="CWM Logo" />
+    <Image src={theme === 'dark' ? logo['dark'] : logo['light']} alt="CWM Logo" height={37} />
   </LinkOverlay>
 )

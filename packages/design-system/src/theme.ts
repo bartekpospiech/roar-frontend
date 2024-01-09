@@ -1,5 +1,6 @@
 import { theme as baseTheme, extendTheme, type ThemeConfig } from '@chakra-ui/react'
 
+import { breakpoints } from './breakpoints'
 import { colors } from './colors'
 import {
   Accordion,
@@ -27,6 +28,7 @@ const config: ThemeConfig = {
 export const theme = extendTheme({
   config,
   ...typography,
+  breakpoints,
   colors: {
     ...baseTheme.colors,
     brand: colors.brand,

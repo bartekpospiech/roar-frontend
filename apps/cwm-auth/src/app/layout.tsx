@@ -1,9 +1,9 @@
-import { Box, Flex, Logo, Providers } from '@roar/ui'
+import { Flex, Providers } from '@roar/ui'
 import { Noto_Sans } from 'next/font/google'
 
 import type { Metadata } from 'next'
 
-import { Footer } from '@/components'
+import { Footer, Header } from '@/components'
 
 import ReactQueryProvider from './react-query-provider'
 
@@ -18,13 +18,19 @@ const RootLayout = ({ children }: { children: React.ReactNode }): JSX.Element =>
   <html lang="en">
     <body className={notoSans.className}>
       <Providers>
-        <Flex h="screen">
-          <Flex w={['100%', '100%', '75%', '50%']} h="full" p={4} direction="column">
-            <Logo theme="dark" />
+        <Flex
+          h="screen"
+          bgImage="url('/login.webp')"
+          bgPosition="center"
+          bgRepeat="no-repeat"
+          bgColor="brand.800"
+          bgSize="cover"
+        >
+          <Flex w={['full', '2xl', '2xl', '2xl', '2xl', '3xl']} h="full" p={4} direction="column" bgColor="white">
+            <Header />
             <ReactQueryProvider>{children}</ReactQueryProvider>
             <Footer />
           </Flex>
-          <Box w={[0, 0, '25%', '50%']} bgColor="blackAlpha.100" />
         </Flex>
       </Providers>
     </body>
