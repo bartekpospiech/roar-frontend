@@ -1,13 +1,13 @@
-import { Flex, LanguagePicker, Link, Text } from '@roar/ui'
+import { Divider, Flex, Text } from '@roar/ui'
 
 export const Footer = () => (
-  <Flex mt="auto" w={60} justify="space-between" align="center" data-testid="footer">
-    <LanguagePicker />
-    <Link href="/about">
-      <Text fontSize="xl">About</Text>
-    </Link>
-    <Link href="/settings">
-      <Text fontSize="xl">Settings</Text>
-    </Link>
+  <Flex mt="auto" gap={4} align="center" data-testid="footer">
+    <Text fontSize="sm" color="blackAlpha.700">
+      © ASSA ABLOY AB {new Date().getFullYear()}
+    </Text>
+    <Divider orientation="vertical" borderColor="blackAlpha.700" />
+    <Text fontSize="sm" color="blackAlpha.700">
+      11.3 build 253641
+    </Text>
   </Flex>
 )

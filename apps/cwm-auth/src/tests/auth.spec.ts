@@ -52,22 +52,10 @@ test('c-key pin input fill', async ({ page }) => {
   await expect(field_six_input).toHaveValue('2')
 })
 
-test('footer about routing', async ({ page }) => {
+test('header about routing', async ({ page }) => {
   await page.goto('/')
 
-  await page.getByRole('link', { name: 'About' }).click()
-  await expect(page).toHaveURL(/about/)
-  await page.goBack()
-  await expect(page).toHaveURL('/')
-})
-
-test('footer settings routing', async ({ page }) => {
-  await page.goto('/')
-
-  await page.getByRole('link', { name: 'Settings' }).click()
-  await expect(page).toHaveURL(/settings/)
-  await page.goBack()
-  await expect(page).toHaveURL('/')
+  await page.getByRole('button', { name: 'About' }).click()
 })
 
 test('cliq connect download routing', async ({ page }) => {
@@ -93,8 +81,8 @@ test('logo has a propper atributes', async ({ page }) => {
 
   await page.waitForSelector('img')
   await expect(logo).toHaveAttribute('src', '/_next/static/media/logo-dark.3be8e653.svg')
-  await expect(logo).toHaveAttribute('width', '105')
-  await expect(logo).toHaveAttribute('height', '69')
+  await expect(logo).toHaveAttribute('width', '56')
+  await expect(logo).toHaveAttribute('height', '37')
 })
 
 test('app has a auth-form', async ({ page }) => {

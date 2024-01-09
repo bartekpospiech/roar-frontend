@@ -8,9 +8,9 @@ export const Button: Dict = defineStyleConfig({
     borderRadius: 'md',
   },
   sizes: {
-    sm: { fontSize: 'sm', px: 4, py: 3 },
+    sm: { fontSize: 'sm' },
     md: { fontSize: 'md' },
-    lg: { fontSize: 'md', px: 6, py: 4, minW: '140px', minH: '48px' },
+    lg: { fontSize: 'md' },
   },
   variants: {
     outline: {
@@ -27,9 +27,10 @@ export const Button: Dict = defineStyleConfig({
     solid: {
       bg: 'brand.800',
       color: 'white',
+      _disabled: { color: 'blackAlpha.200', bg: 'blackAlpha.600', opacity: 1 },
       _hover: {
         bg: 'brand.700',
-        _disabled: { bg: 'brand.600' },
+        _disabled: { color: 'blackAlpha.200', bg: 'blackAlpha.600' },
       },
       _active: { bg: 'brand.700' },
     },

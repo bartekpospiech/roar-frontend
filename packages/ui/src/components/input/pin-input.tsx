@@ -5,9 +5,11 @@ import {
   FormErrorMessage,
   FormLabel,
   PinInputField,
+  useBoolean,
 } from '@chakra-ui/react'
+import { EyeIcon } from '@roar/icons'
 
-import { Spinner } from '../spinner/spinner'
+import { IconButton } from '../button/icon-button'
 import { Text } from '../text/text'
 
 type PinInputProps = {
@@ -29,7 +31,7 @@ type PinInputProps = {
 } & Omit<CharkaPinInputProps, 'children'>
 
 export const PinInput = ({
-  gap = 0.5,
+  gap = 1,
   id,
   fields = 4,
   value,
@@ -39,7 +41,6 @@ export const PinInput = ({
   size = 'md',
   opt = true,
   labelMargin = 2,
-  isLoading = false,
   error,
   touched,
   onChange,
@@ -47,6 +48,7 @@ export const PinInput = ({
   ...ChakraPinInputProps
 }: PinInputProps) => {
   const isInvalid = Boolean(error) && touched
+  const [mask, setMask] = useBoolean(true)
 
   return (
     <FormControl id={id} isInvalid={isInvalid}>
@@ -66,13 +68,21 @@ export const PinInput = ({
         otp={opt}
         errorBorderColor="red.600"
         isInvalid={isInvalid}
+        mask={mask}
         {...ChakraPinInputProps}
       >
         {[...Array(fields).keys()].map((_, index) => (
           <PinInputField key={index} mx={gap} />
         ))}
       </ChakraPinInput>
-      {isLoading ? <Spinner size={size === 'lg' ? 'sm' : 'xs'} ml={gap} /> : null}
+      <IconButton
+        icon={<EyeIcon color="blackAlpha.900" h={5} w={5} />}
+        onClick={setMask.toggle}
+        variant="ghost"
+        size="xs"
+        aria-label="Unmask pin input"
+        ml={1}
+      />
       {isInvalid && (
         <FormErrorMessage>
           <Text color="red.600">{error}</Text>

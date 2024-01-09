@@ -1,6 +1,7 @@
 export * from './components/alert/alert'
 export * from './components/box/box'
 export * from './components/button/button'
+export * from './components/button/icon-button'
 export * from './components/card/card'
 export * from './components/center/absolute-center'
 export * from './components/center/center'
