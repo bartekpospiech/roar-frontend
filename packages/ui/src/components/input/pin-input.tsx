@@ -72,7 +72,15 @@ export const PinInput = ({
         {...ChakraPinInputProps}
       >
         {[...Array(fields).keys()].map((_, index) => (
-          <PinInputField key={index} mx={gap} />
+          <PinInputField
+            key={index}
+            mx={gap}
+            sx={{
+              '::-ms-reveal': {
+                display: 'none',
+              },
+            }}
+          />
         ))}
       </ChakraPinInput>
       <IconButton

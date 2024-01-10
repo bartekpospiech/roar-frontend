@@ -46,6 +46,11 @@ export const Input = ({
       type={type}
       size={size}
       onChange={onChange}
+      sx={{
+        '::-ms-reveal': {
+          display: 'none',
+        },
+      }}
       {...ChakraInputProps}
     />
     {Boolean(error) && touched && (
