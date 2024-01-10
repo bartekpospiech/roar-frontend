@@ -4,7 +4,7 @@ import { AuthFooter, AuthForm, AuthTitle } from '@/components'
 
 const Page = (): JSX.Element => (
   <main>
-    <Box h="100%" py={32} mx="auto" maxW="md">
+    <Box pt={[8, 12, 12, 12, 24, 32]} mx="auto" maxW="md">
       <AuthTitle />
       <AuthForm />
       <AuthFooter />
