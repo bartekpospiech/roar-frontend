@@ -1,15 +1,15 @@
-import { Box } from '@roar/ui'
+import { Flex, Stack } from '@roar/ui'
 
 import { AuthFooter, AuthForm, AuthTitle } from '@/components'
 
 const Page = (): JSX.Element => (
-  <main>
-    <Box pt={[8, 12, 12, 12, 24, 32]} mx="auto" maxW="md">
+  <Flex as="main" align="center" h="full">
+    <Stack mx="auto" maxW="md" spacing={{ md: 4, xl: 8 }}>
       <AuthTitle />
       <AuthForm />
       <AuthFooter />
-    </Box>
-  </main>
+    </Stack>
+  </Flex>
 )
 
 export default Page

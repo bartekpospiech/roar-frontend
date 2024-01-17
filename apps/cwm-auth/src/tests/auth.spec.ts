@@ -95,13 +95,14 @@ test('app has a auth-form', async ({ page }) => {
 })
 
 test('auth-form has a label', async ({ page }) => {
-  const label = page.getByTestId('auth-form.label')
+  const label = page.getByText('Enter key-pin to login with C-key')
   await page.goto('/')
 
   await expect(label).toBeVisible()
   await expect(label).not.toBeEmpty()
   await expect(label).toHaveText('Enter key-pin to login with C-key')
   await expect(label).toHaveCount(1)
+  await expect(label).toHaveId('pin-input-label')
 })
 
 test('auth-form has a title', async ({ page }) => {
