@@ -1,4 +1,4 @@
-import { Flex, Providers } from '@roar/ui'
+import { Box, Flex, Providers } from '@roar/ui'
 import { Noto_Sans } from 'next/font/google'
 
 import type { Metadata } from 'next'
@@ -7,18 +7,18 @@ import { Footer, Header } from '@/components'
 
 import ReactQueryProvider from './react-query-provider'
 
-const notoSans = Noto_Sans({ subsets: ['latin'] })
-
 export const metadata: Metadata = {
   title: 'CWM Auth',
   description: 'Authentication module for CWM',
 }
 
+const notoSans = Noto_Sans({ subsets: ['latin'] })
+
 const RootLayout = ({ children }: { children: React.ReactNode }): JSX.Element => (
   <html lang="en">
     <body className={notoSans.className}>
       <Providers>
-        <Flex
+        <Box
           h="screen"
           bgImage="url('/login.webp')"
           bgPosition="center"
@@ -31,7 +31,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }): JSX.Element =>
             <ReactQueryProvider>{children}</ReactQueryProvider>
             <Footer />
           </Flex>
-        </Flex>
+        </Box>
       </Providers>
     </body>
   </html>

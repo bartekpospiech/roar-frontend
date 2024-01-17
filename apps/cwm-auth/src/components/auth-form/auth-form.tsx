@@ -5,7 +5,7 @@ import { AbsoluteCenter, Alert, Box, Button, Divider, Stack, Text, useControllab
 
 import { PinInputForm } from './pin-input.form'
 
-export const AuthForm = () => {
+export const AuthForm = (): JSX.Element => {
   const { isOpen, onOpen, onClose } = useDisclosure()
   const [value, setValue] = useControllableState({ defaultValue: '' })
   const onAlertClose = () => {
@@ -14,8 +14,7 @@ export const AuthForm = () => {
   }
 
   return (
-    <Stack spacing={8} mt={20} data-testid="auth-form">
-      <Text data-testid="auth-form.label">Enter key-pin to login with C-key</Text>
+    <Stack spacing={{ base: 6, xl: 8 }} data-testid="auth-form">
       <Stack>
         <PinInputForm value={value} setValue={setValue} onOpen={onOpen} />
         <Text color="brand.800" fontSize="sm">
@@ -23,7 +22,7 @@ export const AuthForm = () => {
         </Text>
       </Stack>
       <Box pos="relative">
-        <Divider my={6} orientation="horizontal" borderColor="blackAplha.900" />
+        <Divider my={5} orientation="horizontal" borderColor="blackAplha.900" />
         <AbsoluteCenter bg="white" px="4">
           <Text fontSize="sm">or</Text>
         </AbsoluteCenter>
