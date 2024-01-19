@@ -2,13 +2,13 @@ export const options = [
   {
     label: 'Licence agreement ',
     id: crypto.randomUUID(),
-    value: 'la',
     testId: 'licence-agreement',
+    href: 'license',
   },
   {
     label: 'Information notice',
     id: crypto.randomUUID(),
-    value: 'in',
     testId: 'information-notice',
+    href: 'notice',
   },
 ]

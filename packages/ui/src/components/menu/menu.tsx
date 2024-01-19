@@ -46,22 +46,20 @@ export const Menu = ({
   onChange,
   testId,
   ...ChakraMenuProps
-}: MenuProps) => {
-  return (
-    <ChakraMenu closeOnSelect={closeOnSelect} autoSelect={autoSelect} isLazy {...ChakraMenuProps}>
-      <MenuButton data-testid={testId} color={color}>
-        {children}
-      </MenuButton>
-      <MenuList>
-        <MenuOptionGroup title={title} type={type} onChange={onChange} value={value}>
-          {options?.map(({ id, value, label, icon }) => (
-            <MenuItemOption key={id} value={value} icon={icon ? null : <CheckIcon w={4} h={4} />} data-testid={testId}>
-              {icon && <Icon icon={icon} mr={iconMr} />}
-              {label}
-            </MenuItemOption>
-          ))}
-        </MenuOptionGroup>
-      </MenuList>
-    </ChakraMenu>
-  )
-}
+}: MenuProps) => (
+  <ChakraMenu closeOnSelect={closeOnSelect} autoSelect={autoSelect} isLazy {...ChakraMenuProps}>
+    <MenuButton data-testid={testId} color={color}>
+      {children}
+    </MenuButton>
+    <MenuList>
+      <MenuOptionGroup title={title} type={type} onChange={onChange} value={value}>
+        {options?.map(({ id, value, label, icon }) => (
+          <MenuItemOption key={id} value={value} icon={icon ? null : <CheckIcon w={4} h={4} />} data-testid={testId}>
+            {icon && <Icon icon={icon} mr={iconMr} />}
+            {label}
+          </MenuItemOption>
+        ))}
+      </MenuOptionGroup>
+    </MenuList>
+  </ChakraMenu>
+)

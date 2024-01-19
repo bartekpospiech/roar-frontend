@@ -11,6 +11,8 @@ type LinkOverlayProps = {
 
 export const LinkOverlay = ({ as = 'article', href = '/', children, ...LinkOverlayProps }: LinkOverlayProps) => (
   <LinkBox as={as} {...LinkOverlayProps}>
-    <Link href={href}>{children}</Link>
+    <Link href={href} replace>
+      {children}
+    </Link>
   </LinkBox>
 )

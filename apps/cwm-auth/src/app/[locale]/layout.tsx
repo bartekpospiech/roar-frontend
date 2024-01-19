@@ -5,7 +5,7 @@ import type { Metadata } from 'next'
 
 import { Footer, Header } from '@/components'
 
-import ReactQueryProvider from './react-query-provider'
+import ReactQueryProvider from '../react-query-provider'
 
 export const metadata: Metadata = {
   title: 'CWM Auth',
