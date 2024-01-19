@@ -1,4 +1,4 @@
-import { Button, Flex, Form, PinInput, Text } from '@roar/ui'
+import { Button, Flex, Form, PinInput } from '@roar/ui'
 
 type PinInputFormProps = {
   value: string
@@ -20,9 +20,7 @@ export const PinInputForm = ({ value, setValue, onOpen }: PinInputFormProps): JS
           onChange={setValue}
         />
         <Button variant="solid" size="md" w="100%" type="submit" isDisabled={value.length !== 6}>
-          <Text fontWeight="semibold" color="white">
-            Continue
-          </Text>
+          Continue
         </Button>
       </Flex>
     </Form>

@@ -36,7 +36,7 @@ export const Input = ({
   ...ChakraInputProps
 }: InputProps) => (
   <FormControl id={id} isRequired={isRequired} isInvalid={Boolean(error) && touched}>
-    <FormLabel fontSize="sm" color="blackAlpha.800">
+    <FormLabel fontSize="sm" color="black" fontWeight="semibold">
       {label}
     </FormLabel>
     <ChakraInput

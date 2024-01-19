@@ -3,18 +3,20 @@ import { defineStyleConfig } from '@chakra-ui/react'
 type Dict = Record<string, unknown>
 
 export const Input: Dict = defineStyleConfig({
+  baseStyle: {
+    borderRadius: 'base',
+    borderWidth: '1px',
+  },
   variants: {
     filled: {
       field: {
         bg: 'blackAlpha.100',
         borderColor: 'blackAlpha.400',
-        borderWidth: '1px',
         _placeholder: { color: 'blackAlpha.800' },
         _focus: { borderColor: 'blackAlpha.300', bg: 'blackAlpha.100' },
         _hover: { bg: 'blackAlpha.100' },
       },
       addon: {
-        border: '1px solid',
         borderColor: 'blackAlpha.400',
         bg: 'blackAlpha.100',
         color: 'blackAlpha.900',

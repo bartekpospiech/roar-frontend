@@ -22,15 +22,15 @@ export const AuthForm = (): JSX.Element => {
         </Text>
       </Stack>
       <Box pos="relative">
-        <Divider my={5} orientation="horizontal" borderColor="blackAplha.900" />
-        <AbsoluteCenter bg="white" px="4">
-          <Text fontSize="sm">or</Text>
+        <Divider my={5} orientation="horizontal" />
+        <AbsoluteCenter bg="white" px={2} py={2} borderWidth="1px" borderRadius="full" borderColor="gray.200">
+          <Text fontSize="sm" lineHeight={1}>
+            or
+          </Text>
         </AbsoluteCenter>
       </Box>
-      <Button variant="outline" size="md" w="100%">
-        <Text color="brand.800" fontWeight="semibold">
-          Key-less Login
-        </Text>
+      <Button variant="outline" size="md" w="full">
+        Key-less Login
       </Button>
       <Alert isOpen={isOpen} onClose={onAlertClose} alertHeader="Log In" icon={SettingsIcon} isCentered>
         <Text color="blackAlpha.700">Confirm log-in with CLIQ Connect</Text>

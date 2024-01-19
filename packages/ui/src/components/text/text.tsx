@@ -29,7 +29,7 @@ type TextProps = {
 export const Text = ({
   as,
   children,
-  color = 'blackAlpha.900',
+  color = 'text.default',
   fontWeight = 'normal',
   ...ChakraTextProps
 }: TextProps) => (
