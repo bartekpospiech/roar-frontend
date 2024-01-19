@@ -6,6 +6,7 @@ import logoLight from './logo-light.svg'
 
 type LogoProps = {
   theme: 'light' | 'dark'
+  href?: string
 }
 
 const logo = {
@@ -13,8 +14,8 @@ const logo = {
   dark: logoDark,
 }
 
-export const Logo = ({ theme = 'dark' }: LogoProps) => (
-  <LinkOverlay aria-label="Home">
+export const Logo = ({ theme = 'dark', href }: LogoProps) => (
+  <LinkOverlay aria-label="Home" href={href}>
     <Image src={theme === 'dark' ? logo['dark'] : logo['light']} alt="CWM Logo" height={37} />
   </LinkOverlay>
 )
