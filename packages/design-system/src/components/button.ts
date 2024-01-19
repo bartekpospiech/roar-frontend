@@ -4,33 +4,36 @@ type Dict = Record<string, unknown>
 
 export const Button: Dict = defineStyleConfig({
   baseStyle: {
-    fontWeight: 'semibold',
-    borderRadius: 'md',
+    borderRadius: 'base',
   },
   sizes: {
-    sm: { fontSize: 'sm' },
-    md: { fontSize: 'md' },
-    lg: { fontSize: 'md' },
+    sm: { fontSize: 'sm', h: 8 },
+    md: { fontSize: 'md', h: 10 },
+    lg: { fontSize: 'md', h: 14 },
   },
   variants: {
     outline: {
       border: '1px solid',
-      borderColor: 'brand.800',
-      color: 'brand.800',
-      bg: 'white',
+      borderColor: 'primary.default',
+      color: 'primary.default',
+      bg: 'brand.100',
+      _disabled: { color: 'blackAlpha.600', bg: 'blackAlpha.400', opacity: 1, borderColor: 'blackAlpha.600' },
       _hover: {
-        bg: 'blackAlpha.100',
+        bg: 'white',
+        color: 'primary.light',
+        borderColor: 'primary.light',
+        _disabled: { color: 'blackAlpha.600', bg: 'blackAlpha.400', opacity: 1, borderColor: 'blackAlpha.600' },
       },
       _checked: { bg: 'blackAlpha.100' },
       _active: { bg: 'blackAlpha.100' },
     },
     solid: {
-      bg: 'brand.800',
+      bg: 'primary.default',
       color: 'white',
-      _disabled: { color: 'blackAlpha.200', bg: 'blackAlpha.600', opacity: 1 },
+      _disabled: { color: 'blackAlpha.600', bg: 'blackAlpha.400', opacity: 1 },
       _hover: {
-        bg: 'brand.700',
-        _disabled: { color: 'blackAlpha.200', bg: 'blackAlpha.600' },
+        bg: 'primary.light',
+        _disabled: { color: 'blackAlpha.600', bg: 'blackAlpha.400', opacity: 1 },
       },
       _active: { bg: 'brand.700' },
     },

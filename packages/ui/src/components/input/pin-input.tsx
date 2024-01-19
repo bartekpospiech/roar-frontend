@@ -53,7 +53,7 @@ export const PinInput = ({
   return (
     <FormControl id={id} isInvalid={isInvalid}>
       {label ? (
-        <FormLabel fontSize="sm" color="blackAlpha.800" mb={labelMargin}>
+        <FormLabel fontSize="sm" color="black" fontWeight="semibold" mb={labelMargin}>
           {label}
         </FormLabel>
       ) : null}
@@ -84,12 +84,12 @@ export const PinInput = ({
         ))}
       </ChakraPinInput>
       <IconButton
-        icon={<EyeIcon color="blackAlpha.900" h={5} w={5} />}
+        icon={<EyeIcon />}
         onClick={setMask.toggle}
         variant="ghost"
         size="xs"
         aria-label="Unmask pin input"
-        ml={1}
+        ml={-4}
       />
       {isInvalid && (
         <FormErrorMessage>

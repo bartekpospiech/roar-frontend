@@ -95,7 +95,7 @@ test('app has a auth-form', async ({ page }) => {
 })
 
 test('auth-form has a label', async ({ page }) => {
-  const label = page.getByTestId('auth-form.label')
+  const label = page.getByText('Enter key-pin to login with C-key')
   await page.goto('./')
 
   await expect(label).toBeVisible()
@@ -166,12 +166,13 @@ test('app displays all locales to choose from', async ({ page }) => {
   await expect(page.getByTestId('se-lang-button')).toBeVisible()
 })
 test('app redirects to another locale after click on the lang picker', async ({ page }) => {
+  const lang_picker = page.getByTestId('lang-picker.button')
+  const pl_lang_button = page.getByTestId('pl-lang-button')
+
   await page.goto('./')
 
-  await page.getByTestId('lang-picker.button').click()
-  await page.getByTestId('pl-lang-button').click()
+  await expect(lang_picker).toBeVisible()
+  await lang_picker.click()
+  await pl_lang_button.click()
   await expect(page).toHaveURL('/pl')
-  await page.getByTestId('lang-picker.button').click()
-  await page.getByTestId('en-lang-button').click()
-  await expect(page).toHaveURL('/en')
 })

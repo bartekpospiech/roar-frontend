@@ -6,8 +6,10 @@ import {
   Accordion,
   Button,
   Checkbox,
+  Divider,
   Input,
   Menu,
+  MenuLink,
   Modal,
   PinInput,
   Radio,
@@ -17,6 +19,7 @@ import {
   Tabs,
   Tag,
 } from './components'
+import { semantic_tokens } from './semantic-tokens'
 import { sizes } from './sizes'
 import { typography } from './typography'
 
@@ -32,17 +35,21 @@ export const theme = extendTheme({
   colors: {
     ...baseTheme.colors,
     brand: colors.brand,
-    current: colors.current,
     blackAlpha: colors.blackAlpha,
+    black: colors.black,
+    white: colors.white,
   },
   sizes,
+  semanticTokens: semantic_tokens,
   components: {
     Accordion,
     Button,
     Checkbox,
+    Divider,
     Radio,
     Input,
     Menu,
+    MenuLink,
     Modal,
     PinInput,
     Select,

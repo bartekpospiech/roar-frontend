@@ -9,10 +9,18 @@ type HeadingProps = {
   noOfLines?: number
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl'
   as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
+  color?: ChakraHeadingProps['color']
 } & ChakraHeadingProps
 
-export const Heading = ({ as, size, children, noOfLines, ...ChakraHeadingProps }: HeadingProps) => (
-  <ChakraHeading as={as} size={size} noOfLines={noOfLines} fontFamily="Noto Sans" {...ChakraHeadingProps}>
+export const Heading = ({
+  as,
+  size,
+  children,
+  noOfLines,
+  color = 'text.default',
+  ...ChakraHeadingProps
+}: HeadingProps) => (
+  <ChakraHeading as={as} color={color} size={size} noOfLines={noOfLines} fontFamily="Noto Sans" {...ChakraHeadingProps}>
     {children}
   </ChakraHeading>
 )

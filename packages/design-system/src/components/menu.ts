@@ -11,13 +11,15 @@ export const Menu: Dict = defineStyle({
       boxShadow: 'lg',
       overflowY: 'auto',
       maxH: '247px',
+      px: 2,
     }),
     item: defineStyle({
+      display: 'flex',
       color: 'blackAlpha.800',
       _focus: { bg: 'brand.100' },
       _hover: { bg: 'brand.100' },
       svg: {
-        color: 'brand.700',
+        color: 'primary.default',
       },
     }),
     groupTitle: defineStyle({
@@ -34,6 +36,7 @@ export const Menu: Dict = defineStyle({
       display: 'inline-flex',
       w: 'fit-content',
       alignItems: 'center',
+      justifyContent: 'center',
     }),
   },
 })

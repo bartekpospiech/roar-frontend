@@ -1,12 +1,20 @@
 import { Icon, IconProps } from '@chakra-ui/react'
 
 export const EyeIcon = (props: IconProps) => (
-  <Icon w={6} h={6} fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" {...props}>
-    <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+  <Icon width="20" height="21" viewBox="0 0 20 21" fill="none" {...props}>
     <path
-      fillRule="evenodd"
-      d="M1.323 11.447C2.811 6.976 7.028 3.75 12.001 3.75c4.97 0 9.185 3.223 10.675 7.69.12.362.12.752 0 1.113-1.487 4.471-5.705 7.697-10.677 7.697-4.97 0-9.186-3.223-10.675-7.69a1.762 1.762 0 0 1 0-1.113ZM17.25 12a5.25 5.25 0 1 1-10.5 0 5.25 5.25 0 0 1 10.5 0Z"
-      clipRule="evenodd"
+      d="M10 12C10 12.5304 10.2107 13.0391 10.5858 13.4142C10.9609 13.7893 11.4696 14 12 14C12.5304 14 13.0391 13.7893 13.4142 13.4142C13.7893 13.0391 14 12.5304 14 12C14 11.4696 13.7893 10.9609 13.4142 10.5858C13.0391 10.2107 12.5304 10 12 10C11.4696 10 10.9609 10.2107 10.5858 10.5858C10.2107 10.9609 10 11.4696 10 12Z"
+      stroke="#909090"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M21 12C18.6 16 15.6 18 12 18C8.4 18 5.4 16 3 12C5.4 8 8.4 6 12 6C15.6 6 18.6 8 21 12Z"
+      stroke="#909090"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     />
   </Icon>
 )
