@@ -7,6 +7,7 @@ export const Button: Dict = defineStyleConfig({
     borderRadius: 'base',
   },
   sizes: {
+    xs: { fontSize: 'xs', h: 6 },
     sm: { fontSize: 'sm', h: 8 },
     md: { fontSize: 'md', h: 10 },
     lg: { fontSize: 'md', h: 14 },
@@ -40,6 +41,7 @@ export const Button: Dict = defineStyleConfig({
     ghost: {
       bg: 'transparent',
       color: 'brand.800',
+      px: 0,
       _hover: {
         bg: 'transparent',
       },

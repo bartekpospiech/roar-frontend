@@ -19,6 +19,10 @@ export const PinInput: Dict = defineStyleConfig({
       _placeholder: { color: 'blackAlpha.700' },
       _hover: { bg: 'blackAlpha.100', borderColor: 'blackAlpha.600' },
       _focus: { bg: 'blackAlpha.100', borderColor: '#00A0D0' },
+      _invalid: {
+        borderColor: 'error',
+        boxShadow: 'none',
+      },
     },
     filled: {
       bg: 'blackAlpha.300',

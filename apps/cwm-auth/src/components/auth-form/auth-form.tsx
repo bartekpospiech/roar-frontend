@@ -3,6 +3,8 @@
 import { SettingsIcon } from '@roar/icons'
 import { AbsoluteCenter, Alert, Box, Button, Divider, Stack, Text, useControllableState, useDisclosure } from '@roar/ui'
 
+import { ResetPinPukForm } from '@/components'
+
 import { PinInputForm } from './pin-input.form'
 
 export const AuthForm = (): JSX.Element => {
@@ -17,9 +19,7 @@ export const AuthForm = (): JSX.Element => {
     <Stack spacing={{ base: 6, xl: 8 }} data-testid="auth-form">
       <Stack>
         <PinInputForm value={value} setValue={setValue} onOpen={onOpen} />
-        <Text color="brand.800" fontSize="sm">
-          Forgot your key-pin?
-        </Text>
+        <ResetPinPukForm />
       </Stack>
       <Box pos="relative">
         <Divider my={5} orientation="horizontal" />
