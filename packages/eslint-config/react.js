@@ -66,6 +66,7 @@ module.exports = {
     'no-console': ['error', { allow: ['warn', 'error', 'info'] }],
     'no-debugger': 'warn',
     'no-lonely-if': 'error',
+    'react-hooks/exhaustive-deps': 'off',
     curly: 'error',
     eqeqeq: 'error',
     'turbo/no-undeclared-env-vars': [
