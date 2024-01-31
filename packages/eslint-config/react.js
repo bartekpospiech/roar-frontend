@@ -4,8 +4,14 @@ const project = resolve(process.cwd(), 'tsconfig.json')
 
 /** @type {import("eslint").Linter.Config} */
 module.exports = {
-  extends: ['eslint:recommended', 'prettier', 'eslint-config-turbo', 'plugin:@typescript-eslint/recommended', 'next'],
-  plugins: ['only-warn', 'import', '@typescript-eslint'],
+  extends: [
+    'eslint:recommended',
+    'prettier',
+    'eslint-config-turbo',
+    'plugin:prettier/recommended',
+    'plugin:@typescript-eslint/recommended',
+  ],
+  plugins: ['react', 'only-warn', 'import', 'prettier', '@typescript-eslint'],
   globals: {
     React: true,
     JSX: true,
@@ -14,6 +20,7 @@ module.exports = {
   env: {
     browser: true,
     es2021: true,
+    node: true,
   },
   settings: {
     'import/resolver': {

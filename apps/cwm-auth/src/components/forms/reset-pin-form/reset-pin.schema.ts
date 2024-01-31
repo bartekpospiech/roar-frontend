@@ -13,12 +13,12 @@ export enum ResetPinFormLabels {
 }
 
 export const ResetPinFormValidationSchema = object({
-  [ResetPinFormInputs.PIN]: string().length(6),
+  [ResetPinFormInputs.PIN]: string().length(6, 'PIN must be 6 characters long'),
   [ResetPinFormInputs.NEW_PIN]: string(),
   [ResetPinFormInputs.NEW_PIN_CONFIRMATION]: string(),
 })
   .refine(async data => data[ResetPinFormInputs.NEW_PIN] === data[ResetPinFormInputs.NEW_PIN_CONFIRMATION], {
-    message: 'New PIN and confirmation must match',
+    message: 'New PIN and confirmation PIN must match',
     path: [ResetPinFormInputs.NEW_PIN_CONFIRMATION],
   })
   .refine(async data => data[ResetPinFormInputs.PIN] !== data[ResetPinFormInputs.NEW_PIN], {

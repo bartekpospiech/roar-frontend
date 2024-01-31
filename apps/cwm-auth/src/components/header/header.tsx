@@ -1,20 +1,17 @@
-'use client'
-
 import { Flex, LanguagePicker, Logo, MenuLink, Text } from '@roar/ui'
-import { useParams } from 'next/navigation'
 
-import { ResetPinForm } from '@/components'
+import { ResetPinForm } from '..'
 
 import { options } from './header.schema'
 
-export const Header = () => {
-  const { locale } = useParams<{ locale: string }>()
+import logo from '/assets/logo-dark.svg'
 
+export const Header = () => {
   return (
     <Flex align="center" data-testid="header" gap={8}>
-      <Logo theme="dark" href={`/${locale}`} />
+      <Logo href="/" src={logo} />
       <LanguagePicker />
-      <MenuLink options={options} closeOnSelect={true} locale={locale}>
+      <MenuLink options={options} closeOnSelect={true} locale="/">
         <Text fontSize="md">About</Text>
       </MenuLink>
       <ResetPinForm />

@@ -11,8 +11,8 @@
     "@chakra-ui/react": "^2.8.2",
     "@emotion/react": "^11.11.3",
     "@emotion/styled": "^11.11.0",
+    "@fontsource/noto-sans": "^5.0.18",
     "framer-motion": "^10.16.16",
-    "next": "14.0.4",
     "recoil": "^0.7.7"
   },
   "devDependencies": {
@@ -27,6 +27,7 @@
     "@types/react-dom": "^18.2.18",
     "eslint": "^8.56.0",
     "react": "^18.2.0",
+    "react-router-dom": "^6.21.3",
     "typescript": "^5.3.3"
   },
   "publishConfig": {

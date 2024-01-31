@@ -1,16 +1,13 @@
 {
-  "extends": "@roar/typescript-config/nextjs.json",
+  "extends": "@roar/typescript-config/vite.json",
   "compilerOptions": {
-    "plugins": [
-      {
-        "name": "next",
-      },
-    ],
     "baseUrl": ".",
+    "outDir": "dist",
     "paths": {
       "@/*": ["./src/*"],
     },
   },
-  "include": ["next-env.d.ts", "next.config.js", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules"],
+  "references": [{ "path": "./tsconfig.node.json" }],
+  "include": ["vite.config.js", ".eslintrc.cjs", "**/*.ts", "**/*.tsx", "src"],
+  "exclude": ["node_modules", "dist", "build"],
 }

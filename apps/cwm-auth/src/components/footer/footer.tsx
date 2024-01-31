@@ -6,7 +6,7 @@ export const Footer = (): JSX.Element => (
       © ASSA ABLOY AB {new Date().getFullYear()}
     </Text>
     <Divider orientation="vertical" borderColor="blackAlpha.700" />
-    <Text fontSize="sm" color="blackAlpha.700">
+    <Text fontSize="sm" color="blackAlpha.800" fontWeight="700">
       11.3 build 253641
     </Text>
   </Flex>
