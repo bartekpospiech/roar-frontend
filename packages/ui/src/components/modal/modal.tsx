@@ -65,7 +65,7 @@ export const Modal = ({
         {!loading && <ModalCloseButton />}
         <ModalBody>{children}</ModalBody>
         {!loading && (
-          <ModalFooter>
+          <ModalFooter mt={2}>
             <Stack direction="row" spacing={6}>
               <Button variant="outline" onClick={onClose} size="md">
                 {cancel}

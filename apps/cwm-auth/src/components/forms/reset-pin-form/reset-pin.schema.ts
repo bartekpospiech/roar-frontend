@@ -13,9 +13,9 @@ export enum ResetPinFormLabels {
 }
 
 export const ResetPinFormValidationSchema = object({
-  [ResetPinFormInputs.PIN]: string().length(6, 'PIN must be 6 characters long'),
-  [ResetPinFormInputs.NEW_PIN]: string().length(6, 'New PIN must be 6 characters long'),
-  [ResetPinFormInputs.NEW_PIN_CONFIRMATION]: string().length(6, 'New PIN confirmation must be 6 characters long'),
+  [ResetPinFormInputs.PIN]: string().length(6),
+  [ResetPinFormInputs.NEW_PIN]: string(),
+  [ResetPinFormInputs.NEW_PIN_CONFIRMATION]: string(),
 })
   .refine(async data => data[ResetPinFormInputs.NEW_PIN] === data[ResetPinFormInputs.NEW_PIN_CONFIRMATION], {
     message: 'New PIN and confirmation must match',

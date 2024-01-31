@@ -25,11 +25,12 @@ type PinInputProps = {
   isLoading?: boolean
   labelMargin?: number
   error?: string
-  touched?: boolean
+  isInvalid?: boolean
   testId?: string
   value?: CharkaPinInputProps['value']
   onChange?: CharkaPinInputProps['onChange']
   onComplete?: CharkaPinInputProps['onComplete']
+  onFocus?: () => void
 } & Omit<CharkaPinInputProps, 'children'>
 
 export const PinInput = ({
@@ -43,14 +44,14 @@ export const PinInput = ({
   size = 'md',
   opt = true,
   labelMargin = 2,
+  isInvalid,
   error,
-  touched,
   testId,
   onChange,
   onComplete,
+  onFocus,
   ...ChakraPinInputProps
 }: PinInputProps) => {
-  const isInvalid = Boolean(error) && !touched
   const [mask, setMask] = useBoolean(true)
 
   return (
@@ -69,12 +70,13 @@ export const PinInput = ({
         autoFocus={autoFocus}
         manageFocus={manageFocus}
         otp={opt}
-        isInvalid={isInvalid}
         mask={mask}
+        isInvalid={isInvalid}
         {...ChakraPinInputProps}
       >
         {[...Array(fields).keys()].map((_, index) => (
           <PinInputField
+            onFocus={onFocus}
             key={index}
             mr={gap}
             zIndex={1}
@@ -104,6 +106,7 @@ export const PinInput = ({
           borderColor="red.200"
           borderRadius="sm"
           w="max-content"
+          position="absolute"
         >
           <Flex align="center" w="100%" gap={2}>
             <ErrorAlertIcon /> <Text color="red.700">{error}</Text>

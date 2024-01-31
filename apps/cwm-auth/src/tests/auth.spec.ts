@@ -261,26 +261,63 @@ test('fill pin input', async ({ page }) => {
   await expect(confirm_new_pin_input.locator('#confirmPin-5')).toHaveValue('8')
 })
 
-test('reset pin form show validation errors', async ({ page }) => {
+test('reset pin form submit disabled', async ({ page }) => {
+  await page.goto('./')
+
+  await page.getByRole('button', { name: 'Change PIN' }).click()
+  await expect(page.getByRole('button', { name: 'Save' })).toBeDisabled()
+})
+
+test('reset pin form show validation errors for PIN and NEW_PIN', async ({ page }) => {
   const pin_input = page.getByTestId('reset-pin.PIN')
+  const new_pin_input = page.getByTestId('reset-pin.NEW_PIN')
+
+  await page.goto('./')
+
+  await page.getByRole('button', { name: 'Change PIN' }).click()
+
+  await pin_input.locator('#pin-0').fill('1')
+  await pin_input.locator('#pin-1').fill('2')
+  await pin_input.locator('#pin-2').fill('3')
+  await pin_input.locator('#pin-3').fill('4')
+  await pin_input.locator('#pin-4').fill('5')
+  await pin_input.locator('#pin-5').fill('6')
+
+  await new_pin_input.locator('#newPin-0').fill('1')
+  await new_pin_input.locator('#newPin-1').fill('2')
+  await new_pin_input.locator('#newPin-2').fill('3')
+  await new_pin_input.locator('#newPin-3').fill('4')
+  await new_pin_input.locator('#newPin-4').fill('5')
+  await new_pin_input.locator('#newPin-5').fill('6')
+
+  await expect(new_pin_input.locator('#newPin-feedback')).toBeVisible()
+  await expect(new_pin_input.locator('#newPin-feedback')).toHaveText('New PIN must be different from the old one')
+})
+
+test('reset pin form show validation errors for NEW_PIN and NEW_PIN_CONFIRMATION', async ({ page }) => {
   const new_pin_input = page.getByTestId('reset-pin.NEW_PIN')
   const confirm_new_pin_input = page.getByTestId('reset-pin.NEW_PIN_CONFIRMATION')
 
   await page.goto('./')
 
   await page.getByRole('button', { name: 'Change PIN' }).click()
-  await page.getByRole('button', { name: 'Save' }).click()
 
-  await expect(pin_input.locator('#pin-feedback')).toBeVisible()
-  await expect(pin_input.locator('#pin-feedback')).toHaveText('PIN must be 6 characters long')
+  await new_pin_input.locator('#newPin-0').fill('1')
+  await new_pin_input.locator('#newPin-1').fill('1')
+  await new_pin_input.locator('#newPin-2').fill('1')
+  await new_pin_input.locator('#newPin-3').fill('1')
+  await new_pin_input.locator('#newPin-4').fill('1')
+  await new_pin_input.locator('#newPin-5').fill('1')
 
-  await expect(new_pin_input.locator('#newPin-feedback')).toBeVisible()
-  await expect(new_pin_input.locator('#newPin-feedback')).toHaveText('New PIN must be 6 characters long')
+  await confirm_new_pin_input.locator('#confirmPin-0').fill('1')
+  await confirm_new_pin_input.locator('#confirmPin-1').fill('1')
+  await confirm_new_pin_input.locator('#confirmPin-2').fill('1')
+  await confirm_new_pin_input.locator('#confirmPin-3').fill('1')
+  await confirm_new_pin_input.locator('#confirmPin-4').fill('1')
+  await confirm_new_pin_input.locator('#confirmPin-5').fill('0')
 
   await expect(confirm_new_pin_input.locator('#confirmPin-feedback')).toBeVisible()
-  await expect(confirm_new_pin_input.locator('#confirmPin-feedback')).toHaveText(
-    'New PIN confirmation must be 6 characters long'
-  )
+  await expect(confirm_new_pin_input.locator('#confirmPin-feedback')).toHaveText('New PIN and confirmation must match')
 })
 
 test('change pin puk modal', async ({ page }) => {
@@ -378,24 +415,37 @@ test('fill pin puk input', async ({ page }) => {
   await expect(confirm_new_pin_puk_input.locator('#confirmPin-5')).toHaveValue('8')
 })
 
-test('reset pin puk form show validation errors', async ({ page }) => {
-  const pin_puk_input = page.getByTestId('reset-pin-puk.PUK')
+test('reset pin puk form submit disabled', async ({ page }) => {
+  await page.goto('./')
+
+  await page.getByRole('button', { name: 'Forgot your key-pin?' }).click()
+  await expect(page.getByRole('button', { name: 'Save' })).toBeDisabled()
+})
+
+test('reset pin puk form show validation errors for NEW_PIN and NEW_PIN_CONFIRMATION', async ({ page }) => {
   const new_pin_puk_input = page.getByTestId('reset-pin-puk.NEW_PIN')
   const confirm_new_pin_puk_input = page.getByTestId('reset-pin-puk.NEW_PIN_CONFIRMATION')
 
   await page.goto('./')
 
   await page.getByRole('button', { name: 'Forgot your key-pin?' }).click()
-  await page.getByRole('button', { name: 'Save' }).click()
 
-  await expect(pin_puk_input.locator('#puk-feedback')).toBeVisible()
-  await expect(pin_puk_input.locator('#puk-feedback')).toHaveText('PUK must be 12 characters long')
+  await new_pin_puk_input.locator('#newPin-0').fill('1')
+  await new_pin_puk_input.locator('#newPin-1').fill('1')
+  await new_pin_puk_input.locator('#newPin-2').fill('1')
+  await new_pin_puk_input.locator('#newPin-3').fill('1')
+  await new_pin_puk_input.locator('#newPin-4').fill('1')
+  await new_pin_puk_input.locator('#newPin-5').fill('1')
 
-  await expect(new_pin_puk_input.locator('#newPin-feedback')).toBeVisible()
-  await expect(new_pin_puk_input.locator('#newPin-feedback')).toHaveText('New PIN must be 6 characters long')
+  await confirm_new_pin_puk_input.locator('#confirmPin-0').fill('1')
+  await confirm_new_pin_puk_input.locator('#confirmPin-1').fill('1')
+  await confirm_new_pin_puk_input.locator('#confirmPin-2').fill('1')
+  await confirm_new_pin_puk_input.locator('#confirmPin-3').fill('1')
+  await confirm_new_pin_puk_input.locator('#confirmPin-4').fill('1')
+  await confirm_new_pin_puk_input.locator('#confirmPin-5').fill('0')
 
   await expect(confirm_new_pin_puk_input.locator('#confirmPin-feedback')).toBeVisible()
   await expect(confirm_new_pin_puk_input.locator('#confirmPin-feedback')).toHaveText(
-    'New PIN confirmation must be 6 characters long'
+    'New PIN and confirmation PIN must match'
   )
 })

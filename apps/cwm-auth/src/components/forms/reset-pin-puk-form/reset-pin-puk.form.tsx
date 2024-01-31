@@ -12,6 +12,7 @@ import {
   useControllableState,
   useDisclosure,
 } from '@roar/ui'
+import { useEffect } from 'react'
 
 import { ResetPinPukFormInputs, ResetPinPukFormLabels, ResetPinPukFormValidationSchema } from './reset-pin-puk.schema'
 
@@ -32,8 +33,14 @@ export const ResetPinPukForm = () => {
       [ResetPinPukFormInputs.NEW_PIN_CONFIRMATION]: '',
     },
   })
-
+  const [elementFocused, setElementFocused] = useControllableState({
+    defaultValue: ResetPinPukFormInputs.PUK,
+  })
   const isInputDirty = (input: ResetPinPukFormInputs) => Object.values(formData[input]).some(value => value !== '')
+  const isFormValid = () =>
+    Object.values(formErrors).every(value => value === '') &&
+    Object.values(formData).every(value => value.length > 5) &&
+    Object.values(formData[ResetPinPukFormInputs.PUK]).length === 12
   const setDefaultFormInputs = () => {
     setFormData({
       [ResetPinPukFormInputs.PUK]: '',
@@ -56,6 +63,25 @@ export const ResetPinPukForm = () => {
     onClose()
   }
 
+  const validateForm = async () => {
+    const result = await ResetPinPukFormValidationSchema.safeParseAsync(formData)
+
+    if (!result.success) {
+      const formatted = result.error.format()
+      setFormErrors({
+        ...formErrors,
+        [ResetPinPukFormInputs.PUK as string]: formatted[ResetPinPukFormInputs.PUK]?._errors[0],
+        [ResetPinPukFormInputs.NEW_PIN as string]: formatted[ResetPinPukFormInputs.NEW_PIN]?._errors[0],
+        [ResetPinPukFormInputs.NEW_PIN_CONFIRMATION as string]:
+          formatted[ResetPinPukFormInputs.NEW_PIN_CONFIRMATION]?._errors[0],
+      })
+    }
+
+    if (result.success) {
+      setDefaultFormErrors()
+    }
+  }
+
   const handleFormSubmit = async () => {
     const result = await ResetPinPukFormValidationSchema.safeParseAsync(formData)
 
@@ -74,6 +100,11 @@ export const ResetPinPukForm = () => {
       setIsSubmitting.on()
     }
   }
+
+  useEffect(() => {
+    validateForm()
+  }, [formData])
+
   return (
     <>
       <Button variant="ghost" size="sm" w={36} mt={-1} onClick={onOpen} data-testid="reset-pin-puk.button">
@@ -82,7 +113,7 @@ export const ResetPinPukForm = () => {
       <Modal
         isOpen={isOpen}
         onClose={onCloseModal}
-        saveDisabled={false}
+        saveDisabled={!isFormValid()}
         isCentered
         save="Save"
         cancel="Cancel"
@@ -101,20 +132,22 @@ export const ResetPinPukForm = () => {
               Reset C-key PIN
             </Heading>
             <Text>Use your PUK-code to reset your PIN. Contact your system administrator for more help.</Text>
-            <Stack spacing={4} my={6}>
+            <Stack spacing={10} my={6}>
               <PinInput
                 type="alphanumeric"
                 fields={12}
                 id={ResetPinPukFormInputs.PUK}
                 label={ResetPinPukFormLabels.PUK}
                 value={formData[ResetPinPukFormInputs.PUK]}
-                touched={
-                  isInputDirty(ResetPinPukFormInputs.PUK) &&
-                  formData[ResetPinPukFormInputs.PUK].length === 12 &&
-                  Boolean(formErrors[ResetPinPukFormInputs.PUK])
+                isInvalid={
+                  (elementFocused === ResetPinPukFormInputs.NEW_PIN ||
+                    elementFocused === ResetPinPukFormInputs.NEW_PIN_CONFIRMATION) &&
+                  Boolean(formErrors[ResetPinPukFormInputs.PUK]) &&
+                  isInputDirty(ResetPinPukFormInputs.PUK)
                 }
                 error={formErrors[ResetPinPukFormInputs.PUK]}
                 onChange={value => setFormData({ ...formData, [ResetPinPukFormInputs.PUK]: value })}
+                onFocus={() => setElementFocused(ResetPinPukFormInputs.PUK)}
                 testId="reset-pin-puk.PUK"
               />
               <PinInput
@@ -123,13 +156,12 @@ export const ResetPinPukForm = () => {
                 id={ResetPinPukFormInputs.NEW_PIN}
                 label={ResetPinPukFormLabels.NEW_PIN}
                 value={formData[ResetPinPukFormInputs.NEW_PIN]}
-                touched={
-                  isInputDirty(ResetPinPukFormInputs.NEW_PIN) &&
-                  formData[ResetPinPukFormInputs.NEW_PIN].length === 6 &&
-                  Boolean(formErrors[ResetPinPukFormInputs.NEW_PIN])
+                isInvalid={
+                  Boolean(formErrors[ResetPinPukFormInputs.NEW_PIN]) && isInputDirty(ResetPinPukFormInputs.NEW_PIN)
                 }
                 error={formErrors[ResetPinPukFormInputs.NEW_PIN]}
                 onChange={value => setFormData({ ...formData, [ResetPinPukFormInputs.NEW_PIN]: value })}
+                onFocus={() => setElementFocused(ResetPinPukFormInputs.NEW_PIN)}
                 autoFocus={false}
                 testId="reset-pin-puk.NEW_PIN"
               />
@@ -140,14 +172,12 @@ export const ResetPinPukForm = () => {
                 label={ResetPinPukFormLabels.NEW_PIN_CONFIRMATION}
                 value={formData[ResetPinPukFormInputs.NEW_PIN_CONFIRMATION]}
                 error={formErrors[ResetPinPukFormInputs.NEW_PIN_CONFIRMATION]}
-                touched={
-                  isInputDirty(ResetPinPukFormInputs.NEW_PIN_CONFIRMATION) &&
+                isInvalid={
                   Boolean(formErrors[ResetPinPukFormInputs.NEW_PIN_CONFIRMATION]) &&
-                  Boolean(
-                    formData[ResetPinPukFormInputs.NEW_PIN_CONFIRMATION] === formData[ResetPinPukFormInputs.NEW_PIN]
-                  )
+                  isInputDirty(ResetPinPukFormInputs.NEW_PIN_CONFIRMATION)
                 }
                 onChange={value => setFormData({ ...formData, [ResetPinPukFormInputs.NEW_PIN_CONFIRMATION]: value })}
+                onFocus={() => setElementFocused(ResetPinPukFormInputs.NEW_PIN_CONFIRMATION)}
                 autoFocus={false}
                 testId="reset-pin-puk.NEW_PIN_CONFIRMATION"
               />
