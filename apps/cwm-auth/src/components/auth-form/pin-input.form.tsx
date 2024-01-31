@@ -3,12 +3,11 @@ import { Button, Flex, Form, PinInput } from '@roar/ui'
 type PinInputFormProps = {
   value: string
   setValue: (value: string) => void
-  onOpen: () => void
 }
 
-export const PinInputForm = ({ value, setValue, onOpen }: PinInputFormProps): JSX.Element => {
+export const PinInputForm = ({ value, setValue }: PinInputFormProps): JSX.Element => {
   return (
-    <Form action={onOpen}>
+    <Form>
       <Flex direction="column" gap={10}>
         <PinInput
           id="pin-input"

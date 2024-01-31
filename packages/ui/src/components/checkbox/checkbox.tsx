@@ -1,5 +1,3 @@
-'use client'
-
 import { Checkbox as ChakraCheckbox, CheckboxProps as ChakraCheckboxProps } from '@chakra-ui/react'
 import { ChangeEvent } from 'react'
 

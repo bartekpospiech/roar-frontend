@@ -1,27 +1,33 @@
-import * as NextImage from 'next/image'
+import { Image as ChakraImage, ImageProps as ChakraImageProps } from '@chakra-ui/react'
 
 type ImageProps = {
-  src: NextImage.ImageProps['src']
   alt: string
   width?: number
   height?: number
-  placeholder?: NextImage.ImageProps['placeholder']
-  quality?: NextImage.ImageProps['quality']
-  fill?: NextImage.ImageProps['fill']
-  onLoad?: NextImage.ImageProps['onLoad']
-  onError?: NextImage.ImageProps['onError']
-}
+  fill?: boolean
+  fallback?: string
+} & ChakraImageProps
 
-export const Image = ({ src, alt, width, height, placeholder, quality, fill, onLoad, onError }: ImageProps) => (
-  <NextImage.default
+export const Image = ({
+  src,
+  alt,
+  width,
+  height,
+  fill,
+  fallback,
+  onLoad,
+  onError,
+  ...ChakraImageProps
+}: ImageProps) => (
+  <ChakraImage
     src={src}
     alt={alt}
     width={width}
     height={height}
-    placeholder={placeholder}
-    quality={quality}
     fill={fill}
+    fallback={fallback}
     onLoad={onLoad}
     onError={onError}
+    {...ChakraImageProps}
   />
 )

@@ -1,5 +1,3 @@
-'use client'
-
 import { Dispatch, SetStateAction, useCallback, useMemo } from 'react'
 import { RecoilState, useRecoilState } from 'recoil'
 

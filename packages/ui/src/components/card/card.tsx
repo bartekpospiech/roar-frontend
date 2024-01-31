@@ -1,5 +1,3 @@
-'use client'
-
 import { chakra, useMediaQuery } from '@chakra-ui/react'
 import { ReactNode, useDeferredValue } from 'react'
 
