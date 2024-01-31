@@ -1,13 +1,14 @@
 import {
   PinInput as ChakraPinInput,
   PinInputProps as CharkaPinInputProps,
+  Flex,
   FormControl,
   FormErrorMessage,
   FormLabel,
   PinInputField,
   useBoolean,
 } from '@chakra-ui/react'
-import { EyeIcon } from '@roar/icons'
+import { ErrorAlertIcon, EyeClosedIcon } from '@roar/icons'
 
 import { IconButton } from '../button/icon-button'
 import { Text } from '../text/text'
@@ -25,13 +26,14 @@ type PinInputProps = {
   labelMargin?: number
   error?: string
   touched?: boolean
+  testId?: string
   value?: CharkaPinInputProps['value']
   onChange?: CharkaPinInputProps['onChange']
   onComplete?: CharkaPinInputProps['onComplete']
 } & Omit<CharkaPinInputProps, 'children'>
 
 export const PinInput = ({
-  gap = 1,
+  gap = 2,
   id,
   fields = 4,
   value,
@@ -43,15 +45,16 @@ export const PinInput = ({
   labelMargin = 2,
   error,
   touched,
+  testId,
   onChange,
   onComplete,
   ...ChakraPinInputProps
 }: PinInputProps) => {
-  const isInvalid = Boolean(error) && touched
+  const isInvalid = Boolean(error) && !touched
   const [mask, setMask] = useBoolean(true)
 
   return (
-    <FormControl id={id} isInvalid={isInvalid}>
+    <FormControl id={id} data-testid={testId} isInvalid={isInvalid}>
       {label ? (
         <FormLabel fontSize="sm" color="black" fontWeight="semibold" mb={labelMargin}>
           {label}
@@ -66,7 +69,6 @@ export const PinInput = ({
         autoFocus={autoFocus}
         manageFocus={manageFocus}
         otp={opt}
-        errorBorderColor="red.600"
         isInvalid={isInvalid}
         mask={mask}
         {...ChakraPinInputProps}
@@ -74,7 +76,8 @@ export const PinInput = ({
         {[...Array(fields).keys()].map((_, index) => (
           <PinInputField
             key={index}
-            mx={gap}
+            mr={gap}
+            zIndex={1}
             sx={{
               '::-ms-reveal': {
                 display: 'none',
@@ -84,16 +87,27 @@ export const PinInput = ({
         ))}
       </ChakraPinInput>
       <IconButton
-        icon={<EyeIcon />}
+        icon={<EyeClosedIcon />}
         onClick={setMask.toggle}
         variant="ghost"
         size="xs"
         aria-label="Unmask pin input"
-        ml={-4}
+        ml={-6}
+        zIndex={0}
       />
       {isInvalid && (
-        <FormErrorMessage>
-          <Text color="red.600">{error}</Text>
+        <FormErrorMessage
+          bgColor="red.100"
+          py={1}
+          px={2}
+          border="solid 1px"
+          borderColor="red.200"
+          borderRadius="sm"
+          w="max-content"
+        >
+          <Flex align="center" w="100%" gap={2}>
+            <ErrorAlertIcon /> <Text color="red.700">{error}</Text>
+          </Flex>
         </FormErrorMessage>
       )}
     </FormControl>

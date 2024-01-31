@@ -8,7 +8,7 @@ type ButtonProps = {
   isDisabled?: boolean
   isLoading?: boolean
   size?: 'xs' | 'sm' | 'md' | 'lg'
-  variant?: 'solid' | 'outline' | 'ghost' | 'link'
+  variant?: ChakraButtonProps['variant']
   onClick?: () => void
   loadingText?: string
   leftIcon?: ChakraButtonProps['leftIcon']

@@ -7,6 +7,7 @@ import {
   ModalFooter,
   ModalHeader,
   ModalOverlay,
+  Progress,
   useBreakpointValue,
 } from '@chakra-ui/react'
 import { ReactNode } from 'react'
@@ -19,7 +20,9 @@ type ModalProps = {
   cancel: string
   title?: string
   isCentered?: boolean
+  loading?: boolean
   isOpen: boolean
+  saveDisabled?: boolean
   onClose: ChakraModalProps['onClose']
   onSaveHandle: () => void
   children: ReactNode
@@ -32,29 +35,47 @@ export const Modal = ({
   onClose,
   children,
   title,
+  loading = false,
   size = '4xl',
+  saveDisabled = true,
   isCentered = false,
   onSaveHandle,
   ...ChakraModalProps
 }: ModalProps) => {
-  const modalSize = useBreakpointValue({ base: 'full', md: 'full', lg: size })
+  const modalSize = useBreakpointValue({ base: 'full', md: size })
   return (
     <ChakraModal isOpen={isOpen} onClose={onClose} size={modalSize} isCentered={isCentered} {...ChakraModalProps}>
       <ModalOverlay />
-      <ModalContent>
-        <ModalHeader>{title}</ModalHeader>
-        <ModalCloseButton />
+      <ModalContent pos="relative" overflow="hidden">
+        {loading && (
+          <Progress
+            size="md"
+            isIndeterminate
+            isAnimated
+            pos="absolute"
+            w="full"
+            top={0}
+            left={0}
+            colorScheme="brand"
+            variant="overlay"
+            value={75}
+          />
+        )}
+        {title && <ModalHeader>{title}</ModalHeader>}
+        {!loading && <ModalCloseButton />}
         <ModalBody>{children}</ModalBody>
-        <ModalFooter>
-          <Stack direction="row" spacing={6}>
-            <Button variant="outline" onClick={onClose}>
-              {cancel}
-            </Button>
-            <Button variant="solid" onClick={onSaveHandle}>
-              {save}
-            </Button>
-          </Stack>
-        </ModalFooter>
+        {!loading && (
+          <ModalFooter>
+            <Stack direction="row" spacing={6}>
+              <Button variant="outline" onClick={onClose} size="md">
+                {cancel}
+              </Button>
+              <Button variant="solid" onClick={onSaveHandle} size="md" isDisabled={saveDisabled}>
+                {save}
+              </Button>
+            </Stack>
+          </ModalFooter>
+        )}
       </ModalContent>
     </ChakraModal>
   )
