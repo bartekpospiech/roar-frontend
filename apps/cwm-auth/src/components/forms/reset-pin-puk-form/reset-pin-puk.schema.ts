@@ -14,7 +14,7 @@ export enum ResetPinPukFormLabels {
 
 export const ResetPinPukFormValidationSchema = object({
   [ResetPinPukFormInputs.PUK]: string().length(12, 'PUK must be 12 characters long'),
-  [ResetPinPukFormInputs.NEW_PIN]: string(),
+  [ResetPinPukFormInputs.NEW_PIN]: string().length(6, 'New PIN must be 6 characters long'),
   [ResetPinPukFormInputs.NEW_PIN_CONFIRMATION]: string(),
 }).refine(async data => data[ResetPinPukFormInputs.NEW_PIN] === data[ResetPinPukFormInputs.NEW_PIN_CONFIRMATION], {
   message: 'New PIN and confirmation PIN must match',

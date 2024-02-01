@@ -1,6 +1,6 @@
 import { Flex, LanguagePicker, Logo, MenuLink, Text } from '@roar/ui'
 
-import { ResetPinForm } from '..'
+import { ResetPinForm } from '@/components'
 
 import { options } from './header.schema'
 

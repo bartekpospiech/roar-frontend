@@ -1,4 +1,3 @@
-import { Providers } from '@roar/ui'
 import { Noto_Sans } from 'next/font/google'
 
 import type { Metadata } from 'next'
@@ -15,9 +14,7 @@ export const metadata: Metadata = {
 const RootLayout = ({ children }: { children: React.ReactNode }): JSX.Element => (
   <html lang="en">
     <body className={notoSans.className}>
-      <Providers>
-        <ReactQueryProvider>{children}</ReactQueryProvider>
-      </Providers>
+      <ReactQueryProvider>{children}</ReactQueryProvider>
     </body>
   </html>
 )

@@ -1,6 +1,6 @@
 import Cookies from 'js-cookie'
 
-export const clientCookieService = {
+export const cookieService = {
   get: (key: string) => Cookies.get(key),
   getAll: () => Cookies.get(),
   set: (key: string, value: string) => Cookies.set(key, value),

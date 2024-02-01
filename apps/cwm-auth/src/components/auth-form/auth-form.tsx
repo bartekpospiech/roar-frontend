@@ -1,6 +1,6 @@
 import { AbsoluteCenter, Box, Button, Divider, Stack, Text, useControllableState } from '@roar/ui'
 
-import { ResetPinPukForm } from '..'
+import { ResetPinPukForm } from '@/components'
 
 import { PinInputForm } from './pin-input.form'
 
