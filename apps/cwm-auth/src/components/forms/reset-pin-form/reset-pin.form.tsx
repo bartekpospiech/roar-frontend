@@ -152,7 +152,12 @@ export const ResetPinForm = () => {
                 id={ResetPinFormInputs.NEW_PIN}
                 label={ResetPinFormLabels.NEW_PIN}
                 value={formData[ResetPinFormInputs.NEW_PIN]}
-                isInvalid={isInputDirty(ResetPinFormInputs.NEW_PIN) && Boolean(formErrors[ResetPinFormInputs.NEW_PIN])}
+                isInvalid={
+                  (elementFocused === ResetPinFormInputs.PIN ||
+                    elementFocused === ResetPinFormInputs.NEW_PIN_CONFIRMATION) &&
+                  isInputDirty(ResetPinFormInputs.NEW_PIN) &&
+                  Boolean(formErrors[ResetPinFormInputs.NEW_PIN])
+                }
                 error={formErrors[ResetPinFormInputs.NEW_PIN]}
                 onChange={value => setFormData({ ...formData, [ResetPinFormInputs.NEW_PIN]: value })}
                 onFocus={() => setElementFocused(ResetPinFormInputs.NEW_PIN)}

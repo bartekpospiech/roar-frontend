@@ -155,7 +155,10 @@ export const ResetPinPukForm = () => {
                 label={ResetPinPukFormLabels.NEW_PIN}
                 value={formData[ResetPinPukFormInputs.NEW_PIN]}
                 isInvalid={
-                  Boolean(formErrors[ResetPinPukFormInputs.NEW_PIN]) && isInputDirty(ResetPinPukFormInputs.NEW_PIN)
+                  (elementFocused === ResetPinPukFormInputs.PUK ||
+                    elementFocused === ResetPinPukFormInputs.NEW_PIN_CONFIRMATION) &&
+                  Boolean(formErrors[ResetPinPukFormInputs.NEW_PIN]) &&
+                  isInputDirty(ResetPinPukFormInputs.NEW_PIN)
                 }
                 error={formErrors[ResetPinPukFormInputs.NEW_PIN]}
                 onChange={value => setFormData({ ...formData, [ResetPinPukFormInputs.NEW_PIN]: value })}

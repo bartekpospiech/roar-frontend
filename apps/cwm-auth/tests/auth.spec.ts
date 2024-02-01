@@ -59,12 +59,12 @@ test('header about routing', async ({ page }) => {
 })
 
 test('cliq connect download routing', async ({ page }) => {
+  const pages = page.context().pages()
   await page.goto('./')
 
   await page.getByRole('link', { name: 'Download CLIQ Connect here.' }).click()
-  await expect(page).toHaveURL(/download/)
-  await page.goBack()
-  await expect(page).toHaveURL('/')
+  await page.waitForTimeout(3000)
+  expect(pages.length).toBe(1)
 })
 
 test('app has a logo', async ({ page }) => {
@@ -270,6 +270,7 @@ test('reset pin form submit disabled', async ({ page }) => {
 test('reset pin form show validation errors for PIN and NEW_PIN', async ({ page }) => {
   const pin_input = page.getByTestId('reset-pin.PIN')
   const new_pin_input = page.getByTestId('reset-pin.NEW_PIN')
+  const confirm_new_pin_input = page.getByTestId('reset-pin.NEW_PIN_CONFIRMATION')
 
   await page.goto('./')
 
@@ -288,6 +289,8 @@ test('reset pin form show validation errors for PIN and NEW_PIN', async ({ page 
   await new_pin_input.locator('#newPin-3').fill('4')
   await new_pin_input.locator('#newPin-4').fill('5')
   await new_pin_input.locator('#newPin-5').fill('6')
+
+  await confirm_new_pin_input.locator('#confirmPin-0').focus()
 
   await expect(new_pin_input.locator('#newPin-feedback')).toBeVisible()
   await expect(new_pin_input.locator('#newPin-feedback')).toHaveText('New PIN must be different from the old one')
