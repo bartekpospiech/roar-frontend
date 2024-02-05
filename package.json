@@ -18,7 +18,7 @@
     "@types/node": "^20.11.16",
     "husky": "^9.0.10",
     "prettier": "^3.2.4",
-    "turbo": "1.10.4"
+    "turbo": "^1.10.4"
   },
   "packageManager": "pnpm@8.9.0",
   "engines": {
