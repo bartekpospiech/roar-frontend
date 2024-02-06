@@ -8,20 +8,20 @@ export enum ResetPinFormInputs {
 
 export enum ResetPinFormLabels {
   PIN = 'PIN',
-  NEW_PIN = 'New PIN',
-  NEW_PIN_CONFIRMATION = 'Confirm new PIN',
+  NEW_PIN = 'forms.new_PIN',
+  NEW_PIN_CONFIRMATION = 'forms.confirm_new_PIN',
 }
 
 export const ResetPinFormValidationSchema = object({
-  [ResetPinFormInputs.PIN]: string().length(6, 'PIN must be 6 characters long'),
-  [ResetPinFormInputs.NEW_PIN]: string().length(6, 'New PIN must be 6 characters long'),
+  [ResetPinFormInputs.PIN]: string().length(6, 'forms.PIN_length_required'),
+  [ResetPinFormInputs.NEW_PIN]: string().length(6, 'forms.new_PIN_length_required'),
   [ResetPinFormInputs.NEW_PIN_CONFIRMATION]: string(),
 })
   .refine(async data => data[ResetPinFormInputs.NEW_PIN] === data[ResetPinFormInputs.NEW_PIN_CONFIRMATION], {
-    message: 'New PIN and confirmation PIN must match',
+    message: 'forms.new_PIN_and_confirmation_PIN_must_match',
     path: [ResetPinFormInputs.NEW_PIN_CONFIRMATION],
   })
   .refine(async data => data[ResetPinFormInputs.PIN] !== data[ResetPinFormInputs.NEW_PIN], {
-    message: 'New PIN must be different from the old one',
+    message: 'forms.new_PIN_different_from_old',
     path: [ResetPinFormInputs.NEW_PIN],
   })

@@ -18,7 +18,6 @@ type MenuLinkProps = {
   iconMr?: number
   testId?: string
   color?: string
-  locale?: string
 } & ChakraMenuProps
 
 export const MenuLink = ({
@@ -28,7 +27,6 @@ export const MenuLink = ({
   closeOnSelect = false,
   color = 'blackAlpha.700',
   autoSelect = false,
-  locale,
   testId,
   ...ChakraMenuProps
 }: MenuLinkProps) => (
@@ -38,7 +36,7 @@ export const MenuLink = ({
     </MenuButton>
     <MenuList>
       {options?.map(({ id, label, icon, href, testId }) => (
-        <LinkOverlay key={id} href={locale ? `/${locale}/${href}` : `/${href}`} _hover={{ textDecoration: 'none' }}>
+        <LinkOverlay key={id} href={href} _hover={{ textDecoration: 'none' }}>
           <MenuItem data-testid={testId}>
             {icon && <Icon icon={icon} mr={iconMr} />}
             {label}
