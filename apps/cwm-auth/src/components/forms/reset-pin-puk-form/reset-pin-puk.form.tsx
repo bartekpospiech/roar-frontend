@@ -11,10 +11,12 @@ import {
   useDisclosure,
 } from '@roar/ui'
 import { useEffect } from 'react'
+import { useTranslation } from '@roar/locales'
 
 import { ResetPinPukFormInputs, ResetPinPukFormLabels, ResetPinPukFormValidationSchema } from './reset-pin-puk.schema'
 
 export const ResetPinPukForm = () => {
+  const { t } = useTranslation()
   const [isSubmitting, setIsSubmitting] = useBoolean()
   const { isOpen, onOpen, onClose } = useDisclosure()
   const [formData, setFormData] = useControllableState({
@@ -106,30 +108,30 @@ export const ResetPinPukForm = () => {
   return (
     <>
       <Button variant="ghost" size="sm" w={36} mt={-1} onClick={onOpen} data-testid="reset-pin-puk.button">
-        Forgot your key-pin?
+        {t('forgot_your_pin')}
       </Button>
       <Modal
         isOpen={isOpen}
         onClose={onCloseModal}
         saveDisabled={!isFormValid()}
         isCentered
-        save="Save"
-        cancel="Cancel"
+        save={t('save')}
+        cancel={t('cancel')}
         onSaveHandle={handleFormSubmit}
         size={isSubmitting ? 'lg' : '3xl'}
         loading={isSubmitting}
       >
         {isSubmitting ? (
           <Flex direction="column" gap={2} py={4}>
-            <Heading size="md">Change C-key PIN</Heading>
-            <Text color="blackAlpha.700">Confirm programming of key with CLIQ Connect</Text>
+            <Heading size="md">{t('forms.change_ckey_pin')}</Heading>
+            <Text color="blackAlpha.700">{t('forms.reset_ckey_confirm')}</Text>
           </Flex>
         ) : (
           <Flex direction="column">
             <Heading size="md" mb={4}>
-              Reset C-key PIN
+              {t('forms.reset_ckey_pin')}
             </Heading>
-            <Text>Use your PUK-code to reset your PIN. Contact your system administrator for more help.</Text>
+            <Text>{t('forms.use_puk_code_to_reset')}</Text>
             <Stack spacing={10} my={6}>
               <PinInput
                 type="alphanumeric"
@@ -143,7 +145,7 @@ export const ResetPinPukForm = () => {
                   Boolean(formErrors[ResetPinPukFormInputs.PUK]) &&
                   isInputDirty(ResetPinPukFormInputs.PUK)
                 }
-                error={formErrors[ResetPinPukFormInputs.PUK]}
+                error={t(formErrors[ResetPinPukFormInputs.PUK])}
                 onChange={value => setFormData({ ...formData, [ResetPinPukFormInputs.PUK]: value })}
                 onFocus={() => setElementFocused(ResetPinPukFormInputs.PUK)}
                 testId="reset-pin-puk.PUK"
@@ -152,7 +154,7 @@ export const ResetPinPukForm = () => {
                 type="alphanumeric"
                 fields={6}
                 id={ResetPinPukFormInputs.NEW_PIN}
-                label={ResetPinPukFormLabels.NEW_PIN}
+                label={t(ResetPinPukFormLabels.NEW_PIN)}
                 value={formData[ResetPinPukFormInputs.NEW_PIN]}
                 isInvalid={
                   (elementFocused === ResetPinPukFormInputs.PUK ||
@@ -160,7 +162,7 @@ export const ResetPinPukForm = () => {
                   Boolean(formErrors[ResetPinPukFormInputs.NEW_PIN]) &&
                   isInputDirty(ResetPinPukFormInputs.NEW_PIN)
                 }
-                error={formErrors[ResetPinPukFormInputs.NEW_PIN]}
+                error={t(formErrors[ResetPinPukFormInputs.NEW_PIN])}
                 onChange={value => setFormData({ ...formData, [ResetPinPukFormInputs.NEW_PIN]: value })}
                 onFocus={() => setElementFocused(ResetPinPukFormInputs.NEW_PIN)}
                 autoFocus={false}
@@ -170,9 +172,9 @@ export const ResetPinPukForm = () => {
                 type="alphanumeric"
                 fields={6}
                 id={ResetPinPukFormInputs.NEW_PIN_CONFIRMATION}
-                label={ResetPinPukFormLabels.NEW_PIN_CONFIRMATION}
+                label={t(ResetPinPukFormLabels.NEW_PIN_CONFIRMATION)}
                 value={formData[ResetPinPukFormInputs.NEW_PIN_CONFIRMATION]}
-                error={formErrors[ResetPinPukFormInputs.NEW_PIN_CONFIRMATION]}
+                error={t(formErrors[ResetPinPukFormInputs.NEW_PIN_CONFIRMATION])}
                 isInvalid={
                   Boolean(formErrors[ResetPinPukFormInputs.NEW_PIN_CONFIRMATION]) &&
                   isInputDirty(ResetPinPukFormInputs.NEW_PIN_CONFIRMATION)

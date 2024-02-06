@@ -2,17 +2,29 @@ import { LanguageIcon } from '@roar/icons'
 
 import { Box } from '../box/box'
 import { Flex } from '../flex/flex'
-import { MenuLink } from '../menu/menu-link'
+import { Menu } from '../menu/menu'
 import { Text } from '../text/text'
 
-import { options } from './language-picker.schema'
+type LangPickerprops = {
+  options: {
+    label: string
+    value: string
+    id: string
+    icon: React.FC
+    testId: string
+  }[]
+  selectedOption: string
+  onChange?: (value: string | string[]) => void
+}
 
-export const LanguagePicker = () => {
+export const LanguagePicker = ({ options, selectedOption, onChange }: LangPickerprops) => {
   return (
     <Box display="flex" alignItems="center">
-      <MenuLink
+      <Menu
         options={options}
         iconMr={2}
+        value={selectedOption}
+        onChange={onChange}
         closeOnSelect={true}
         gutter={16}
         placement="top-end"
@@ -22,10 +34,10 @@ export const LanguagePicker = () => {
         <Flex>
           <LanguageIcon color="gray.800" mr={1} />
           <Text textTransform="uppercase" color="gray.800" fontSize="xl">
-            EN
+            {selectedOption}
           </Text>
         </Flex>
-      </MenuLink>
+      </Menu>
     </Box>
   )
 }

@@ -1,0 +1,36 @@
+{
+  "welcome_to": "Witamy w",
+  "about": "Informacje",  
+  "license_agreement": "Umowa licencyjna",
+  "information_notice": "Nota informacyjna",
+  "forms": {
+    "enter_key_pin": "Wpisz pin klucza żeby się załogować za pomocą C-Key'a",
+    "change_pin": "Zmień PIN",
+    "new_PIN": "Nowy PIN",
+    "confirm_new_PIN": "Potwierdź nowy PIN",
+    "PIN_length_required": "PIN musi mieć 6 znaków",
+    "PUK_length_required": "PUK must mieć 12 znaków",
+    "new_PIN_length_required": "Nowy PIN musi mieć 6 znaków",
+    "new_PIN_and_confirmation_PIN_must_match": "Nowy PIN i potwierdź PIN muszą być takie same",
+    "new_PIN_different_from_old": "Nowy PIN musi się różnić od obecnego",
+    "reset_ckey_pin": "Zresetuj C-key PIN",
+    "change_ckey_pin": "Zmień C-key PIN",
+    "reset_ckey_confirm": "Potwierdź programowanie klucza za pomocą CLIQ Connect'a",
+    "use_puk_code_to_reset": "Użyj kodu PUK żeby zresetować twój PIN. Skontaktuj się z administratorem żeby uzyskać pomoc."
+  },
+  "continue": "Dalej",
+  "forgot_your_pin": "Zapomniałeś pin klucza?",
+  "or": "lub",
+  "key_less_login": "Logowanie bez pinu",
+  "ccpc_requirement": "Musisz pobrać aplikację CLIQ Connect żeby się załogować za pomocą Local PD czy C-key'a.",
+  "ccpc_download": "Pobierz CLIQ Connect tutaj.",
+  "save": "Zapisz",
+  "cancel": "Odrzuć",
+  "lang": {
+    "english": "English",
+    "polish": "Polski",
+    "swedish": "Svenska",
+    "finnish": "Suomalainen",
+    "german": "Deutsch"
+  }
+}

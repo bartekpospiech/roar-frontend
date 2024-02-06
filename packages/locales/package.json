@@ -1,0 +1,24 @@
+{
+  "name": "@roar/locales",
+  "version": "0.0.0",
+  "description": "",
+  "private": false,
+  "main": "src/index.ts",
+  "scripts": {
+    "lint": "eslint . --max-warnings 0"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "i18next": "^23.8.2",
+    "i18next-browser-languagedetector": "^7.2.0",
+    "react-i18next": "^14.0.1"
+  },
+  "publishConfig": {
+    "registry": "https://sourcery.assaabloy.net/api/v4/projects/3877/packages/npm/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@sourcery.assaabloy.net:emeia/cliq/cwm/cwm-frontend.git"
+  }
+}

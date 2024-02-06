@@ -165,16 +165,46 @@ test('app displays all locales to choose from', async ({ page }) => {
   await expect(page.getByTestId('se-lang-button')).toBeVisible()
 })
 
-test('app redirects to another locale after click on the lang picker', async ({ page }) => {
-  const lang_picker = page.getByTestId('lang-picker.button')
-  const pl_lang_button = page.getByTestId('pl-lang-button')
+test('app changes lang back and forth', async ({ page }) => {
+  const welcome_en = page.getByText('Welcome to', { exact: true })
+  const welcome_pl = page.getByText('Witamy w', { exact: true })
+  await page.goto('/')
 
-  await page.goto('./')
+  await page.getByTestId('lang-picker.button').click()
+  await page.getByTestId('pl-lang-button').click()
+  await expect(welcome_pl).toBeVisible()
 
-  await expect(lang_picker).toBeVisible()
-  await lang_picker.click()
-  await pl_lang_button.click()
-  await expect(page).toHaveURL('/pl')
+  await page.getByTestId('lang-picker.button').click()
+  await page.getByTestId('en-lang-button').click()
+  await expect(welcome_en).toBeVisible()
+})
+
+test('navbar displays route names after language is changed back and forth', async ({ page }) => {
+  const about_en = page.getByText('About', { exact: true })
+  const change_pin_en = page.getByRole('button', { name: 'Change PIN' })
+  const license_agreement_en = page.getByText('License agreement', { exact: true })
+  const notice_en = page.getByText('Information notice', { exact: true })
+  const about_pl = page.getByText('Informacje', { exact: true })
+  const change_pin_pl = page.getByRole('button', { name: 'Zmień PIN' })
+  const license_agreement_pl = page.getByText('Umowa licencyjna', { exact: true })
+  const notice_pl = page.getByText('Nota informacyjna', { exact: true })
+  await page.goto('/')
+
+  await page.getByTestId('lang-picker.button').click()
+  await page.getByTestId('pl-lang-button').click()
+  await expect(about_pl).toBeVisible()
+  await expect(change_pin_pl).toBeVisible()
+  await page.getByRole('button', { name: 'Informacje' }).click()
+  await expect(license_agreement_pl).toBeVisible()
+  await expect(notice_pl).toBeVisible()
+
+  await page.getByTestId('lang-picker.button').click()
+  await page.getByTestId('en-lang-button').click()
+  await expect(about_en).toBeVisible()
+  await expect(change_pin_en).toBeVisible()
+  await page.getByRole('button', { name: 'About' }).click()
+  await expect(license_agreement_en).toBeVisible()
+  await expect(notice_en).toBeVisible()
 })
 
 test('change pin modal', async ({ page }) => {
@@ -323,6 +353,37 @@ test('reset pin form show validation errors for NEW_PIN and NEW_PIN_CONFIRMATION
     'New PIN and confirmation PIN must match'
   )
 })
+test('reset pin form show validation errors for NEW_PIN and NEW_PIN_CONFIRMATION after lang is changed to PL', async ({
+  page,
+}) => {
+  const new_pin_input = page.getByTestId('reset-pin.NEW_PIN')
+  const confirm_new_pin_input = page.getByTestId('reset-pin.NEW_PIN_CONFIRMATION')
+
+  await page.goto('./')
+  await page.getByTestId('lang-picker.button').click()
+  await page.getByTestId('pl-lang-button').click()
+
+  await page.getByRole('button', { name: 'Zmień PIN' }).click()
+
+  await new_pin_input.locator('#newPin-0').fill('1')
+  await new_pin_input.locator('#newPin-1').fill('1')
+  await new_pin_input.locator('#newPin-2').fill('1')
+  await new_pin_input.locator('#newPin-3').fill('1')
+  await new_pin_input.locator('#newPin-4').fill('1')
+  await new_pin_input.locator('#newPin-5').fill('1')
+
+  await confirm_new_pin_input.locator('#confirmPin-0').fill('1')
+  await confirm_new_pin_input.locator('#confirmPin-1').fill('1')
+  await confirm_new_pin_input.locator('#confirmPin-2').fill('1')
+  await confirm_new_pin_input.locator('#confirmPin-3').fill('1')
+  await confirm_new_pin_input.locator('#confirmPin-4').fill('1')
+  await confirm_new_pin_input.locator('#confirmPin-5').fill('0')
+
+  await expect(confirm_new_pin_input.locator('#confirmPin-feedback')).toBeVisible()
+  await expect(confirm_new_pin_input.locator('#confirmPin-feedback')).toHaveText(
+    'Nowy PIN i potwierdź PIN muszą być takie same'
+  )
+})
 
 test('change pin puk modal', async ({ page }) => {
   const pin_puk_input = page.getByTestId('reset-pin-puk.PUK')
@@ -451,5 +512,37 @@ test('reset pin puk form show validation errors for NEW_PIN and NEW_PIN_CONFIRMA
   await expect(confirm_new_pin_puk_input.locator('#confirmPin-feedback')).toBeVisible()
   await expect(confirm_new_pin_puk_input.locator('#confirmPin-feedback')).toHaveText(
     'New PIN and confirmation PIN must match'
+  )
+})
+
+test('reset pin puk form show validation errors for NEW_PIN and NEW_PIN_CONFIRMATION after lang is changed to PL', async ({
+  page,
+}) => {
+  const new_pin_puk_input = page.getByTestId('reset-pin-puk.NEW_PIN')
+  const confirm_new_pin_puk_input = page.getByTestId('reset-pin-puk.NEW_PIN_CONFIRMATION')
+
+  await page.goto('./')
+  await page.getByTestId('lang-picker.button').click()
+  await page.getByTestId('pl-lang-button').click()
+
+  await page.getByRole('button', { name: 'Zapomniałeś pin klucza?' }).click()
+
+  await new_pin_puk_input.locator('#newPin-0').fill('1')
+  await new_pin_puk_input.locator('#newPin-1').fill('1')
+  await new_pin_puk_input.locator('#newPin-2').fill('1')
+  await new_pin_puk_input.locator('#newPin-3').fill('1')
+  await new_pin_puk_input.locator('#newPin-4').fill('1')
+  await new_pin_puk_input.locator('#newPin-5').fill('1')
+
+  await confirm_new_pin_puk_input.locator('#confirmPin-0').fill('1')
+  await confirm_new_pin_puk_input.locator('#confirmPin-1').fill('1')
+  await confirm_new_pin_puk_input.locator('#confirmPin-2').fill('1')
+  await confirm_new_pin_puk_input.locator('#confirmPin-3').fill('1')
+  await confirm_new_pin_puk_input.locator('#confirmPin-4').fill('1')
+  await confirm_new_pin_puk_input.locator('#confirmPin-5').fill('0')
+
+  await expect(confirm_new_pin_puk_input.locator('#confirmPin-feedback')).toBeVisible()
+  await expect(confirm_new_pin_puk_input.locator('#confirmPin-feedback')).toHaveText(
+    'Nowy PIN i potwierdź PIN muszą być takie same'
   )
 })

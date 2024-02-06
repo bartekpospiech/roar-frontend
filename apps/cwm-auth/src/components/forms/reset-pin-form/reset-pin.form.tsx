@@ -11,10 +11,12 @@ import {
   useDisclosure,
 } from '@roar/ui'
 import { useEffect } from 'react'
+import { useTranslation } from '@roar/locales'
 
 import { ResetPinFormInputs, ResetPinFormLabels, ResetPinFormValidationSchema } from './reset-pin.schema'
 
 export const ResetPinForm = () => {
+  const { t } = useTranslation()
   const [isSubmitting, setIsSubmitting] = useBoolean()
   const { isOpen, onOpen, onClose } = useDisclosure()
   const [elementFocused, setElementFocused] = useControllableState({
@@ -105,28 +107,28 @@ export const ResetPinForm = () => {
   return (
     <>
       <Button variant="unstyled" color="black" fontWeight="400" onClick={onOpen} data-testid="reset-pin.button">
-        Change PIN
+        {t('forms.change_pin')}
       </Button>
       <Modal
         isOpen={isOpen}
         onClose={onCloseModal}
         saveDisabled={!isFormValid()}
         isCentered
-        save="Save"
-        cancel="Cancel"
+        save={t('save')}
+        cancel={t('cancel')}
         onSaveHandle={handleFormSubmit}
         size="md"
         loading={isSubmitting}
       >
         {isSubmitting ? (
           <Flex direction="column" gap={2} py={4}>
-            <Heading size="md">Change C-key PIN</Heading>
-            <Text color="blackAlpha.700">Confirm programming of key with CLIQ Connect</Text>
+            <Heading size="md">{t('forms.change_ckey_pin')}</Heading>
+            <Text color="blackAlpha.700">{t('forms.reset_ckey_confirm')}</Text>
           </Flex>
         ) : (
           <Flex direction="column">
             <Heading size="md" mb={4}>
-              Reset C-key PIN
+              {t('forms.reset_ckey_pin')}
             </Heading>
             <Stack spacing={10} my={6}>
               <PinInput
@@ -141,7 +143,7 @@ export const ResetPinForm = () => {
                   isInputDirty(ResetPinFormInputs.PIN) &&
                   Boolean(formErrors[ResetPinFormInputs.PIN])
                 }
-                error={formErrors[ResetPinFormInputs.PIN]}
+                error={t(formErrors[ResetPinFormInputs.PIN])}
                 onChange={value => setFormData({ ...formData, [ResetPinFormInputs.PIN]: value })}
                 onFocus={() => setElementFocused(ResetPinFormInputs.PIN)}
                 testId="reset-pin.PIN"
@@ -150,7 +152,7 @@ export const ResetPinForm = () => {
                 type="alphanumeric"
                 fields={6}
                 id={ResetPinFormInputs.NEW_PIN}
-                label={ResetPinFormLabels.NEW_PIN}
+                label={t(ResetPinFormLabels.NEW_PIN)}
                 value={formData[ResetPinFormInputs.NEW_PIN]}
                 isInvalid={
                   (elementFocused === ResetPinFormInputs.PIN ||
@@ -158,7 +160,7 @@ export const ResetPinForm = () => {
                   isInputDirty(ResetPinFormInputs.NEW_PIN) &&
                   Boolean(formErrors[ResetPinFormInputs.NEW_PIN])
                 }
-                error={formErrors[ResetPinFormInputs.NEW_PIN]}
+                error={t(formErrors[ResetPinFormInputs.NEW_PIN])}
                 onChange={value => setFormData({ ...formData, [ResetPinFormInputs.NEW_PIN]: value })}
                 onFocus={() => setElementFocused(ResetPinFormInputs.NEW_PIN)}
                 autoFocus={false}
@@ -168,9 +170,9 @@ export const ResetPinForm = () => {
                 type="alphanumeric"
                 fields={6}
                 id={ResetPinFormInputs.NEW_PIN_CONFIRMATION}
-                label={ResetPinFormLabels.NEW_PIN_CONFIRMATION}
+                label={t(ResetPinFormLabels.NEW_PIN_CONFIRMATION)}
                 value={formData[ResetPinFormInputs.NEW_PIN_CONFIRMATION]}
-                error={formErrors[ResetPinFormInputs.NEW_PIN_CONFIRMATION]}
+                error={t(formErrors[ResetPinFormInputs.NEW_PIN_CONFIRMATION])}
                 isInvalid={
                   isInputDirty(ResetPinFormInputs.NEW_PIN_CONFIRMATION) &&
                   Boolean(formErrors[ResetPinFormInputs.NEW_PIN_CONFIRMATION])
