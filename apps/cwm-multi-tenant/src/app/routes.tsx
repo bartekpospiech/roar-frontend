@@ -1,8 +1,8 @@
 import { Providers } from '@roar/ui'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 
-import { LandingPage } from './views/landing-page'
 import ReactQueryProvider from './react-query-provider'
+import { LandingPage } from './views/landing-page'
 
 export const App = (): JSX.Element => (
   <Providers>

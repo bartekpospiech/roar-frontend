@@ -1,6 +1,6 @@
 import { Link as ChakraLink, LinkProps as ChakraLinkProps } from '@chakra-ui/react'
-import { Link as RouterLink, LinkProps as RouterLinkProps } from 'react-router-dom'
 import { ReactNode } from 'react'
+import { Link as RouterLink, LinkProps as RouterLinkProps } from 'react-router-dom'
 
 type LinkProps = {
   isExternal?: boolean

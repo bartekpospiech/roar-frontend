@@ -1,3 +1,4 @@
+import { useTranslation } from '@roar/locales'
 import {
   Button,
   Flex,
@@ -11,7 +12,6 @@ import {
   useDisclosure,
 } from '@roar/ui'
 import { useEffect } from 'react'
-import { useTranslation } from '@roar/locales'
 
 import { ResetPinFormInputs, ResetPinFormLabels, ResetPinFormValidationSchema } from './reset-pin.schema'
 

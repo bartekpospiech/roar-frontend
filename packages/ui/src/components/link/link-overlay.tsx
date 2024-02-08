@@ -1,5 +1,5 @@
-import { ReactNode } from 'react'
 import { LinkBox, LinkBoxProps } from '@chakra-ui/react'
+import { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
 type LinkOverlayProps = {

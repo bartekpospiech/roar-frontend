@@ -1,5 +1,5 @@
-import { ReactNode } from 'react'
 import { Button as ChakraButton, ButtonProps as ChakraButtonProps } from '@chakra-ui/react'
+import { ReactNode } from 'react'
 
 type ButtonProps = {
   children: ReactNode
