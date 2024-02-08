@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
 export default defineConfig({
-  testDir: './src/tests',
+  testDir: './tests',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
@@ -9,7 +9,7 @@ export default defineConfig({
   reporter: 'html',
   timeout: 120 * 1000,
   use: {
-    baseURL: 'http://localhost:3002',
+    baseURL: 'https://localhost:3002',
     trace: 'retain-on-failure',
   },
   expect: {
