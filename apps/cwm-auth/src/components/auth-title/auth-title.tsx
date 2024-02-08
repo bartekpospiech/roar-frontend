@@ -1,5 +1,5 @@
-import { Heading, Stack, Text } from '@roar/ui'
 import { useTranslation } from '@roar/locales'
+import { Heading, Stack, Text } from '@roar/ui'
 
 export const AuthTitle = (): JSX.Element => {
   const { t } = useTranslation()

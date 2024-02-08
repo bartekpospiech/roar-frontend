@@ -48,6 +48,7 @@ module.exports = {
     'import/order': [
       'error',
       {
+        alphabetize: { order: 'asc', caseInsensitive: true },
         groups: ['builtin', 'external', 'type', 'internal', 'object', 'parent', 'sibling', 'index'],
         'newlines-between': 'always',
       },

@@ -1,5 +1,5 @@
-import { ReactNode } from 'react'
 import { Tooltip as ChakraTooltip, TooltipProps as ChakraTooltipProps } from '@chakra-ui/react'
+import { ReactNode } from 'react'
 
 type TooltipProps = {
   children: ReactNode
