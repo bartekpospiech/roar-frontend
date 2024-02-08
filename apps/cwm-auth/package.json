@@ -24,7 +24,7 @@
     "zod": "^3.22.4"
   },
   "devDependencies": {
-    "@playwright/test": "^1.41.1",
+    "@playwright/test": "^1.41.2",
     "@roar/eslint-config": "workspace:*",
     "@roar/typescript-config": "workspace:*",
     "@types/node": "^20.11.13",

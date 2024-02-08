@@ -23,6 +23,7 @@
   "forgot_your_pin": "Forgot your key-pin?",
   "or": "or",
   "key_less_login": "Key-less Login",
+  "key_less_login_description": "Key-less login is not available yet. Please use your PIN to login.",
   "ccpc_requirement": "You need to download CLIQ Connect application to login with Local PD and C-key.",
   "ccpc_download": "Download CLIQ Connect here.",
   "lang": {
@@ -54,6 +55,7 @@
   "optional": "optional",
   "save": "Save",
   "cancel": "Cancel",
+  "close": "Close",
   "submit": "Submit",
   "back_to_start_button": "Back to start",
   "previous": "Previous",

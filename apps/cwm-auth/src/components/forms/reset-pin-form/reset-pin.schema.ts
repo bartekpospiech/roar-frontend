@@ -7,7 +7,7 @@ export enum ResetPinFormInputs {
 }
 
 export enum ResetPinFormLabels {
-  PIN = 'PIN',
+  PIN = 'forms.PIN',
   NEW_PIN = 'forms.new_PIN',
   NEW_PIN_CONFIRMATION = 'forms.confirm_new_PIN',
 }

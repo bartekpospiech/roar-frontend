@@ -135,15 +135,15 @@ export const ResetPinForm = () => {
                 type="alphanumeric"
                 fields={6}
                 id={ResetPinFormInputs.PIN}
-                label={ResetPinFormLabels.PIN}
+                label={t(ResetPinFormLabels.PIN)}
                 value={formData[ResetPinFormInputs.PIN]}
+                error={t(formErrors[ResetPinFormInputs.PIN])}
                 isInvalid={
                   (elementFocused === ResetPinFormInputs.NEW_PIN ||
                     elementFocused === ResetPinFormInputs.NEW_PIN_CONFIRMATION) &&
                   isInputDirty(ResetPinFormInputs.PIN) &&
                   Boolean(formErrors[ResetPinFormInputs.PIN])
                 }
-                error={t(formErrors[ResetPinFormInputs.PIN])}
                 onChange={value => setFormData({ ...formData, [ResetPinFormInputs.PIN]: value })}
                 onFocus={() => setElementFocused(ResetPinFormInputs.PIN)}
                 testId="reset-pin.PIN"
@@ -154,13 +154,13 @@ export const ResetPinForm = () => {
                 id={ResetPinFormInputs.NEW_PIN}
                 label={t(ResetPinFormLabels.NEW_PIN)}
                 value={formData[ResetPinFormInputs.NEW_PIN]}
+                error={t(formErrors[ResetPinFormInputs.NEW_PIN])}
                 isInvalid={
                   (elementFocused === ResetPinFormInputs.PIN ||
                     elementFocused === ResetPinFormInputs.NEW_PIN_CONFIRMATION) &&
                   isInputDirty(ResetPinFormInputs.NEW_PIN) &&
                   Boolean(formErrors[ResetPinFormInputs.NEW_PIN])
                 }
-                error={t(formErrors[ResetPinFormInputs.NEW_PIN])}
                 onChange={value => setFormData({ ...formData, [ResetPinFormInputs.NEW_PIN]: value })}
                 onFocus={() => setElementFocused(ResetPinFormInputs.NEW_PIN)}
                 autoFocus={false}

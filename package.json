@@ -5,7 +5,7 @@
     "build": "turbo build",
     "dev": "turbo dev",
     "lint": "turbo lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\" --cache --cache-location node_modules/.cache/.prettier-cache --cache-strategy metadata",
     "test": "turbo test",
     "test:ci": "turbo test:ci"
   },
@@ -17,8 +17,8 @@
     "@roar/typescript-config": "workspace:*",
     "@types/node": "^20.11.16",
     "husky": "^9.0.10",
-    "prettier": "^3.2.4",
-    "turbo": "^1.10.4"
+    "prettier": "^3.2.5",
+    "turbo": "1.10.4"
   },
   "packageManager": "pnpm@8.9.0",
   "engines": {

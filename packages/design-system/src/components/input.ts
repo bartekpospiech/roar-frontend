@@ -26,6 +26,20 @@ export const Input: Dict = defineStyleConfig({
         paddingRight: '15',
       },
     },
+    outline: {
+      field: {
+        borderRadius: 'base',
+        bg: 'blackAlpha.100',
+        borderColor: 'blackAlpha.600',
+        _placeholder: { color: 'blackAlpha.700' },
+        _hover: { bg: 'blackAlpha.100', borderColor: 'blackAlpha.600' },
+        _focus: { bg: 'blackAlpha.100', borderColor: '#00A0D0' },
+        _invalid: {
+          borderColor: 'error',
+          boxShadow: 'none',
+        },
+      },
+    },
   },
   sizes: {
     sm: { field: { fontSize: 'sm' } },

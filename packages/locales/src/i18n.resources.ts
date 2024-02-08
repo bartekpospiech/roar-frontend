@@ -6,18 +6,18 @@ import translation_fi from './dictionaries/fi/translation.json'
 
 export const resources = {
   en: {
-    translation: translation_en
+    translation: translation_en,
   },
   pl: {
-    translation: translation_pl
-  },      
+    translation: translation_pl,
+  },
   de: {
-    translation: translation_de
-  },      
+    translation: translation_de,
+  },
   se: {
-    translation: translation_se
+    translation: translation_se,
   },
   fi: {
-    translation: translation_fi
-  }
+    translation: translation_fi,
+  },
 }
