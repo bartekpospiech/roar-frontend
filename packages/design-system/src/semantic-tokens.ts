@@ -5,8 +5,8 @@ export const semantic_tokens = {
     warning: '#FFAE00',
     text: {
       default: 'black',
-      muted: 'blackAlpha.500',
-      subtle: 'blackAlpha.300',
+      muted: 'blackAlpha.600',
+      subtle: 'blackAlpha.400',
     },
     primary: {
       default: '#034B70',

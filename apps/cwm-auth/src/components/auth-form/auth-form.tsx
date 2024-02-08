@@ -1,4 +1,4 @@
-import { AbsoluteCenter, Box, Button, Divider, Stack, Text, useControllableState } from '@roar/ui'
+import { AbsoluteCenter, Box, Button, Divider, Stack, Text, Toast, useControllableState, useToast } from '@roar/ui'
 import { useTranslation } from '@roar/locales'
 
 import { ResetPinPukForm } from '@/components'
@@ -8,6 +8,22 @@ import { PinInputForm } from './pin-input.form'
 export const AuthForm = (): JSX.Element => {
   const [value, setValue] = useControllableState({ defaultValue: '' })
   const { t } = useTranslation()
+  const toast = useToast({ id: 'auth-form' })
+  const id = 'auth-form'
+
+  const handleToast = async () => {
+    !toast.isActive(id) &&
+      toast({
+        render: () => (
+          <Toast
+            title={t('key_less_login')}
+            description={t('key_less_login_description')}
+            close={t('close')}
+            onToastClose={() => toast.close(id)}
+          />
+        ),
+      })
+  }
 
   return (
     <Stack spacing={{ base: 6, xl: 8 }} data-testid="auth-form">
@@ -23,7 +39,7 @@ export const AuthForm = (): JSX.Element => {
           </Text>
         </AbsoluteCenter>
       </Box>
-      <Button variant="outline" size="md" w="full">
+      <Button variant="outline" size="md" w="full" onClick={handleToast}>
         {t('key_less_login')}
       </Button>
     </Stack>

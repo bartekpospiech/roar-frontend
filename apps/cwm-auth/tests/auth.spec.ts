@@ -174,6 +174,8 @@ test('app changes lang back and forth', async ({ page }) => {
   await page.getByTestId('pl-lang-button').click()
   await expect(welcome_pl).toBeVisible()
 
+  await page.goto('/')
+
   await page.getByTestId('lang-picker.button').click()
   await page.getByTestId('en-lang-button').click()
   await expect(welcome_en).toBeVisible()
@@ -197,6 +199,8 @@ test('navbar displays route names after language is changed back and forth', asy
   await page.getByRole('button', { name: 'Informacje' }).click()
   await expect(license_agreement_pl).toBeVisible()
   await expect(notice_pl).toBeVisible()
+
+  await page.goto('/')
 
   await page.getByTestId('lang-picker.button').click()
   await page.getByTestId('en-lang-button').click()

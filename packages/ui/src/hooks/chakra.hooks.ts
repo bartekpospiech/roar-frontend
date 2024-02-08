@@ -6,6 +6,16 @@ import {
   useControllableState,
   useDisclosure,
   useMergeRefs,
+  useToast,
 } from '@chakra-ui/react'
 
-export { useBoolean, useClipboard, useConst, useControllableProp, useControllableState, useDisclosure, useMergeRefs }
+export {
+  useBoolean,
+  useClipboard,
+  useConst,
+  useControllableProp,
+  useControllableState,
+  useDisclosure,
+  useMergeRefs,
+  useToast,
+}

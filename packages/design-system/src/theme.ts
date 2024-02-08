@@ -18,6 +18,7 @@ import {
   Table,
   Tabs,
   Tag,
+  Tooltip,
 } from './components'
 import { semantic_tokens } from './semantic-tokens'
 import { sizes } from './sizes'
@@ -57,5 +58,6 @@ export const theme = extendTheme({
     Switch,
     Tabs,
     Tag,
+    Tooltip,
   },
 })

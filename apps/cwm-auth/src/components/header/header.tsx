@@ -17,6 +17,7 @@ export const Header = () => {
     i18n.changeLanguage(value as string)
     setSelectedOption(value as string)
   }
+
   return (
     <Flex align="center" data-testid="header" gap={8}>
       <Logo href="/" src={logo} />

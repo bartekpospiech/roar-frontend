@@ -23,6 +23,7 @@
   "forgot_your_pin": "Zapomniałeś pin klucza?",
   "or": "lub",
   "key_less_login": "Logowanie bez pinu",
+  "key_less_login_description": "Logowanie bez pinu nie jest jeszcze dostępne. Użyj C-key'a żeby się zalogować.",
   "ccpc_requirement": "Musisz pobrać aplikację CLIQ Connect żeby się załogować za pomocą Local PD czy C-key'a.",
   "ccpc_download": "Pobierz CLIQ Connect tutaj.",
   "lang": {
@@ -52,6 +53,7 @@
   "privacy_policy": "Polityka prywatności",
   "terms_of_service": "Regulamin",
   "optional": "opcjonalnie",
+  "close": "Zamknij",
   "save": "Zapisz",
   "cancel": "Odrzuć",
   "submit": "Wyślij",

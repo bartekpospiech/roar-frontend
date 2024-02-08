@@ -73,6 +73,8 @@ module.exports = {
     'no-console': ['error', { allow: ['warn', 'error', 'info'] }],
     'no-debugger': 'warn',
     'no-lonely-if': 'error',
+    'object-curly-spacing': ['error', 'always'],
+    'block-spacing': 'error',
     'react-hooks/exhaustive-deps': 'off',
     curly: 'error',
     eqeqeq: 'error',

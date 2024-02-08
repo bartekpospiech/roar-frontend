@@ -3,7 +3,12 @@ import { theme } from '@roar/design-system'
 import { RecoilRoot } from 'recoil'
 
 export const Providers = ({ children }: { children: React.ReactNode }): JSX.Element => (
-  <ChakraProvider theme={theme}>
+  <ChakraProvider
+    theme={theme}
+    toastOptions={{
+      defaultOptions: { position: 'bottom-right', duration: 6000 },
+    }}
+  >
     <RecoilRoot>{children}</RecoilRoot>
   </ChakraProvider>
 )
