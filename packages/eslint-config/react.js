@@ -28,6 +28,9 @@ module.exports = {
         project,
       },
     },
+    "react": {
+      "version": "detect",
+    },
   },
   ignorePatterns: [
     // Ignore dotfiles
@@ -81,7 +84,7 @@ module.exports = {
     'turbo/no-undeclared-env-vars': [
       'error',
       {
-        allowList: ['^NEXT_PUBLIC_*', '[A-Z]_APP_URL', 'NODE_ENV', 'CI'],
+        allowList: ['[A-Z]_APP_URL', 'NODE_ENV', 'CI'],
       },
     ],
   },
