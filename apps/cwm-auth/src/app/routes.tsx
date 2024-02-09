@@ -1,4 +1,4 @@
-import { Box, Flex, Image, Providers } from '@roar/ui'
+import { Box, Flex, Image, Providers, Show } from '@roar/ui'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 
 import { Footer, Header } from '@/components'
@@ -27,7 +27,9 @@ export const App = (): JSX.Element => (
           </Flex>
         </Box>
       </ReactQueryProvider>
-      <Image src="/assets/logo-full.webp" alt="Assa Abloy" position="absolute" h={6} bottom={6} right={6} />
+      <Show above="md">
+        <Image src="/assets/logo-full.webp" alt="Assa Abloy" position="absolute" h={6} bottom={6} right={6} />
+      </Show>
     </BrowserRouter>
   </Providers>
 )

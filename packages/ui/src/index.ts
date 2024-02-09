@@ -39,7 +39,9 @@ export * from './components/text/text'
 export * from './components/toast/toast'
 export * from './components/tooltip/tooltip'
 export * from './components/vertical-stepper/vertical-stepper'
-export * from './components/visually-hidden/visually-hidden'
+export * from './components/visibility/hide'
+export * from './components/visibility/show'
+export * from './components/visibility/visually-hidden'
 
 // providers component export
 export * from './components/providers'
