@@ -13,4 +13,5 @@ i18n
     resources: resources,
     defaultNS: 'translation',
   })
+
 export default i18n
