@@ -1,6 +1,6 @@
+import '@roar/locales/src/i18n'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@roar/locales/src/i18n'
 
 import { App } from './app/routes'
 

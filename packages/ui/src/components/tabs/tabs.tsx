@@ -15,9 +15,18 @@ type TabsProps = {
   }[]
 } & ChakraTabsProps
 
-export const Tabs = ({ size, align, direction, children, variant, tabs, ...ChakraTabsProps }: TabsProps) => {
+export const Tabs = ({
+  size,
+  align,
+  direction,
+  children,
+  variant,
+  tabs,
+  maxW = 'container.md',
+  ...ChakraTabsProps
+}: TabsProps) => {
   return (
-    <ChakraTabs size={size} direction={direction} align={align} variant={variant} {...ChakraTabsProps}>
+    <ChakraTabs size={size} direction={direction} align={align} variant={variant} maxW={maxW} {...ChakraTabsProps}>
       <TabList>
         {tabs.map(tab => (
           <Tab key={tab.id}>
