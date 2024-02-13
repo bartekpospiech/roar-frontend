@@ -8,8 +8,8 @@ export const App = (): JSX.Element => (
   <Providers>
     <BrowserRouter>
       <ReactQueryProvider>
-        <Flex>
-          <Box h="screen" minW={60} w={60} bgColor="blackAlpha.800" />
+        <Flex bgColor="blackAlpha.100">
+          <Box h="screen" minW={{ base: 24, md: 60 }} w={{ base: 24, md: 60 }} bgColor="blackAlpha.800" />
           <Routes>
             <Route path="/" element={<LandingPage />} />
             <Route path="/system-settings" element={<SystemSettings />} />

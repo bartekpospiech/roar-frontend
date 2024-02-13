@@ -17,4 +17,8 @@ export const systemSettingsTabsSchema = (t: (typeof i18n)['t']) => [
     title: t('system_settings.administration'),
     id: 4,
   },
+  {
+    title: t('system_settings.notifications'),
+    id: 5,
+  },
 ]

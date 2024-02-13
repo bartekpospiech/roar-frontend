@@ -1,1 +1,6 @@
+export * from './administartion-tab/administartion-tab'
+export * from './cliq-remote-tab/cliq-remote-tab'
+export * from './key-settings-tab/key-settings-tab'
+export * from './notifications-tab/notifications-tab'
 export * from './system-settings-header/system-settings-header'
+export * from './system-tab/system-tab'

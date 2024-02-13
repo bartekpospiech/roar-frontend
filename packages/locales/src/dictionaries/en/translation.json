@@ -59,11 +59,20 @@
   "shortcuts": "Shortcuts",
   "submit": "Submit",
   "system_settings": {
+    "approvals": "Approvals",
+    "cliq_remote_system": "CLIQ Remote System",
+    "support_cylinder_groups": "Support Cylinder Groups",
+    "base_time_zone": "Base time zone",
+    "flexible_revalidation": "Flexible revalidation",
+    "web_services_integration": "Web Service Integration",
+    "silently_block_keys": "Silently block lost keys in cylinder during authorisation update",
+    "hierarchical_administartors": "Hierarchical administrators",
     "title": "System settings",
     "system": "System",
     "cliq_remote": "CLIQ Remote",
     "key_settings": "Key settings",
-    "administration": "Administration"
+    "administration": "Administration",
+    "notifications": "Notifications"
   },
   "terms_of_service": "Terms of Service",
   "user_key": "User-key",

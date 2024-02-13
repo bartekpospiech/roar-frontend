@@ -10,7 +10,7 @@ export const SystemSettingsHeader = () => {
           {t('system_settings.title')}
         </Heading>
         <Text fontSize="sm" fontWeight="bold" display="inline-flex">
-          <Text color="error" mr={1} fontWeight="bold">
+          <Text color="error" mr={1} fontWeight="bold" as="code">
             *
           </Text>
           {t('required_fields')}
