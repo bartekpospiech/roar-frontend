@@ -10,6 +10,7 @@ export const Tabs: Dict = defineStyle({
         _selected: {
           color: 'brand.600',
           borderBottomWidth: '4px',
+          mb: '-4px',
         },
         _active: {
           bgColor: 'white',
@@ -23,7 +24,7 @@ export const Tabs: Dict = defineStyle({
       tab: {
         padding: 4,
         fontSize: 'sm',
-        minW: 150,
+        minW: { base: 'auto', md: 140 },
         _selected: {
           color: 'brand.600',
           borderBottomWidth: '4px',
@@ -32,6 +33,9 @@ export const Tabs: Dict = defineStyle({
           bgColor: 'white',
           color: 'brand.600',
         },
+      },
+      tabpanel: {
+        padding: 0,
       },
     },
   },
