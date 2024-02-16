@@ -26,13 +26,6 @@
   "key_less_login_description": "Logowanie bez pinu nie jest jeszcze dostępne. Użyj C-key'a żeby się zalogować.",
   "ccpc_requirement": "Musisz pobrać aplikację CLIQ Connect żeby się załogować za pomocą Local PD czy C-key'a.",
   "ccpc_download": "Pobierz CLIQ Connect tutaj.",
-  "lang": {
-    "english": "English",
-    "polish": "Polski",
-    "swedish": "Svenska",
-    "finnish": "Suomalainen",
-    "german": "Deutsch"
-  },
   "home_page": "Strona główna",
   "dashboard": "Panel",
   "general": "Ogólny",
@@ -57,6 +50,10 @@
   "save": "Zapisz",
   "cancel": "Odrzuć",
   "submit": "Wyślij",
+  "system_settings": {
+    "title": "Ustawienia systemu",
+    "system": "System"
+  },
   "previous": "Wstecz",
   "back_to_start_button": "Wróć do krok 1",
   "search": "Szukaj",

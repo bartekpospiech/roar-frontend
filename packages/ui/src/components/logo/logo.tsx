@@ -4,10 +4,11 @@ import { LinkOverlay } from '../link/link-overlay'
 type LogoProps = {
   href?: string
   src?: string
+  testid?: string
 }
 
-export const Logo = ({ href = '/', src }: LogoProps) => (
+export const Logo = ({ href = '/', src, testid }: LogoProps) => (
   <LinkOverlay aria-label="Home" href={href}>
-    <Image src={src} alt="CWM Logo" height={37} />
+    <Image src={src} alt="CWM Logo" height={37} data-testid={testid} />
   </LinkOverlay>
 )

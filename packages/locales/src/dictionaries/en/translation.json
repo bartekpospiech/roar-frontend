@@ -43,13 +43,6 @@
   "key_less_login": "Key-less Login",
   "key_less_login_description": "Key-less login is not available yet. Please use your PIN to login.",
   "key_management": "Keys",
-  "lang": {
-    "english": "English",
-    "finnish": "Suomalainen",
-    "german": "Deutsch",
-    "polish": "Polski",
-    "swedish": "Svenska"
-  },
   "license_agreement": "License agreement",
   "minutes": "minutes",
   "optional": "optional",

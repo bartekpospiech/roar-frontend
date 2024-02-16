@@ -1,7 +1,10 @@
 import { Box, Flex, Providers } from '@roar/ui'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 
+import { Layout } from '@/components'
+
 import ReactQueryProvider from './react-query-provider'
+import { AppRoute } from './routes/app-route'
 import { LandingPage, SystemSettings } from './views'
 
 export const App = (): JSX.Element => (
@@ -9,11 +12,13 @@ export const App = (): JSX.Element => (
     <BrowserRouter>
       <ReactQueryProvider>
         <Flex bgColor="blackAlpha.100">
-          <Box h="screen" minW={{ base: 24, md: 60 }} w={{ base: 24, md: 60 }} bgColor="blackAlpha.800" />
-          <Routes>
-            <Route path="/" element={<LandingPage />} />
-            <Route path="/system-settings" element={<SystemSettings />} />
-          </Routes>
+          <Layout>
+            <Routes>
+              <Route path="*" element={<Box>ERORR 404 HANDLER</Box>} />
+              <Route path={AppRoute.HOME} element={<LandingPage />} />
+              <Route path={AppRoute.SYSTEM_SETTINGS} element={<SystemSettings />} />
+            </Routes>
+          </Layout>
         </Flex>
       </ReactQueryProvider>
     </BrowserRouter>

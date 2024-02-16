@@ -1,0 +1,30 @@
+import { LogoIcon } from '@roar/icons'
+import { useTranslation } from '@roar/locales'
+import { Box, Divider, Flex, Text } from '@roar/ui'
+import { Link } from '@roar/ui'
+
+import { footerLinksSchema } from './footer.schema'
+
+export const Footer = () => {
+  const { t } = useTranslation()
+  return (
+    <Box mt="auto" w="full" h={16} bgColor="white" borderTop="1px" borderTopColor="blackAlpha.200" px={8}>
+      <Flex h="full" align="center">
+        <Text color="blackAlpha.700" fontSize="xs">
+          © ASSA ABLOY {new Date().getFullYear()}
+        </Text>
+        <Divider orientation="vertical" mx={4} h={4} bgColor="blackAlpha.700" w="1px" />
+        <Flex gap={4}>
+          {footerLinksSchema.map(footerLink => (
+            <Link key={footerLink.id} href={footerLink.path}>
+              <Text color="blackAlpha.700" fontSize="xs">
+                {t(footerLink.name)}
+              </Text>
+            </Link>
+          ))}
+        </Flex>
+        <LogoIcon ml="auto" />
+      </Flex>
+    </Box>
+  )
+}
