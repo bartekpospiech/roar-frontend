@@ -5,8 +5,8 @@ type Dict = Record<string, unknown>
 export const Checkbox: Dict = defineStyleConfig({
   baseStyle: {
     label: defineStyle({
-      fontSize: 'md',
       marginLeft: 3,
+      color: 'text.muted',
     }),
     container: defineStyle({
       position: 'static',
@@ -14,6 +14,7 @@ export const Checkbox: Dict = defineStyleConfig({
     control: defineStyle({
       ring: 0,
       borderRadius: 'sm',
+      borderColor: 'blackAlpha.400',
       _checked: {
         bg: 'brand.600',
         borderColor: 'brand.600',
@@ -27,6 +28,9 @@ export const Checkbox: Dict = defineStyleConfig({
         borderColor: 'brand.600',
       },
     }),
+    icon: defineStyle({
+      strokeWidth: '1.2 !important',
+    }),
   },
   sizes: {
     md: {
@@ -34,7 +38,7 @@ export const Checkbox: Dict = defineStyleConfig({
         boxSize: 4,
       }),
       icon: defineStyle({
-        size: 'sm',
+        size: 'md',
       }),
     },
     lg: {
@@ -42,7 +46,10 @@ export const Checkbox: Dict = defineStyleConfig({
         boxSize: 6,
       }),
       icon: defineStyle({
-        size: 'lg',
+        fontSize: '13px',
+      }),
+      label: defineStyle({
+        fontSize: 'sm',
       }),
     },
   },

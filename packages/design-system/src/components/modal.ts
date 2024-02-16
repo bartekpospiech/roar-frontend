@@ -5,7 +5,7 @@ type Dict = Record<string, unknown>
 export const Modal: Dict = defineStyleConfig({
   baseStyle: {
     overlay: {
-      bg: 'rgba(89, 89, 89, 0.8)',
+      bg: 'rgba(0, 0, 0, 0.4)',
     },
     dialog: {
       bg: 'white',

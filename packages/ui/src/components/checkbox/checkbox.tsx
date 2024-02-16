@@ -6,7 +6,7 @@ type CheckboxProps = {
   isIndeterminate?: boolean
   isReadOnly?: boolean
   name?: string
-  label?: string
+  label?: string | JSX.Element
   onChange?: (event: ChangeEvent<HTMLInputElement>) => void
 } & ChakraCheckboxProps
 
