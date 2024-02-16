@@ -1,12 +1,5 @@
 {
   "welcome_to": "Welcome to (fi)",
-  "lang": {
-    "english": "English",
-    "polish": "Polski",
-    "swedish": "Svenska",
-    "finnish": "Suomalainen",
-    "german": "Deutsch"
-  },
   "home_page": "Kotisivu",
   "dashboard": "Kojelauta",
   "general": "Kenraali",
