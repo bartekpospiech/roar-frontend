@@ -5,7 +5,7 @@ type Dict = Record<string, unknown>
 export const Radio: Dict = defineStyleConfig({
   baseStyle: {
     label: defineStyle({
-      fontSize: 'md',
+      fontSize: 'sm',
       marginLeft: 3,
       outline: 0,
       _checked: { outline: 0 },
@@ -38,6 +38,9 @@ export const Radio: Dict = defineStyleConfig({
     lg: {
       control: defineStyle({
         boxSize: 6,
+      }),
+      label: defineStyle({
+        fontSize: 'sm',
       }),
     },
   },

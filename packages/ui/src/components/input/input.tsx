@@ -13,10 +13,10 @@ type InputProps = {
   defaultValue?: string
   type?: 'text' | 'number' | 'email' | 'password' | 'tel' | 'url'
   size?: 'xs' | 'sm' | 'md' | 'lg'
-  placeholder: string
+  placeholder?: string
   error?: string
   isRequired?: boolean
-  label: string
+  label?: string
   touched?: boolean
   onChange?: ChakraInputProps['onChange']
 } & ChakraInputProps
@@ -36,9 +36,11 @@ export const Input = ({
   ...ChakraInputProps
 }: InputProps) => (
   <FormControl id={id} isRequired={isRequired} isInvalid={Boolean(error) && touched}>
-    <FormLabel fontSize="sm" color="black" fontWeight="semibold">
-      {label}
-    </FormLabel>
+    {label && (
+      <FormLabel fontSize="sm" color="black" fontWeight="semibold">
+        {label}
+      </FormLabel>
+    )}
     <ChakraInput
       value={value}
       placeholder={placeholder}

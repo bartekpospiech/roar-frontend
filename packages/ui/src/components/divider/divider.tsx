@@ -1,7 +1,7 @@
 import { Divider as ChakraDivider, DividerProps as ChakraDividerProps } from '@chakra-ui/react'
 
 type DividerProps = {
-  orientation?: 'vertical' | 'horizontal'
+  orientation?: ChakraDividerProps['orientation']
   size?: string
   variant?: 'solid' | 'dashed'
 } & ChakraDividerProps
