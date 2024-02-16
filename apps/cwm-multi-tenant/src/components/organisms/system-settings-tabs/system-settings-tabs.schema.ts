@@ -6,19 +6,15 @@ export const systemSettingsTabsSchema = (t: (typeof i18n)['t']) => [
     id: 1,
   },
   {
-    title: t('system_settings.cliq_remote'),
+    title: t('system_settings.key_settings'),
     id: 2,
   },
   {
-    title: t('system_settings.key_settings'),
+    title: t('system_settings.administration'),
     id: 3,
   },
   {
-    title: t('system_settings.administration'),
-    id: 4,
-  },
-  {
     title: t('system_settings.notifications'),
-    id: 5,
+    id: 4,
   },
 ]

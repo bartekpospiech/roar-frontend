@@ -1,5 +1,6 @@
 import {
   useBoolean,
+  useCheckboxGroup,
   useClipboard,
   useConst,
   useControllableProp,
@@ -11,6 +12,7 @@ import {
 
 export {
   useBoolean,
+  useCheckboxGroup,
   useClipboard,
   useConst,
   useControllableProp,

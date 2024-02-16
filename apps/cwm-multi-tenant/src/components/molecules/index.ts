@@ -1,6 +1,10 @@
 export * from './administartion-tab/administartion-tab'
-export * from './cliq-remote-tab/cliq-remote-tab'
 export * from './key-settings-tab/key-settings-tab'
 export * from './notifications-tab/notifications-tab'
 export * from './system-settings-header/system-settings-header'
 export * from './system-tab/system-tab'
+
+// forms
+export * from './forms/data-change-notifications.form'
+export * from './forms/remote-update-notifications.form'
+export * from './forms/wallpd-offline-notifications.form'
