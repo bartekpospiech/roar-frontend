@@ -1,3 +1,6 @@
+export * from './delete-person/delete-person'
+export * from './editable-button/editable-button'
+export * from './print-receipts/print-receipts'
 export * from './revalidation-interval/revalidation-interval'
 export * from './validity-settings/validity-settings'
-export * from './validity-time/validity-time'
+export * from './time-reach/time-reach'

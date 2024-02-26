@@ -4,13 +4,14 @@ import { Flex, Input, InputGroup, InputRightElement, Text } from '@roar/ui'
 type ValidityTimeProps = {
   title: string
   value: number
+  description?: string
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void
 }
 
-export const ValidityTime = ({ title, value, onChange }: ValidityTimeProps) => {
+export const TimeReach = ({ title, description, value, onChange }: ValidityTimeProps) => {
   const { t } = useTranslation()
   return (
-    <>
+    <Flex direction="column">
       <Flex align="center">
         <Text fontSize="sm" fontWeight="semibold">
           {title}
@@ -25,7 +26,7 @@ export const ValidityTime = ({ title, value, onChange }: ValidityTimeProps) => {
             px={2}
             textAlign="center"
             min={0}
-            value={value > 730 ? 730 : value}
+            value={value}
             onChange={onChange}
             onFocus={e => e.target.select()}
           />
@@ -34,9 +35,11 @@ export const ValidityTime = ({ title, value, onChange }: ValidityTimeProps) => {
           </InputRightElement>
         </InputGroup>
       </Flex>
-      <Text color="text.muted" fontSize="xs">
-        ({t('system_settings.zero_time')})
-      </Text>
-    </>
+      {description && (
+        <Text color="text.muted" fontSize="xs">
+          {description}
+        </Text>
+      )}
+    </Flex>
   )
 }

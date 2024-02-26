@@ -1,7 +1,7 @@
 import { useTranslation } from '@roar/locales'
 import { Card, Divider, Flex, useBreakpointValue, useControllableState } from '@roar/ui'
 
-import { RevalidationInterval, ValiditySettings, ValidityTime } from '@/components'
+import { RevalidationInterval, TimeReach, ValiditySettings } from '@/components'
 
 export const KeySettingsTab = () => {
   const { t } = useTranslation()
@@ -43,15 +43,17 @@ export const KeySettingsTab = () => {
     <Card isStepper={false} height="auto">
       <Flex h="full" direction={{ base: 'column', lg: 'row' }}>
         <Flex direction="column" gap={2}>
-          <ValidityTime
+          <TimeReach
             title={t('system_settings.time_until_hand_in')}
-            value={timeUntilHandIn}
+            value={timeUntilHandIn > 730 ? 730 : timeUntilHandIn}
             onChange={e => setTimeUntilHandIn(Number(e.target.value))}
+            description={t('system_settings.zero_time')}
           />
-          <ValidityTime
+          <TimeReach
             title={t('system_settings.validity_time')}
-            value={validityTime}
+            value={validityTime > 730 ? 730 : validityTime}
             onChange={e => setValidityTime(Number(e.target.value))}
+            description={t('system_settings.zero_time')}
           />
           <ValiditySettings value={validity} onChange={setValidity} />
         </Flex>

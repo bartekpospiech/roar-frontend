@@ -49,6 +49,8 @@ test('navbar displays route names after language is changed back and forth', asy
   await expect(home_pl).toBeVisible()
   await expect(system_settings_pl).toBeVisible()
 
+  await page.goto('/')
+
   await page.getByTestId('lang-picker.button').click()
   await page.getByTestId('en-lang-button').click()
   await expect(home_en).toBeVisible()
