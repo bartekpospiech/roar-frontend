@@ -1,9 +1,12 @@
 import { useTranslation } from '@roar/locales'
 import { Card, Divider, Flex, useBreakpointValue, useControllableState } from '@roar/ui'
+import { useRecoilState } from 'recoil'
 
 import { RevalidationInterval, TimeReach, ValiditySettings } from '@/components'
+import { systemSettingsStore, SystemSettingsStoreProps } from '@/store'
 
 export const KeySettingsTab = () => {
+  const [keySettings, setKeySettings] = useRecoilState<SystemSettingsStoreProps>(systemSettingsStore)
   const { t } = useTranslation()
   const orientation = useBreakpointValue<'horizontal' | 'vertical'>(
     { base: 'horizontal', lg: 'vertical' },
@@ -11,9 +14,17 @@ export const KeySettingsTab = () => {
   )
   const [handOutRevalidation, setHandOutRevalidation] = useControllableState({
     defaultValue: false,
+    onChange: value => {
+      setKeySettings(prev => ({ ...prev, handOutRevalidation: value }))
+    },
+    value: keySettings.handOutRevalidation,
   })
   const [pinValidation, setPinValidation] = useControllableState({
     defaultValue: false,
+    onChange: value => {
+      setKeySettings(prev => ({ ...prev, pinValidation: value }))
+    },
+    value: keySettings.pinValidation,
   })
   const [revalidationInterval, setRevalidationInterval] = useControllableState({
     defaultValue: {
@@ -21,6 +32,10 @@ export const KeySettingsTab = () => {
       hours: 0,
       days: 0,
     },
+    onChange: value => {
+      setKeySettings(prev => ({ ...prev, revalidationInterval: value }))
+    },
+    value: keySettings.revalidationInterval,
   })
   const [pinValidationInterval, setPinValidationInterval] = useControllableState({
     defaultValue: {
@@ -28,15 +43,31 @@ export const KeySettingsTab = () => {
       hours: 0,
       days: 0,
     },
+    onChange: value => {
+      setKeySettings(prev => ({ ...prev, pinValidationInterval: value }))
+    },
+    value: keySettings.pinValidationInterval,
   })
   const [validity, setValidity] = useControllableState({
     defaultValue: 'always',
+    onChange: value => {
+      setKeySettings(prev => ({ ...prev, validity: value }))
+    },
+    value: keySettings.validity,
   })
   const [timeUntilHandIn, setTimeUntilHandIn] = useControllableState({
     defaultValue: 0,
+    onChange: value => {
+      setKeySettings(prev => ({ ...prev, timeUntilHandIn: value }))
+    },
+    value: keySettings.timeUntilHandIn,
   })
   const [validityTime, setValidityTime] = useControllableState({
     defaultValue: 0,
+    onChange: value => {
+      setKeySettings(prev => ({ ...prev, validityTime: value }))
+    },
+    value: keySettings.validityTime,
   })
 
   return (

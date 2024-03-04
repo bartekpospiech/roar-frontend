@@ -29,7 +29,7 @@ export const RevalidationInterval = ({
         <Text fontSize="sm" fontWeight="semibold">
           {title}
         </Text>
-        <Checkbox size="lg" checked={checked} onChange={onChecked} />
+        <Checkbox size="lg" isChecked={checked} onChange={onChecked} />
       </Flex>
       <Flex align="center" mb={16}>
         <Text fontSize="sm">{t('system_settings.revalidation_interval')}</Text>

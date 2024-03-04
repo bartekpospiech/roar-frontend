@@ -1,40 +1,71 @@
 import { ArrowCircleIcon, EditIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Button, Card, Checkbox, Flex, Grid, Input, Select, Text, useControllableState } from '@roar/ui'
+import { useRecoilState } from 'recoil'
 
 import { DeletePerson, EditableButton, PrintReceipts, TimeReach } from '@/components'
+import { systemSettingsStore, SystemSettingsStoreProps } from '@/store'
 
 export const AdministartionTab = () => {
+  const [administartionSettings, setAdministartionSettings] =
+    useRecoilState<SystemSettingsStoreProps>(systemSettingsStore)
   const { t } = useTranslation()
   const [overdueKey, setOverdueKey] = useControllableState({
     defaultValue: 0,
+    onChange: value => {
+      setAdministartionSettings(prev => ({ ...prev, overdueKey: value }))
+    },
+    value: administartionSettings.overdueKey,
   })
   const [removeAuditTrails, setRemoveAuditTrails] = useControllableState({
     defaultValue: 0,
+    onChange: value => {
+      setAdministartionSettings(prev => ({ ...prev, removeAuditTrails: value }))
+    },
+    value: administartionSettings.removeAuditTrails,
   })
   const [printReceipts, setPrintReceipts] = useControllableState({
     defaultValue: 'separately',
+    onChange: value => {
+      setAdministartionSettings(prev => ({ ...prev, printReceipts: value }))
+    },
+    value: administartionSettings.printReceipts,
   })
   const [deletePerson, setDeletePerson] = useControllableState({
     defaultValue: 'permanently',
+    onChange: value => {
+      setAdministartionSettings(prev => ({ ...prev, deletePerson: value }))
+    },
+    value: administartionSettings.deletePerson,
   })
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [userLanguage, setUserLanguage] = useControllableState<{ label: string; value: string; id: string } | null>({
     defaultValue: null,
+    onChange: value => {
+      setAdministartionSettings(prev => ({ ...prev, userLanguage: value?.value ?? null }))
+    },
   })
-  const [csvDelimiter, setCsvDelimiter] = useControllableState<{ label: string; value: string; id: string } | null>({
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const [csvDlimiter, setCsvDelimiter] = useControllableState<{ label: string; value: string; id: string } | null>({
     defaultValue: null,
+    onChange: value => {
+      setAdministartionSettings(prev => ({ ...prev, csvDelimiter: value?.value ?? null }))
+    },
   })
   const [externalLinksRoot, setExternalLinksRoot] = useControllableState({
     defaultValue: '',
+    onChange: value => {
+      setAdministartionSettings(prev => ({ ...prev, externalLinksRoot: value }))
+    },
+    value: administartionSettings.externalLinksRoot,
   })
   const [collectLoginDate, setCollectLoginDate] = useControllableState({
     defaultValue: false,
+    onChange: value => {
+      setAdministartionSettings(prev => ({ ...prev, collectLoginDate: value }))
+    },
+    value: administartionSettings.collectLoginDate,
   })
-
-  // eslint-disable-next-line no-console
-  console.table(userLanguage)
-  // eslint-disable-next-line no-console
-  console.table(csvDelimiter)
 
   return (
     <>
@@ -99,7 +130,7 @@ export const AdministartionTab = () => {
               <Text fontSize="sm" fontWeight="semibold">
                 {t('system_settings.collect_login_date')}
               </Text>
-              <Checkbox size="lg" checked={collectLoginDate} onChange={e => setCollectLoginDate(e.target.checked)} />
+              <Checkbox size="lg" isChecked={collectLoginDate} onChange={e => setCollectLoginDate(e.target.checked)} />
             </Flex>
             <Flex gap={4} mb={4} align="center">
               <Text fontSize="sm" fontWeight="semibold">
