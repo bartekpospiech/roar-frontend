@@ -29,7 +29,17 @@ type SelectProps = {
 const getOptionsFilter = (inputValue: string) => (item: { label: string }) =>
   item.label.toLowerCase().includes(inputValue.toLowerCase())
 
-export const Select = ({ id, isRequired, name, options, error, touched, onChange, label }: SelectProps) => {
+export const Select = ({
+  id,
+  isRequired,
+  name,
+  options,
+  placeholder,
+  error,
+  touched,
+  onChange,
+  label,
+}: SelectProps) => {
   const [items, setItems] = useControllableState({
     defaultValue: options,
   })
@@ -54,7 +64,7 @@ export const Select = ({ id, isRequired, name, options, error, touched, onChange
         {label}
       </FormLabel>
       <Flex>
-        <Input size="md" variant="outline" name={name} {...getInputProps()} />
+        <Input placeholder={placeholder} size="md" variant="outline" name={name} {...getInputProps()} />
         <IconButton
           aria-label="toggle"
           size="md"

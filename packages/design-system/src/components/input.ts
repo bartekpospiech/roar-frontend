@@ -31,7 +31,7 @@ export const Input: Dict = defineStyleConfig({
         borderRadius: 'base',
         bg: 'blackAlpha.100',
         borderColor: 'blackAlpha.600',
-        _placeholder: { color: 'blackAlpha.700' },
+        _placeholder: { color: 'blackAlpha.700', fontSize: 'sm' },
         _hover: { bg: 'blackAlpha.100', borderColor: 'blackAlpha.600' },
         _focus: { bg: 'blackAlpha.100', borderColor: '#00A0D0' },
         _invalid: {

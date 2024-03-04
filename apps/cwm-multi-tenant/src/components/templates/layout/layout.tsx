@@ -1,15 +1,20 @@
-import { Flex } from '@roar/ui'
-import { PropsWithChildren } from 'react'
+import { Flex, Spinner } from '@roar/ui'
+import { Suspense } from 'react'
+import { Await, Outlet } from 'react-router-dom'
 
 import { Footer, Navbar, Topbar } from '@/components'
 
-export const Layout = ({ children }: PropsWithChildren) => {
+export const Layout = (): JSX.Element => {
   return (
     <Flex bg="blackAlpha.100" flex="1">
       <Navbar />
       <Flex direction="column" flex="1">
         <Topbar />
-        {children}
+        <Suspense fallback={<Spinner size="xs" />}>
+          <Await resolve={true}>
+            <Outlet />
+          </Await>
+        </Suspense>
         <Footer />
       </Flex>
     </Flex>

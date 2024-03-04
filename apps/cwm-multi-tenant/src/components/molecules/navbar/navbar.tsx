@@ -37,9 +37,10 @@ export const Navbar = () => {
           <Box key={navbarItem.id}>
             {isLargeDesktop && (
               <Flex>
-                <Icon icon={navbarItem.icon} textAlign="center" alignSelf="center" color="white" mr={2} />
+                <Icon icon={navbarItem.icon} textAlign="center" alignSelf="center" color="white" mr={2} size={6} />
                 <Text
                   fontWeight="semibold"
+                  fontSize="sm"
                   lineHeight={8}
                   color="white"
                   textTransform="uppercase"
@@ -58,7 +59,7 @@ export const Navbar = () => {
                   className={({ isActive }) => (isActive ? styles.active : styles.inactive)}
                 >
                   {deferredIsLargeDesktop ? (
-                    <Text lineHeight="8" color="white" fontSize="sm">
+                    <Text lineHeight="7" color="white" fontSize="xs">
                       {t(link.name)}
                     </Text>
                   ) : (

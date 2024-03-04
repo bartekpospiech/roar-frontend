@@ -1,8 +1,13 @@
 import { useTranslation } from '@roar/locales'
 import { Button, Flex, Heading, Text } from '@roar/ui'
+import { useResetRecoilState } from 'recoil'
+
+import { systemSettingsStore } from '@/store'
 
 export const SystemSettingsHeader = () => {
   const { t } = useTranslation()
+  const resetSystemSettings = useResetRecoilState(systemSettingsStore)
+
   return (
     <Flex justify="space-between">
       <Flex direction="column" gap={3}>
@@ -17,7 +22,7 @@ export const SystemSettingsHeader = () => {
         </Text>
       </Flex>
       <Flex gap={3}>
-        <Button size="md" variant="outline">
+        <Button size="md" variant="outline" onClick={resetSystemSettings}>
           {t('cancel')}
         </Button>
         <Button size="md">{t('save_changes')}</Button>
