@@ -346,9 +346,6 @@ importers:
       i18next:
         specifier: ^23.8.2
         version: 23.8.2
-      i18next-browser-languagedetector:
-        specifier: ^7.2.0
-        version: 7.2.0
       react-i18next:
         specifier: ^14.0.1
         version: 14.0.3(i18next@23.8.2)(react@18.2.0)
@@ -10532,12 +10529,6 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
     dev: true
-
-  /i18next-browser-languagedetector@7.2.0:
-    resolution: {integrity: sha512-U00DbDtFIYD3wkWsr2aVGfXGAj2TgnELzOX9qv8bT0aJtvPV9CRO77h+vgmHFBMe7LAxdwvT/7VkCWGya6L3tA==}
-    dependencies:
-      '@babel/runtime': 7.23.9
-    dev: false
 
   /i18next@23.8.2:
     resolution: {integrity: sha512-Z84zyEangrlERm0ZugVy4bIt485e/H8VecGUZkZWrH7BDePG6jT73QdL9EA1tRTTVVMpry/MgWIP1FjEn0DRXA==}
