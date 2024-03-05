@@ -2,7 +2,7 @@
   position: relative;
   color: #00a0d0;  
 }
-@media screen and (min-width: 1440px) {
+@media screen and (min-width: 1280px) {
   .active::after {
     content: '';
     position: absolute;
