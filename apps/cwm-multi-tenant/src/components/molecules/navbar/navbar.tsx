@@ -11,7 +11,7 @@ import { navbarSchema } from './navbar.schema'
 import logo from '/assets/logo-white.svg'
 
 export const Navbar = () => {
-  const [isLargeDesktop] = useMediaQuery('(min-width: 1440px)')
+  const [isLargeDesktop] = useMediaQuery('(min-width: 1280px)')
   const deferredIsLargeDesktop = useDeferredValue(isLargeDesktop)
   const { t } = useTranslation()
 

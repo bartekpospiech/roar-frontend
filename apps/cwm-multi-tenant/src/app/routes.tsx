@@ -1,4 +1,4 @@
-import { Box, Flex, Providers, Spinner } from '@roar/ui'
+import { Flex, Providers, Spinner } from '@roar/ui'
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 
@@ -9,12 +9,13 @@ import { AppRoute } from './routes/app-route'
 
 const LandingPage = lazy(() => import('./views/landing-page'))
 const SystemSettings = lazy(() => import('./views/system-settings'))
+const NotFoundPage = lazy(() => import('./views/404-page/404-page'))
 
 export const App = (): JSX.Element => (
   <Providers>
     <BrowserRouter>
       <ReactQueryProvider>
-        <Flex bgColor="blackAlpha.100">
+        <Flex bgColor="blackAlpha.100" justifyContent="center">
           <Routes>
             <Route element={<Layout />}>
               <Route
@@ -34,7 +35,7 @@ export const App = (): JSX.Element => (
                 }
               />
             </Route>
-            <Route path="*" element={<Box>ERORR 404 HANDLER</Box>} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Flex>
       </ReactQueryProvider>

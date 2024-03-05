@@ -8,7 +8,7 @@ import { footerLinksSchema } from './footer.schema'
 export const Footer = () => {
   const { t } = useTranslation()
   return (
-    <Box mt="auto" w="full" h={16} bgColor="white" borderTop="1px" borderTopColor="blackAlpha.200" px={8}>
+    <Box mt="auto" w="full" h={16} bgColor="white" borderTop="1px" borderTopColor="blackAlpha.200" pl={8}>
       <Flex h="full" align="center">
         <Text color="blackAlpha.700" fontSize="xs">
           © ASSA ABLOY {new Date().getFullYear()}

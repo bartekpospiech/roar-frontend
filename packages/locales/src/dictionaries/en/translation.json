@@ -108,5 +108,8 @@
   "user_profile": "User Profile",
   "user_settings": "User Settings",
   "welcome": "Welcome",
-  "welcome_to": "Welcome to"
+  "welcome_to": "Welcome to",
+  "404_page_title": "Sorry, we could not find the page you are looking for",
+  "404_page_description": "Page not found",
+  "404_page_button": "Back to homepage"
 }
