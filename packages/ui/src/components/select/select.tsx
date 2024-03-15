@@ -7,7 +7,7 @@ import {
   Input,
   useControllableState,
 } from '@chakra-ui/react'
-import { ArrowLongDownIcon, ArrowLongUpIcon } from '@roar/icons'
+import { ChevronDownIcon, ChevronUpIcon } from '@roar/icons'
 import { useCombobox } from 'downshift'
 
 import { Flex } from '../flex/flex'
@@ -56,6 +56,7 @@ export const Select = ({
       itemToString(item) {
         return item ? item.label : ''
       },
+      scrollIntoView() {},
     })
 
   return (
@@ -64,13 +65,16 @@ export const Select = ({
         {label}
       </FormLabel>
       <Flex>
-        <Input placeholder={placeholder} size="md" variant="outline" name={name} {...getInputProps()} />
+        <Input placeholder={placeholder} size="md" variant="outline" name={name} pr={10} {...getInputProps()} />
         <IconButton
           aria-label="toggle"
           size="md"
           ml={2}
           variant="ghost"
-          icon={isOpen ? <ArrowLongDownIcon /> : <ArrowLongUpIcon />}
+          position="absolute"
+          right={1}
+          zIndex={9}
+          icon={isOpen ? <ChevronUpIcon color="blackAlpha.400" /> : <ChevronDownIcon color="blackAlpha.400" />}
           {...getToggleButtonProps()}
         />
       </Flex>
@@ -78,9 +82,10 @@ export const Select = ({
         mt={2}
         borderRadius="lg"
         shadow="lg"
-        overflow="scroll"
+        overflowY="auto"
         position="absolute"
         w="full"
+        maxH={48}
         zIndex={3}
         {...getMenuProps()}
       >

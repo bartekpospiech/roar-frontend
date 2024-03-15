@@ -9,8 +9,8 @@ test('screenshot test', async ({ page }) => {
 test('app displays 404 page if the route is wrong', async ({ page }) => {
   const title = page.getByText('Sorry, we could not find the page you are looking for')
   const label = page.getByText('Page not found')
-  await page.goto('./system-settings1')
-  
+  await page.goto('/system-settings1')
+
   await expect(title).toBeVisible()
   await expect(label).toBeVisible()
 })

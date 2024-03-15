@@ -17,7 +17,7 @@ export const resources = {
   en: {
     translation: translation_en,
     keys: keys_en,
-  },  
+  },
   fi: {
     translation: translation_fi,
     keys: keys_fi,

@@ -4,12 +4,13 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 
 import { Layout } from '@/components'
 
-import ReactQueryProvider from './react-query-provider'
-import { AppRoute } from './routes/app-route'
+import ReactQueryProvider from '../react-query-provider'
 
-const LandingPage = lazy(() => import('./views/landing-page'))
-const SystemSettings = lazy(() => import('./views/system-settings'))
-const NotFoundPage = lazy(() => import('./views/404-page/404-page'))
+import { AppRoute } from './app-route'
+
+const LandingPage = lazy(() => import('../views/landing-page'))
+const SystemSettings = lazy(() => import('../views/system-settings'))
+const NotFoundPage = lazy(() => import('../views/404-page/404-page'))
 
 export const App = (): JSX.Element => (
   <Providers>
