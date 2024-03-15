@@ -4,7 +4,8 @@
   "description": "API calls for CWM modules",
   "main": "src/index.ts",
   "scripts": {
-    "lint": "eslint . --max-warnings 0"
+    "lint": "eslint . --max-warnings 0",
+    "api:auth": "sta -p ./src/contracts/auth.yaml -o ./src/types -n auth --no-client --union-enums --sort-types -r"
   },
   "author": "",
   "license": "ISC",
