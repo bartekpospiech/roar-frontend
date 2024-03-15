@@ -6,6 +6,8 @@ import { useRecoilState } from 'recoil'
 import { DeletePerson, EditableButton, PrintReceipts, TimeReach } from '@/components'
 import { systemSettingsStore, SystemSettingsStoreProps } from '@/store'
 
+import { csvDelimiter, userMessagingLanguage } from './administartion-tab.schema'
+
 export const AdministartionTab = () => {
   const [administartionSettings, setAdministartionSettings] =
     useRecoilState<SystemSettingsStoreProps>(systemSettingsStore)
@@ -87,13 +89,10 @@ export const AdministartionTab = () => {
         </Grid>
       </Card>
       <Card isStepper={false} height="auto">
-        <Grid templateColumns="repeat(2, 35%)" gap={8}>
+        <Grid templateColumns="repeat(2, 30%)" gridRowGap={10} gridColumnGap={24}>
           <Select
             label={t('user_messaging_language')}
-            options={[
-              { value: 'en', label: 'English', id: crypto.randomUUID() },
-              { value: 'de', label: 'Deutsch', id: crypto.randomUUID() },
-            ]}
+            options={userMessagingLanguage}
             name="user-messaging-language"
             id="user-messaging-language"
             placeholder={t('user_messaging_language')}
@@ -101,11 +100,7 @@ export const AdministartionTab = () => {
           />
           <Select
             label={t('csv_delimiter')}
-            options={[
-              { value: ',', label: 'Comma', id: crypto.randomUUID() },
-              { value: ';', label: 'Semicolon', id: crypto.randomUUID() },
-              { value: '|', label: 'Pipe', id: crypto.randomUUID() },
-            ]}
+            options={csvDelimiter}
             name="csv-delimiter"
             id="csv-delimiter"
             placeholder={t('csv_delimiter')}

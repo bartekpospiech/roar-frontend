@@ -29,6 +29,7 @@ export const DeletePerson = ({ value, onChange }: DeletePersonProps) => {
           placement="bottom-start"
           openDelay={300}
           offset={[0, 12]}
+          fontSize="sm"
         >
           <Radio value="mark_as_deleted" label={t('mark_as_deleted')} isDisabled />
         </Tooltip>

@@ -45,7 +45,11 @@ export const NotificationsTab = () => {
               {t('system_settings.user_messaging')}
             </Text>
             <Checkbox
-              label={<Text visibility="hidden">{t('configure')}</Text>}
+              label={
+                <Text visibility="hidden" pointerEvents="none" appearance="none">
+                  {t('configure')}
+                </Text>
+              }
               size="lg"
               isIndeterminate={value.length >= 1 && value.length !== 3}
               isChecked={value.length === 3}
