@@ -1,0 +1,337 @@
+openapi: 3.0.3
+info:
+  x-api-id: 4ca64c1b-3b4d-4275-a605-53a8e88e3ef0
+  x-audience: company-internal
+  title: CLIQ Web Manager Administrator API
+  description: This is CLIQ Web Manager API for Master Key System administration.
+  version: 0.1.0
+  contact:
+    name: CWM API Development team
+    email: cwm-api-team@assaabloy.com
+    url: https://keyholder-app-lab.cliqcwm.aa.st:8083/cliq-web-manager/contact
+
+servers:
+  - url: https://keyholder-app-lab.cliqcwm.aa.st:8083
+
+paths:
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/c-key/{c_key_marking}/login/init:
+    post:
+      tags:
+        - authentication
+      summary: Login initiation
+      description: Initiates the login process by providing information about the C-Key and PIN used to authenticate.
+        If the request data are valid, CWM kicks off communication with CLIQ Connect PC.<br>
+        Returns unique interaction request id which is necessary for further login process to keep login flow cohesion.<br>
+        To complete the authentication flow, please use the *Login status* endpoint.
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/CKeyMarking'
+      requestBody:
+        description: PIN for C-Key
+        required: true
+        content:
+          application/vnd:assaabloy:cliq-web-manager:admin-0.1+json:
+            schema:
+              $ref: '#/components/schemas/LoginInitRequest'
+      responses:
+        201:
+          description: Successful operation, the identifier of started login flow is returned.
+            Returned identifier is mandatory to verify status of the login process.
+          content:
+            application/vnd:assaabloy:cliq-web-manager:admin-0:1+json:
+              schema:
+                $ref: '#/components/schemas/InteractionRequestDataHolder'
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          description: Request without a valid C-Key certificate.
+        404:
+          description: Master Key System not found or C-Key not found.
+        415:
+          $ref: '#/components/responses/415'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/c-key/{c_key_marking}/login/status:
+    post:
+      tags:
+        - authentication
+      summary: Login status
+      description: Allows you to determine a login state. Performs authentication and returns tokens.
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/CKeyMarking'
+      requestBody:
+        description: Interaction request id should come from *Login init* body.
+        content:
+          application/vnd:assaabloy:cliq-web-manager:admin-0.1+json:
+            schema:
+              $ref: '#/components/schemas/InteractionRequestDataHolder'
+      responses:
+        200:
+          description: Successful operation. Details about current login state has been returned.
+          content:
+            application/vnd:assaabloy:cliq-web-manager:admin-0.1+json:
+              schema:
+                $ref: '#/components/schemas/LoginStatusResponse'
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          description: Request without a valid C-Key certificate.
+        404:
+          $ref: '#/components/responses/404'
+        415:
+          $ref: '#/components/responses/415'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/c-key/{c_key_marking}/login/cancel:
+    post:
+      tags:
+        - authentication
+      summary: Login cancel
+      description: Cancel started login process.
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/CKeyMarking'
+      requestBody:
+        description: Interaction request id should come from *Login init* body.
+        content:
+          application/vnd:assaabloy:cliq-web-manager:admin-0.1+json:
+            schema:
+              $ref: '#/components/schemas/InteractionRequestDataHolder'
+      responses:
+        204:
+          description: Successful operation. Previously initialized login process has been canceled.
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          description: Master Key System or C-Key not found. Provided interaction request id does not exist,
+            please be sure that the login flow is initialized.
+        415:
+          $ref: '#/components/responses/415'
+        500:
+          description: Internal server error (i.e. communication between CWM and Keycloak failed).
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/c-key/{c_key_marking}/logout:
+    post:
+      tags:
+        - authentication
+      summary: Logout
+      description: Destroy authentication details, including token revocation and invalidate http session on backend side.
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/CKeyMarking'
+      security:
+        - BearerAuth: []
+      requestBody:
+        content:
+          application/vnd:assaabloy:cliq-web-manager:admin-0.1+json:
+            schema:
+              $ref: '#/components/schemas/LoginInitRequest'
+      responses:
+        204:
+          description: Successful logout operation.
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          $ref: '#/components/responses/404'
+        415:
+          $ref: '#/components/responses/415'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    OperatingCompanyCode:
+      name: operating_company_code
+      in: path
+      description: ASSA ABLOY operating company codes from 0 to 29 inclusive as of August 2023.
+        New additions will start from 30.
+      required: true
+      schema:
+        type: integer
+        minimum: 0
+        maximum: 255
+      example: 3
+    SystemName:
+      name: system_name
+      in: path
+      description: Master Key System name.
+      required: true
+      schema:
+        type: string
+        maxLength: 15
+      example: V1002594
+    CKeyMarking:
+      name: c_key_marking
+      in: path
+      description: C-Key marking.
+      required: true
+      schema:
+        type: string
+        maxLength: 255
+      example: PR03
+    Page:
+      name: page
+      in: query
+      description: One-based number of results page.
+      required: false
+      schema:
+        type: integer
+        format: int32
+        minimum: 1
+        maximum: 1000
+        default: 1
+    PageSize:
+      name: page-size
+      in: query
+      description: Maximal number of rows returned on results page.
+      required: false
+      schema:
+        type: integer
+        format: int32
+        minimum: 1
+        maximum: 1000
+        default: 100
+    MaxPages:
+      name: max-pages
+      in: query
+      description: Maximal number of pages returned to results.
+      required: false
+      schema:
+        type: integer
+        format: int32
+        minimum: 1
+        maximum: 1000
+        default: 100
+    SortBy:
+      name: sort-by
+      in: query
+      description: Field for sorting results.
+      required: false
+      schema:
+        type: string
+        maxLength: 256
+    SortOrder:
+      name: sort-order
+      in: query
+      description: Sort order of results.
+      required: false
+      schema:
+        type: string
+        enum: [ASC, DESC]
+
+  schemas:
+    LoginInitRequest:
+      type: object
+      description: Necessary to authenticate by C-Key
+      properties:
+        pin:
+          type: string
+          minLength: 6
+          maxLength: 6
+      required:
+        - pin
+      example:
+        pin: '123456'
+
+    LoginStatusResponse:
+      type: object
+      properties:
+        state:
+          $ref: '#/components/schemas/LoginState'
+        cliqConnectClientId:
+          type: string
+          nullable: true
+        accessToken:
+          type: string
+          nullable: true
+        refreshToken:
+          type: string
+          nullable: true
+      required:
+        - state
+        - cliqConnectClientId
+        - accessToken
+        - refreshToken
+      example:
+        - state: 'AUTHENTICATED'
+          cliqConnectClientId: null
+          accessToken: 'eyJhbGciOiJSUzI1NiIsInR5cC...'
+          refreshToken: 'eyJhbGciOiJIUzI1NiIsInR5cC...'
+
+    LoginState:
+      type: string
+      description: INITIATING - Login process started but CLIQ Connect PC is inactive or no C-Key in Local PD<br>
+        WAITING_PARING - CLIQ Connect PC is active and popup has been shown<br>
+        COMMUNICATING - During authentication process (i.e. PIN verification)<br>
+        AUTHENTICATED - Login process is successful<br>
+        ERROR - When previous request has been canceled/new login request started/incorrect PIN entered
+      enum:
+        - INITIATING
+        - WAITING_PARING
+        - COMMUNICATING
+        - AUTHENTICATED
+        - ERROR
+
+    InteractionRequestDataHolder:
+      type: object
+      description: Random value that ensures the uniqueness of login process
+      properties:
+        interactionRequestDataHolder:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+      required:
+        - interactionRequestDataHolder
+      example:
+        interactionRequestDataHolder: '4047e105-1a92-4804-8b98-2411eb63aa8a'
+
+  responses:
+    400:
+      description: Server cannot process this request because the received syntax is invalid,
+        nonsensical, or exceeds some limitation on what the server is able to process.
+    401:
+      description: The user not authenticated or access token has expired.
+    404:
+      description: Master Key System not found
+        or the logged user is not authorised to Domain from which he wants to perform operation
+        or the entity does not exist
+        or not sufficient permissions to perform this operation.
+    406:
+      description: Not acceptable - incorrect 'Content-Type' header e.g. requested version not supported.
+    415:
+      description: Unsupported Media Type - incorrect 'Content-Type' header e.g. requested version not supported.
+    GeneralError:
+      description: Unexpected error.
+    503:
+      description: Server is currently unavailable.
+tags:
+  - name: authentication
+    description: These endpoints relate to Authentication.

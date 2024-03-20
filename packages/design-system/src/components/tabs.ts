@@ -33,6 +33,12 @@ export const Tabs: Dict = defineStyle({
           bgColor: 'white',
           color: 'brand.600',
         },
+        _focus: {
+          bgColor: 'transparent',
+        },
+        _hover: {
+          cursor: 'pointer',
+        },
       },
       tabpanel: {
         padding: 0,

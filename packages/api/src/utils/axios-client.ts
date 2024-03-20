@@ -1,12 +1,5 @@
 import axios, { AxiosError, AxiosRequestConfig, AxiosRequestHeaders } from 'axios'
-
-export enum Methods {
-  get = 'GET',
-  post = 'POST',
-  put = 'PUT',
-  patch = 'PATCH',
-  delete = 'DELETE',
-}
+import { Methods } from '../types'
 
 const env = process.env.NODE_ENV === 'development' ? { DEBUG_ENABLED: true } : { DEBUG_ENABLED: false }
 const baseURL = process.env.API_APP_URL
@@ -60,7 +53,7 @@ export const request = async <RequestDataType, ResponseType>({
   responseType?: 'json' | 'arraybuffer' | 'blob' | 'document' | 'text' | 'stream'
 }): Promise<ResponseType> => {
   const requestConfig: AxiosRequestConfig = {
-    method: method || Methods.get,
+    method: method ?? Methods.get,
     url,
   }
 

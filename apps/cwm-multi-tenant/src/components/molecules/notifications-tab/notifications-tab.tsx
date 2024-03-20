@@ -109,6 +109,7 @@ export const NotificationsTab = () => {
           </Flex>
         </Stack>
       </Card>
+
       <Drawer
         id="remoteUpdateDrawer"
         isOpen={remoteUpdateIsOpen}
