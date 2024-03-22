@@ -107,7 +107,17 @@ export const ResetPinPukForm = () => {
 
   return (
     <>
-      <Button variant="ghost" size="sm" w={36} mt={-1} onClick={onOpen} data-testid="reset-pin-puk.button">
+      <Button
+        variant="ghost"
+        fontWeight="400"
+        color="brand.600"
+        justifyContent="start"
+        size="sm"
+        w={36}
+        mt={-1}
+        onClick={onOpen}
+        data-testid="reset-pin-puk.button"
+      >
         {t('forgot_your_pin')}
       </Button>
       <Modal

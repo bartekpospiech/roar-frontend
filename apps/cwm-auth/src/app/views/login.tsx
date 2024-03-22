@@ -4,7 +4,7 @@ import { AuthFooter, AuthForm, AuthTitle } from '../../components'
 
 export const Login = () => {
   return (
-    <Flex as="main" align="start" h="full" pt={24}>
+    <Flex as="main" align="start" h="full" direction="column" justifyContent="center">
       <Stack mx="auto" maxW="md" spacing={{ md: 4, xl: 8 }}>
         <AuthTitle />
         <AuthForm />
