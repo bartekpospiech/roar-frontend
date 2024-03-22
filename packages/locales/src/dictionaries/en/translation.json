@@ -17,7 +17,7 @@
   "dashboard": "Dashboard",
   "days": "days",
   "delete_person": "Delete person",
-  "forgot_your_pin": "Forgot your key-pin?",
+  "forgot_your_pin": "Forgot your PIN?",
   "forms": {
     "change_ckey_pin": "Change C-key PIN",
     "change_pin": "Change PIN",
@@ -48,6 +48,7 @@
   "key_less_login_description": "Key-less login is not available yet. Please use your PIN to login.",
   "key_management": "Keys",
   "license_agreement": "License agreement",
+  "log_in": "Log in",
   "mark_as_deleted": "Mark as deleted",
   "minutes": "minutes",
   "optional": "optional",

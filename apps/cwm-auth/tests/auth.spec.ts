@@ -110,7 +110,7 @@ test('auth-form has a title', async ({ page }) => {
 
   await expect(title).toBeVisible()
   await expect(title).not.toBeEmpty()
-  await expect(title).toHaveText('Welcome toCLIQ Web Manager')
+  await expect(title).toHaveText('Welcome toCLIQ Web ManagerLog in')
   await expect(title).toHaveCount(1)
 })
 
@@ -396,7 +396,7 @@ test('change pin puk modal', async ({ page }) => {
 
   await page.goto('./')
 
-  await page.getByRole('button', { name: 'Forgot your key-pin?' }).click()
+  await page.getByRole('button', { name: 'Forgot your PIN?' }).click()
 
   await expect(pin_puk_input).toBeVisible()
   await expect(pin_puk_input).not.toBeEmpty()
@@ -418,7 +418,7 @@ test('fill pin puk input', async ({ page }) => {
 
   await page.goto('./')
 
-  await page.getByRole('button', { name: 'Forgot your key-pin?' }).click()
+  await page.getByRole('button', { name: 'Forgot your PIN?' }).click()
 
   await expect(pin_puk_input).toBeVisible()
   await expect(pin_puk_input).not.toBeEmpty()
@@ -487,7 +487,7 @@ test('fill pin puk input', async ({ page }) => {
 test('reset pin puk form submit disabled', async ({ page }) => {
   await page.goto('./')
 
-  await page.getByRole('button', { name: 'Forgot your key-pin?' }).click()
+  await page.getByRole('button', { name: 'Forgot your PIN?' }).click()
   await expect(page.getByRole('button', { name: 'Save' })).toBeDisabled()
 })
 
@@ -497,7 +497,7 @@ test('reset pin puk form show validation errors for NEW_PIN and NEW_PIN_CONFIRMA
 
   await page.goto('./')
 
-  await page.getByRole('button', { name: 'Forgot your key-pin?' }).click()
+  await page.getByRole('button', { name: 'Forgot your PIN?' }).click()
 
   await new_pin_puk_input.locator('#newPin-0').fill('1')
   await new_pin_puk_input.locator('#newPin-1').fill('1')
