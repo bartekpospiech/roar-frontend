@@ -7,6 +7,7 @@ type TabsProps = {
   align?: 'center' | 'start' | 'end'
   direction?: 'rtl' | 'ltr'
   variant?: 'line' | 'enclosed' | 'enclosed-colored' | 'soft-rounded' | 'solid-rounded' | 'unstyled'
+  maxW?: string
   translationNamespace?: string
   tabs: {
     title: string
@@ -22,7 +23,7 @@ export const Tabs = ({
   children,
   variant,
   tabs,
-  maxW = 'container.md',
+  maxW = 'full',
   ...ChakraTabsProps
 }: TabsProps) => {
   return (
