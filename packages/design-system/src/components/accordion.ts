@@ -5,15 +5,28 @@ type Dict = Record<string, unknown>
 export const Accordion: Dict = defineStyleConfig({
   baseStyle: {
     container: {
-      border: 'none',
+      borderTop: 'none',
+      borderBotton: 'none',
+      bg: 'white',
     },
     button: {
+      py: 4,
+      px: 6,
+      borderTop: 'none',
+      borderBottom: '1px solid',
+      borderColor: 'blackAlpha.300',
       _hover: {
-        bg: 'unset',
+        bg: 'brand.100',
       },
     },
+    panel:{
+      py: 4,
+      bgColor: 'blackAlpha.100',
+      borderTop: '1px solid',
+      borderColor: 'blackAlpha.300',
+    },
     icon: {
-      color: 'blackAlpha.600',
+      color: 'primary.light',
     },
   },
 })

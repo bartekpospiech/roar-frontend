@@ -6,32 +6,38 @@ export const Tabs: Dict = defineStyle({
   variants: {
     line: {
       tab: {
-        color: 'blackAlpha.800',
+        color: 'blackAlpha.700',
         _selected: {
-          color: 'brand.600',
-          borderBottomWidth: '4px',
-          mb: '-4px',
+          color: 'primary.default',
+          borderBottomWidth: '3px',
+          mb: '-2px',
+          borderColor: 'primary.light'
         },
         _active: {
           bgColor: 'white',
-          color: 'brand.600',
+          color: 'primary.default',
         },
       },
+      tablist: {
+        borderBottom: '1px',
+      },
+      tabpanel: {
+        w: 'full',
+        py: 4,
+      }
     },
   },
   sizes: {
     md: {
       tab: {
         padding: 4,
-        fontSize: 'sm',
-        minW: { base: 'auto', md: 140 },
         _selected: {
-          color: 'brand.600',
-          borderBottomWidth: '4px',
+          color: 'primary.default',
+          borderBottomWidth: '3px',
         },
         _active: {
           bgColor: 'white',
-          color: 'brand.600',
+          color: 'primary.default',
         },
         _focus: {
           bgColor: 'transparent',
