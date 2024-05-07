@@ -20,10 +20,8 @@ const InputGroup = ({ children, w, ...ChakraInputGroupProps }: InputGroupProps) 
 
 const InputRightElement = ({ children, ...ChakraInputRightElementProps }: InputRightElementProps) => (
   <ChakraInputRightElement
-    position="relative"
     display="flex"
     justifyContent="flex-start"
-    pointerEvents="none"
     mx={2}
     fontSize="sm"
     {...ChakraInputRightElementProps}

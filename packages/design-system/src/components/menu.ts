@@ -39,4 +39,24 @@ export const Menu: Dict = defineStyle({
       justifyContent: 'center',
     }),
   },
+  variants: {
+    simple: {
+      button: {
+        border: 'none',
+        color: 'blackAlpha.700',
+        p: 'unset'
+      }
+    },
+    grey: {
+      button: {
+        border: '2px solid',
+        borderColor: 'blackAlpha.300',
+        borderRadius: 'base',
+        color: 'brand.600',
+        fontWeight: 'semibold',
+        px: 6,
+        h: 12,
+      }      
+    }
+  }
 })
