@@ -24,6 +24,7 @@ type MenuProps = {
   title?: string
   autoSelect?: boolean
   type?: 'checkbox' | 'radio'
+  variant?: 'simple' | 'grey'
   closeOnSelect?: boolean
   iconMr?: number
   testId?: string
@@ -39,6 +40,7 @@ export const Menu = ({
   title,
   type,
   iconMr,
+  variant = 'simple',
   closeOnSelect = false,
   value,
   color = 'blackAlpha.700',
@@ -47,7 +49,7 @@ export const Menu = ({
   testId,
   ...ChakraMenuProps
 }: MenuProps) => (
-  <ChakraMenu closeOnSelect={closeOnSelect} autoSelect={autoSelect} isLazy {...ChakraMenuProps}>
+  <ChakraMenu closeOnSelect={closeOnSelect} autoSelect={autoSelect} isLazy {...ChakraMenuProps} variant={variant}>
     <MenuButton data-testid={testId} color={color}>
       {children}
     </MenuButton>
