@@ -22,7 +22,7 @@ export const navbarSchema: NavbarSchemaProps = [
     name: 'keys',
     id: crypto.randomUUID(),
     icon: KeyIcon,
-    paths: [{ name: 'keys', path: AppRoute.KEYS, id: crypto.randomUUID(), icon: KeyIcon }],
+    paths: [{ name: 'keys', path: AppRoute.KEYS.KEY_LIST, id: crypto.randomUUID(), icon: KeyIcon }],
   },
   {
     name: 'system_settings.system',
