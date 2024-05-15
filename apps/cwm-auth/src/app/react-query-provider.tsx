@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { PropsWithChildren, useState } from 'react'
 
-const ReactQueryProvider = ({ children }: PropsWithChildren) => {
+const ReactQueryProvider = ({ children }: PropsWithChildren): JSX.Element => {
   const [queryClient] = useState(
     () =>
       new QueryClient({

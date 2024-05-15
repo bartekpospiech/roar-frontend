@@ -2,7 +2,7 @@ import { Flex, Stack } from '@roar/ui'
 
 import { AuthFooter, AuthForm, AuthTitle } from '../../components'
 
-export const Login = () => {
+export const Login = (): JSX.Element => {
   return (
     <Flex as="main" align="start" h="full" direction="column" justifyContent="center">
       <Stack mx="auto" maxW="md" spacing={{ md: 4, xl: 8 }}>

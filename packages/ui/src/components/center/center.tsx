@@ -1,3 +1,1 @@
-import { Center } from '@chakra-ui/react'
-
-export { Center }
+export { Center } from '@chakra-ui/react'

@@ -8,7 +8,7 @@ import { systemSettingsStore, SystemSettingsStoreProps } from '@/store'
 
 import { csvDelimiter, userMessagingLanguage } from './administartion-tab.schema'
 
-export const AdministartionTab = () => {
+export const AdministartionTab = (): JSX.Element => {
   const [administartionSettings, setAdministartionSettings] =
     useRecoilState<SystemSettingsStoreProps>(systemSettingsStore)
   const { t } = useTranslation()

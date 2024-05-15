@@ -24,7 +24,7 @@ export const Button = ({
   onClick,
   loadingText = undefined,
   ...ChakraButtonProps
-}: ButtonProps) => (
+}: ButtonProps): JSX.Element => (
   <ChakraButton
     isDisabled={isDisabled}
     isLoading={isLoading}

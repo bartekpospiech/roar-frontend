@@ -2,7 +2,7 @@ import { useTranslation } from '@roar/locales'
 
 import './404-page.css'
 
-const NotFoundPage = () => {
+const NotFoundPage = (): JSX.Element => {
   const { t } = useTranslation()
   return (
     <div className="container">

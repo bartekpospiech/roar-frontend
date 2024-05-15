@@ -9,7 +9,7 @@ type ToastProps = {
   onToastClose?: () => void
 }
 
-export const Toast = ({ title, description, close, onToastClose }: ToastProps) => (
+export const Toast = ({ title, description, close, onToastClose }: ToastProps): JSX.Element => (
   <Box as="section" pb={{ base: 12 }} px={{ base: 2, md: 4 }}>
     <Flex direction="row-reverse">
       <Box bg="white" width={{ base: 'full', sm: 'md' }} boxShadow="md" borderRadius="lg">

@@ -1,3 +1,1 @@
-import { Progress } from '@chakra-ui/react'
-
-export { Progress }
+export { Progress } from '@chakra-ui/react'

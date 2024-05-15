@@ -9,7 +9,7 @@ type NumberInputProps = {
   precision?: number
 }
 
-export const NumberInput = ({ step = 1, defaultValue = 0, min, max, precision }: NumberInputProps) => {
+export const NumberInput = ({ step = 1, defaultValue = 0, min, max, precision }: NumberInputProps): JSX.Element => {
   const { getInputProps, getIncrementButtonProps, getDecrementButtonProps } = useNumberInput({
     step,
     defaultValue,

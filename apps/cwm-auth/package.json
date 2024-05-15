@@ -13,6 +13,7 @@
     "test:ci": "pnpm playwright test --project=chromium --workers=2"
   },
   "dependencies": {
+    "@roar/api": "workspace:*",
     "@roar/icons": "workspace:*",
     "@roar/locales": "workspace:*",
     "@roar/ui": "workspace:*",

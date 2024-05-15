@@ -17,7 +17,7 @@ type LangPickerprops = {
   onChange?: (value: string | string[]) => void
 }
 
-export const LanguagePicker = ({ options, selectedOption, onChange }: LangPickerprops) => {
+export const LanguagePicker = ({ options, selectedOption, onChange }: LangPickerprops): JSX.Element => {
   return (
     <Box display="flex" alignItems="center">
       <Menu

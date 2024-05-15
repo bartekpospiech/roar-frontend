@@ -1,3 +1,1 @@
-import { As } from '@chakra-ui/react'
-
-export type { As }
+export type { As } from '@chakra-ui/react'

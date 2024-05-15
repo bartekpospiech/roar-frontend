@@ -1,3 +1,3 @@
-export const DataChangeNotificationsForm = () => {
+export const DataChangeNotificationsForm = (): JSX.Element => {
   return <div>data-change-notifications.form</div>
 }

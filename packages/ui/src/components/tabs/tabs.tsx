@@ -25,7 +25,7 @@ export const Tabs = ({
   tabs,
   maxW = 'full',
   ...ChakraTabsProps
-}: TabsProps) => {
+}: TabsProps): JSX.Element => {
   return (
     <ChakraTabs size={size} direction={direction} align={align} variant={variant} maxW={maxW} {...ChakraTabsProps}>
       <TabList>

@@ -9,7 +9,7 @@ export type VerticalStepperProps = {
   padding?: number
 }
 
-export const VerticalStepper = ({ isFirst, top = 10, padding = 10 }: VerticalStepperProps) => (
+export const VerticalStepper = ({ isFirst, top = 10, padding = 10 }: VerticalStepperProps): JSX.Element => (
   <Stack alignItems="center" spacing={0}>
     {!isFirst && (
       <Divider borderWidth={2} opacity={1} borderColor="blackAlpha.400" h={top + padding} minH={top + padding} />

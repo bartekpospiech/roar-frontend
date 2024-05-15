@@ -18,7 +18,7 @@ export const Radio = ({
   name,
   onChange,
   ...ChakraRadioProps
-}: RadioProps) => (
+}: RadioProps): JSX.Element => (
   <ChakraRadio
     isChecked={isChecked}
     isReadOnly={isReadOnly}

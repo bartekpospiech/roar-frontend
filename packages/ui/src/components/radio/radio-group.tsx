@@ -6,7 +6,7 @@ type RadioGroupProps = {
   children: ReactNode
 } & ChakraRadioGroupProps
 
-export const RadioGroup = ({ name, children, ...ChakraRadioGroupProps }: RadioGroupProps) => (
+export const RadioGroup = ({ name, children, ...ChakraRadioGroupProps }: RadioGroupProps): JSX.Element => (
   <ChakraRadioGroup name={name} {...ChakraRadioGroupProps}>
     {children}
   </ChakraRadioGroup>

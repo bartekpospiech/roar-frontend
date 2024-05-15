@@ -1,3 +1,1 @@
-import { Hide } from '@chakra-ui/react'
-
-export { Hide }
+export { Hide } from '@chakra-ui/react'

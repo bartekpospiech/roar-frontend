@@ -9,7 +9,7 @@ type TagProps = {
   onClose?: () => void
 } & ChakraTagProps
 
-export const Tag = ({ isClosable, size, variant, label, name, onClose, ...ChakraTagProps }: TagProps) => (
+export const Tag = ({ isClosable, size, variant, label, name, onClose, ...ChakraTagProps }: TagProps): JSX.Element => (
   <ChakraTag size={size} variant={variant} name={name} {...ChakraTagProps}>
     <TagLabel>{label}</TagLabel>
     {isClosable && <TagCloseButton onClick={onClose} />}

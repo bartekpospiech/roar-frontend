@@ -38,6 +38,7 @@ export const userMessagingLanguage = [
   { value: 'is', label: 'Íslenska', id: crypto.randomUUID() },
   { value: 'mt', label: 'Malti', id: crypto.randomUUID() },
 ]
+
 export const csvDelimiter = [
   { value: ',', label: 'Comma', id: crypto.randomUUID() },
   { value: ';', label: 'Semicolon', id: crypto.randomUUID() },

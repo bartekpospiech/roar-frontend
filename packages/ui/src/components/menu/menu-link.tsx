@@ -29,7 +29,7 @@ export const MenuLink = ({
   autoSelect = false,
   testId,
   ...ChakraMenuProps
-}: MenuLinkProps) => (
+}: MenuLinkProps): JSX.Element => (
   <ChakraMenu closeOnSelect={closeOnSelect} autoSelect={autoSelect} isLazy {...ChakraMenuProps}>
     <MenuButton data-testid={testId} color={color}>
       {children}

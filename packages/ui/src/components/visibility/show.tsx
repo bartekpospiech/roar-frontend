@@ -1,3 +1,1 @@
-import { Show } from '@chakra-ui/react'
-
-export { Show }
+export { Show } from '@chakra-ui/react'

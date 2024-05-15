@@ -5,7 +5,7 @@ import { AdministartionTab, KeySettingsTab, NotificationsTab, SystemTab } from '
 
 import { systemSettingsTabsSchema } from './system-settings-tabs.schema'
 
-export const SystemSettingsTabs = () => {
+export const SystemSettingsTabs = (): JSX.Element => {
   const { t } = useTranslation()
   return (
     <Tabs tabs={systemSettingsTabsSchema(t)} size="md" mt={10} variant="line" isLazy={true} lazyBehavior="unmount">

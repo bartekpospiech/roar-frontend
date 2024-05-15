@@ -2,7 +2,7 @@ import { CheckIcon, XMarkIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Card, Checkbox, Flex, Stack, Text } from '@roar/ui'
 
-export const SystemTab = () => {
+export const SystemTab = (): JSX.Element => {
   const { t } = useTranslation()
   return (
     <Card isStepper={false} height="auto">

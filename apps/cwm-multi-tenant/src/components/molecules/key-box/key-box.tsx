@@ -4,7 +4,7 @@ import { Flex, IconButton, Stack, Text } from '@roar/ui'
 
 import { keys, Views } from './key-box.schema'
 
-export const KeyBox = () => {
+export const KeyBox = (): JSX.Element => {
   const { t } = useTranslation()
   return (
     <Flex gap={4} data-testid={Views.KEY_BOX}>

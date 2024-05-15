@@ -1,7 +1,7 @@
 import { Icon, IconProps } from '@chakra-ui/react'
 
 export const LogoIcon = (props: IconProps) => (
-  <Icon w={80} h={6} fill="none" viewBox="0 0 129 18" strokeWidth="1.5" {...props}>
+  <Icon w={80} h={6} fill="none" viewBox="0 0 80 18" strokeWidth="1.5" {...props}>
     <path
       strokeLinecap="round"
       strokeLinejoin="round"

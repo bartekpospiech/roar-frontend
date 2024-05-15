@@ -8,7 +8,7 @@ import {
   PinInputField,
   useBoolean,
 } from '@chakra-ui/react'
-import { ErrorAlertIcon, EyeClosedIcon } from '@roar/icons'
+import { ErrorAlertIcon, EyeClosedIcon, EyeIcon } from '@roar/icons'
 
 import { IconButton } from '../button/icon-button'
 import { Text } from '../text/text'
@@ -51,7 +51,7 @@ export const PinInput = ({
   onComplete,
   onFocus,
   ...ChakraPinInputProps
-}: PinInputProps) => {
+}: PinInputProps): JSX.Element => {
   const [mask, setMask] = useBoolean(true)
 
   return (
@@ -89,7 +89,7 @@ export const PinInput = ({
         ))}
       </ChakraPinInput>
       <IconButton
-        icon={<EyeClosedIcon />}
+        icon={mask ? <EyeClosedIcon /> : <EyeIcon mb={1} />}
         onClick={setMask.toggle}
         variant="ghost"
         size="xs"

@@ -41,7 +41,7 @@ export const Modal = ({
   isCentered = false,
   onSaveHandle,
   ...ChakraModalProps
-}: ModalProps) => {
+}: ModalProps): JSX.Element => {
   const modalSize = useBreakpointValue({ base: 'full', md: size })
   return (
     <ChakraModal isOpen={isOpen} onClose={onClose} size={modalSize} isCentered={isCentered} {...ChakraModalProps}>

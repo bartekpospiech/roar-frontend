@@ -5,7 +5,7 @@ type RadioCircleProps = {
   isActive: boolean
 } & SquareProps
 
-export const StepCircle = ({ isCompleted, isActive }: RadioCircleProps) => (
+export const StepCircle = ({ isCompleted, isActive }: RadioCircleProps): JSX.Element => (
   <Circle
     size="8"
     bg={isActive ? 'white' : isCompleted ? 'brand.800' : 'blackAlpha.200'}

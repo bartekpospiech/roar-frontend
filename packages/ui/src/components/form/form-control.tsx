@@ -14,7 +14,7 @@ export const FormControl = ({
   isInvalid,
   isReadOnly,
   ...ChakraFormControlProps
-}: FormControlProps) => (
+}: FormControlProps): JSX.Element => (
   <ChakraFormControl isDisabled={isDisabled} isInvalid={isInvalid} isReadOnly={isReadOnly} {...ChakraFormControlProps}>
     {children}
   </ChakraFormControl>

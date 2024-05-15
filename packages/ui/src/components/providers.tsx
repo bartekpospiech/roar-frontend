@@ -6,7 +6,7 @@ export const Providers = ({ children }: { children: React.ReactNode }): JSX.Elem
   <ChakraProvider
     theme={theme}
     toastOptions={{
-      defaultOptions: { position: 'bottom-right', duration: 6000 },
+      defaultOptions: { position: 'bottom-right', variant: 'left-accent', duration: 6000, isClosable: true },
     }}
   >
     <RecoilRoot>{children}</RecoilRoot>

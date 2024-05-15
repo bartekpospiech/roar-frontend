@@ -1,3 +1,1 @@
-import { Box } from '@chakra-ui/react'
-
-export { Box }
+export { Box } from '@chakra-ui/react'

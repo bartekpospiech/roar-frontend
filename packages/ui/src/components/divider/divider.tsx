@@ -6,6 +6,11 @@ type DividerProps = {
   variant?: 'solid' | 'dashed'
 } & ChakraDividerProps
 
-export const Divider = ({ orientation = 'vertical', size, variant, ...ChakraDividerProps }: DividerProps) => (
+export const Divider = ({
+  orientation = 'vertical',
+  size,
+  variant,
+  ...ChakraDividerProps
+}: DividerProps): JSX.Element => (
   <ChakraDivider orientation={orientation} size={size} variant={variant} {...ChakraDividerProps} />
 )

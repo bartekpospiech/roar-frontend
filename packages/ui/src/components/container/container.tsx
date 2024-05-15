@@ -12,7 +12,7 @@ export const Container = ({
   maxW = 'container.xl',
   spacing = 20,
   ...ChakraContainerProps
-}: ContainerProps) => (
+}: ContainerProps): JSX.Element => (
   <ChakraContainer my={spacing} maxW={maxW} {...ChakraContainerProps}>
     {children}
   </ChakraContainer>
