@@ -48,7 +48,7 @@ export const Menu = ({
   onChange,
   testId,
   ...ChakraMenuProps
-}: MenuProps) => (
+}: MenuProps): JSX.Element => (
   <ChakraMenu closeOnSelect={closeOnSelect} autoSelect={autoSelect} isLazy {...ChakraMenuProps} variant={variant}>
     <MenuButton data-testid={testId} color={color}>
       {children}

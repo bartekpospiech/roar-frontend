@@ -6,7 +6,7 @@ type PrintReceiptsProps = {
   onChange: (value: string) => void
 }
 
-export const PrintReceipts = ({ value, onChange }: PrintReceiptsProps) => {
+export const PrintReceipts = ({ value, onChange }: PrintReceiptsProps): JSX.Element => {
   const { t } = useTranslation()
   return (
     <Flex direction="column" mt={8} gap={4}>

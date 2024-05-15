@@ -5,7 +5,7 @@ import { useRecoilState } from 'recoil'
 import { RevalidationInterval, TimeReach, ValiditySettings } from '@/components'
 import { systemSettingsStore, SystemSettingsStoreProps } from '@/store'
 
-export const KeySettingsTab = () => {
+export const KeySettingsTab = (): JSX.Element => {
   const [keySettings, setKeySettings] = useRecoilState<SystemSettingsStoreProps>(systemSettingsStore)
   const { t } = useTranslation()
   const orientation = useBreakpointValue<'horizontal' | 'vertical'>(

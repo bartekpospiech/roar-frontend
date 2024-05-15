@@ -12,13 +12,13 @@ import { PropsWithChildren } from 'react'
 type InputGroupProps = PropsWithChildren & ChakraInputGroupProps
 type InputRightElementProps = PropsWithChildren & ChakraInputRightElementProps
 
-const InputGroup = ({ children, w, ...ChakraInputGroupProps }: InputGroupProps) => (
+const InputGroup = ({ children, w, ...ChakraInputGroupProps }: InputGroupProps): JSX.Element => (
   <ChakraInputGroup display="flex" alignItems="center" width={w} maxW="full" {...ChakraInputGroupProps}>
     {children}
   </ChakraInputGroup>
 )
 
-const InputRightElement = ({ children, ...ChakraInputRightElementProps }: InputRightElementProps) => (
+const InputRightElement = ({ children, ...ChakraInputRightElementProps }: InputRightElementProps): JSX.Element => (
   <ChakraInputRightElement
     display="flex"
     justifyContent="flex-start"
@@ -30,7 +30,7 @@ const InputRightElement = ({ children, ...ChakraInputRightElementProps }: InputR
   </ChakraInputRightElement>
 )
 
-const InputLeftElement = ({ children }: PropsWithChildren) => (
+const InputLeftElement = ({ children }: PropsWithChildren): JSX.Element => (
   <ChakraInputLeftElement
     position="relative"
     display="flex"

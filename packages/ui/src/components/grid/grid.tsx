@@ -20,7 +20,7 @@ export const Grid = ({
   templateRows,
   templateAreas,
   ...ChakraGridProps
-}: GridProps) => (
+}: GridProps): JSX.Element => (
   <ChakraGrid
     gap={gap}
     rowGap={rowGap}

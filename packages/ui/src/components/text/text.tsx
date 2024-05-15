@@ -32,7 +32,7 @@ export const Text = ({
   color = 'text.default',
   fontWeight = 'normal',
   ...ChakraTextProps
-}: TextProps) => (
+}: TextProps): JSX.Element => (
   <ChakraText as={as} color={color} fontWeight={fontWeight} fontFamily="Noto Sans" {...ChakraTextProps}>
     {children}
   </ChakraText>

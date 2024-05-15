@@ -4,6 +4,7 @@ import { breakpoints } from './breakpoints'
 import { colors } from './colors'
 import {
   Accordion,
+  Alert,
   Button,
   Checkbox,
   Divider,
@@ -45,6 +46,7 @@ export const theme = extendTheme({
   semanticTokens: semantic_tokens,
   components: {
     Accordion,
+    Alert,
     Button,
     Checkbox,
     Divider,

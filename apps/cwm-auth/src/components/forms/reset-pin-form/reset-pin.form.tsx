@@ -15,7 +15,7 @@ import { useEffect } from 'react'
 
 import { ResetPinFormInputs, ResetPinFormLabels, ResetPinFormValidationSchema } from './reset-pin.schema'
 
-export const ResetPinForm = () => {
+export const ResetPinForm = (): JSX.Element => {
   const { t } = useTranslation()
   const [isSubmitting, setIsSubmitting] = useBoolean()
   const { isOpen, onOpen, onClose } = useDisclosure()

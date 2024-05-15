@@ -1,3 +1,1 @@
-import { AbsoluteCenter } from '@chakra-ui/react'
-
-export { AbsoluteCenter }
+export { AbsoluteCenter } from '@chakra-ui/react'

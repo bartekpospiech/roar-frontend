@@ -10,7 +10,14 @@ type SwitchProps = {
   isDisabled?: boolean
 } & ChakraSwitchProps
 
-export const Switch = ({ id, label, isChecked, isReadOnly, isDisabled, ...ChakraSwitchProps }: SwitchProps) => (
+export const Switch = ({
+  id,
+  label,
+  isChecked,
+  isReadOnly,
+  isDisabled,
+  ...ChakraSwitchProps
+}: SwitchProps): JSX.Element => (
   <FormControl>
     <Flex justifyContent="flex-start" alignItems="center">
       {label && (

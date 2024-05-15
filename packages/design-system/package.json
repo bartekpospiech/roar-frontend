@@ -17,6 +17,7 @@
   "devDependencies": {
     "@roar/eslint-config": "workspace:*",
     "@roar/typescript-config": "workspace:*",
+    "@roar/utils": "workspace:*",
     "@types/eslint": "^8.56.0",
     "eslint": "^8.56.0",
     "typescript": "^5.3.3"

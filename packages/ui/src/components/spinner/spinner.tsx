@@ -5,4 +5,6 @@ export const Spinner = ({
   colorScheme = 'brand',
   size,
   ...ChakraSpinnerProps
-}: ChakraSpinnerProps) => <ChakraSpinner speed={speed} colorScheme={colorScheme} size={size} {...ChakraSpinnerProps} />
+}: ChakraSpinnerProps): JSX.Element => (
+  <ChakraSpinner speed={speed} colorScheme={colorScheme} size={size} {...ChakraSpinnerProps} />
+)

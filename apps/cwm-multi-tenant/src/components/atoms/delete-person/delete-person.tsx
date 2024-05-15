@@ -6,7 +6,7 @@ type DeletePersonProps = {
   onChange: (value: string) => void
 }
 
-export const DeletePerson = ({ value, onChange }: DeletePersonProps) => {
+export const DeletePerson = ({ value, onChange }: DeletePersonProps): JSX.Element => {
   const { t } = useTranslation()
   return (
     <Flex direction="column" mt={8} gap={4}>

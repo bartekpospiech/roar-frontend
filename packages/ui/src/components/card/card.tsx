@@ -20,7 +20,7 @@ export const Card = ({
   height = 480,
   top = 10,
   padding = 10,
-}: CardProps) => {
+}: CardProps): JSX.Element => {
   const [isLargeDesktop] = useMediaQuery('(min-width: 1440px)')
   const isStepperVisible = useDeferredValue(isLargeDesktop && isStepper)
   return (

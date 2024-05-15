@@ -5,7 +5,7 @@ import { Link } from '@roar/ui'
 
 import { footerLinksSchema } from './footer.schema'
 
-export const Footer = () => {
+export const Footer = (): JSX.Element => {
   const { t } = useTranslation()
   return (
     <Box mt="auto" w="full" h={16} bgColor="white" borderTop="1px" borderTopColor="blackAlpha.200" pl={8}>

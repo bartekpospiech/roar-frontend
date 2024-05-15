@@ -34,7 +34,7 @@ export const Input = ({
   touched,
   onChange,
   ...ChakraInputProps
-}: InputProps) => (
+}: InputProps): JSX.Element => (
   <FormControl id={id} isRequired={isRequired} isInvalid={Boolean(error) && touched}>
     {label && (
       <FormLabel fontSize="sm" color="black" fontWeight="semibold">

@@ -19,7 +19,7 @@ export const Accordion: Dict = defineStyleConfig({
         bg: 'brand.100',
       },
     },
-    panel:{
+    panel: {
       py: 4,
       bgColor: 'blackAlpha.100',
       borderTop: '1px solid',

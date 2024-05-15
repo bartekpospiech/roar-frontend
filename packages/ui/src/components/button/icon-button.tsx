@@ -9,7 +9,12 @@ type IconButtonProps = {
   isLoading?: boolean
 } & ChakraIconButtonProps
 
-export const IconButton = ({ icon, size, isLoading = false, ...ChakraIconButtonProps }: IconButtonProps) => (
+export const IconButton = ({
+  icon,
+  size,
+  isLoading = false,
+  ...ChakraIconButtonProps
+}: IconButtonProps): JSX.Element => (
   <ChakraIconButton
     colorScheme="brand"
     icon={icon}

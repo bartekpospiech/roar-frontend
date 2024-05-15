@@ -18,7 +18,7 @@ type StepperProps = {
   translationNamespace?: string
 }
 
-export const Stepper = ({ steps, width = '4xl', stepState, translationNamespace }: StepperProps) => {
+export const Stepper = ({ steps, width = '4xl', stepState, translationNamespace }: StepperProps): JSX.Element => {
   const [currentStep, { setStep }] = useStep({ stepState, maxStep: steps.length })
 
   return (

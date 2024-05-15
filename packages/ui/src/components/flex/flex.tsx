@@ -1,3 +1,1 @@
-import { Flex } from '@chakra-ui/react'
-
-export { Flex }
+export { Flex } from '@chakra-ui/react'

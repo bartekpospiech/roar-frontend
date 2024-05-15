@@ -44,8 +44,8 @@ export const Menu: Dict = defineStyle({
       button: {
         border: 'none',
         color: 'blackAlpha.700',
-        p: 'unset'
-      }
+        p: 'unset',
+      },
     },
     grey: {
       button: {
@@ -56,7 +56,7 @@ export const Menu: Dict = defineStyle({
         fontWeight: 'semibold',
         px: 6,
         h: 12,
-      }      
-    }
-  }
+      },
+    },
+  },
 })

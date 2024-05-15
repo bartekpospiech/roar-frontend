@@ -7,7 +7,7 @@ import { KeyBox } from '@/components'
 
 import { optionsLang } from './topbar.schema'
 
-export const Topbar = () => {
+export const Topbar = (): JSX.Element => {
   const { i18n, t } = useTranslation()
   const selectedLanguage = localStorage.getItem('i18nextLng')
   const [selectedOption, setSelectedOption] = useState(selectedLanguage || 'en')

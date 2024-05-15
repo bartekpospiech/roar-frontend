@@ -8,7 +8,7 @@ import { options, optionsLang } from './header.schema'
 
 import logo from '/assets/logo-dark.svg'
 
-export const Header = () => {
+export const Header = (): JSX.Element => {
   const { i18n, t } = useTranslation()
   const selectedLanguage = localStorage.getItem('i18nextLng')
   const [selectedOption, setSelectedOption] = useState(selectedLanguage || 'en')

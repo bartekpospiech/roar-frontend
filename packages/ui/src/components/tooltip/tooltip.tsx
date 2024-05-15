@@ -35,7 +35,7 @@ export const Tooltip = ({
   label,
   placement,
   ...ChakraTooltipProps
-}: TooltipProps) => {
+}: TooltipProps): JSX.Element => {
   return (
     <ChakraTooltip
       size={size}

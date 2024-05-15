@@ -11,7 +11,7 @@ export const Tabs: Dict = defineStyle({
           color: 'primary.default',
           borderBottomWidth: '3px',
           mb: '-2px',
-          borderColor: 'primary.light'
+          borderColor: 'primary.light',
         },
         _active: {
           bgColor: 'white',
@@ -24,7 +24,7 @@ export const Tabs: Dict = defineStyle({
       tabpanel: {
         w: 'full',
         py: 4,
-      }
+      },
     },
   },
   sizes: {

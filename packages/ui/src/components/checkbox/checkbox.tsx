@@ -18,7 +18,7 @@ export const Checkbox = ({
   name,
   onChange,
   ...ChakraCheckboxProps
-}: CheckboxProps) => (
+}: CheckboxProps): JSX.Element => (
   <ChakraCheckbox
     name={name}
     isChecked={isChecked}

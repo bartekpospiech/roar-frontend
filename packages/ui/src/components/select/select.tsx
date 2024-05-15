@@ -39,7 +39,7 @@ export const Select = ({
   touched,
   onChange,
   label,
-}: SelectProps) => {
+}: SelectProps): JSX.Element => {
   const [items, setItems] = useControllableState({
     defaultValue: options,
   })

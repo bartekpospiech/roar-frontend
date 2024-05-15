@@ -9,16 +9,20 @@ import {
 } from '@chakra-ui/react'
 import { ReactNode } from 'react'
 
+type DrawerSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'
+
 type DrawerProps = {
   children: ReactNode
+  id: string
   isOpen: boolean
   header?: string
   finalFocusRef?: React.RefObject<HTMLElement>
-  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'
+  size?: DrawerSize | DrawerSize[]
   onClose: () => void
 } & ChakraDrawerProps
 
 export const Drawer = ({
+  id,
   children,
   header,
   isOpen,
@@ -26,9 +30,17 @@ export const Drawer = ({
   onClose,
   size = 'md',
   ...ChakraDrawerProps
-}: DrawerProps) => {
+}: DrawerProps): JSX.Element => {
   return (
-    <ChakraDrawer isOpen={isOpen} onClose={onClose} finalFocusRef={finalFocusRef} size={size} {...ChakraDrawerProps}>
+    <ChakraDrawer
+      id={id}
+      isOpen={isOpen}
+      onClose={onClose}
+      finalFocusRef={finalFocusRef}
+      size={size}
+      blockScrollOnMount
+      {...ChakraDrawerProps}
+    >
       <DrawerOverlay />
       <DrawerCloseButton />
       <DrawerContent>

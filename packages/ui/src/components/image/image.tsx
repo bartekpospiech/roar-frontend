@@ -18,7 +18,7 @@ export const Image = ({
   onLoad,
   onError,
   ...ChakraImageProps
-}: ImageProps) => (
+}: ImageProps): JSX.Element => (
   <ChakraImage
     src={src}
     alt={alt}

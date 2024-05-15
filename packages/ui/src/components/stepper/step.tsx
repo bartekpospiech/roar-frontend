@@ -16,7 +16,15 @@ type StepProps = {
   translationNamespace?: string
 } & BoxProps
 
-export const Step = ({ isActive, isCompleted, isFirstStep, isLastStep, title, optional, ...stackProps }: StepProps) => {
+export const Step = ({
+  isActive,
+  isCompleted,
+  isFirstStep,
+  isLastStep,
+  title,
+  optional,
+  ...stackProps
+}: StepProps): JSX.Element => {
   const isMobile = useBreakpointValue({ base: true, md: false })
 
   const orientation = useBreakpointValue<'horizontal' | 'vertical'>({

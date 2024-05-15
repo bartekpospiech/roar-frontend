@@ -1,4 +1,7 @@
 {
+  "404_page_button": "Back to homepage",
+  "404_page_description": "Page not found",
+  "404_page_title": "Sorry, we could not find the page you are looking for",
   "about": "About",
   "active_between_dates": "Active between dates",
   "always_active": "Always active",
@@ -51,6 +54,7 @@
   "log_in": "Log in",
   "mark_as_deleted": "Mark as deleted",
   "minutes": "minutes",
+  "mobile_missing": " We are sorry but this page is not available on mobile devices.",
   "optional": "optional",
   "or": "or",
   "permanently": "Permanently",
@@ -109,8 +113,5 @@
   "user_profile": "User Profile",
   "user_settings": "User Settings",
   "welcome": "Welcome",
-  "welcome_to": "Welcome to",
-  "404_page_title": "Sorry, we could not find the page you are looking for",
-  "404_page_description": "Page not found",
-  "404_page_button": "Back to homepage"
+  "welcome_to": "Welcome to"
 }

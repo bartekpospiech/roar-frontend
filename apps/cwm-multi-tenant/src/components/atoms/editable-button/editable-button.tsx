@@ -7,7 +7,7 @@ type EditableButtonProps = {
   icon: JSX.Element
 }
 
-export const EditableButton = ({ title, icon, defaultValue }: EditableButtonProps) => {
+export const EditableButton = ({ title, icon, defaultValue }: EditableButtonProps): JSX.Element => {
   const { t } = useTranslation()
   return (
     <Flex gap={4} mb={6} align="center">

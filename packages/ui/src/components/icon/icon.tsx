@@ -5,6 +5,6 @@ type IconProps = {
   size?: number
 } & ChakraIconProps
 
-export const Icon = ({ icon, size = 8, ...ChakraIconProps }: IconProps) => (
+export const Icon = ({ icon, size = 8, ...ChakraIconProps }: IconProps): JSX.Element => (
   <ChakraIcon boxSize={size} as={icon} {...ChakraIconProps} />
 )

@@ -39,7 +39,7 @@ export const Alert = ({
   link,
   iconColor = 'brand.800',
   ...AlertDialogProps
-}: AlertProps) => {
+}: AlertProps): JSX.Element => {
   const cancelRef = useRef(null)
 
   return (
