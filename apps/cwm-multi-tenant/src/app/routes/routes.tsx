@@ -9,6 +9,7 @@ import ReactQueryProvider from '../react-query-provider'
 import { AppRoute } from './app-route'
 
 const LandingPage = lazy(() => import('../views/landing-page'))
+const KeyList = lazy(() => import('../views/key-list'))
 const SystemSettings = lazy(() => import('../views/system-settings'))
 const NotFoundPage = lazy(() => import('../views/404-page/404-page'))
 
@@ -32,6 +33,14 @@ export const App = (): JSX.Element => (
                 element={
                   <Suspense fallback={<Spinner size="xs" p={4} />}>
                     <SystemSettings />
+                  </Suspense>
+                }
+              />
+              <Route
+                path={AppRoute.KEYS.KEY_LIST}
+                element={
+                  <Suspense fallback={<Spinner size="xs" p={4} />}>
+                    <KeyList />
                   </Suspense>
                 }
               />

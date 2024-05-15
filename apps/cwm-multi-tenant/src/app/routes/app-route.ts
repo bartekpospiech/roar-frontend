@@ -2,6 +2,9 @@ export const AppRoute = {
   HOME: '/',
   HAND_OUT_KEY: '/hand-out-key',
   HAND_IN_KEY: '/hand-in-key',
+  KEYS: {
+    KEY_LIST: '/key-list',
+  },
   SYSTEM_SETTINGS: '/system-settings',
   USER: {
     PROFILE: '/user/profile',

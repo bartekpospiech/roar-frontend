@@ -35,6 +35,7 @@
     "employee": "Employee",
     "visitor": "Visitor"
   },
+  "keys": "Keys",
   "validationErrors": {
     "email": "Please provide a valid email",
     "email_long": "Email is too long",
