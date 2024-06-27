@@ -4,7 +4,7 @@ export const tagsKeysState = atom<string[]>({
   key: 'tagKeysState',
   default: [],
 })
-export const KeysState = atom<string>({
+export const keysState = atom<string>({
   key: 'keysState',
   default: '',
 })

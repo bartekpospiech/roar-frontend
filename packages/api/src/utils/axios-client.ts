@@ -2,7 +2,7 @@ import axios, { AxiosError, AxiosRequestConfig, AxiosRequestHeaders } from 'axio
 import { Methods } from '../types'
 
 const env = process.env.NODE_ENV === 'development' ? { DEBUG_ENABLED: true } : { DEBUG_ENABLED: false }
-const baseURL = process.env.API_APP_URL
+const baseURL = 'http://localhost:4000'
 
 const axiosInstance = axios.create({
   baseURL,
@@ -78,5 +78,9 @@ export const request = async <RequestDataType, ResponseType>({
   }
 
   const response = await axiosInstance(requestConfig)
+  sessionStorage.setItem(
+    'count',
+    JSON.stringify(response.headers['x-total-count'] ? response.headers['x-total-count'] : 0)
+  )
   return response.data ?? response
 }

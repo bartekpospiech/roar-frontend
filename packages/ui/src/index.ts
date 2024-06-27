@@ -40,6 +40,7 @@ export * from './components/spinner/spinner'
 export * from './components/stack/stack'
 export * from './components/stepper/stepper'
 export * from './components/switch/switch'
+export * from './components/table/table'
 export * from './components/tabs/tabs'
 export * from './components/tag/tag'
 export * from './components/text/text'
@@ -61,3 +62,4 @@ export * from './hooks/stepper.hooks'
 
 // types export
 export * from './types/chakra.types'
+export * from './types/table.types'

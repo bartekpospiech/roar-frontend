@@ -12,3 +12,16 @@ export const colorStatus = (status: string) => {
       return 'white'
   }
 }
+
+export const tagStatusColor = (status: string) => {
+  switch (status) {
+    case 'BROKEN':
+      return 'red.500'
+    case 'IN_STOCK':
+      return 'blackAlpha.400'
+    case 'LOST':
+      return 'yellow.500'
+    default:
+      return 'brand.800'
+  }
+}

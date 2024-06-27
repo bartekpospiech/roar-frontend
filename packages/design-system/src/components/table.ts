@@ -5,23 +5,65 @@ type Dict = Record<string, unknown>
 export const Table: Dict = defineStyleConfig({
   variants: {
     simple: {
+      table: {
+        w: 'full',
+      },
+      tbody: {
+        bgColor: 'white',
+        td: {
+          px: 4,
+        },
+      },
       thead: {
         th: {
-          py: 4,
-          px: 6,
-          color: 'brand.900',
+          py: 3,
+          px: 4,
+          color: 'brand.800',
           textAlign: 'left',
-          fontSize: 'md',
+          fontSize: 'sm',
           textTransform: 'none',
           letterSpacing: 'normal',
           borderBottom: '1px solid',
-          borderColor: 'brand.300',
+          borderColor: 'blackAlpha.400',
           lineHeight: 'normal',
+        },
+      },
+    },
+  },
+  sizes: {
+    sm: {
+      tbody: {
+        td: {
+          py: 0,
+        },
+        tr: {
+          height: '40px',
+        },
+      },
+    },
+    md: {
+      tbody: {
+        td: {
+          py: 1,
+        },
+        tr: {
+          height: '48px',
+        },
+      },
+    },
+    lg: {
+      tbody: {
+        td: {
+          py: 2,
+        },
+        tr: {
+          height: '60px',
         },
       },
     },
   },
   defaultProps: {
     variant: 'simple',
+    size: 'md',
   },
 })

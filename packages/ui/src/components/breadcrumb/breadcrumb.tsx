@@ -24,7 +24,7 @@ export const Breadcrumb = ({
     {paths.map((path, index) => (
       <BreadcrumbItem key={path}>
         <BreadcrumbLink href={`/${paths.slice(0, index + 1).join('/')}`}>
-          {path.charAt(0).toUpperCase() + path.slice(1)}
+          {path.charAt(0).toUpperCase() + path.slice(1).replace('-', ' ')}
         </BreadcrumbLink>
       </BreadcrumbItem>
     ))}

@@ -1,0 +1,129 @@
+import { Table as ChakraTable, TableProps as ChakraTableProps, Skeleton, useDisclosure } from '@chakra-ui/react'
+import { SettingsIcon } from '@roar/icons'
+import { ColumnDef, getCoreRowModel, getSortedRowModel, SortingState, useReactTable } from '@tanstack/react-table'
+import { useState } from 'react'
+
+import { Box } from '../box/box'
+import { Button } from '../button/button'
+import { Drawer } from '../drawer/drawer'
+import { Flex } from '../flex/flex'
+import { Stack } from '../stack/stack'
+
+import { TableBody } from './table-body'
+import { TableCustomize } from './table-customize'
+import { TableHeader } from './table-header'
+import { TablePagination } from './table-pagination'
+
+type TableProps = {
+  data: unknown[]
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  columns: ColumnDef<any, any>[]
+  options?: {
+    label: string
+    value: string
+  }[]
+  isMultiRowSelection?: boolean
+  siblingCount?: number
+  page: number
+  pageSize: number
+  count: number
+  isLoading?: boolean
+  isCustomize?: boolean
+  onChange?: (details: { page: number; pageSize: number }) => void
+  limit?: string
+  setLimit?: (limit: string | number) => void
+} & ChakraTableProps
+
+export const Table = ({
+  data,
+  columns,
+  page,
+  pageSize,
+  count,
+  onChange,
+  siblingCount,
+  isLoading,
+  isCustomize,
+  isMultiRowSelection = true,
+  limit,
+  setLimit,
+  ...ChakraTableProps
+}: TableProps) => {
+  const [rowSelection, setRowSelection] = useState({})
+  const [sorting, setSorting] = useState<SortingState>([])
+  const [density, setDensity] = useState('md')
+  const [columnVisibility, setColumnVisibility] = useState({})
+
+  const { isOpen, onOpen, onClose } = useDisclosure()
+
+  const { getHeaderGroups, getRowModel, getAllLeafColumns } = useReactTable({
+    data,
+    columns,
+    state: {
+      rowSelection,
+      sorting,
+      columnVisibility,
+    },
+    enableRowSelection: true,
+    enableMultiRowSelection: isMultiRowSelection,
+    onRowSelectionChange: setRowSelection,
+    onColumnVisibilityChange: setColumnVisibility,
+    onSortingChange: setSorting,
+    getSortedRowModel: getSortedRowModel(),
+    getCoreRowModel: getCoreRowModel(),
+    debugTable: true,
+  })
+
+  if (isLoading) {
+    return (
+      <Stack>
+        {Array.from({ length: Number(limit) }).map((_, index) => (
+          <Flex key={index} justify="space-between" align="center">
+            <Skeleton h={12} w="full" />
+          </Flex>
+        ))}
+      </Stack>
+    )
+  }
+
+  return (
+    <>
+      <Flex direction="column" gap={2}>
+        {isCustomize ?? (
+          <Button
+            onClick={onOpen}
+            alignSelf="flex-end"
+            size="sm"
+            variant="solid"
+            leftIcon={<SettingsIcon color="brand.600" />}
+            bg="blackAlpha.200"
+            color="brand.600"
+            border="1px solid"
+            borderColor="blackAlpha.400"
+            _hover={{ bg: 'blackAlpha.300' }}
+          >
+            Customize
+          </Button>
+        )}
+        <Box shadow="xl" border="1px solid" borderColor="blackAlpha.400" borderRadius={6} maxW="full">
+          <ChakraTable size={density} {...ChakraTableProps}>
+            <TableHeader getHeaderGroups={getHeaderGroups} />
+            <TableBody getRowModel={getRowModel} />
+          </ChakraTable>
+          <TablePagination
+            page={page}
+            pageSize={pageSize}
+            count={count}
+            onChange={onChange}
+            siblingCount={siblingCount}
+            limit={limit}
+            setLimit={setLimit}
+          />
+        </Box>
+      </Flex>
+      <Drawer header="Customize Table" isOpen={isOpen} onClose={onClose} id="customize_table">
+        <TableCustomize density={density} setDensity={setDensity} tableColumns={getAllLeafColumns()} />
+      </Drawer>
+    </>
+  )
+}

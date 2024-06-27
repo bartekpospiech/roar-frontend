@@ -1,5 +1,7 @@
+import { loginInit } from '@roar/api'
 import { useTranslation } from '@roar/locales'
-import { Button, Flex, PinInput, useToast } from '@roar/ui'
+import { Button, Flex, PinInput } from '@roar/ui'
+import { redirect } from 'react-router-dom'
 
 type PinInputFormProps = {
   value: string
@@ -8,7 +10,13 @@ type PinInputFormProps = {
 
 export const PinInputForm = ({ value, setValue }: PinInputFormProps): JSX.Element => {
   const { t } = useTranslation()
-  const toast = useToast()
+
+  const onLogin = () => {
+    loginInit({ pin: value }).then(() => {
+      window.location.href = 'https://localhost:3001'
+    })
+  }
+
   return (
     <Flex direction="column" gap={10}>
       <PinInput
@@ -20,20 +28,7 @@ export const PinInputForm = ({ value, setValue }: PinInputFormProps): JSX.Elemen
         value={value}
         onChange={setValue}
       />
-      <Button
-        variant="solid"
-        size="md"
-        w="100%"
-        type="submit"
-        isDisabled={value.length !== 6}
-        onClick={() =>
-          toast({
-            title: 'Account created.',
-            description: t('forms.enter_key_pin'),
-            status: 'success',
-          })
-        }
-      >
+      <Button variant="solid" size="md" w="100%" type="submit" isDisabled={value.length !== 6} onClick={onLogin}>
         {t('continue')}
       </Button>
     </Flex>

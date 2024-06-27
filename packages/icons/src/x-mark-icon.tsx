@@ -1,7 +1,7 @@
 import { Icon, IconProps } from '@chakra-ui/react'
 
 export const XMarkIcon = (props: IconProps) => (
-  <Icon w={6} h={6} viewBox="0 0 24 24" strokeWidth="1" stroke="currentColor" {...props}>
+  <Icon w={6} h={6} fill="none" viewBox="0 0 24 24" strokeWidth="1" stroke="currentColor" {...props}>
     <path
       strokeLinecap="round"
       strokeLinejoin="round"

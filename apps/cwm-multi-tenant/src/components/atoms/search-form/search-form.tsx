@@ -37,19 +37,18 @@ type SearchFormProps = {
   searchFormState: RecoilState<string>
   tagsState: RecoilState<string[]>
   titleMenuList?: string
-  titleFilterList?: string
+  onFilterClick?: () => void
 }
 
 export const SearchForm = ({
   isIcon,
   options = [],
-  optionsFilter = [],
   isFilter = false,
   isDropdown,
   searchFormState,
   tagsState,
   titleMenuList,
-  titleFilterList,
+  onFilterClick,
 }: SearchFormProps) => {
   const { t } = useTranslation(['translation', 'keys'])
   const {
@@ -93,7 +92,7 @@ export const SearchForm = ({
             value={searchValue}
             onChange={e => setSearchValue(e.target.value)}
           />
-          <InputRightElement>
+          <InputRightElement position="absolute" pointerEvents="all">
             {isIcon && searchValue === '' ? (
               <SearchIcon color="blackAlpha.600" boxSize={6} />
             ) : (
@@ -105,19 +104,20 @@ export const SearchForm = ({
           {t('search', { ns: 'translation' })}
         </Button>
         {isFilter && (
-          <Menu
-            onChange={handleAttributeChange}
-            options={optionsFilter}
-            title={titleFilterList}
-            type="checkbox"
-            variant="grey"
-            translationNamespace="keys"
+          <Button
+            size="md"
+            h={12}
+            px={12}
+            bg="blackAlpha.200"
+            color="brand.600"
+            border="1px solid"
+            borderColor="blackAlpha.400"
+            _hover={{ bg: 'blackAlpha.300' }}
+            onClick={onFilterClick}
           >
-            <Flex direction="row" justify="space-between" align="center">
-              <FilterIcon mr={2} color="primary.light" fill="primary.light" />
-              {t('filter', { ns: 'keys' })}
-            </Flex>
-          </Menu>
+            <FilterIcon mr={2} color="primary.light" fill="primary.light" />
+            {t('filter', { ns: 'keys' })}
+          </Button>
         )}
       </Stack>
 

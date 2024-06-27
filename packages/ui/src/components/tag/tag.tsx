@@ -1,9 +1,9 @@
-import { Tag as ChakraTag, TagProps as ChakraTagProps, TagCloseButton, TagLabel } from '@chakra-ui/react'
+import { Tag as ChakraTag, TagProps as ChakraTagProps, TagCloseButton, TagLabel, Text } from '@chakra-ui/react'
 
 type TagProps = {
   isClosable?: boolean
   size?: 'sm' | 'md' | 'lg'
-  variant?: 'subtle' | 'solid' | 'outline'
+  variant?: 'subtle' | 'solid' | 'outline' | 'gray' | 'warning' | 'danger'
   label?: string
   name?: string
   onClose?: () => void
@@ -11,7 +11,9 @@ type TagProps = {
 
 export const Tag = ({ isClosable, size, variant, label, name, onClose, ...ChakraTagProps }: TagProps): JSX.Element => (
   <ChakraTag size={size} variant={variant} name={name} {...ChakraTagProps}>
-    <TagLabel>{label}</TagLabel>
+    <TagLabel>
+      <Text>{label}</Text>
+    </TagLabel>
     {isClosable && <TagCloseButton onClick={onClose} />}
   </ChakraTag>
 )
