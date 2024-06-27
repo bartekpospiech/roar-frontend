@@ -12,15 +12,15 @@
   "dependencies": {
     "@chakra-ui/react": "^2.8.2",
     "@chakra-ui/system": "^2.6.2",
-    "@fontsource/noto-sans": "^5.0.18"
+    "@fontsource/noto-sans": "^5.0.22"
   },
   "devDependencies": {
     "@roar/eslint-config": "workspace:*",
     "@roar/typescript-config": "workspace:*",
     "@roar/utils": "workspace:*",
-    "@types/eslint": "^8.56.0",
-    "eslint": "^8.56.0",
-    "typescript": "^5.3.3"
+    "@types/eslint": "^8.56.10",
+    "eslint": "^8.57.0",
+    "typescript": "^5.4.5"
   },
   "publishConfig": {
     "registry": "https://sourcery.assaabloy.net/api/v4/projects/3877/packages/npm/"
