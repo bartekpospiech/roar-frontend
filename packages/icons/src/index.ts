@@ -1,3 +1,4 @@
+export * from './app-logo-icon'
 export * from './arrow-circle-icon'
 export * from './arrow-down-icon'
 export * from './arrow-left-icon'

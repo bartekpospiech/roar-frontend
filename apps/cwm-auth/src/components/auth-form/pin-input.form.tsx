@@ -1,7 +1,6 @@
 import { loginInit } from '@roar/api'
 import { useTranslation } from '@roar/locales'
 import { Button, Flex, PinInput } from '@roar/ui'
-import { redirect } from 'react-router-dom'
 
 type PinInputFormProps = {
   value: string
@@ -12,9 +11,13 @@ export const PinInputForm = ({ value, setValue }: PinInputFormProps): JSX.Elemen
   const { t } = useTranslation()
 
   const onLogin = () => {
-    loginInit({ pin: value }).then(() => {
-      window.location.href = 'https://localhost:3001'
-    })
+    loginInit({ pin: value })
+      .then(() => {
+        window.location.href = 'https://localhost:3001'
+      })
+      .catch(() => {
+        setValue('')
+      })
   }
 
   return (
