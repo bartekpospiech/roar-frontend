@@ -1,9 +1,12 @@
-import { Flex, Text } from '@roar/ui'
+import { Flex, Heading } from '@roar/ui'
+
+import { Shortcuts } from '@/components'
 
 const LandingPage = (): JSX.Element => {
   return (
     <Flex p={20} direction="column">
-      <Text>CWM Multi-Tenant</Text>
+      <Heading size="md">CWM Multi-Tenant</Heading>
+      <Shortcuts />
     </Flex>
   )
 }

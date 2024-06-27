@@ -5,6 +5,10 @@ export const AppRoute = {
   KEYS: {
     KEY_LIST: '/key-list',
   },
+  PROPERTIES: {
+    PROPERTY_LIST: '/properties',
+    PROPERTY: '/properties/:id',
+  },
   SYSTEM_SETTINGS: '/system-settings',
   USER: {
     PROFILE: '/user/profile',

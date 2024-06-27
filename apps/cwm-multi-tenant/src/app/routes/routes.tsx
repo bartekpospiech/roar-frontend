@@ -10,6 +10,8 @@ import { AppRoute } from './app-route'
 
 const LandingPage = lazy(() => import('../views/landing-page'))
 const KeyList = lazy(() => import('../views/key-list'))
+const Property = lazy(() => import('../views/property'))
+const PropertyList = lazy(() => import('../views/property-list'))
 const SystemSettings = lazy(() => import('../views/system-settings'))
 const NotFoundPage = lazy(() => import('../views/404-page/404-page'))
 
@@ -44,7 +46,24 @@ export const App = (): JSX.Element => (
                   </Suspense>
                 }
               />
+              <Route
+                path={AppRoute.PROPERTIES.PROPERTY_LIST}
+                element={
+                  <Suspense fallback={<Spinner size="xs" p={4} />}>
+                    <PropertyList />
+                  </Suspense>
+                }
+              />
+              <Route
+                path={AppRoute.PROPERTIES.PROPERTY}
+                element={
+                  <Suspense fallback={<Spinner size="xs" p={4} />}>
+                    <Property />
+                  </Suspense>
+                }
+              />
             </Route>
+
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Flex>

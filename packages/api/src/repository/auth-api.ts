@@ -1,4 +1,4 @@
-import { loginCancelUrl, loginInitUrl, loginStatusUrl, logoutUrl } from '../constants'
+import { loginCancelUrl, loginInitUrl, loginStatusUrl, logoutUrl, systemInfoUrl } from '../constants'
 import { request } from '../utils'
 import { Methods } from '../types'
 
@@ -6,7 +6,7 @@ import type { InteractionRequestDataHolder, LoginStatusResponse, LoginUrlProps }
 
 type LoginInitRequest = {
   pin: string
-} & LoginUrlProps
+}
 
 type LoginStatusRequest = {
   interactionRequestDataHolder: InteractionRequestDataHolder
@@ -16,27 +16,20 @@ type LoginCancelRequest = {
   interactionRequestDataHolder: InteractionRequestDataHolder
 } & LoginUrlProps
 
-export const loginInit = async ({
-  pin,
-  operatingCompanyCode,
-  systemName,
-  cKeyMarking,
-}: LoginInitRequest): Promise<InteractionRequestDataHolder> =>
-  await request<string, InteractionRequestDataHolder>({
+export const fetchSystemInfo = async (): Promise<unknown> =>
+  await request<unknown, unknown>({ method: Methods.get, url: systemInfoUrl })
+
+export const loginInit = async ({ pin }: LoginInitRequest): Promise<InteractionRequestDataHolder> =>
+  await request<unknown, InteractionRequestDataHolder>({
     method: Methods.post,
-    url: loginInitUrl({ operatingCompanyCode, systemName, cKeyMarking }),
-    data: pin,
+    url: loginInitUrl,
+    data: { pin },
   })
 
-export const loginStatus = async ({
-  interactionRequestDataHolder,
-  operatingCompanyCode,
-  systemName,
-  cKeyMarking,
-}: LoginStatusRequest): Promise<LoginStatusResponse> =>
+export const loginStatus = async ({ interactionRequestDataHolder }: LoginStatusRequest): Promise<LoginStatusResponse> =>
   await request<InteractionRequestDataHolder, LoginStatusResponse>({
     method: Methods.post,
-    url: loginStatusUrl({ operatingCompanyCode, systemName, cKeyMarking }),
+    url: loginStatusUrl,
     data: interactionRequestDataHolder,
   })
 

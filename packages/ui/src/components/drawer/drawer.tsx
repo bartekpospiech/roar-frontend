@@ -41,7 +41,6 @@ export const Drawer = ({
       blockScrollOnMount
       {...ChakraDrawerProps}
     >
-      <DrawerOverlay />
       <DrawerCloseButton />
       <DrawerContent>
         {header && <DrawerHeader>{header}</DrawerHeader>}

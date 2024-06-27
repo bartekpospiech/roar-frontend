@@ -1,4 +1,4 @@
-import { KeyIcon, SettingsIcon, SquarePlusIcon } from '@roar/icons'
+import { KeyIcon, PropertyIcon, SettingsIcon, SquarePlusIcon } from '@roar/icons'
 
 import type { As } from '@roar/ui'
 
@@ -23,6 +23,14 @@ export const navbarSchema: NavbarSchemaProps = [
     id: crypto.randomUUID(),
     icon: KeyIcon,
     paths: [{ name: 'keys', path: AppRoute.KEYS.KEY_LIST, id: crypto.randomUUID(), icon: KeyIcon }],
+  },
+  {
+    name: 'properties',
+    id: crypto.randomUUID(),
+    icon: PropertyIcon,
+    paths: [
+      { name: 'Properties', path: AppRoute.PROPERTIES.PROPERTY_LIST, id: crypto.randomUUID(), icon: PropertyIcon },
+    ],
   },
   {
     name: 'system_settings.system',

@@ -13,9 +13,11 @@
     "test:ci": "pnpm playwright test --project=chromium --workers=2"
   },
   "dependencies": {
+    "@roar/api": "workspace:*",
     "@roar/icons": "workspace:*",
     "@roar/locales": "workspace:*",
     "@roar/ui": "workspace:*",
+    "@roar/utils": "workspace:*",
     "@tanstack/react-query": "^5.15.3",
     "@tanstack/react-query-devtools": "^5.15.3",
     "react": "^18.2.0",

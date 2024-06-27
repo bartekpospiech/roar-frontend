@@ -2,6 +2,7 @@
   "name": "cwm",
   "private": true,
   "scripts": {
+    "api": "json-server --watch api/db.json --port 4000",
     "build": "turbo build",
     "dev": "turbo dev",
     "lint": "turbo lint",
@@ -17,6 +18,7 @@
     "@roar/typescript-config": "workspace:*",
     "@types/node": "^20.12.2",
     "husky": "^9.0.11",
+    "json-server": "0.17.4",
     "prettier": "^3.2.5",
     "turbo": "1.10.4"
   },
