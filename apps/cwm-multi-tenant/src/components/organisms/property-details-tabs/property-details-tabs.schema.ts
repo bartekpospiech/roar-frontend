@@ -13,8 +13,4 @@ export const PropertyDetailsTabsSchema = (t: (typeof i18n)['t']) => [
     title: t('cylinders'),
     id: 3,
   },
-  {
-    title: t('property_details.events'),
-    id: 4,
-  },
 ]

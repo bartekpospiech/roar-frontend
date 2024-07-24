@@ -2,8 +2,11 @@ import { TableBodyProps as ChakraTableBodyProps, Tbody, Td, Tr } from '@chakra-u
 import { flexRender, RowModel } from '@tanstack/react-table'
 import { useNavigate } from 'react-router-dom'
 
+type RowData = {
+  id: string
+}
 type TableBodyProps = {
-  getRowModel: () => RowModel<unknown>
+  getRowModel: () => RowModel<RowData>
 } & ChakraTableBodyProps
 
 export const TableBody = ({ getRowModel, ...ChakraTableBodyProps }: TableBodyProps) => {

@@ -15,9 +15,9 @@ type BreadcrumbProps = {
 export const Breadcrumb = ({
   dashboardText = 'Dashboard',
   paths,
-  separator = <ChevronRightIcon w={3} h={3} mb={1} />,
+  separator = <ChevronRightIcon w={4} h={4} />,
 }: BreadcrumbProps): JSX.Element => (
-  <ChakraBreadcrumb spacing={4} my={6} separator={separator} fontSize={'xs'} color="blackAlpha.600">
+  <ChakraBreadcrumb spacing={2} my={2} separator={separator} fontSize={'xs'} color="blackAlpha.600">
     <BreadcrumbItem>
       <BreadcrumbLink href="/">{dashboardText}</BreadcrumbLink>
     </BreadcrumbItem>

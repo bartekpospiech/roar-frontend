@@ -35,6 +35,9 @@ export const Tag: Dict = defineStyleConfig({
         color: 'brand.600',
         borderColor: 'brand.400',
       },
+      label: {
+        fontWeight: '400',
+      },
     },
     solid: {
       container: {
@@ -43,7 +46,7 @@ export const Tag: Dict = defineStyleConfig({
       },
       label: {
         color: 'primary.default',
-        fontWeight: '600',
+        fontWeight: '400',
       },
     },
     warning: {
@@ -53,7 +56,7 @@ export const Tag: Dict = defineStyleConfig({
       },
       label: {
         color: 'blackAlpha.900',
-        fontWeight: '600',
+        fontWeight: '400',
       },
     },
     danger: {
@@ -63,7 +66,7 @@ export const Tag: Dict = defineStyleConfig({
       },
       label: {
         color: 'red.700',
-        fontWeight: '600',
+        fontWeight: '400',
       },
     },
     gray: {
@@ -73,39 +76,9 @@ export const Tag: Dict = defineStyleConfig({
       },
       label: {
         color: 'blackAlpha.800',
-        fontWeight: '600',
+        fontWeight: '400',
       },
     },
-    warning: {
-      container: {
-        bg: 'yellow.100',
-        borderColor: 'yellow.300',
-      },
-      label: {
-        color: 'blackAlpha.900',
-        fontWeight: '600'
-      }
-    },
-    danger:{
-      container: {
-        bg: 'red.100',
-        borderColor: 'red.200',
-      },
-      label: {
-        color: 'red.700',
-        fontWeight: '600'
-      }
-    },
-    gray:{
-      container: {
-        bg: 'blackAlpha.100',
-        borderColor: 'blackAlpha.300',
-      },
-      label: {
-        color: 'blackAlpha.800',
-        fontWeight: '600'
-      }
-    }
   },
   defaultProps: {
     size: 'md',

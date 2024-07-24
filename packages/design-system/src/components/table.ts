@@ -16,7 +16,7 @@ export const Table: Dict = defineStyleConfig({
       },
       thead: {
         th: {
-          py: 3,
+          py: 2,
           px: 4,
           color: 'brand.800',
           textAlign: 'left',
