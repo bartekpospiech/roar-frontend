@@ -67,7 +67,7 @@ export const SearchForm = ({
       <Stack direction="row" mb={4} align="center" spacing={6}>
         <InputGroup>
           {isDropdown && (
-            <InputLeftAddon borderTopLeftRadius="50px" borderBottomLeftRadius="50px" borderWidth="1px">
+            <InputLeftAddon borderTopLeftRadius="50px" borderBottomLeftRadius="50px" borderWidth="1px" height="40px">
               <Menu
                 onChange={handleAttributeChange}
                 options={options}
@@ -88,11 +88,12 @@ export const SearchForm = ({
             borderRightRadius="50px"
             borderWidth="1px"
             id="searchInput"
+            size={'md'}
             type="text"
             value={searchValue}
             onChange={e => setSearchValue(e.target.value)}
           />
-          <InputRightElement position="absolute" pointerEvents="all">
+          <InputRightElement h={10} position="absolute" pointerEvents="all">
             {isIcon && searchValue === '' ? (
               <SearchIcon color="blackAlpha.600" boxSize={6} />
             ) : (
@@ -100,13 +101,13 @@ export const SearchForm = ({
             )}
           </InputRightElement>
         </InputGroup>
-        <Button type="submit" ml={4} onClick={handleSearch} h={12} px={12}>
+        <Button type="submit" ml={4} onClick={handleSearch} h={10} px={12}>
           {t('search', { ns: 'translation' })}
         </Button>
         {isFilter && (
           <Button
             size="md"
-            h={12}
+            h={10}
             px={12}
             bg="blackAlpha.200"
             color="brand.600"

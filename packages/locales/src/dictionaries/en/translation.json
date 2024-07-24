@@ -12,6 +12,7 @@
   "ccpc_requirement": "You need to download CLIQ Connect application to login with Local PD and C-key.",
   "change": "Change",
   "clear_all": "Clear all",
+  "clear_filters": "Clear filters",
   "close": "Close",
   "combined": "Combined",
   "configure": "Configure",
@@ -118,7 +119,7 @@
   "property-details": "Property details",
   "property_details": {    
     "activate": "Activate",
-    "activate_app_user": "Activate app upser",
+    "activate_app_user": "Activate app user",
     "activate_app_user_info": "An activation email will be sent with instructions for the tenant to start using the app. The app account can be deactivated if the tenant gives you administration rights.",    
     "add_app_user": "Add app user",
     "adress": "Adress",     
@@ -131,7 +132,9 @@
     "other_information": "Other information",    
     "one_user": "One user per property",
     "rooms": "Rooms",
-    "who_administrating": "Who’s administrating"
+    "street": "Street",
+    "who_administrating": "Who’s administrating",
+    "zip_code": "Zip code"
   },
   "terms_of_service": "Terms of Service",
   "user_key": "User-key",

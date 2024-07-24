@@ -35,7 +35,14 @@ export const ActivateAppUser = (): JSX.Element => {
             {t('property_details.activate_app_user')}
           </Heading>
           <Text mb={5}>{t('property_details.activate_app_user_info')}</Text>
-          <Input type="email" label={t('email')} placeholder="User Input" value={email} onChange={handleEmailChange} />
+          <Input
+            type="email"
+            label={t('email')}
+            placeholder="User Input"
+            value={email}
+            onChange={handleEmailChange}
+            id="email_app_user"
+          />
         </Flex>
       </Modal>
     </>

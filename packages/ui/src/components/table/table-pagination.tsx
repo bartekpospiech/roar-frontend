@@ -154,7 +154,7 @@ export const TablePagination = (props: TablePaginationProps) => {
 }
 
 const showItemsNumber = [
-  { label: '5', id: crypto.randomUUID(), value: '5' },
   { label: '10', id: crypto.randomUUID(), value: '10' },
-  { label: '15', id: crypto.randomUUID(), value: '15' },
+  { label: '30', id: crypto.randomUUID(), value: '30' },
+  { label: '50', id: crypto.randomUUID(), value: '50' },
 ]

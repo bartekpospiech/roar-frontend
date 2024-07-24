@@ -19,14 +19,14 @@ import { useProperty } from '@/hooks'
 import { keysState, tagsKeysState } from '@/store'
 
 const PropertyList = (): JSX.Element => {
-  const { t } = useTranslation()
+  const { t } = useTranslation(['keys', 'translation'])
   const { isOpen, onOpen, onClose } = useDisclosure()
   const count = JSON.parse(sessionStorage.getItem('count') || '0')
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const keysColumns = useMemo<ColumnDef<any, any>[]>(
     () => [
       {
-        header: 'Identifier',
+        header: t('identifier', { ns: 'keys' }),
         accessorKey: 'identifier',
         id: 'Identifier',
         cell: ({ getValue }) => (
@@ -36,7 +36,7 @@ const PropertyList = (): JSX.Element => {
         ),
       },
       {
-        header: 'Location',
+        header: t('property_details.location', { ns: 'translation' }),
         accessorKey: 'location',
         id: 'Location',
         cell: ({ getValue }) => (
@@ -46,7 +46,7 @@ const PropertyList = (): JSX.Element => {
         ),
       },
       {
-        header: 'Street',
+        header: t('property_details.street', { ns: 'translation' }),
         accessorKey: 'street',
         id: 'Street',
         cell: ({ getValue }) => (
@@ -56,7 +56,7 @@ const PropertyList = (): JSX.Element => {
         ),
       },
       {
-        header: 'Zip Code',
+        header: t('property_details.zip_code', { ns: 'translation' }),
         accessorKey: 'zipCode',
         id: 'Zip Code',
         cell: ({ getValue }) => (
@@ -66,13 +66,29 @@ const PropertyList = (): JSX.Element => {
         ),
       },
       {
-        header: 'Status',
+        header: t('status', { ns: 'keys' }),
         accessorKey: 'status',
         id: 'Status',
-        cell: ({ getValue }) => <Tag label={getValue().replace('_', ' ')} size="sm" fontWeight="bold" />,
+        cell: ({ getValue }) => {
+          const value = getValue() as string
+          const variantMap: Record<string, 'subtle' | 'gray' | 'warning' | 'danger'> = {
+            LOST: 'warning',
+            BROKEN: 'danger',
+            HANDED_OUT: 'subtle',
+            IN_STOCK: 'gray',
+          }
+          const variant = variantMap[value] || 'gray'
+          const formatLabel = (label: string) => {
+            const lowerCasedLabel = label.toLowerCase()
+            const words = lowerCasedLabel.split('_')
+            words[0] = words[0].charAt(0).toUpperCase() + words[0].slice(1)
+            return words.join(' ')
+          }
+          return <Tag label={formatLabel(value)} size="sm" fontWeight="bold" variant={variant} />
+        },
       },
     ],
-    []
+    [t]
   )
 
   const [page, setPage] = useControllableState({
@@ -81,8 +97,11 @@ const PropertyList = (): JSX.Element => {
   const [limit, setLimit] = useControllableState({
     defaultValue: 10,
   })
+  const [status, setStatus] = useControllableState<string[]>({
+    defaultValue: [],
+  })
 
-  const { data, isPending } = useProperty({ limit, page })
+  const { data, isPending } = useProperty({ limit, page, status })
   const handleSetLimit = (limit: string | number) => {
     if (typeof limit === 'string') {
       setLimit(Number(limit))
@@ -93,11 +112,11 @@ const PropertyList = (): JSX.Element => {
 
   return (
     <>
-      <Container p={4}>
-        <Heading as="h1" fontSize="2xl">
-          {t('properties')}
-        </Heading>
+      <Container p={4} spacing={0}>
         <Breadcrumb paths={['properties']} />
+        <Heading as="h1" fontSize="2xl" mb={6}>
+          {t('properties', { ns: 'translation' })}
+        </Heading>
         <Box w="75%">
           <SearchForm
             searchFormState={keysState}
@@ -128,8 +147,8 @@ const PropertyList = (): JSX.Element => {
           onChange={e => setPage('page' in e ? e.page : page)}
         />
       </Container>
-      <Drawer header="Filter" isOpen={isOpen} onClose={onClose} id="key_filters">
-        <PropertyListFilters />
+      <Drawer header={t('filter', { ns: 'keys' })} isOpen={isOpen} onClose={onClose} id="key_filters">
+        <PropertyListFilters status={status} setStatus={setStatus} />
       </Drawer>
     </>
   )

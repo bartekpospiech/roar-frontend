@@ -1,5 +1,5 @@
 import { Table as ChakraTable, TableProps as ChakraTableProps, Skeleton, useDisclosure } from '@chakra-ui/react'
-import { SettingsIcon } from '@roar/icons'
+import { CogWheel6Icon } from '@roar/icons'
 import { ColumnDef, getCoreRowModel, getSortedRowModel, SortingState, useReactTable } from '@tanstack/react-table'
 import { useState } from 'react'
 
@@ -29,6 +29,8 @@ type TableProps = {
   count: number
   isLoading?: boolean
   isCustomize?: boolean
+  customizeString?: string
+  customizeHeader?: string
   onChange?: (details: { page: number; pageSize: number }) => void
   limit?: string
   setLimit?: (limit: string | number) => void
@@ -44,6 +46,8 @@ export const Table = ({
   siblingCount,
   isLoading,
   isCustomize,
+  customizeString = 'Customize',
+  customizeHeader = 'Customize Table',
   isMultiRowSelection = true,
   limit,
   setLimit,
@@ -95,14 +99,14 @@ export const Table = ({
             alignSelf="flex-end"
             size="sm"
             variant="solid"
-            leftIcon={<SettingsIcon color="brand.600" />}
+            leftIcon={<CogWheel6Icon mt={1} fill="primary.light" color="transparent" />}
             bg="blackAlpha.200"
             color="brand.600"
             border="1px solid"
             borderColor="blackAlpha.400"
             _hover={{ bg: 'blackAlpha.300' }}
           >
-            Customize
+            {customizeString}
           </Button>
         )}
         <Box shadow="xl" border="1px solid" borderColor="blackAlpha.400" borderRadius={6} maxW="full">
@@ -121,7 +125,7 @@ export const Table = ({
           />
         </Box>
       </Flex>
-      <Drawer header="Customize Table" isOpen={isOpen} onClose={onClose} id="customize_table">
+      <Drawer header={customizeHeader} isOpen={isOpen} onClose={onClose} id="customize_table">
         <TableCustomize density={density} setDensity={setDensity} tableColumns={getAllLeafColumns()} />
       </Drawer>
     </>

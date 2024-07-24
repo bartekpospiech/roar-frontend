@@ -6,22 +6,43 @@ import { ActivateAppUser } from '@/components'
 
 type PropertyInformationTabProps = {
   data: {
-    location: string
     city: string
+    id: string
+    identifier: string
+    location: string
+    status: string
     street: string
     zipCode: string
-    identifier: string
   }
 }
 
 export const PropertyInformationTab = ({ data }: PropertyInformationTabProps): JSX.Element => {
   const { t } = useTranslation()
+  const valueStatus = data.status
+
+  const variantMap: Record<string, 'subtle' | 'gray' | 'warning' | 'danger'> = {
+    LOST: 'warning',
+    BROKEN: 'danger',
+    HANDED_OUT: 'subtle',
+    IN_STOCK: 'gray',
+  }
+
+  const variant = variantMap[valueStatus] || 'gray'
+
+  const formatLabel = (label: string) => {
+    const lowerCasedLabel = label.toLowerCase()
+    const words = lowerCasedLabel.split('_')
+    words[0] = words[0].charAt(0).toUpperCase() + words[0].slice(1)
+    return words.join(' ')
+  }
   return (
     <Stack direction="row" spacing={6} w="full" my={6}>
       <Flex direction="column" justifyContent="center" alignItems="center">
         <Flex
           direction="initial"
           bgColor="brand.200"
+          border="1px solid"
+          borderColor="primary.light"
           justifyContent="center"
           alignItems="center"
           borderRadius="full"
@@ -41,61 +62,61 @@ export const PropertyInformationTab = ({ data }: PropertyInformationTabProps): J
           mt="-2.5rem"
           zIndex={1}
         >
-          <Heading size="md" mb={2}>
+          <Heading fontSize="lg" mb={2}>
             {data.identifier}
           </Heading>
           <Text fontSize="lg" mb={4}>
             {data.location}
           </Text>
-          <Tag label="Handed out" mb={6} width="auto" alignSelf="center" />
+          <Tag label={formatLabel(valueStatus)} mb={6} variant={variant} width="auto" alignSelf="center" />
           <Button size="md" mb={4}>
             {t('hand_out_key')}
           </Button>
           <ActivateAppUser />
         </Flex>
       </Flex>
-      <Box bgColor="white" p={12} w="full" borderRadius="lg" height="auto">
+      <Box bgColor="white" py={9} px={7} w="full" borderRadius="lg" height="auto">
         <Flex justifyContent="space-between" alignItems="center" mb={6}>
-          <Heading color="brand.600" fontSize="lg">
+          <Heading color="brand.600" fontSize="md">
             {t('property_details.information')}
           </Heading>
-          <Button variant="outline" size="md">
+          <Button variant="outline" size="sm">
             <EditIcon mr={3} color="brand.300" /> {t('edit')}
           </Button>
         </Flex>
         <Divider orientation="horizontal" borderColor="blackAlpha.300" mb={6} />
         <Stack direction="row" gap={6}>
           <Flex direction="column" flex="1">
-            <Heading size="md" mb={2}>
+            <Heading fontSize="md" mb={2}>
               {t('property_details.location')}
             </Heading>
-            <Text fontSize="lg" mb={4}>
+            <Text fontSize="md" mb={4}>
               {data.city}
             </Text>
-            <Heading size="md" mb={2}>
-              Street
+            <Heading fontSize="md" mb={2}>
+              {t('property_details.street')}
             </Heading>
-            <Text fontSize="lg" mb={4}>
+            <Text fontSize="md" mb={4}>
               {data.street}
             </Text>
-            <Heading size="md" mb={2}>
-              Zip code
+            <Heading fontSize="md" mb={2}>
+              {t('property_details.zip_code')}
             </Heading>
-            <Text fontSize="lg" mb={4}>
+            <Text fontSize="md" mb={4}>
               {data.zipCode}
             </Text>
           </Flex>
           <Flex direction="column" flex="1">
-            <Heading size="md" mb={2}>
+            <Heading fontSize="md" mb={2}>
               {t('property_details.rooms')}
             </Heading>
             <Text fontSize="lg" mb={4}>
               2
             </Text>
-            <Heading size="md" mb={2}>
+            <Heading fontSize="md" mb={2}>
               {t('property_details.other_information')}
             </Heading>
-            <Text fontSize="lg" mb={4}>
+            <Text fontSize="md" mb={4}>
               Very important notes
             </Text>
           </Flex>

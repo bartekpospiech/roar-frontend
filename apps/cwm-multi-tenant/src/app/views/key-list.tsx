@@ -1,4 +1,4 @@
-import { CheckIcon, KeyAlternativeIcon, KeyIcon, XMarkIcon } from '@roar/icons'
+import { CogWheelIcon, KeyDynamic, KeyNormal, RefreshIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import {
   Box,
@@ -46,18 +46,10 @@ const KeyList = (): JSX.Element => {
           <IconButton
             aria-label={getValue() as string}
             bg="brand.100"
-            p={2}
-            size="md"
+            size="sm"
             variant="round"
-            zIndex="auto"
             isRound
-            icon={
-              getValue() === 'DYNAMIC' ? (
-                <KeyIcon color="brand.800" zIndex={0} />
-              ) : (
-                <KeyAlternativeIcon color="brand.800" zIndex={0} />
-              )
-            }
+            icon={getValue() === 'DYNAMIC' ? <KeyDynamic color="brand.800" /> : <KeyNormal color="brand.800" />}
           />
         ),
       },
@@ -66,7 +58,7 @@ const KeyList = (): JSX.Element => {
         accessorKey: 'marking',
         id: 'Marking',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={48} fontSize="sm">
+          <Text noOfLines={1} w={48} fontWeight="bold" fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -113,15 +105,19 @@ const KeyList = (): JSX.Element => {
         ),
       },
       {
-        header: () => <XMarkIcon color="blackAlpha.400" />,
+        header: () => <RefreshIcon fill="primary.light" color="transparent" />,
         accessorFn: row => row.pendingUpdate,
         cell: ({ getValue }) =>
-          getValue() ? <XMarkIcon color="blackAlpha.400" /> : <CheckIcon color="blackAlpha.400" />,
+          getValue() ? (
+            <CogWheelIcon fill="primary.light" color="primary.light" />
+          ) : (
+            <CogWheelIcon color="primary.light" />
+          ),
         id: 'Pending Update',
         enableSorting: false,
       },
     ],
-    []
+    [t]
   )
 
   const [page, setPage] = useControllableState<number>({
@@ -150,11 +146,11 @@ const KeyList = (): JSX.Element => {
 
   return (
     <>
-      <Container p={4}>
-        <Heading as="h1" fontSize="2xl">
+      <Container p={4} spacing={0}>
+        <Breadcrumb paths={['key-list']} />
+        <Heading as="h1" fontSize="2xl" mb={6}>
           {t('keys_list')}
         </Heading>
-        <Breadcrumb paths={['key-list']} />
         <Box w="75%">
           <SearchForm
             searchFormState={keysState}
@@ -180,12 +176,14 @@ const KeyList = (): JSX.Element => {
           count={Number(count)}
           pageSize={limit}
           limit={limit.toString()}
+          customizeHeader={t('customize_table')}
+          customizeString={t('customize')}
           isLoading={isPending}
           setLimit={handleSetLimit}
           onChange={e => setPage('page' in e ? e.page : page)}
         />
       </Container>
-      <Drawer header="Filter" isOpen={isOpen} onClose={onClose} id="key_filters">
+      <Drawer header={t('filter')} isOpen={isOpen} onClose={onClose} id="key_filters">
         <KeyListFilters status={status} type={type} setStatus={setStatus} setType={setType} />
       </Drawer>
     </>
