@@ -1,14 +1,15 @@
-import { Flex, Providers, Spinner } from '@roar/ui'
+import { Providers, Spinner } from '@roar/ui'
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 
-import { Layout } from '@/components'
+import { AuthLayout, Layout } from '@/components'
 
 import ReactQueryProvider from '../react-query-provider'
 
 import { AppRoute } from './app-route'
 
 const LandingPage = lazy(() => import('../views/landing-page'))
+const Login = lazy(() => import('../views/login'))
 const KeyList = lazy(() => import('../views/key-list'))
 const Property = lazy(() => import('../views/property'))
 const PropertyList = lazy(() => import('../views/property-list'))
@@ -19,54 +20,61 @@ export const App = (): JSX.Element => (
   <Providers>
     <BrowserRouter>
       <ReactQueryProvider>
-        <Flex bgColor="blackAlpha.100" justifyContent="center">
-          <Routes>
-            <Route element={<Layout />}>
-              <Route
-                path={AppRoute.HOME}
-                element={
-                  <Suspense fallback={<Spinner size="xs" p={4} />}>
-                    <LandingPage />
-                  </Suspense>
-                }
-              />
-              <Route
-                path={AppRoute.SYSTEM_SETTINGS}
-                element={
-                  <Suspense fallback={<Spinner size="xs" p={4} />}>
-                    <SystemSettings />
-                  </Suspense>
-                }
-              />
-              <Route
-                path={AppRoute.KEYS.KEY_LIST}
-                element={
-                  <Suspense fallback={<Spinner size="xs" p={4} />}>
-                    <KeyList />
-                  </Suspense>
-                }
-              />
-              <Route
-                path={AppRoute.PROPERTIES.PROPERTY_LIST}
-                element={
-                  <Suspense fallback={<Spinner size="xs" p={4} />}>
-                    <PropertyList />
-                  </Suspense>
-                }
-              />
-              <Route
-                path={AppRoute.PROPERTIES.PROPERTY}
-                element={
-                  <Suspense fallback={<Spinner size="xs" p={4} />}>
-                    <Property />
-                  </Suspense>
-                }
-              />
-            </Route>
-
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </Flex>
+        <Routes>
+          <Route path="/" element={<AuthLayout />}>
+            <Route
+              path={AppRoute.AUTH.LOGIN}
+              element={
+                <Suspense fallback={<Spinner size="xs" p={4} />}>
+                  <Login />
+                </Suspense>
+              }
+            />
+          </Route>
+          <Route element={<Layout />}>
+            <Route
+              path={AppRoute.DASHBOARD}
+              element={
+                <Suspense fallback={<Spinner size="xs" p={4} />}>
+                  <LandingPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path={AppRoute.SYSTEM_SETTINGS}
+              element={
+                <Suspense fallback={<Spinner size="xs" p={4} />}>
+                  <SystemSettings />
+                </Suspense>
+              }
+            />
+            <Route
+              path={AppRoute.KEYS.KEY_LIST}
+              element={
+                <Suspense fallback={<Spinner size="xs" p={4} />}>
+                  <KeyList />
+                </Suspense>
+              }
+            />
+            <Route
+              path={AppRoute.PROPERTIES.PROPERTY_LIST}
+              element={
+                <Suspense fallback={<Spinner size="xs" p={4} />}>
+                  <PropertyList />
+                </Suspense>
+              }
+            />
+            <Route
+              path={AppRoute.PROPERTIES.PROPERTY}
+              element={
+                <Suspense fallback={<Spinner size="xs" p={4} />}>
+                  <Property />
+                </Suspense>
+              }
+            />
+          </Route>
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
       </ReactQueryProvider>
     </BrowserRouter>
   </Providers>

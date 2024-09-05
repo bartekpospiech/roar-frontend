@@ -15,6 +15,8 @@ export * from './topbar/topbar'
 export * from './forms/data-change-notifications.form'
 export * from './forms/remote-update-notifications.form'
 export * from './forms/wallpd-offline-notifications.form'
+export * from './forms/reset-pin-form/reset-pin.form'
+export * from './forms/reset-pin-puk-form/reset-pin-puk.form'
 
 //filters
 export * from './filters/key-list-filters'

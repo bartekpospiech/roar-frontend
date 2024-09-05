@@ -1,6 +1,7 @@
 import { loginInit } from '@roar/api'
 import { useTranslation } from '@roar/locales'
 import { Button, Flex, PinInput } from '@roar/ui'
+import { useNavigate } from 'react-router-dom'
 
 type PinInputFormProps = {
   value: string
@@ -9,11 +10,12 @@ type PinInputFormProps = {
 
 export const PinInputForm = ({ value, setValue }: PinInputFormProps): JSX.Element => {
   const { t } = useTranslation()
+  const navigate = useNavigate()
 
   const onLogin = () => {
     loginInit({ pin: value })
       .then(() => {
-        window.location.href = 'https://localhost:3001'
+        navigate('/dashboard')
       })
       .catch(() => {
         setValue('')

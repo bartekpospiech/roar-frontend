@@ -16,7 +16,7 @@ export const navbarSchema: NavbarSchemaProps = [
     name: 'dashboard',
     id: crypto.randomUUID(),
     icon: SquarePlusIcon,
-    paths: [{ name: 'home', path: AppRoute.HOME, id: crypto.randomUUID(), icon: SquarePlusIcon }],
+    paths: [{ name: 'home', path: AppRoute.DASHBOARD, id: crypto.randomUUID(), icon: SquarePlusIcon }],
   },
   {
     name: 'keys',
@@ -25,7 +25,7 @@ export const navbarSchema: NavbarSchemaProps = [
     paths: [{ name: 'keys', path: AppRoute.KEYS.KEY_LIST, id: crypto.randomUUID(), icon: KeyIcon }],
   },
   {
-    name: 'properties',
+    name: 'Properties',
     id: crypto.randomUUID(),
     icon: PropertyIcon,
     paths: [
