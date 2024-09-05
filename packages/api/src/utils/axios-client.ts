@@ -78,6 +78,7 @@ export const request = async <RequestDataType, ResponseType>({
   }
 
   const response = await axiosInstance(requestConfig)
+  // eslint-disable-next-line no-undef
   sessionStorage.setItem(
     'count',
     JSON.stringify(response.headers['x-total-count'] ? response.headers['x-total-count'] : 0)

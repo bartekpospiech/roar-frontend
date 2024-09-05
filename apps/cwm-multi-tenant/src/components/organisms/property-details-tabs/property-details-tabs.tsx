@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useTranslation } from '@roar/locales'
 import { Tabs } from '@roar/ui'
 import { useParams } from 'react-router-dom'

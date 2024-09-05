@@ -1,5 +1,8 @@
 export const AppRoute = {
-  HOME: '/',
+  AUTH: {
+    LOGIN: '/',
+  },
+  DASHBOARD: '/dashboard',
   HAND_OUT_KEY: '/hand-out-key',
   HAND_IN_KEY: '/hand-in-key',
   KEYS: {

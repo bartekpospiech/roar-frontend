@@ -1,5 +1,6 @@
 export * from './keys'
 export * from './landing-page'
+export * from './login'
 export * from './property'
 export * from './system-settings'
 export * from './404-page/404-page'

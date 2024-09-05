@@ -9,7 +9,7 @@ export default defineConfig({
   reporter: 'html',
   timeout: 30 * 1000,
   use: {
-    baseURL: 'https://localhost:3001',
+    baseURL: 'https://localhost:3000',
     trace: 'retain-on-failure',
   },
   expect: {

@@ -17,7 +17,7 @@ export const TableBody = ({ getRowModel, ...ChakraTableBodyProps }: TableBodyPro
       {getRowModel().rows.map(row => {
         return (
           <Tr
-            onClick={() => navigate(row?.original?.id)}
+            onClick={() => navigate(row?.original.id.toString())}
             key={row.id}
             bg={row.getIsSelected() ? 'brand.200' : 'white'}
             _hover={{ bg: row.getIsSelected() ? 'brand.200' : 'blackAlpha.100' }}

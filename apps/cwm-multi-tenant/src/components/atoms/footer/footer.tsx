@@ -1,7 +1,7 @@
 import { LogoIcon } from '@roar/icons'
 import { Divider, Flex, Text } from '@roar/ui'
 
-export const Footer = (): JSX.Element => (
+export const AuthorizationFooter = (): JSX.Element => (
   <Flex
     mt="auto"
     gap={4}

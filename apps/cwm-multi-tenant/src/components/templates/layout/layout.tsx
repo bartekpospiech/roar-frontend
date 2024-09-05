@@ -6,16 +6,18 @@ import { Footer, Navbar, Topbar } from '@/components'
 
 export const Layout = (): JSX.Element => {
   return (
-    <Flex bg="blackAlpha.100" flex="1">
-      <Navbar />
-      <Flex direction="column" flex="1">
-        <Topbar />
-        <Suspense fallback={<Spinner size="xs" />}>
-          <Await resolve={true}>
-            <Outlet />
-          </Await>
-        </Suspense>
-        <Footer />
+    <Flex bgColor="blackAlpha.100" justifyContent="center">
+      <Flex bg="blackAlpha.100" flex="1">
+        <Navbar />
+        <Flex direction="column" flex="1">
+          <Topbar />
+          <Suspense fallback={<Spinner size="xs" />}>
+            <Await resolve={true}>
+              <Outlet />
+            </Await>
+          </Suspense>
+          <Footer />
+        </Flex>
       </Flex>
     </Flex>
   )

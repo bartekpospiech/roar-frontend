@@ -9,6 +9,7 @@ import { Text } from '../text/text'
 type TableCustomizeProps = {
   density: string
   setDensity: (value: string) => void
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   tableColumns: any[]
 }
 
