@@ -1,5 +1,5 @@
 import { Table as ChakraTable, TableProps as ChakraTableProps, Skeleton, useDisclosure } from '@chakra-ui/react'
-import { CogWheel6Icon } from '@roar/icons'
+import { CustomizeIcon } from '@roar/icons'
 import { ColumnDef, getCoreRowModel, getSortedRowModel, SortingState, useReactTable } from '@tanstack/react-table'
 import { useState } from 'react'
 
@@ -29,6 +29,7 @@ type TableProps = {
   count: number
   isLoading?: boolean
   isCustomize?: boolean
+  isNavigate?: boolean
   customizeString?: string
   customizeHeader?: string
   onChange?: (details: { page: number; pageSize: number }) => void
@@ -46,6 +47,7 @@ export const Table = ({
   siblingCount,
   isLoading,
   isCustomize,
+  isNavigate,
   customizeString = 'Customize',
   customizeHeader = 'Customize Table',
   isMultiRowSelection = true,
@@ -99,7 +101,7 @@ export const Table = ({
             alignSelf="flex-end"
             size="sm"
             variant="solid"
-            leftIcon={<CogWheel6Icon mt={1} fill="primary.light" color="transparent" />}
+            leftIcon={<CustomizeIcon fill="primary.light" color="transparent" />}
             bg="blackAlpha.200"
             color="brand.600"
             border="1px solid"
@@ -109,10 +111,10 @@ export const Table = ({
             {customizeString}
           </Button>
         )}
-        <Box shadow="xl" border="1px solid" borderColor="blackAlpha.400" borderRadius={6} maxW="full">
+        <Box shadow="md" border="1px solid" borderColor="blackAlpha.400" borderRadius={6} maxW="full">
           <ChakraTable size={density} {...ChakraTableProps}>
             <TableHeader getHeaderGroups={getHeaderGroups} />
-            <TableBody getRowModel={getRowModel} />
+            <TableBody isNavigate={isNavigate} getRowModel={getRowModel} />
           </ChakraTable>
           <TablePagination
             page={page}

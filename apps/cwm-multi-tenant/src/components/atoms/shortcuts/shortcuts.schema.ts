@@ -1,4 +1,4 @@
-import { KeyIcon, PropertyIcon } from '@roar/icons'
+import { KeyNormal, PropertyIcon } from '@roar/icons'
 import { As } from '@roar/ui'
 
 import { AppRoute } from '@/app/routes'
@@ -12,5 +12,5 @@ type ShortcutsProps = {
 
 export const shortcuts: ShortcutsProps = [
   { label: 'properties', link: AppRoute.PROPERTIES.PROPERTY_LIST, id: crypto.randomUUID(), icon: PropertyIcon },
-  { label: 'keys', link: AppRoute.KEYS.KEY_LIST, id: crypto.randomUUID(), icon: KeyIcon },
+  { label: 'keys', link: AppRoute.KEYS.KEY_LIST, id: crypto.randomUUID(), icon: KeyNormal },
 ]

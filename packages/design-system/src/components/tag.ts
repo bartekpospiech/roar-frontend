@@ -16,10 +16,8 @@ export const Tag: Dict = defineStyleConfig({
       textOverflow: 'clip',
     }),
     closeButton: defineStyle({
-      bg: 'brand.600',
-      fontSize: 'sm',
-      color: 'white',
-      borderRadius: '50%',
+      fontSize: '20px',
+      color: 'primary.light',
       opacity: '1',
     }),
   },

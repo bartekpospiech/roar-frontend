@@ -42,8 +42,14 @@ export const KeyListFilters = ({ status = [], type = [], setStatus, setType }: K
       </Text>
       <hr />
       <Flex direction="column" gap={4} mt={4}>
-        <Checkbox {...getTypeCheckboxProps({ value: 'DYNAMIC' })} label={t('dynamic', { ns: 'keys' })} />
-        <Checkbox {...getTypeCheckboxProps({ value: 'QUARTZ' })} label={t('quartz', { ns: 'keys' })} />
+        <Checkbox
+          {...getTypeCheckboxProps({ value: 'DYNAMIC' })}
+          label={<Text color="blackAlpha.800">{t('dynamic', { ns: 'keys' })}</Text>}
+        />
+        <Checkbox
+          {...getTypeCheckboxProps({ value: 'QUARTZ' })}
+          label={<Text color="blackAlpha.800">{t('quartz', { ns: 'keys' })}</Text>}
+        />
       </Flex>
 
       <Text fontSize="md" mb={2} mt={8}>
@@ -51,12 +57,24 @@ export const KeyListFilters = ({ status = [], type = [], setStatus, setType }: K
       </Text>
       <hr />
       <Flex direction="column" gap={4} mt={4}>
-        <Checkbox {...getStatusCheckboxProps({ value: 'IN_STOCK' })} label={t('in_stock', { ns: 'keys' })} />
-        <Checkbox {...getStatusCheckboxProps({ value: 'LOST' })} label={t('lost', { ns: 'keys' })} />
-        <Checkbox {...getStatusCheckboxProps({ value: 'BROKEN' })} label={t('broken', { ns: 'keys' })} />
-        <Checkbox {...getStatusCheckboxProps({ value: 'HANDED_OUT' })} label={t('handed_out', { ns: 'keys' })} />
+        <Checkbox
+          {...getStatusCheckboxProps({ value: 'IN_STOCK' })}
+          label={<Text color="blackAlpha.800">{t('in_stock', { ns: 'keys' })}</Text>}
+        />
+        <Checkbox
+          {...getStatusCheckboxProps({ value: 'LOST' })}
+          label={<Text color="blackAlpha.800">{t('lost', { ns: 'keys' })}</Text>}
+        />
+        <Checkbox
+          {...getStatusCheckboxProps({ value: 'BROKEN' })}
+          label={<Text color="blackAlpha.800">{t('broken', { ns: 'keys' })}</Text>}
+        />
+        <Checkbox
+          {...getStatusCheckboxProps({ value: 'HANDED_OUT' })}
+          label={<Text color="blackAlpha.800">{t('handed_out', { ns: 'keys' })}</Text>}
+        />
       </Flex>
-      <Button alignSelf="flex-end" mt="auto" onClick={handleClearFilters}>
+      <Button size="md" variant="outline" alignSelf="flex-end" mt="auto" onClick={handleClearFilters}>
         {t('clear_filters', { ns: 'translation' })}
       </Button>
     </Flex>

@@ -11,13 +11,13 @@ export const Input: Dict = defineStyleConfig({
     filled: {
       field: {
         bg: 'blackAlpha.100',
-        borderColor: 'blackAlpha.400',
+        borderColor: 'blackAlpha.500',
         _placeholder: { color: 'blackAlpha.800' },
-        _focus: { borderColor: 'blackAlpha.300', bg: 'blackAlpha.100' },
+        _focus: { borderColor: 'blackAlpha.500'},
         _hover: { bg: 'blackAlpha.100' },
       },
       addon: {
-        borderColor: 'blackAlpha.400',
+        borderColor: 'blackAlpha.500',
         bg: 'blackAlpha.100',
         color: 'blackAlpha.900',
         minW: '145px',

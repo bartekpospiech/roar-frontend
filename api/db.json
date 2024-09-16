@@ -8,7 +8,7 @@
     "cKeyMarking": "PR03"
   },
   "login-init": {
-    "pin": "121212"
+    "pin": "111111"
   },
   "login-status": {
     "state": "AUTHENTICATED"

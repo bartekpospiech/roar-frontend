@@ -7,7 +7,13 @@ import {
   PaginationProps,
 } from '@ark-ui/react'
 import { List, ListItem } from '@chakra-ui/react'
-import { ChevronLeftDoubleIcon, ChevronLeftIcon, ChevronRightDoubleIcon, ChevronRightIcon } from '@roar/icons'
+import {
+  ArrowDownIcon,
+  ChevronLeftDoubleIcon,
+  ChevronLeftIcon,
+  ChevronRightDoubleIcon,
+  ChevronRightIcon,
+} from '@roar/icons'
 
 import { Box } from '../box/box'
 import { Button } from '../button/button'
@@ -29,8 +35,9 @@ const ButtonStyle = {
   fontWeight: 'medium',
   borderRadius: 'full',
   _selected: {
-    bgColor: 'brand.500',
+    bgColor: 'brand.400',
     color: 'blackAlpha.800',
+    fontWeight: '600',
   },
 }
 
@@ -50,8 +57,18 @@ export const TablePagination = (props: TablePaginationProps) => {
           >
             <Flex justify="space-between" align="center" w={48}>
               <Text color="blackAlpha.700">Rows per page:</Text>
-              <Box color="blackAlpha.800" minW={16} border="solid 1px" borderColor="gray.500" borderRadius="lg" py={1}>
-                <Text>{limit}</Text>
+              <Box
+                color="blackAlpha.800"
+                minW={16}
+                border="solid 1px"
+                borderColor="blackAlpha.600"
+                borderRadius="md"
+                py={1}
+              >
+                <Flex direction="row" justify="space-around" align="center">
+                  <Text>{limit}</Text>
+                  <ArrowDownIcon p={0.5} color="blackAlpha.600" />
+                </Flex>
               </Box>
             </Flex>
           </Menu>
@@ -141,10 +158,12 @@ export const TablePagination = (props: TablePaginationProps) => {
 
           {pageSize && (
             <Flex alignItems="center" mr={6}>
-              <Text>
+              <Text color="blackAlpha.700">
                 {page === 1 ? 1 : pageSize * (page - 1) + 1} - {pageSize * page} of {count}
               </Text>
-              <Text ml={1}>Items</Text>
+              <Text ml={1} color="blackAlpha.700">
+                Items
+              </Text>
             </Flex>
           )}
         </Flex>
@@ -156,5 +175,6 @@ export const TablePagination = (props: TablePaginationProps) => {
 const showItemsNumber = [
   { label: '10', id: crypto.randomUUID(), value: '10' },
   { label: '30', id: crypto.randomUUID(), value: '30' },
-  { label: '50', id: crypto.randomUUID(), value: '50' },
+  { label: '60', id: crypto.randomUUID(), value: '60' },
+  { label: '100', id: crypto.randomUUID(), value: '100' },
 ]

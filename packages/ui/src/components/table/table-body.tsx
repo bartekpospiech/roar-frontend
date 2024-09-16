@@ -6,10 +6,11 @@ type RowData = {
   id: string
 }
 type TableBodyProps = {
+  isNavigate?: boolean
   getRowModel: () => RowModel<RowData>
 } & ChakraTableBodyProps
 
-export const TableBody = ({ getRowModel, ...ChakraTableBodyProps }: TableBodyProps) => {
+export const TableBody = ({ getRowModel, isNavigate = false, ...ChakraTableBodyProps }: TableBodyProps) => {
   const navigate = useNavigate()
 
   return (
@@ -17,10 +18,13 @@ export const TableBody = ({ getRowModel, ...ChakraTableBodyProps }: TableBodyPro
       {getRowModel().rows.map(row => {
         return (
           <Tr
-            onClick={() => navigate(row?.original.id.toString())}
+            onClick={() => (isNavigate ? navigate(row?.original.id.toString()) : {})}
             key={row.id}
             bg={row.getIsSelected() ? 'brand.200' : 'white'}
-            _hover={{ bg: row.getIsSelected() ? 'brand.200' : 'blackAlpha.100' }}
+            _hover={{
+              bg: row.getIsSelected() ? 'brand.200' : 'blackAlpha.100',
+              cursor: isNavigate ? 'pointer' : 'default',
+            }}
           >
             {row.getVisibleCells().map(cell => {
               return (

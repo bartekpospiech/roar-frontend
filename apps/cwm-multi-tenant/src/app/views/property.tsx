@@ -9,7 +9,7 @@ const Property = () => {
   return (
     <Container p={4} spacing={2}>
       <Breadcrumb paths={paths} />
-      <Heading as="h1" fontSize="2xl">
+      <Heading as="h1" fontSize="xl" mt={4}>
         {t('property-details')}
       </Heading>
       <PropertyDetailsTabs />

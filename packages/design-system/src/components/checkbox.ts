@@ -14,7 +14,7 @@ export const Checkbox: Dict = defineStyleConfig({
     control: defineStyle({
       ring: 0,
       borderRadius: 'sm',
-      borderColor: 'blackAlpha.400',
+      borderColor: 'blackAlpha.600',
       _checked: {
         bg: 'brand.600',
         borderColor: 'brand.600',

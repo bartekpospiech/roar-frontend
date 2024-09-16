@@ -16,7 +16,7 @@ export const Drawer: Dict = defineStyleConfig({
     },
     dialog: {
       bg: 'white',
-      padding: 4,
+      padding: 2,
       boxShadow: '0px 0px 20px rgba(0, 0, 0, 0.3)',
     },
     closeButton: {
@@ -24,5 +24,15 @@ export const Drawer: Dict = defineStyleConfig({
       w: '2.5rem',
       h: '2.5rem',
     },
+  },
+  sizes: {
+    md: {
+      dialog: {
+        maxWidth: '391px'
+      },      
+    }
+  },
+  defaultProps: {
+    size: 'md',
   },
 })

@@ -11,7 +11,7 @@ export const SystemSettingsHeader = (): JSX.Element => {
   return (
     <Flex justify="space-between">
       <Flex direction="column" gap={3}>
-        <Heading as="h1" fontSize="2xl">
+        <Heading as="h1" fontSize="xl">
           {t('system_settings.title')}
         </Heading>
         <Text fontSize="sm" fontWeight="bold" display="inline-flex">
