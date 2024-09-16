@@ -29,12 +29,24 @@ export const PropertyListFilters = ({ status = [], setStatus }: PropertyListFilt
       </Text>
       <hr />
       <Flex direction="column" gap={4} mt={4}>
-        <Checkbox {...getCheckboxProps({ value: 'IN_STOCK' })} label={t('in_stock', { ns: 'keys' })} />
-        <Checkbox {...getCheckboxProps({ value: 'LOST' })} label={t('lost', { ns: 'keys' })} />
-        <Checkbox {...getCheckboxProps({ value: 'BROKEN' })} label={t('broken', { ns: 'keys' })} />
-        <Checkbox {...getCheckboxProps({ value: 'HANDED_OUT' })} label={t('handed_out', { ns: 'keys' })} />
+        <Checkbox
+          {...getCheckboxProps({ value: 'IN_STOCK' })}
+          label={<Text color="blackAlpha.800">{t('in_stock', { ns: 'keys' })}</Text>}
+        />
+        <Checkbox
+          {...getCheckboxProps({ value: 'LOST' })}
+          label={<Text color="blackAlpha.800">{t('lost', { ns: 'keys' })}</Text>}
+        />
+        <Checkbox
+          {...getCheckboxProps({ value: 'BROKEN' })}
+          label={<Text color="blackAlpha.800">{t('broken', { ns: 'keys' })}</Text>}
+        />
+        <Checkbox
+          {...getCheckboxProps({ value: 'HANDED_OUT' })}
+          label={<Text color="blackAlpha.800">{t('handed_out', { ns: 'keys' })}</Text>}
+        />
       </Flex>
-      <Button alignSelf="flex-end" mt="auto" onClick={handleClearFilters}>
+      <Button alignSelf="flex-end" size="md" variant="outline" mt="auto" onClick={handleClearFilters}>
         {t('clear_filters', { ns: 'translation' })}
       </Button>
     </Flex>

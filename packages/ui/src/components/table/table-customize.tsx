@@ -19,7 +19,10 @@ export const TableCustomize = ({ tableColumns, density, setDensity }: TableCusto
       Density in table
     </Text>
     <hr />
-    <Box my={8}>
+    <Text fontSize="sm" my={3}>
+      This will change the font size and number of elements showing
+    </Text>
+    <Box mt={6} mb={8}>
       <RadioGroup
         name="validity"
         value={density}

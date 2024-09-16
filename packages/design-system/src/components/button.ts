@@ -16,7 +16,7 @@ export const Button: Dict = defineStyleConfig({
     outline: {
       border: '1px solid',
       borderColor: 'primary.default',
-      color: 'primary.default',
+      color: 'brand.600',
       bg: 'brand.100',
       _disabled: { color: 'blackAlpha.600', bg: 'blackAlpha.400', opacity: 1, borderColor: 'blackAlpha.600' },
       _hover: {

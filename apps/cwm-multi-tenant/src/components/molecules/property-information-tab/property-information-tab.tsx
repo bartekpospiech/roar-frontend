@@ -77,29 +77,29 @@ export const PropertyInformationTab = ({ data }: PropertyInformationTabProps): J
       </Flex>
       <Box bgColor="white" py={9} px={7} w="full" borderRadius="lg" height="auto">
         <Flex justifyContent="space-between" alignItems="center" mb={6}>
-          <Heading color="brand.600" fontSize="md">
+          <Heading color="brand.600" fontSize="sm">
             {t('property_details.information')}
           </Heading>
-          <Button variant="outline" size="sm">
-            <EditIcon mr={3} color="brand.300" /> {t('edit')}
+          <Button variant="outline" size="sm" px={5}>
+            <EditIcon mr={3} color="transparent" /> {t('edit')}
           </Button>
         </Flex>
         <Divider orientation="horizontal" borderColor="blackAlpha.300" mb={6} />
         <Stack direction="row" gap={6}>
           <Flex direction="column" flex="1">
-            <Heading fontSize="md" mb={2}>
+            <Heading fontSize="sm" mb={2}>
               {t('property_details.location')}
             </Heading>
             <Text fontSize="md" mb={4}>
               {data.city}
             </Text>
-            <Heading fontSize="md" mb={2}>
+            <Heading fontSize="sm" mb={2}>
               {t('property_details.street')}
             </Heading>
             <Text fontSize="md" mb={4}>
               {data.street}
             </Text>
-            <Heading fontSize="md" mb={2}>
+            <Heading fontSize="sm" mb={2}>
               {t('property_details.zip_code')}
             </Heading>
             <Text fontSize="md" mb={4}>
@@ -107,13 +107,13 @@ export const PropertyInformationTab = ({ data }: PropertyInformationTabProps): J
             </Text>
           </Flex>
           <Flex direction="column" flex="1">
-            <Heading fontSize="md" mb={2}>
+            <Heading fontSize="sm" mb={2}>
               {t('property_details.rooms')}
             </Heading>
             <Text fontSize="lg" mb={4}>
               2
             </Text>
-            <Heading fontSize="md" mb={2}>
+            <Heading fontSize="sm" mb={2}>
               {t('property_details.other_information')}
             </Heading>
             <Text fontSize="md" mb={4}>

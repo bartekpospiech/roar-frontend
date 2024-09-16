@@ -14,18 +14,32 @@ export const Radio: Dict = defineStyleConfig({
       position: 'static',
     }),
     control: defineStyle({
-      borderColor: 'gray.300',
+      borderColor: 'blackAlpha.600',
+      borderWidth: '3px',
       outline: 0,
+      boxShadow: 'none',
+      _focus: {
+        boxShadow: 'none',
+      },
       _checked: {
-        bg: 'brand.600',
-        borderColor: 'brand.600',
+        bg: 'white',
+        borderColor: 'primary.light',
         outline: 0,
+        boxShadow: 'none',
+        _before: {
+          content: '""',
+          bg: "primary.light",
+          width: "70%",
+          height: "70%",
+        },
         _hover: {
-          borderColor: 'brand.600',
+          borderColor: 'primary.light',
+          boxShadow: 'none',
         },
       },
       _hover: {
-        borderColor: 'brand.500',
+        boxShadow: 'none',
+        bg: 'white!important',
       },
     }),
   },

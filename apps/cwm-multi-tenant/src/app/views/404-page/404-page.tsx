@@ -10,7 +10,7 @@ const NotFoundPage = (): JSX.Element => {
       <div className="error-message">
         <h1 className="error-title">{t('404_page_title')}</h1>
         <p className="error-description">{t('404_page_description')}</p>
-        <a href="/" className="error-button">
+        <a href="/dashboard" className="error-button">
           &#8592; {t('404_page_button')}
         </a>
       </div>

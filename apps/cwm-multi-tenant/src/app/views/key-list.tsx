@@ -148,40 +148,43 @@ const KeyList = (): JSX.Element => {
     <>
       <Container p={4} spacing={0}>
         <Breadcrumb paths={['key-list']} />
-        <Heading as="h1" fontSize="2xl" mb={6}>
+        <Heading as="h1" fontSize="xl" mb={6} mt={4}>
           {t('keys_list')}
         </Heading>
-        <Box w="75%">
-          <SearchForm
-            searchFormState={keysState}
-            tagsState={tagsKeysState}
-            options={[
-              { label: 'Name', id: 'name', value: 'name' },
-              { label: 'Marking', id: 'marking', value: 'marking' },
-              { label: 'Status', id: 'status', value: 'status' },
-              { label: 'First name', id: 'firstName', value: 'firstName' },
-              { label: 'Last name', id: 'lastName', value: 'lastName' },
-            ]}
-            optionsFilter={[{ label: 'Type', id: 'type', value: 'type' }]}
-            onFilterClick={onOpen}
-            isDropdown
-            isIcon
-            isFilter
+        <Box bg="white" p={4} borderRadius={'sm'}>
+          <Box w="75%">
+            <SearchForm
+              searchFormState={keysState}
+              tagsState={tagsKeysState}
+              options={[
+                { label: 'Name', id: 'name', value: 'name' },
+                { label: 'Marking', id: 'marking', value: 'marking' },
+                { label: 'Status', id: 'status', value: 'status' },
+                { label: 'First name', id: 'firstName', value: 'firstName' },
+                { label: 'Last name', id: 'lastName', value: 'lastName' },
+              ]}
+              optionsFilter={[{ label: 'Type', id: 'type', value: 'type' }]}
+              onFilterClick={onOpen}
+              isDropdown
+              isIcon
+              isFilter
+            />
+          </Box>
+          <Table
+            data={data as RowData[]}
+            columns={keysColumns}
+            page={page}
+            count={Number(count)}
+            pageSize={limit}
+            limit={limit.toString()}
+            customizeHeader={t('customize_table')}
+            customizeString={t('customize')}
+            isLoading={isPending}
+            isNavigate={true}
+            setLimit={handleSetLimit}
+            onChange={e => setPage('page' in e ? e.page : page)}
           />
         </Box>
-        <Table
-          data={data as RowData[]}
-          columns={keysColumns}
-          page={page}
-          count={Number(count)}
-          pageSize={limit}
-          limit={limit.toString()}
-          customizeHeader={t('customize_table')}
-          customizeString={t('customize')}
-          isLoading={isPending}
-          setLimit={handleSetLimit}
-          onChange={e => setPage('page' in e ? e.page : page)}
-        />
       </Container>
       <Drawer header={t('filter')} isOpen={isOpen} onClose={onClose} id="key_filters">
         <KeyListFilters status={status} type={type} setStatus={setStatus} setType={setType} />

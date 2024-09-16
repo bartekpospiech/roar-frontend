@@ -64,10 +64,16 @@ export const SearchForm = ({
 
   return (
     <Box>
-      <Stack direction="row" mb={4} align="center" spacing={6}>
+      <Stack direction="row" mb={4} align="center" spacing={4}>
         <InputGroup>
           {isDropdown && (
-            <InputLeftAddon borderTopLeftRadius="50px" borderBottomLeftRadius="50px" borderWidth="1px" height="40px">
+            <InputLeftAddon
+              borderTopLeftRadius="50px"
+              borderBottomLeftRadius="50px"
+              borderWidth="1px"
+              height="40px"
+              justifyContent={'center'}
+            >
               <Menu
                 onChange={handleAttributeChange}
                 options={options}
@@ -75,9 +81,7 @@ export const SearchForm = ({
                 translationNamespace="keys"
               >
                 <Flex direction="row" justify="space-between" align="center" py={2}>
-                  <Text fontWeight="semibold" color="brand.600">
-                    {t(selectedAttribute, { ns: 'keys' })}
-                  </Text>
+                  <Text color="brand.600">{t(selectedAttribute, { ns: 'keys' })}</Text>
                   <ArrowDownIcon ml={2} mt={1} p={0.5} color="primary.light" />
                 </Flex>
               </Menu>
@@ -88,12 +92,13 @@ export const SearchForm = ({
             borderRightRadius="50px"
             borderWidth="1px"
             id="searchInput"
+            placeholder="Search..."
             size={'md'}
             type="text"
             value={searchValue}
             onChange={e => setSearchValue(e.target.value)}
           />
-          <InputRightElement h={10} position="absolute" pointerEvents="all">
+          <InputRightElement h={10} position="absolute" pointerEvents="all" pr={0} justifyContent={'center'}>
             {isIcon && searchValue === '' ? (
               <SearchIcon color="blackAlpha.600" boxSize={6} />
             ) : (
@@ -101,17 +106,18 @@ export const SearchForm = ({
             )}
           </InputRightElement>
         </InputGroup>
-        <Button type="submit" ml={4} onClick={handleSearch} h={10} px={12}>
+        <Button type="submit" fontWeight="normal" ml={3} onClick={handleSearch} h={10} px={10}>
           {t('search', { ns: 'translation' })}
         </Button>
         {isFilter && (
           <Button
             size="md"
             h={10}
-            px={12}
+            px={10}
             bg="blackAlpha.200"
             color="brand.600"
             border="1px solid"
+            fontWeight="normal"
             borderColor="blackAlpha.400"
             _hover={{ bg: 'blackAlpha.300' }}
             onClick={onFilterClick}
