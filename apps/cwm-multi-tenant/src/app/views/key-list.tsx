@@ -1,4 +1,4 @@
-import { CogWheelIcon, KeyDynamic, KeyNormal, RefreshIcon } from '@roar/icons'
+import { CogWheelIcon, KeyDynamic, KeyNormal, RefreshCircleIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import {
   Box,
@@ -105,7 +105,7 @@ const KeyList = (): JSX.Element => {
         ),
       },
       {
-        header: () => <RefreshIcon fill="primary.light" color="transparent" />,
+        header: () => <RefreshCircleIcon fill="primary.light" color="transparent" />,
         accessorFn: row => row.pendingUpdate,
         cell: ({ getValue }) =>
           getValue() ? (

@@ -1,6 +1,6 @@
-import { UserIcon } from '@roar/icons'
+import { LogoutIcon, UserIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Divider, Flex, IconButton, LanguagePicker, Stack } from '@roar/ui'
+import { Box, Button, Divider, Flex, IconButton, LanguagePicker, Popover, Stack, Text } from '@roar/ui'
 import { useState } from 'react'
 
 import { KeyBox } from '@/components'
@@ -18,34 +18,69 @@ export const Topbar = (): JSX.Element => {
   }
 
   return (
-    <Flex
+    <Stack
       direction="row"
-      justifyContent="flex-end"
       position="sticky"
+      justifyContent="space-between"
       top="0"
       alignItems="center"
       bg="white"
       borderBottom="1px solid"
       borderColor="blackAlpha.200"
-      px={4}
-      py={2}
+      px={6}
+      py={1}
       zIndex={3}
       data-testid="topbar"
     >
-      <Stack direction="row" justify="flex-end" spacing={6} alignItems="center">
+      <Flex>
+        <Text color="blackAlpha.700">V7000241</Text>
+      </Flex>
+      <Flex align="center">
+        <Box pr={8} pl={2}>
+          <LanguagePicker
+            selectedOption={selectedOption}
+            options={optionsLang}
+            onChange={handleChange}
+            langString={t('language')}
+          />
+        </Box>
+        <Divider orientation="vertical" color="blackAlpha.300" h="48px" />
         <KeyBox />
-        <LanguagePicker selectedOption={selectedOption} options={optionsLang} onChange={handleChange} />
-        <Divider orientation="vertical" color="blackAlpha.400" h="48px" />
-        <IconButton
-          variant="round"
-          bg="brand.100"
-          p={2}
-          size="md"
-          isRound
-          icon={<UserIcon color="brand.800" />}
-          aria-label={t('user_profile')}
-        />
-      </Stack>
-    </Flex>
+        <Divider orientation="vertical" color="blackAlpha.300" h="48px" />
+        <Box>
+          <Popover
+            size="sm"
+            buttonTrigger={
+              <IconButton
+                variant="round"
+                bg="brand.100"
+                w={10}
+                h={10}
+                p={2}
+                ml={8}
+                mr={2}
+                size="md"
+                isRound
+                icon={<UserIcon color="primary.light" />}
+                aria-label={t('user_profile')}
+              />
+            }
+          >
+            <Text color="black" fontWeight="bold">
+              Fist Lastname
+            </Text>
+            <Text color="blackAlpha.700" fontSize="xs">
+              name@assaabloy.com
+            </Text>
+            <Divider borderBottom="1px solid" borderColor="blackAlpha.300" my={4} />
+            <Text>Account settings</Text>
+            <Divider borderBottom="1px solid" borderColor="blackAlpha.300" my={4} />
+            <Button variant="ghost" size="md" color="brand.600" fontWeight="normal" fontSize="sm">
+              <LogoutIcon color="primary.light" mr={2} /> {t('log_out')}
+            </Button>
+          </Popover>
+        </Box>
+      </Flex>
+    </Stack>
   )
 }

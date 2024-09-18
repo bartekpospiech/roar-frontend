@@ -74,7 +74,7 @@ export const Select = ({
           position="absolute"
           right={1}
           zIndex={9}
-          icon={isOpen ? <ChevronUpIcon color="blackAlpha.400" /> : <ChevronDownIcon color="blackAlpha.400" />}
+          icon={isOpen ? <ChevronUpIcon fill="blackAlpha.600" /> : <ChevronDownIcon fill="blackAlpha.600" />}
           {...getToggleButtonProps()}
         />
       </Flex>

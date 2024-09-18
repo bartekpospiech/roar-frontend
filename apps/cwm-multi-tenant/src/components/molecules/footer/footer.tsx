@@ -1,4 +1,3 @@
-import { LogoIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Box, Divider, Flex, Text } from '@roar/ui'
 import { Link } from '@roar/ui'
@@ -14,6 +13,10 @@ export const Footer = (): JSX.Element => {
           © ASSA ABLOY {new Date().getFullYear()}
         </Text>
         <Divider orientation="vertical" mx={4} h={4} bgColor="blackAlpha.700" w="1px" />
+        <Text color="blackAlpha.700" fontSize="xs">
+          25.1 build 784212
+        </Text>
+        <Divider orientation="vertical" mx={4} h={4} bgColor="blackAlpha.700" w="1px" />
         <Flex gap={4}>
           {footerLinksSchema.map(footerLink => (
             <Link key={footerLink.id} href={footerLink.path}>
@@ -23,7 +26,9 @@ export const Footer = (): JSX.Element => {
             </Link>
           ))}
         </Flex>
-        <LogoIcon ml="auto" />
+        <Box ml="auto" mr={6}>
+          <img src="/logo_icon.png" alt="Assa Abloy IKON" />
+        </Box>
       </Flex>
     </Box>
   )
