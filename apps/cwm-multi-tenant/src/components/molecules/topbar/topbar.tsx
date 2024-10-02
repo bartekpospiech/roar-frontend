@@ -47,10 +47,11 @@ export const Topbar = (): JSX.Element => {
         <Divider orientation="vertical" color="blackAlpha.300" h="48px" />
         <KeyBox />
         <Divider orientation="vertical" color="blackAlpha.300" h="48px" />
-        <Box>
-          <Popover
-            size="sm"
-            buttonTrigger={
+        <Popover
+          size="sm"
+          contentTopMargin={1}
+          buttonTrigger={
+            <Box>
               <IconButton
                 variant="round"
                 bg="brand.100"
@@ -64,22 +65,22 @@ export const Topbar = (): JSX.Element => {
                 icon={<UserIcon color="primary.light" />}
                 aria-label={t('user_profile')}
               />
-            }
-          >
-            <Text color="black" fontWeight="bold">
-              Fist Lastname
-            </Text>
-            <Text color="blackAlpha.700" fontSize="xs">
-              name@assaabloy.com
-            </Text>
-            <Divider borderBottom="1px solid" borderColor="blackAlpha.300" my={4} />
-            <Text>Account settings</Text>
-            <Divider borderBottom="1px solid" borderColor="blackAlpha.300" my={4} />
-            <Button variant="ghost" size="md" color="brand.600" fontWeight="normal" fontSize="sm">
-              <LogoutIcon color="primary.light" mr={2} /> {t('log_out')}
-            </Button>
-          </Popover>
-        </Box>
+            </Box>
+          }
+        >
+          <Text color="black" fontWeight="bold">
+            Fist Lastname
+          </Text>
+          <Text color="blackAlpha.700" fontSize="xs">
+            name@assaabloy.com
+          </Text>
+          <Divider borderBottom="1px solid" borderColor="blackAlpha.300" my={4} />
+          <Text>Account settings</Text>
+          <Divider borderBottom="1px solid" borderColor="blackAlpha.300" my={4} />
+          <Button variant="ghost" size="md" color="brand.600" fontWeight="normal" fontSize="sm">
+            <LogoutIcon color="primary.light" mr={2} /> {t('log_out')}
+          </Button>
+        </Popover>
       </Flex>
     </Stack>
   )

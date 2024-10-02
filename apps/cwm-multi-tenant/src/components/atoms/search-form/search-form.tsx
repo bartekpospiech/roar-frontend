@@ -136,7 +136,7 @@ export const SearchForm = ({
           </WrapItem>
         ))}
         {tags.length > 0 && (
-          <Button onClick={handleClearAllTags} variant="link">
+          <Button onClick={handleClearAllTags} variant="link" position="static">
             {t('clear_all', { ns: 'translation' })}
           </Button>
         )}
