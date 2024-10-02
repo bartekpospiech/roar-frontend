@@ -48,6 +48,7 @@ const KeyList = (): JSX.Element => {
             bg="brand.100"
             size="sm"
             variant="round"
+            position="static"
             isRound
             icon={getValue() === 'DYNAMIC' ? <KeyDynamic color="brand.800" /> : <KeyNormal color="brand.800" />}
           />

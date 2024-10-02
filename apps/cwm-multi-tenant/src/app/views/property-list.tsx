@@ -16,7 +16,7 @@ import { useMemo } from 'react'
 
 import { PropertyListFilters, SearchForm } from '@/components'
 import { useProperty } from '@/hooks'
-import { keysState, tagsKeysState } from '@/store'
+import { propertiesState, tagsPropertiesState } from '@/store'
 
 const PropertyList = (): JSX.Element => {
   const { t } = useTranslation(['keys', 'translation'])
@@ -120,8 +120,8 @@ const PropertyList = (): JSX.Element => {
         <Box bg="white" p={4} borderRadius={'sm'}>
           <Box w="75%">
             <SearchForm
-              searchFormState={keysState}
-              tagsState={tagsKeysState}
+              searchFormState={propertiesState}
+              tagsState={tagsPropertiesState}
               options={[
                 { label: 'Name', id: 'name', value: 'name' },
                 { label: 'Marking', id: 'marking', value: 'marking' },

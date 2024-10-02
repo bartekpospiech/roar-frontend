@@ -18,6 +18,7 @@ type PopoverProps = {
   size?: 'sm' | 'md'
   header?: ReactNode | string
   footer?: ReactNode | string
+  contentTopMargin?: number | string
 } & ChakraPopoverProps
 
 export const Popover = ({
@@ -27,11 +28,12 @@ export const Popover = ({
   isHeader = false,
   size = 'md',
   header = null,
+  contentTopMargin = 0,
 }: PopoverProps) => {
   return (
     <ChakraPopover size={size}>
       <PopoverTrigger>{buttonTrigger}</PopoverTrigger>
-      <PopoverContent>
+      <PopoverContent mt={contentTopMargin}>
         {isHeader && <PopoverHeader>{header}</PopoverHeader>}
         {isClose && <PopoverCloseButton />}
         <PopoverBody>{children}</PopoverBody>

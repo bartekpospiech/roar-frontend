@@ -24,6 +24,7 @@ export const KeyBox = (): JSX.Element => {
         </Flex>
       ))}
       <Popover
+        contentTopMargin={16}
         buttonTrigger={
           <Button variant="ghost">
             <ChevronDownIcon fill="primary.light" mt={2} />
