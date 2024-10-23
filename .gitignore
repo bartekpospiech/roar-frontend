@@ -21,6 +21,10 @@ test-results/
 
 # Turbo
 .turbo
+turbod
+
+# Pnpm
+.pnpm-store
 
 # Vercel
 .vercel
@@ -30,6 +34,7 @@ test-results/
 out/
 build
 dist
+target/
 
 
 # Debug
@@ -45,3 +50,9 @@ yarn-error.log*
 /playwright-report/
 /playwright/.cache/
 /storybook-static/
+
+# artifact
+cwm-multi-tenant*.tar.gz
+cwm-standard*.tar.gz
+cwm-multi-tenant*.zip
+cwm-standard*.zip
