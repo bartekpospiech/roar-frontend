@@ -1,0 +1,64 @@
+default:
+  image:
+    name: 328147956311.dkr.ecr.eu-central-1.amazonaws.com/pipelines/node:20.18.0
+  tags:
+    - cwm_linux_frankfurt
+
+stages:
+  - build
+  - push
+
+###################
+### Hidden Jobs ###
+###################
+
+.archives:
+  artifacts:
+    paths:
+      - ./apps/cwm-multi-tenant/dist
+      - ./apps/cwm-standard/dist
+    expire_in: 1 day
+
+############
+### Jobs ###
+############
+
+# Build
+build:
+  stage: build
+  extends:
+    - .archives
+  script:
+    - export PATH="/opt/pnpm:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    - export PNPM_HOME="/opt/pnpm"
+    - echo $SHELL
+    - echo $PATH
+    - pnpm install --no-color --force --config.confirmModulesPurge=false
+    - pnpm build --no-color
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web"
+  when: manual
+  needs: []
+
+# Push
+push_to_nexus:
+  image:
+    name: 328147956311.dkr.ecr.eu-central-1.amazonaws.com/pipelines/java-mvn:java8-mvn3.9.4
+  stage: push
+  extends:
+    - .archives
+  before_script:
+    - mkdir -p ~/.m2
+    - echo "<settings><servers><server><id>nexus</id><username>${NEXUS_CWM_USER}</username><password>${NEXUS_CWM_PASS}</password></server></servers></settings>" > ~/.m2/settings.xml
+  script:
+    - |
+      ls -lah ./apps/cwm-multi-tenant/dist
+      ls -lah ./apps/cwm-standard/dist
+    - | 
+      echo "Push to Nexus"
+      mvn --batch-mode clean package deploy
+      
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web"
+  when: manual
+  needs: ["build"]
