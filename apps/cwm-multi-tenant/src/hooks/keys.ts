@@ -1,5 +1,6 @@
 export const queryKeys = {
   GET_SYSTEM_INFO: 'getSystemInfo',
+  CYLINDERS_LIST: 'cylinders-list',
   KEYS_LIST: 'keys-list',
   PROPERTY_LIST: 'property-list',
   PROPERTY: 'property',

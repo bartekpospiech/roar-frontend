@@ -20,4 +20,5 @@ export * from './forms/reset-pin-puk-form/reset-pin-puk.form'
 
 //filters
 export * from './filters/key-list-filters'
+export * from './filters/cylinder-list-filters'
 export * from './filters/property-list-filters'

@@ -53,6 +53,7 @@ const KeyList = (): JSX.Element => {
             icon={getValue() === 'DYNAMIC' ? <KeyDynamic color="brand.800" /> : <KeyNormal color="brand.800" />}
           />
         ),
+        enableSorting: false,
       },
       {
         header: t('marking'),

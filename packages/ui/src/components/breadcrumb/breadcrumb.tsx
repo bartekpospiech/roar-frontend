@@ -19,7 +19,7 @@ export const Breadcrumb = ({
 }: BreadcrumbProps): JSX.Element => (
   <ChakraBreadcrumb spacing={2} my={2} separator={separator} fontSize={'xs'} color="blackAlpha.600">
     <BreadcrumbItem>
-      <BreadcrumbLink href="/">{dashboardText}</BreadcrumbLink>
+      <BreadcrumbLink href="/dashboard">{dashboardText}</BreadcrumbLink>
     </BreadcrumbItem>
     {paths.map((path, index) => (
       <BreadcrumbItem key={path}>
