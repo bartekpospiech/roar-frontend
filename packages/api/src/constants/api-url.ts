@@ -5,6 +5,7 @@ export const loginInitUrl = '/login-init'
 export const loginStatusUrl = '/login-status'
 export const keyListUrl = '/key'
 export const propertyListUrl = '/property'
+export const cylinderListUrl = '/cylinder'
 
 export const propertylUrl = ({ id }: { id: string }) => `/property/${id}`
 
