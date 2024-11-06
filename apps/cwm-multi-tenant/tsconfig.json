@@ -1,7 +1,7 @@
 {
   "extends": "@roar/typescript-config/vite.json",
   "compilerOptions": {
-    "baseUrl": "/landlord",
+    "baseUrl": ".",
     "outDir": "dist",
     "composite": true,
     "paths": {
@@ -9,6 +9,6 @@
     }
   },
   "references": [{ "path": "./tsconfig.node.json" }],
-  "include": ["vite.config.js", ".eslintrc.cjs", "**/*.ts", "**/*.tsx", "src", "assets"],
+  "include": ["vite.config.js", ".eslintrc.cjs", "**/*.ts", "**/*.tsx", "src"],
   "exclude": ["node_modules", "dist", "build"]
 }
