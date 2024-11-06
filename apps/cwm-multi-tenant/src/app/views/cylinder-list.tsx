@@ -218,7 +218,7 @@ const CylinderList = (): JSX.Element => {
   const searchForm = useSearchForm({ searchFormState: cylindersState, tagsState: tagsCylindersState })
 
   const searchValue = searchForm.tags ? searchForm.tags[0] : ''
-  const { data, isPending } = useCylinders({ limit, page, status, type, searchValue })
+  const { data, isPending } = useCylinders({ limit, page, status, searchValue })
 
   return (
     <>
