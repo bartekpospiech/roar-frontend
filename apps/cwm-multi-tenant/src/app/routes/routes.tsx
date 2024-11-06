@@ -19,7 +19,7 @@ const NotFoundPage = lazy(() => import('../views/404-page/404-page'))
 
 export const App = (): JSX.Element => (
   <Providers>
-    <BrowserRouter>
+    <BrowserRouter basename="/landlord/">
       <ReactQueryProvider>
         <Routes>
           <Route path="/" element={<AuthLayout />}>
