@@ -2,7 +2,7 @@ import axios, { AxiosError, AxiosRequestConfig, AxiosRequestHeaders } from 'axio
 import { Methods } from '../types'
 
 const env = process.env.NODE_ENV === 'development' ? { DEBUG_ENABLED: true } : { DEBUG_ENABLED: false }
-const baseURL = 'http://localhost:4000'
+const baseURL = 'https://cwm-integration5-manager.cliqcwm.aa.st'
 
 const axiosInstance = axios.create({
   baseURL,
