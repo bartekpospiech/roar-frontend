@@ -1,6 +1,6 @@
 import type { LoginUrlProps } from '../types'
 
-export const systemInfoUrl = '/administrator/system-info'
+export const systemInfoUrl = '/system-info'
 export const loginInitUrl = '/login-init'
 export const loginStatusUrl = '/login-status'
 export const keyListUrl = '/key'

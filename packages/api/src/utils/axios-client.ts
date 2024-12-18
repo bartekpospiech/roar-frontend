@@ -2,10 +2,10 @@ import axios, { AxiosError, AxiosRequestConfig, AxiosRequestHeaders } from 'axio
 import { Methods } from '../types'
 
 const env = process.env.NODE_ENV === 'development' ? { DEBUG_ENABLED: true } : { DEBUG_ENABLED: false }
-const baseURL = 'https://cwm-integration5-manager.cliqcwm.aa.st'
+const getApiBaseUrl = () => window.RUNTIME_CONFIG?.BASE_API_URL || 'http://localhost:4000'
 
 const axiosInstance = axios.create({
-  baseURL,
+  baseURL: getApiBaseUrl(),
   headers: { 'Content-Type': 'application/json' },
 })
 
