@@ -4,9 +4,9 @@ import react from '@vitejs/plugin-react-swc'
 import { defineConfig } from 'vite'
 import mkcert from 'vite-plugin-mkcert'
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [react(), mkcert()],
-  base: '/landlord/',
+  base: mode === 'development' ? '/landlord/' : '/landlord/',
   build: {
     outDir: 'dist',
     rollupOptions: {
@@ -24,4 +24,4 @@ export default defineConfig({
   server: {
     port: 3000,
   },
-})
+}))
