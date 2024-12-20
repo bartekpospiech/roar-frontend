@@ -13,6 +13,7 @@ export default defineConfig(({ mode }) => ({
       input: {
         main: path.resolve(__dirname, 'index.html'),
       },
+      external: ['/landlord/config.js'],
     },
   },
   define: {
