@@ -2,11 +2,11 @@ import axios, { AxiosError, AxiosRequestConfig, AxiosRequestHeaders } from 'axio
 import { Methods } from '../types'
 
 const env = process.env.NODE_ENV === 'development' ? { DEBUG_ENABLED: true } : { DEBUG_ENABLED: false }
-const getApiBaseUrl = window.RUNTIME_CONFIG?.BASE_API_URL || 'http://localhost:4000'
+const getApiBaseUrl = window.RUNTIME_CONFIG?.BASE_API_URL || process.env.REACT_APP_BASE_API_URL
 
 const axiosInstance = axios.create({
   baseURL: getApiBaseUrl,
-  headers: { 'Content-Type': 'application/json' },
+  headers: { 'Content-Type': 'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json' },
 })
 
 axiosInstance.interceptors.response.use(
