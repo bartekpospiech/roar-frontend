@@ -17,7 +17,11 @@ type LoginCancelRequest = {
 } & LoginUrlProps
 
 export const fetchSystemInfo = async (): Promise<unknown> =>
-  await request<unknown, unknown>({ method: Methods.get, url: systemInfoUrl })
+  await request<unknown, unknown>({
+    method: Methods.get,
+    url: systemInfoUrl,
+    withCredentials: true,
+  })
 
 export const loginInit = async ({ pin }: LoginInitRequest): Promise<InteractionRequestDataHolder> =>
   await request<unknown, InteractionRequestDataHolder>({
