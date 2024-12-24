@@ -6,7 +6,10 @@ const getApiBaseUrl = window.RUNTIME_CONFIG?.BASE_API_URL || process.env.REACT_A
 
 const axiosInstance = axios.create({
   baseURL: getApiBaseUrl,
-  headers: { 'Content-Type': 'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json' },
+  headers: {
+    'Content-Type': 'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json',
+    Accept: 'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json',
+  },
 })
 
 axiosInstance.interceptors.response.use(
