@@ -1,7 +1,7 @@
 import { cylinderListUrl } from '../constants'
 
 import { request } from '../utils'
-import { Cylinder, Methods } from '../types'
+import { Methods, SearchCylindersResponse } from '../types'
 
 type CylinderListRequest = {
   limit: number
@@ -11,7 +11,7 @@ type CylinderListRequest = {
 }
 
 export const fetchCylinderList = async ({ limit, page, status, searchValue }: CylinderListRequest): Promise<unknown> =>
-  await request<unknown, Cylinder[]>({
+  await request<unknown, SearchCylindersResponse>({
     method: Methods.get,
     url: cylinderListUrl,
     data: {

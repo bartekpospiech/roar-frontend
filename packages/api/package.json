@@ -5,7 +5,7 @@
   "main": "src/index.ts",
   "scripts": {
     "lint": "eslint . --max-warnings 0",
-    "api:auth": "sta -p ./src/contracts/auth.yaml -o ./src/types -n auth --no-client --union-enums --sort-types -r"
+    "api:admin": "sta -p ./src/contracts/admin.yaml -o ./src/types -n admin --no-client --union-enums --sort-types -r"
   },
   "author": "",
   "license": "ISC",
@@ -13,7 +13,7 @@
     "@roar/eslint-config": "workspace:^",
     "@roar/typescript-config": "workspace:^",
     "axios": "^1.7.2",
-    "swagger-typescript-api": "^13.0.6",
+    "swagger-typescript-api": "^13.0.22",
     "typescript": "^5.4.5"
   },
   "publishConfig": {

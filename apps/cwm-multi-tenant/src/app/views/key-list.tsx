@@ -1,3 +1,4 @@
+import { KeyResult } from '@roar/api'
 import { CogWheelIcon, KeyDynamic, KeyNormal, RefreshCircleIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import {
@@ -20,22 +21,11 @@ import { KeyListFilters, SearchForm, useSearchForm } from '@/components'
 import { useKeys } from '@/hooks'
 import { keysState, tagsKeysState } from '@/store'
 
-type RowData = {
-  type: string
-  marking: string
-  name: string
-  status: string
-  assignedTo?: {
-    displayName: string
-  }
-  pendingUpdate: boolean
-}
-
 const KeyList = (): JSX.Element => {
   const { t } = useTranslation('keys')
   const count = JSON.parse(sessionStorage.getItem('count') || '0')
   const { isOpen, onOpen, onClose } = useDisclosure()
-  const keysColumns = useMemo<ColumnDef<RowData>[]>(
+  const keysColumns = useMemo<ColumnDef<KeyResult>[]>(
     () => [
       {
         header: t('type'),
@@ -172,7 +162,7 @@ const KeyList = (): JSX.Element => {
             />
           </Box>
           <Table
-            data={data as RowData[]}
+            data={data as KeyResult[]}
             columns={keysColumns}
             page={page}
             count={Number(count)}
