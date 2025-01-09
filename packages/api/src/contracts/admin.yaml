@@ -2723,6 +2723,7 @@ components:
           type: boolean
           default: false
       required:
+        - uuid
         - type
         - marking
         - name
@@ -2799,7 +2800,7 @@ components:
           description: Property is set when license is ACTIVE and administrator has permission SYSTEM_SETTING:VIEW
         notificationSettings:
           $ref: '#/components/schemas/SystemSettingsNotificationSettings'
-          description: Property is set when license is ACTIVE and administrator has permission SYSTEM_SETTINGS:VIEW
+          description: Property is set when license is ACTIVE and administrator has permission SYSTEM_SETTING:VIEW
         license:
           $ref: '#/components/schemas/SystemSettingsLicense'
         systemStatus:
@@ -2997,10 +2998,13 @@ components:
             $ref: '#/components/schemas/SystemSettingsCylinderCustomField'
         initialCylinderDomain:
           $ref: '#/components/schemas/Domain'
+          description: Property is set when license has DOMAINS feature and administrator has permission DOMAIN:VIEW
         initialPersonDomain:
           $ref: '#/components/schemas/Domain'
+          description: Property is set when license has DOMAINS feature and administrator has permission DOMAIN:VIEW
         initialKeyDomain:
           $ref: '#/components/schemas/Domain'
+          description: Property is set when license has DOMAINS feature and administrator has permission DOMAIN:VIEW
       required:
         - defaultDaysInOverdueKeySearch
         - useCombinedKeyReceipts
@@ -3514,12 +3518,9 @@ components:
           $ref: '#/components/schemas/LoggedInAdministrator'
         permissions:
           $ref: '#/components/schemas/Permissions'
-        authorisedDomains:
-          $ref: '#/components/schemas/AuthorisedDomains'
       required:
         - administrator
         - permissions
-        - authorisedDomains
     Permissions:
       type: object
       properties:
@@ -3600,10 +3601,6 @@ components:
         - VIEW
         - LIST
         - NONE
-    AuthorisedDomains:
-      type: array
-      items:
-        $ref: '#/components/schemas/Domain'
     LoggedInAdministrator:
       type: object
       description: Primary information about currently logged in administrator.
@@ -3862,6 +3859,14 @@ components:
           $ref: '#/components/schemas/Status'
         type:
           $ref: '#/components/schemas/KeyType'
+      required:
+        - uuid
+        - marking
+        - name
+        - secondMarking
+        - assignedTo
+        - status
+        - type
 
     CLIQKey:
       allOf:
@@ -3879,6 +3884,10 @@ components:
             bluetoothSupported:
               type: boolean
               default: false
+        - required:
+            - firmwareVersion
+            - pendingUpdates
+            - bluetoothSupported
 
     DynamicKey:
       allOf:
@@ -3893,6 +3902,10 @@ components:
               type: integer
               minimum: 0
               default: null
+        - required:
+            - currentLoalSize
+            - maxLoalSize
+            
     CylinderDetails:
       type: object
       allOf:
@@ -3939,6 +3952,16 @@ components:
           oneOf:
             - $ref: '#/components/schemas/MechanicalPlug'
             - $ref: '#/components/schemas/ElectronicPlug'
+      required:
+        - name
+        - marking
+        - status
+        - location
+        - cylinderModel
+        - lineNumber
+        - lengthSideA
+        - lengthSideB
+        - plugA
 
     MechanicalPlug:
       title: 'Mechanical Plug'
@@ -3950,6 +3973,9 @@ components:
             - MECHANICAL
         domain:
           $ref: '#/components/schemas/Domain'
+      required:
+        - type
+        - domain
     ElectronicPlug:
       title: 'Electronic Plug'
       type: object
@@ -3972,6 +3998,13 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/CylinderPlugPendingUpdates'
+      required:
+        - type
+        - domain
+        - group
+        - firmware
+        - timeZoneOffset
+        - pendingUpdates
 
     AssignedTo:
       oneOf:

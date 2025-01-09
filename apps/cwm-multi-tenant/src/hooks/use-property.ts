@@ -13,10 +13,10 @@ export const useProperty = ({ limit, page, status }: { limit: number; page: numb
   return { data, error, status, isError, isSuccess, isPending }
 }
 
-export const useSingleProperty = ({ id }: { id: string }) => {
+export const useSingleProperty = ({ uuid }: { uuid: string }) => {
   const { data, error, status, isError, isSuccess, isPending } = useQuery({
-    queryFn: () => fetchProperty({ id }),
-    queryKey: [queryKeys.PROPERTY, id],
+    queryFn: () => fetchProperty({ uuid }),
+    queryKey: [queryKeys.PROPERTY, uuid],
   })
 
   return { data, error, status, isError, isSuccess, isPending }

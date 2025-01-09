@@ -19,7 +19,6 @@ export interface Address {
 export interface AdministratorSession {
   /** Primary information about currently logged in administrator. */
   administrator: LoggedInAdministrator
-  authorisedDomains: AuthorisedDomains
   permissions: Permissions
 }
 
@@ -51,33 +50,31 @@ export type AssignedToProperty = AssignedToPerson & {
   managedBy?: PropertyManagedBy
 }
 
-export type AuthorisedDomains = Domain[]
-
 export interface BasicKey {
-  assignedTo?: AssignedTo
+  assignedTo: AssignedTo
   /**
    * @minLength 0
    * @maxLength 255
    */
-  marking?: string
+  marking: string
   /**
    * @minLength 0
    * @maxLength 100
    */
-  name?: string
+  name: string
   /**
    * @minLength 0
    * @maxLength 255
    */
-  secondMarking?: string
-  status?: Status
-  type?: KeyType
+  secondMarking: string
+  status: Status
+  type: KeyType
   /**
    * @format uuid
    * @minLength 36
    * @maxLength 36
    */
-  uuid?: string
+  uuid: string
 }
 
 export type CLIQConnectKey = 'CLIQ_CONNECT_KEY' | 'NON_CLIQ_CONNECT_KEY'
@@ -331,28 +328,28 @@ export interface Cylinder {
    * @minLength 0
    * @maxLength 255
    */
-  cylinderModel?: string | null
-  lengthSideA?: number | null
-  lengthSideB?: number | null
-  lineNumber?: number | null
+  cylinderModel: string | null
+  lengthSideA: number | null
+  lengthSideB: number | null
+  lineNumber: number | null
   /**
    * @minLength 0
    * @maxLength 255
    */
-  location?: string | null
+  location: string | null
   /**
    * @minLength 1
    * @maxLength 255
    */
-  marking?: string
+  marking: string
   /**
    * @minLength 1
    * @maxLength 100
    */
-  name?: string
-  plugA?: MechanicalPlug | ElectronicPlug
+  name: string
+  plugA: MechanicalPlug | ElectronicPlug
   plugB?: MechanicalPlug | ElectronicPlug
-  status?: CylinderStatus
+  status: CylinderStatus
 }
 
 export type CylinderDetails = Cylinder
@@ -457,13 +454,13 @@ export type DynamicKey = CLIQKey & {
 
 /** Electronic Plug */
 export interface ElectronicPlug {
-  domain?: Domain
-  firmware?: string
-  group?: CylinderGroup
-  pendingUpdates?: CylinderPlugPendingUpdates[]
+  domain: Domain
+  firmware: string
+  group: CylinderGroup
+  pendingUpdates: CylinderPlugPendingUpdates[]
   /** Null means that a cylinder does not support this functionality */
-  timeZoneOffset?: number | null
-  type?: 'ELECTRONIC'
+  timeZoneOffset: number | null
+  type: 'ELECTRONIC'
 }
 
 /** @example {"uuid":"ac6df71d-cce2-4c55-895b-cb91bc2e6db1","version":12,"firstName":"Jan","lastName":"Kowalski","domainUuid":"376fa87a-b9b8-4b06-b122-11887f35fb51","identifier":"jankowalski","connectPlusUser":true,"source":"CWM","email":"jan.kowalski@example.com","phone":"+48123456789","title":"Mr.","organisation":"Sample Company","department":"Electrical Infrastructure Department","street":"Aleja Słowackiego","zipCode":"11-111","language":"Polish","region":"Powiat Krakowski","job":"Receptionist","city":"Kraków","state":"Małopolska","country":"Poland","companyAddress":"Aleja Słowackiego","location":"Aleja Mickiewicza","mobilePhone":"+48987654321","gmdText":"Some text"} */
@@ -799,7 +796,7 @@ export interface KeyResult {
    * @minLength 36
    * @maxLength 36
    */
-  uuid?: string
+  uuid: string
 }
 
 /** No revalidation in response means that revalidation is disabled for the key. */
@@ -934,8 +931,8 @@ export interface LoginStatusResponse {
 
 /** Mechanical Plug */
 export interface MechanicalPlug {
-  domain?: Domain
-  type?: 'MECHANICAL'
+  domain: Domain
+  type: 'MECHANICAL'
 }
 
 /** Represents state of a job */
@@ -1439,7 +1436,7 @@ export interface SystemSettings {
   /** Property is set when license is ACTIVE and administrator has permission SYSTEM_SETTING:VIEW */
   keySettings?: SystemSettingsKeySettings
   license: SystemSettingsLicense
-  /** Property is set when license is ACTIVE and administrator has permission SYSTEM_SETTINGS:VIEW */
+  /** Property is set when license is ACTIVE and administrator has permission SYSTEM_SETTING:VIEW */
   notificationSettings?: SystemSettingsNotificationSettings
   /** Property is set when license is ACTIVE, MKS is marked as Remote and administrator has permission SYSTEM_SETTING:VIEW */
   remoteSettings?: SystemSettingsRemoteSettings
@@ -1483,8 +1480,11 @@ export interface SystemSettingsAdministrationSettings {
     | 'tr_TR'
   externalLinksRootUrl: string
   globalExportDelimiter: ',' | ';'
+  /** Property is set when license has DOMAINS feature and administrator has permission DOMAIN:VIEW */
   initialCylinderDomain: Domain
+  /** Property is set when license has DOMAINS feature and administrator has permission DOMAIN:VIEW */
   initialKeyDomain: Domain
+  /** Property is set when license has DOMAINS feature and administrator has permission DOMAIN:VIEW */
   initialPersonDomain: Domain
   permanentlyDeleteKeyHoldersEnabled: boolean
   /**

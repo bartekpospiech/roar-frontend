@@ -9,11 +9,11 @@ import { useSingleProperty } from '@/hooks'
 import { PropertyDetailsTabsSchema } from './property-details-tabs.schema'
 
 export const PropertyDetailsTabs = (): JSX.Element => {
-  const { id } = useParams<{ id: string }>()
-  if (!id) {
-    return <div>Error: Property ID is required</div>
+  const { uuid } = useParams<{ uuid: string }>()
+  if (!uuid) {
+    return <div>Error: Property UUID is required</div>
   }
-  const { data, isPending } = useSingleProperty({ id })
+  const { data, isPending } = useSingleProperty({ uuid })
   const { t } = useTranslation()
 
   if (isPending) {

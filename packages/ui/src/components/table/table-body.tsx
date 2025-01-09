@@ -3,7 +3,7 @@ import { flexRender, RowModel } from '@tanstack/react-table'
 import { useNavigate } from 'react-router-dom'
 
 type RowData = {
-  id: string
+  uuid: string
 }
 type TableBodyProps = {
   isNavigate?: boolean
@@ -18,8 +18,8 @@ export const TableBody = ({ getRowModel, isNavigate = false, ...ChakraTableBodyP
       {getRowModel().rows.map(row => {
         return (
           <Tr
-            onClick={() => (isNavigate ? navigate(row?.original.id.toString()) : {})}
-            key={row.id}
+            onClick={() => (isNavigate ? navigate(row?.original.uuid.toString()) : {})}
+            key={row?.original.uuid}
             bg={row.getIsSelected() ? 'brand.200' : 'white'}
             _hover={{
               bg: row.getIsSelected() ? 'brand.200' : 'blackAlpha.100',

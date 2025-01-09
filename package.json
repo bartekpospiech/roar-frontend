@@ -2,7 +2,7 @@
   "name": "cwm",
   "private": true,
   "scripts": {
-    "api": "json-server --watch api/db.json --port 4000",
+    "api": "json-server --id uuid --watch api/db.json --port 4000",
     "build": "turbo build",
     "dev": "turbo dev",
     "lint": "turbo lint",

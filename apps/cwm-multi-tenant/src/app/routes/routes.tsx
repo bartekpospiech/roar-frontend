@@ -9,6 +9,7 @@ import ReactQueryProvider from '../react-query-provider'
 import { AppRoute } from './app-route'
 
 const CylinderList = lazy(() => import('../views/cylinder-list'))
+const Cylinder = lazy(() => import('../views/cylinder'))
 const LandingPage = lazy(() => import('../views/landing-page'))
 const Login = lazy(() => import('../views/login'))
 const Key = lazy(() => import('../views/key'))
@@ -74,6 +75,14 @@ export const App = (): JSX.Element => {
                 element={
                   <Suspense fallback={<Spinner size="xs" p={4} />}>
                     <CylinderList />
+                  </Suspense>
+                }
+              />
+              <Route
+                path={AppRoute.CYLINDERS.CYLINDER}
+                element={
+                  <Suspense fallback={<Spinner size="xs" p={4} />}>
+                    <Cylinder />
                   </Suspense>
                 }
               />
