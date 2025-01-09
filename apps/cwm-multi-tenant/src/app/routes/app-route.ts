@@ -11,7 +11,7 @@ export const AppRoute = {
   HAND_IN_KEY: '/hand-in-key',
   KEYS: {
     KEY_LIST: '/keys',
-    KEY: '/keys/:id',
+    KEY: '/keys/:uuid',
   },
   PROPERTIES: {
     PROPERTY_LIST: '/properties',

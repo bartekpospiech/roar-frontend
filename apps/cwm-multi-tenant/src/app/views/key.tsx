@@ -10,7 +10,7 @@ const Key = () => {
     <Container p={4} spacing={2}>
       <Breadcrumb paths={paths} />
       <Heading as="h1" fontSize="xl" mt={4}>
-        Key Details
+        {t('Key Details')}
       </Heading>
       <KeyDetailsTabs />
     </Container>

@@ -28,9 +28,9 @@ export const Drawer: Dict = defineStyleConfig({
   sizes: {
     md: {
       dialog: {
-        maxWidth: '391px'
-      },      
-    }
+        maxWidth: '391px',
+      },
+    },
   },
   defaultProps: {
     size: 'md',

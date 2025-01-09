@@ -14,7 +14,6 @@
   "property": [
     {
       "uuid": "340e94aa-2252-421d-9f88-38b0cb8c25a7",
-      "id": "340e94aa-2252-421d-9f88-38b0cb8c25a7",
       "identifier": "Apartament 1",
       "address": {
         "street": "",
@@ -27,7 +26,6 @@
     },
     {
       "uuid": "0453a799-3b7a-4fcb-9e31-16f8fabbe98e",
-      "id": "0453a799-3b7a-4fcb-9e31-16f8fabbe98e",
       "identifier": "Apartament 2",
       "address": {
         "street": "",
@@ -40,7 +38,6 @@
     },
     {
       "uuid": "75380366-80e3-46c5-9029-475d030818a8",
-      "id": "75380366-80e3-46c5-9029-475d030818a8",
       "identifier": "Apartament 3",
       "address": {
         "street": "",
@@ -53,7 +50,6 @@
     },
     {
       "uuid": "07dc81c3-f8c7-41dc-9bec-965b5c2ee22b",
-      "id": "07dc81c3-f8c7-41dc-9bec-965b5c2ee22b",
       "identifier": "CLIQTEST-1412-property-1",
       "address": {
         "street": "",
@@ -66,7 +62,6 @@
     },
     {
       "uuid": "475797d6-d81c-40a0-bb0a-34afaa468370",
-      "id": "475797d6-d81c-40a0-bb0a-34afaa468370",
       "identifier": "CLIQTEST-1412-property-2",
       "address": {
         "street": "",
@@ -79,7 +74,6 @@
     },
     {
       "uuid": "c6b88489-6caa-4d37-a474-afc12dada087",
-      "id": "c6b88489-6caa-4d37-a474-afc12dada087",
       "identifier": "CLIQTEST-1425-property-1",
       "address": {
         "street": "CLIQTEST-1425-street-A",
@@ -92,7 +86,6 @@
     },
     {
       "uuid": "a8cca078-1cbd-4e39-9577-5091d9649655",
-      "id": "a8cca078-1cbd-4e39-9577-5091d9649655",
       "identifier": "CLIQTEST-1425-property-2",
       "address": {
         "street": "CLIQTEST-1425-street-B",
@@ -105,7 +98,6 @@
     },
     {
       "uuid": "c3c6c1ab-0546-475a-826d-4ddeab49d6ec",
-      "id": "c3c6c1ab-0546-475a-826d-4ddeab49d6ec",
       "identifier": "CLIQTEST-1425-property-3",
       "address": {
         "street": "",
@@ -118,7 +110,6 @@
     },
     {
       "uuid": "e6a7501c-e838-439f-88c2-6cdbaaa36e17",
-      "id": "e6a7501c-e838-439f-88c2-6cdbaaa36e17",
       "identifier": "CLIQTEST-1425-property-4",
       "address": {
         "street": "CLIQTEST-1425-street",
@@ -131,7 +122,6 @@
     },
     {
       "uuid": "2ed16679-cb2b-4238-87d7-2c771508a35c",
-      "id": "2ed16679-cb2b-4238-87d7-2c771508a35c",
       "identifier": "property-1-tenant",
       "address": {
         "street": "",
@@ -146,7 +136,6 @@
   "key": [
     {
       "uuid": "c5ca7665-9563-4a25-9026-f9ffeefc0170",
-      "id": "c5ca7665-9563-4a25-9026-f9ffeefc0170",
       "marking": "key-assigned-to-property-managed-by-admin-with-tenant",
       "name": "key-assigned-to-property-managed-by-admin-with-tenant",
       "secondMarking": null,
@@ -169,7 +158,6 @@
     },
     {
       "uuid": "8177d942-eae0-4d86-9c07-72d429e035c6",
-      "id": "8177d942-eae0-4d86-9c07-72d429e035c6",
       "type": "DYNAMIC",
       "marking": "CLIQTEST-1412-Dynamic Key1 Marking",
       "name": "CLIQTEST-1412-Dynamic Key1",
@@ -186,7 +174,6 @@
     },
     {
       "uuid": "3e6f221e-1abf-4bc9-b559-32b9da79bc23",
-      "id": "3e6f221e-1abf-4bc9-b559-32b9da79bc23",
       "type": "QUARTZ",
       "marking": "CLIQTEST-1412-Quartz Key Marking",
       "name": "CLIQTEST-1412-Quartz Key",

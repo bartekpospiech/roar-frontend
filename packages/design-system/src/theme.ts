@@ -44,6 +44,7 @@ export const theme = extendTheme({
     red: colors.red,
     white: colors.white,
     yellow: colors.yellow,
+    green: colors.green,
   },
   sizes,
   semanticTokens: semantic_tokens,

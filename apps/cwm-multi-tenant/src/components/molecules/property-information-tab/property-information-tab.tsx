@@ -6,7 +6,7 @@ import { ActivateAppUser } from '@/components'
 
 type PropertyInformationTabProps = {
   data: {
-    uuid: string
+    id: string
     identifier: string
     location: string
     status: string

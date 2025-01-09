@@ -74,8 +74,8 @@ export const KeyInformationTab = ({ data }: KeyInformationTabProps): JSX.Element
       </Flex>
       <Box bgColor="white" py={9} px={7} w="full" borderRadius="lg" height="auto">
         <Flex justifyContent="space-between" alignItems="center" mb={6}>
-          <Heading color="brand.600" fontSize="md">
-            {t('property_details.information')}
+          <Heading color="brand.600" fontSize="sm">
+            {t('information')}
           </Heading>
           <Button variant="outline" size="sm" px={5}>
             <EditIcon mr={3} color="transparent" /> {t('edit')}

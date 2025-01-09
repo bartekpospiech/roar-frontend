@@ -1,9 +1,15 @@
 import { CylinderDetails } from '@roar/api'
 import { useTranslation } from '@roar/locales'
-import { Box, Tabs } from '@roar/ui'
+import { Tabs } from '@roar/ui'
 import { useParams } from 'react-router-dom'
 
-import { CylinderInformationTab } from '@/components'
+import {
+  CylinderAccessesTab,
+  CylinderAuditTrailTab,
+  CylinderEventsTab,
+  CylinderInformationTab,
+  CylinderUpdateHistoryTab,
+} from '@/components'
 import { useSingleCylinder } from '@/hooks'
 
 import { CylinderDetailsTabsSchema } from './cylinder-details-tabs.schema'
@@ -24,10 +30,10 @@ export const CylinderDetailsTabs = (): JSX.Element => {
   return (
     <Tabs tabs={CylinderDetailsTabsSchema(t)} size="md" mt={4} variant="line" isLazy={true} lazyBehavior="unmount">
       <CylinderInformationTab data={data as CylinderDetails} />
-      <Box>Accesses</Box>
-      <Box>Update history</Box>
-      <Box>Audit trail</Box>
-      <Box>Events</Box>
+      <CylinderAccessesTab />
+      <CylinderUpdateHistoryTab />
+      <CylinderAuditTrailTab />
+      <CylinderEventsTab />
     </Tabs>
   )
 }

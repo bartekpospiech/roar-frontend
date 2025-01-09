@@ -6,14 +6,14 @@ export const Popover: Dict = defineStyleConfig({
   sizes: {
     md: {
       content: {
-        width: '400px'
+        width: '400px',
       },
     },
     sm: {
       content: {
-        width: '266px'
+        width: '266px',
       },
-    }
+    },
   },
   defaultProps: {
     size: 'md',
