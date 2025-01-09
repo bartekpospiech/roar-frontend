@@ -26,8 +26,7 @@ type RowData = {
   name: string
   status: string
   assignedTo?: {
-    firstName: string
-    lastName: string
+    displayName: string
   }
   pendingUpdate: boolean
 }
@@ -99,7 +98,7 @@ const KeyList = (): JSX.Element => {
       },
       {
         header: t('key_holder'),
-        accessorFn: row => (row.assignedTo ? `${row.assignedTo?.firstName} ${row.assignedTo?.lastName}` : ''),
+        accessorFn: row => (row.assignedTo ? `${row.assignedTo?.displayName}` : ''),
         cell: ({ getValue }) => (
           <Text noOfLines={1} w={60} fontSize="sm">
             {getValue() as string}
@@ -149,7 +148,7 @@ const KeyList = (): JSX.Element => {
   return (
     <>
       <Container p={4} spacing={0}>
-        <Breadcrumb paths={['key-list']} />
+        <Breadcrumb paths={['keys']} />
         <Heading as="h1" fontSize="xl" mb={6} mt={4}>
           {t('keys_list')}
         </Heading>

@@ -7,943 +7,192 @@
     "remoteSystem": true,
     "cKeyMarking": "PR03"
   },
-  "login-init": {
-    "pin": "111111"
-  },
+  "login-init": {},
   "login-status": {
     "state": "AUTHENTICATED"
   },
   "property": [
     {
-      "id": "10535833-b290-4d02-9da0-99489c8279ac",
-      "identifier": "3304653869",
-      "location": "Austria",
-      "street": "Mariahilfer Straße",
-      "zipCode": "1010",
-      "city": "Vienna",
-      "status": "BROKEN"
-    },
-    {
-      "id": "f3411adb-19f8-43d4-a855-e17afa9dcd70",
-      "identifier": "4550359618",
-      "location": "Austria",
-      "street": "Mariahilfer Straße",
-      "zipCode": "1010",
-      "city": "Vienna",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "8931d5ec-094c-42a0-b6c0-c4776b24abfb",
-      "identifier": "2587691997",
-      "location": "Sweden",
-      "street": "Avenyn",
-      "zipCode": "41104",
-      "city": "Gothenburg",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "f7b1aafb-d961-4a7e-b563-2885d9c9cce1",
-      "identifier": "6654234619",
-      "location": "Germany",
-      "street": "Friedrichstraße",
-      "zipCode": "10115",
-      "city": "Berlin",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "c49011e7-5abf-4998-9a93-bf7e7c1dd4d1",
-      "identifier": "2546619166",
-      "location": "Poland",
-      "street": "Floriańska",
-      "zipCode": "30-001",
-      "city": "Kraków",
-      "status": "BROKEN"
-    },
-    {
-      "id": "9bb0cba8-5f6d-4dd5-b739-83ead3b324d4",
-      "identifier": "2133141236",
-      "location": "Poland",
-      "street": "Nowy Świat",
-      "zipCode": "00-001",
-      "city": "Warsaw",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "563b949c-ebbd-4695-af97-53a469638cd0",
-      "identifier": "3010533341",
-      "location": "Germany",
-      "street": "Unter den Linden",
-      "zipCode": "10115",
-      "city": "Berlin",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "447c8445-5955-4fe7-8df3-d2d373525fd0",
-      "identifier": "1053338393",
-      "location": "Germany",
-      "street": "Kurfürstendamm",
-      "zipCode": "10115",
-      "city": "Berlin",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "9a23e365-9207-447b-9693-0cb7a7fd3265",
-      "identifier": "1026040802",
-      "location": "Poland",
-      "street": "Nowy Świat",
-      "zipCode": "00-001",
-      "city": "Warsaw",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "dc29d269-dd0e-4639-b973-c4103aba915e",
-      "identifier": "1421837296",
-      "location": "Poland",
-      "street": "Marszałkowska",
-      "zipCode": "00-001",
-      "city": "Warsaw",
-      "status": "BROKEN"
-    },
-    {
-      "id": "f23e120c-4b5e-43a0-8479-9baa9fe2b093",
-      "identifier": "1663550321",
-      "location": "Poland",
-      "street": "Rynek Główny",
-      "zipCode": "30-001",
-      "city": "Kraków",
-      "status": "BROKEN"
-    },
-    {
-      "id": "c107f082-a0a4-4461-be15-715fce9aed88",
-      "identifier": "1291083429",
-      "location": "Austria",
-      "street": "Getreidegasse",
-      "zipCode": "5020",
-      "city": "Salzburg",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "ad40b855-1466-4fb1-85c7-231796067d7d",
-      "identifier": "1705333706",
-      "location": "Austria",
-      "street": "Linzer Gasse",
-      "zipCode": "5020",
-      "city": "Salzburg",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "a6689b22-947e-4059-9532-bb364db93a0b",
-      "identifier": "2897297644",
-      "location": "Sweden",
-      "street": "Sveavägen",
-      "zipCode": "11122",
-      "city": "Stockholm",
-      "status": "BROKEN"
-    },
-    {
-      "id": "54912abd-c29d-4864-8eb8-e5c2abe7a0e4",
-      "identifier": "1506323986",
-      "location": "Germany",
-      "street": "Maximilianstraße",
-      "zipCode": "80331",
-      "city": "Munich",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "23d2168e-788a-4120-8088-cb03627335a4",
-      "identifier": "3029954218",
-      "location": "Poland",
-      "street": "Nowy Świat",
-      "zipCode": "00-001",
-      "city": "Warsaw",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "1e39acda-5f38-4918-832f-0435ead540b7",
-      "identifier": "9430949813",
-      "location": "Austria",
-      "street": "Kärntner Straße",
-      "zipCode": "1010",
-      "city": "Vienna",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "292935b8-5c30-4bf4-b8d5-dec0b1e3cee4",
-      "identifier": "6850501549",
-      "location": "Sweden",
-      "street": "Haga Nygata",
-      "zipCode": "41104",
-      "city": "Gothenburg",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "a45ca387-8001-46b7-a80c-e558f773c50a",
-      "identifier": "1075839170",
-      "location": "Poland",
-      "street": "Marszałkowska",
-      "zipCode": "00-001",
-      "city": "Warsaw",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "405c201e-fffd-41f1-8170-b11a8f9cc326",
-      "identifier": "3384778885",
-      "location": "Germany",
-      "street": "Friedrichstraße",
-      "zipCode": "10115",
-      "city": "Berlin",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "74f5a808-7877-4db3-981c-2484a819ba52",
-      "identifier": "3095597359",
-      "location": "Germany",
-      "street": "Kurfürstendamm",
-      "zipCode": "10115",
-      "city": "Berlin",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "ac84196a-7beb-4255-9b87-1a5fe63f7f56",
-      "identifier": "2381625283",
-      "location": "Sweden",
-      "street": "Kungsportsavenyn",
-      "zipCode": "41104",
-      "city": "Gothenburg",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "097eea15-93d1-40db-9052-8800d29b5f57",
-      "identifier": "3242727845",
-      "location": "Germany",
-      "street": "Unter den Linden",
-      "zipCode": "10115",
-      "city": "Berlin",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "912a39f4-a877-4835-a808-58c47e69a746",
-      "identifier": "1130111558",
-      "location": "Poland",
-      "street": "Floriańska",
-      "zipCode": "30-001",
-      "city": "Kraków",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "32746505-6179-4211-a340-09ec96105083",
-      "identifier": "1005634427",
-      "location": "Germany",
-      "street": "Unter den Linden",
-      "zipCode": "10115",
-      "city": "Berlin",
-      "status": "BROKEN"
-    },
-    {
-      "id": "75a09378-5550-4b05-b925-51ef6e9cedcc",
-      "identifier": "2822576387",
-      "location": "Austria",
-      "street": "Kärntner Straße",
-      "zipCode": "1010",
-      "city": "Vienna",
-      "status": "BROKEN"
-    },
-    {
-      "id": "dbc75b62-c9f0-4054-9061-a1ce0d2d72e6",
-      "identifier": "1234780835",
-      "location": "Austria",
-      "street": "Linzer Gasse",
-      "zipCode": "5020",
-      "city": "Salzburg",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "29c2ac96-7d1e-40a0-a3a3-f7f86d547a7e",
-      "identifier": "2463714067",
-      "location": "Poland",
-      "street": "Nowy Świat",
-      "zipCode": "00-001",
-      "city": "Warsaw",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "d72f6eb9-71cd-44e9-b91a-3866b2b9cea8",
-      "identifier": "1277843515",
-      "location": "Germany",
-      "street": "Marienplatz",
-      "zipCode": "80331",
-      "city": "Munich",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "f8239333-7bfa-45d8-929f-2b9aabcb1ad2",
-      "identifier": "3005401500",
-      "location": "Austria",
-      "street": "Graben",
-      "zipCode": "1010",
-      "city": "Vienna",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "5f363620-bca4-44ab-b417-88ee74653fc7",
-      "identifier": "1137064801",
-      "location": "Germany",
-      "street": "Marienplatz",
-      "zipCode": "80331",
-      "city": "Munich",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "b27da7f7-23fc-4b03-a974-a67e10a1fa1d",
-      "identifier": "2155174621",
-      "location": "Sweden",
-      "street": "Drottninggatan",
-      "zipCode": "11122",
-      "city": "Stockholm",
-      "status": "BROKEN"
-    },
-    {
-      "id": "a516a86c-f657-45af-b05b-af2174051a98",
-      "identifier": "4100983952",
-      "location": "Poland",
-      "street": "Grodzka",
-      "zipCode": "30-001",
-      "city": "Kraków",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "ffaeaa7a-e86c-4567-b0b6-9b9267c97b03",
-      "identifier": "7136728814",
-      "location": "Sweden",
-      "street": "Sveavägen",
-      "zipCode": "11122",
-      "city": "Stockholm",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "961a7089-acf2-4646-8381-cf74fda2e5da",
-      "identifier": "2934390145",
-      "location": "Poland",
-      "street": "Marszałkowska",
-      "zipCode": "00-001",
-      "city": "Warsaw",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "dd556309-743c-4d7c-bba2-b79881cbe6c3",
-      "identifier": "2464936702",
-      "location": "Sweden",
-      "street": "Drottninggatan",
-      "zipCode": "11122",
-      "city": "Stockholm",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "2119f75b-d8d2-482e-9a54-a76d2238cb4e",
-      "identifier": "3124542987",
-      "location": "Germany",
-      "street": "Leopoldstraße",
-      "zipCode": "80331",
-      "city": "Munich",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "23356113-de1e-4db2-946f-0280dd91debc",
-      "identifier": "2616325085",
-      "location": "Germany",
-      "street": "Kurfürstendamm",
-      "zipCode": "10115",
-      "city": "Berlin",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "557a8b01-9d01-4069-ac27-b269c94318b0",
-      "identifier": "2107406360",
-      "location": "Sweden",
-      "street": "Haga Nygata",
-      "zipCode": "41104",
-      "city": "Gothenburg",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "128a250c-5f0b-4ccd-aa7a-d5133aac2bf2",
-      "identifier": "9375624806",
-      "location": "Poland",
-      "street": "Nowy Świat",
-      "zipCode": "00-001",
-      "city": "Warsaw",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "d71ded3a-0539-44b5-b0fa-b57f8d8b2d06",
-      "identifier": "2846858675",
-      "location": "Sweden",
-      "street": "Vasagatan",
-      "zipCode": "11122",
-      "city": "Stockholm",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "69007400-08e1-4b7f-934b-04d119412a88",
-      "identifier": "1855858537",
-      "location": "Germany",
-      "street": "Leopoldstraße",
-      "zipCode": "80331",
-      "city": "Munich",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "3e3c4224-5ff3-4f06-95bc-ea897cf86b86",
-      "identifier": "1667067720",
-      "location": "Austria",
-      "street": "Mariahilfer Straße",
-      "zipCode": "1010",
-      "city": "Vienna",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "a9fa3216-174c-4a21-9411-c7661de84a09",
-      "identifier": "3080590526",
-      "location": "Poland",
-      "street": "Floriańska",
-      "zipCode": "30-001",
-      "city": "Kraków",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "8e6e325a-9c3f-497b-9395-e9f6aaaa3456",
-      "identifier": "8691788410",
-      "location": "Poland",
-      "street": "Floriańska",
-      "zipCode": "30-001",
-      "city": "Kraków",
-      "status": "BROKEN"
-    },
-    {
-      "id": "071be584-a03f-49fa-92da-06041344c628",
-      "identifier": "1590343689",
-      "location": "Poland",
-      "street": "Grodzka",
-      "zipCode": "30-001",
-      "city": "Kraków",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "c35acd58-c83f-47bf-965e-0e037d566d26",
-      "identifier": "3519041895",
-      "location": "Austria",
-      "street": "Graben",
-      "zipCode": "1010",
-      "city": "Vienna",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "fa0d27e9-be0b-42eb-b021-f9e78ccf62e4",
-      "identifier": "8505406098",
-      "location": "Sweden",
-      "street": "Drottninggatan",
-      "zipCode": "11122",
-      "city": "Stockholm",
-      "status": "BROKEN"
-    },
-    {
-      "id": "ec6bead1-f9a9-4d76-a5e3-dad79a56a594",
-      "identifier": "1232020534",
-      "location": "Austria",
-      "street": "Mariahilfer Straße",
-      "zipCode": "1010",
-      "city": "Vienna",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "811c38b4-5d4e-4a74-a551-dc532d15a63a",
-      "identifier": "1152365427",
-      "location": "Sweden",
-      "street": "Drottninggatan",
-      "zipCode": "11122",
-      "city": "Stockholm",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "6637672c-7663-480a-8554-8cfa9b0b5ef7",
-      "identifier": "2314481759",
-      "location": "Poland",
-      "street": "Aleje Jerozolimskie",
-      "zipCode": "00-001",
-      "city": "Warsaw",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "988268d9-cf04-46fb-84d5-8cca553ed6a4",
-      "identifier": "2679514618",
-      "location": "Sweden",
-      "street": "Vasagatan",
-      "zipCode": "11122",
-      "city": "Stockholm",
-      "status": "BROKEN"
-    },
-    {
-      "id": "bb6524d1-bb8f-4aac-907b-91f24dfa1aa8",
-      "identifier": "2190909105",
-      "location": "Austria",
-      "street": "Linzer Gasse",
-      "zipCode": "5020",
-      "city": "Salzburg",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "01bc8a13-9648-4e2d-bc1f-da4ddc3edbfc",
-      "identifier": "3339950164",
-      "location": "Austria",
-      "street": "Linzer Gasse",
-      "zipCode": "5020",
-      "city": "Salzburg",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "c9c33461-7f2b-4027-8c8c-c31f6f8087f7",
-      "identifier": "2269388392",
-      "location": "Poland",
-      "street": "Marszałkowska",
-      "zipCode": "00-001",
-      "city": "Warsaw",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "0e93dd4b-ec37-491c-b309-d0f40d3bc86f",
-      "identifier": "5173587932",
-      "location": "Germany",
-      "street": "Kurfürstendamm",
-      "zipCode": "10115",
-      "city": "Berlin",
-      "status": "BROKEN"
-    },
-    {
-      "id": "5821d0c3-a085-4f6e-a1c6-b51f4b75abfd",
-      "identifier": "5068610634",
-      "location": "Germany",
-      "street": "Friedrichstraße",
-      "zipCode": "10115",
-      "city": "Berlin",
-      "status": "BROKEN"
-    },
-    {
-      "id": "611fe22e-5972-463b-86fc-6c7dd49ec1c2",
-      "identifier": "1115730531",
-      "location": "Sweden",
-      "street": "Drottninggatan",
-      "zipCode": "11122",
-      "city": "Stockholm",
-      "status": "BROKEN"
-    },
-    {
-      "id": "3dcd7ef4-db87-4781-9354-edbdaf35b643",
-      "identifier": "3355603073",
-      "location": "Germany",
-      "street": "Friedrichstraße",
-      "zipCode": "10115",
-      "city": "Berlin",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "f9ef6d24-5e25-465c-b5b1-6f06dafe50ef",
-      "identifier": "2059584483",
-      "location": "Poland",
-      "street": "Floriańska",
-      "zipCode": "30-001",
-      "city": "Kraków",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "6a903786-2e00-4361-b874-466fe012e7dc",
-      "identifier": "2439690978",
-      "location": "Poland",
-      "street": "Nowy Świat",
-      "zipCode": "00-001",
-      "city": "Warsaw",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "62635830-9351-4ed7-ae64-ba73dd4f28f4",
-      "identifier": "1115767987",
-      "location": "Austria",
-      "street": "Getreidegasse",
-      "zipCode": "5020",
-      "city": "Salzburg",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "af38c99f-f68e-4081-a6de-43348cad6587",
-      "identifier": "1537696450",
-      "location": "Sweden",
-      "street": "Kungsportsavenyn",
-      "zipCode": "41104",
-      "city": "Gothenburg",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "0a7c0119-9b34-484d-8d16-8047ece32562",
-      "identifier": "1852288791",
-      "location": "Sweden",
-      "street": "Vasagatan",
-      "zipCode": "11122",
-      "city": "Stockholm",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "53925850-9e20-46f3-b503-2290a5ef8768",
-      "identifier": "7116828556",
-      "location": "Austria",
-      "street": "Schwarzstraße",
-      "zipCode": "5020",
-      "city": "Salzburg",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "58d17642-06ac-414e-bb25-b1b2774fc2d3",
-      "identifier": "1329598626",
-      "location": "Austria",
-      "street": "Schwarzstraße",
-      "zipCode": "5020",
-      "city": "Salzburg",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "1cae097b-780b-498d-94cb-f2dcb212070e",
-      "identifier": "1903759767",
-      "location": "Germany",
-      "street": "Friedrichstraße",
-      "zipCode": "10115",
-      "city": "Berlin",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "69f702ad-bf73-422d-941d-9a9f7cf12e26",
-      "identifier": "1871105773",
-      "location": "Poland",
-      "street": "Aleje Jerozolimskie",
-      "zipCode": "00-001",
-      "city": "Warsaw",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "8ed9d3a1-4cca-4c0c-a851-74017ef43185",
-      "identifier": "2423085260",
-      "location": "Poland",
-      "street": "Aleje Jerozolimskie",
-      "zipCode": "00-001",
-      "city": "Warsaw",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "124decb9-7c63-4da5-aeec-08da1456eed8",
-      "identifier": "2017797288",
-      "location": "Austria",
-      "street": "Schwarzstraße",
-      "zipCode": "5020",
-      "city": "Salzburg",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "7e41d882-8215-4b5e-9d85-bb90dcef6cb9",
-      "identifier": "2638858496",
-      "location": "Poland",
-      "street": "Marszałkowska",
-      "zipCode": "00-001",
-      "city": "Warsaw",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "24eb8f61-4498-4594-b277-5507dbe9a7e5",
-      "identifier": "2528019170",
-      "location": "Austria",
-      "street": "Schwarzstraße",
-      "zipCode": "5020",
-      "city": "Salzburg",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "70fa6b16-96de-4ea6-8180-85ed28182abd",
-      "identifier": "7230958580",
-      "location": "Poland",
-      "street": "Nowy Świat",
-      "zipCode": "00-001",
-      "city": "Warsaw",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "b60275b7-6fa8-471e-b1a7-8f0197c815fb",
-      "identifier": "8881189212",
-      "location": "Sweden",
-      "street": "Vasagatan",
-      "zipCode": "11122",
-      "city": "Stockholm",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "15c018b3-2c34-481e-8acc-391d7fc0f511",
-      "identifier": "3385779986",
-      "location": "Germany",
-      "street": "Kurfürstendamm",
-      "zipCode": "10115",
-      "city": "Berlin",
-      "status": "BROKEN"
-    },
-    {
-      "id": "05c16ab8-a6d1-4986-9e55-86f93be8dd9f",
-      "identifier": "6715007057",
-      "location": "Austria",
-      "street": "Schwarzstraße",
-      "zipCode": "5020",
-      "city": "Salzburg",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "5b1ae95b-6707-46f9-9898-d4f2e59bd2f6",
-      "identifier": "2956461325",
-      "location": "Poland",
-      "street": "Rynek Główny",
-      "zipCode": "30-001",
-      "city": "Kraków",
-      "status": "BROKEN"
-    },
-    {
-      "id": "54e10dcb-0e77-4356-8e82-3f927e416830",
-      "identifier": "2253104922",
-      "location": "Poland",
-      "street": "Rynek Główny",
-      "zipCode": "30-001",
-      "city": "Kraków",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "0e6ff28f-6105-43f8-91c2-78f4e6740fa9",
-      "identifier": "2615170349",
-      "location": "Poland",
-      "street": "Aleje Jerozolimskie",
-      "zipCode": "00-001",
-      "city": "Warsaw",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "46cb3084-242f-4fe2-92f4-e19ce6fece08",
-      "identifier": "3306104185",
-      "location": "Sweden",
-      "street": "Sveavägen",
-      "zipCode": "11122",
-      "city": "Stockholm",
-      "status": "BROKEN"
-    },
-    {
-      "id": "201dcf34-e65f-4d69-ba3e-3b96165e5977",
-      "identifier": "2864466904",
-      "location": "Poland",
-      "street": "Floriańska",
-      "zipCode": "30-001",
-      "city": "Kraków",
-      "status": "BROKEN"
-    },
-    {
-      "id": "7555c1e7-27db-4d50-9417-77ad923b8031",
-      "identifier": "1369000684",
-      "location": "Sweden",
-      "street": "Haga Nygata",
-      "zipCode": "41104",
-      "city": "Gothenburg",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "5e576c68-1825-4f1a-9f7e-8b9dbb76a6ab",
-      "identifier": "4715661660",
-      "location": "Austria",
-      "street": "Kärntner Straße",
-      "zipCode": "1010",
-      "city": "Vienna",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "9c3cbe84-fb35-4d48-b1d7-ce6135ba9f16",
-      "identifier": "1321472873",
-      "location": "Sweden",
-      "street": "Haga Nygata",
-      "zipCode": "41104",
-      "city": "Gothenburg",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "c4eeda8c-b3be-4dd2-b275-b03161f01d35",
-      "identifier": "1668004953",
-      "location": "Germany",
-      "street": "Marienplatz",
-      "zipCode": "80331",
-      "city": "Munich",
-      "status": "BROKEN"
-    },
-    {
-      "id": "311b6bc5-882f-400a-8893-5bf1d382b582",
-      "identifier": "1672070115",
-      "location": "Poland",
-      "street": "Nowy Świat",
-      "zipCode": "00-001",
-      "city": "Warsaw",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "5a5f269b-5a99-475f-a461-174ef3001c54",
-      "identifier": "8549035095",
-      "location": "Sweden",
-      "street": "Drottninggatan",
-      "zipCode": "11122",
-      "city": "Stockholm",
-      "status": "BROKEN"
-    },
-    {
-      "id": "a7ec1515-0523-4ef0-ae62-18611bae92f3",
-      "identifier": "7078209366",
-      "location": "Poland",
-      "street": "Grodzka",
-      "zipCode": "30-001",
-      "city": "Kraków",
-      "status": "BROKEN"
-    },
-    {
-      "id": "76465f5f-1b1a-4fd1-b7cf-393d336d0fdf",
-      "identifier": "1490755402",
-      "location": "Sweden",
-      "street": "Haga Nygata",
-      "zipCode": "41104",
-      "city": "Gothenburg",
-      "status": "BROKEN"
-    },
-    {
-      "id": "54bfafe4-de5c-4428-abfe-367a01fc0778",
-      "identifier": "2540262723",
-      "location": "Germany",
-      "street": "Kurfürstendamm",
-      "zipCode": "10115",
-      "city": "Berlin",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "eb984e6d-785c-4eb6-878a-04d7c9aac42f",
-      "identifier": "7759579227",
-      "location": "Poland",
-      "street": "Floriańska",
-      "zipCode": "30-001",
-      "city": "Kraków",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "fb2969a4-7a9b-407d-a264-b3bb7ce359d2",
-      "identifier": "1807934890",
-      "location": "Austria",
-      "street": "Graben",
-      "zipCode": "1010",
-      "city": "Vienna",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "e89c7f1f-fe74-45ac-804a-0ab6090e6a75",
-      "identifier": "2515120463",
-      "location": "Germany",
-      "street": "Kurfürstendamm",
-      "zipCode": "10115",
-      "city": "Berlin",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "de8953eb-c7e7-440b-b83f-333c47628a63",
-      "identifier": "2299705865",
-      "location": "Austria",
-      "street": "Kärntner Straße",
-      "zipCode": "1010",
-      "city": "Vienna",
-      "status": "BROKEN"
-    },
-    {
-      "id": "fc3386cb-7216-4900-a946-6c7eca6d5573",
-      "identifier": "2066284840",
-      "location": "Poland",
-      "street": "Marszałkowska",
-      "zipCode": "00-001",
-      "city": "Warsaw",
-      "status": "HANDED_OUT"
-    },
-    {
-      "id": "22bfd484-15a6-449f-86ac-62ac06e4c597",
-      "identifier": "3072891673",
-      "location": "Germany",
-      "street": "Maximilianstraße",
-      "zipCode": "80331",
-      "city": "Munich",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "fa6dfcd2-2944-4d50-b170-ba815354a857",
-      "identifier": "1489018734",
-      "location": "Germany",
-      "street": "Leopoldstraße",
-      "zipCode": "80331",
-      "city": "Munich",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "7e8bde67-f92b-4ceb-9ce4-9e265f2b0b71",
-      "identifier": "3382221888",
-      "location": "Germany",
-      "street": "Leopoldstraße",
-      "zipCode": "80331",
-      "city": "Munich",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "70091282-aa40-4aec-bc3e-a9c04a871f64",
-      "identifier": "2887999212",
-      "location": "Austria",
-      "street": "Kärntner Straße",
-      "zipCode": "1010",
-      "city": "Vienna",
-      "status": "IN_STOCK"
-    },
-    {
-      "id": "834c2555-e71a-440a-a2e0-2e0b8d7ae9aa",
-      "identifier": "3298998238",
-      "location": "Germany",
-      "street": "Friedrichstraße",
-      "zipCode": "10115",
-      "city": "Berlin",
-      "status": "IN_STOCK"
+      "uuid": "340e94aa-2252-421d-9f88-38b0cb8c25a7",
+      "id": "340e94aa-2252-421d-9f88-38b0cb8c25a7",
+      "identifier": "Apartament 1",
+      "address": {
+        "street": "",
+        "zipCode": "",
+        "city": ""
+      },
+      "location": null,
+      "status": "IN_STOCK",
+      "managedBy": "ADMIN"
+    },
+    {
+      "uuid": "0453a799-3b7a-4fcb-9e31-16f8fabbe98e",
+      "id": "0453a799-3b7a-4fcb-9e31-16f8fabbe98e",
+      "identifier": "Apartament 2",
+      "address": {
+        "street": "",
+        "zipCode": "",
+        "city": ""
+      },
+      "location": null,
+      "status": "IN_STOCK",
+      "managedBy": "ADMIN"
+    },
+    {
+      "uuid": "75380366-80e3-46c5-9029-475d030818a8",
+      "id": "75380366-80e3-46c5-9029-475d030818a8",
+      "identifier": "Apartament 3",
+      "address": {
+        "street": "",
+        "zipCode": "",
+        "city": ""
+      },
+      "location": null,
+      "status": "IN_STOCK",
+      "managedBy": "ADMIN"
+    },
+    {
+      "uuid": "07dc81c3-f8c7-41dc-9bec-965b5c2ee22b",
+      "id": "07dc81c3-f8c7-41dc-9bec-965b5c2ee22b",
+      "identifier": "CLIQTEST-1412-property-1",
+      "address": {
+        "street": "",
+        "zipCode": "",
+        "city": ""
+      },
+      "location": null,
+      "status": "HANDED_OUT",
+      "managedBy": "ADMIN"
+    },
+    {
+      "uuid": "475797d6-d81c-40a0-bb0a-34afaa468370",
+      "id": "475797d6-d81c-40a0-bb0a-34afaa468370",
+      "identifier": "CLIQTEST-1412-property-2",
+      "address": {
+        "street": "",
+        "zipCode": "",
+        "city": ""
+      },
+      "location": null,
+      "status": "HANDED_OUT",
+      "managedBy": "ADMIN"
+    },
+    {
+      "uuid": "c6b88489-6caa-4d37-a474-afc12dada087",
+      "id": "c6b88489-6caa-4d37-a474-afc12dada087",
+      "identifier": "CLIQTEST-1425-property-1",
+      "address": {
+        "street": "CLIQTEST-1425-street-A",
+        "zipCode": "CLIQTEST-1425-zipcode-A",
+        "city": "CLIQTEST-1425-city-B"
+      },
+      "location": "CLIQTEST-1425-location-B",
+      "status": "IN_STOCK",
+      "managedBy": "ADMIN"
+    },
+    {
+      "uuid": "a8cca078-1cbd-4e39-9577-5091d9649655",
+      "id": "a8cca078-1cbd-4e39-9577-5091d9649655",
+      "identifier": "CLIQTEST-1425-property-2",
+      "address": {
+        "street": "CLIQTEST-1425-street-B",
+        "zipCode": "CLIQTEST-1425-zipcode-B",
+        "city": "CLIQTEST-1425-city-A"
+      },
+      "location": "CLIQTEST-1425-location-A",
+      "status": "HANDED_OUT",
+      "managedBy": "TENANT"
+    },
+    {
+      "uuid": "c3c6c1ab-0546-475a-826d-4ddeab49d6ec",
+      "id": "c3c6c1ab-0546-475a-826d-4ddeab49d6ec",
+      "identifier": "CLIQTEST-1425-property-3",
+      "address": {
+        "street": "",
+        "zipCode": "",
+        "city": ""
+      },
+      "location": null,
+      "status": "IN_STOCK",
+      "managedBy": "ADMIN"
+    },
+    {
+      "uuid": "e6a7501c-e838-439f-88c2-6cdbaaa36e17",
+      "id": "e6a7501c-e838-439f-88c2-6cdbaaa36e17",
+      "identifier": "CLIQTEST-1425-property-4",
+      "address": {
+        "street": "CLIQTEST-1425-street",
+        "zipCode": "CLIQTEST-1425-zipcode",
+        "city": "CLIQTEST-1425-city"
+      },
+      "location": "CLIQTEST-1425-location",
+      "status": "IN_STOCK",
+      "managedBy": "ADMIN"
+    },
+    {
+      "uuid": "2ed16679-cb2b-4238-87d7-2c771508a35c",
+      "id": "2ed16679-cb2b-4238-87d7-2c771508a35c",
+      "identifier": "property-1-tenant",
+      "address": {
+        "street": "",
+        "zipCode": "",
+        "city": ""
+      },
+      "location": null,
+      "status": "HANDED_OUT",
+      "managedBy": "ADMIN"
     }
   ],
   "key": [
     {
-      "id": "ee6281e4-9ab6-4a4a-9199-ebbb190fb511",
-      "type": "DYNAMIC",
-      "marking": "CWM-884_K12",
-      "name": "Key in tested AP with tag",
-      "assignedTo": null,
-      "status": "IN_STOCK",
+      "uuid": "c5ca7665-9563-4a25-9026-f9ffeefc0170",
+      "id": "c5ca7665-9563-4a25-9026-f9ffeefc0170",
+      "marking": "key-assigned-to-property-managed-by-admin-with-tenant",
+      "name": "key-assigned-to-property-managed-by-admin-with-tenant",
       "secondMarking": null,
-      "pendingUpdate": false
+      "status": "HANDED_OUT",
+      "type": "DYNAMIC",
+      "assignedTo": {
+        "uuid": "4e7e0172-61c0-4f19-b2b1-20fd0f4ed1fd",
+        "displayName": "property-managed-by-admin-with-tenant",
+        "managedBy": "ADMIN",
+        "type": "PROPERTY"
+      },
+      "bluetoothSupported": false,
+      "firmwareVersion": "10.0.0",
+      "pendingUpdates": {
+        "remoteKeyAuditTrailRequest": "STARTED",
+        "remoteKeyScheduleUpdate": "STARTED"
+      },
+      "currentLoalSize": 0,
+      "maxLoalSize": null
     },
     {
-      "id": "d65b5656-2131-4c82-9da0-c054369c5ae8",
+      "uuid": "8177d942-eae0-4d86-9c07-72d429e035c6",
+      "id": "8177d942-eae0-4d86-9c07-72d429e035c6",
       "type": "DYNAMIC",
-      "marking": "CWM-884_K13",
-      "name": "Lost Key in tested AP",
+      "marking": "CLIQTEST-1412-Dynamic Key1 Marking",
+      "name": "CLIQTEST-1412-Dynamic Key1",
+      "assignedTo": {
+        "identifier": "CLIQTEST-1412-Employee1",
+        "displayName": "CLIQTEST-1412-Employee Name1",
+        "lastName": "CLIQTEST-1412-Employee Surname1",
+        "employee": true
+      },
+      "status": "HANDED_OUT",
+      "secondMarking": null,
+      "pendingUpdate": false,
+      "firmwareVersion": "10.0.0"
+    },
+    {
+      "uuid": "3e6f221e-1abf-4bc9-b559-32b9da79bc23",
+      "id": "3e6f221e-1abf-4bc9-b559-32b9da79bc23",
+      "type": "QUARTZ",
+      "marking": "CLIQTEST-1412-Quartz Key Marking",
+      "name": "CLIQTEST-1412-Quartz Key",
       "assignedTo": null,
       "status": "LOST",
-      "secondMarking": null,
-      "pendingUpdate": false
-    },
-    {
-      "id": "f08c63c3-e30f-4d13-a959-ce587bc7ea7b",
-      "type": "DYNAMIC",
-      "marking": "CWM-884_K14",
-      "name": "Broken Key in tested AP",
-      "assignedTo": null,
-      "status": "BROKEN",
-      "secondMarking": null,
+      "secondMarking": "NK second marking 402",
       "pendingUpdate": false
     },
     {

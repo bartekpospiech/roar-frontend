@@ -6,13 +6,16 @@ import { ActivateAppUser } from '@/components'
 
 type PropertyInformationTabProps = {
   data: {
-    city: string
     id: string
     identifier: string
     location: string
     status: string
-    street: string
-    zipCode: string
+    managedBy: string
+    address: {
+      street: string
+      zipCode: string
+      city: string
+    }
   }
 }
 
@@ -91,27 +94,27 @@ export const PropertyInformationTab = ({ data }: PropertyInformationTabProps): J
               {t('property_details.location')}
             </Heading>
             <Text fontSize="md" mb={4}>
-              {data.city}
+              {data.address.city}
             </Text>
             <Heading fontSize="sm" mb={2}>
               {t('property_details.street')}
             </Heading>
             <Text fontSize="md" mb={4}>
-              {data.street}
+              {data.address.street}
             </Text>
             <Heading fontSize="sm" mb={2}>
               {t('property_details.zip_code')}
             </Heading>
             <Text fontSize="md" mb={4}>
-              {data.zipCode}
+              {data.address.zipCode}
             </Text>
           </Flex>
           <Flex direction="column" flex="1">
             <Heading fontSize="sm" mb={2}>
-              {t('property_details.rooms')}
+              Managed by
             </Heading>
-            <Text fontSize="lg" mb={4}>
-              2
+            <Text fontSize="lg" mb={4} textTransform="capitalize">
+              {data.managedBy.toLocaleLowerCase()}
             </Text>
             <Heading fontSize="sm" mb={2}>
               {t('property_details.other_information')}

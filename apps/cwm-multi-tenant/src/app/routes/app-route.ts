@@ -9,7 +9,8 @@ export const AppRoute = {
   HAND_OUT_KEY: '/hand-out-key',
   HAND_IN_KEY: '/hand-in-key',
   KEYS: {
-    KEY_LIST: '/key-list',
+    KEY_LIST: '/keys',
+    KEY: '/keys/:id',
   },
   PROPERTIES: {
     PROPERTY_LIST: '/properties',

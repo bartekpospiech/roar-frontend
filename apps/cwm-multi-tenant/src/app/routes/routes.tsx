@@ -11,6 +11,7 @@ import { AppRoute } from './app-route'
 const CylinderList = lazy(() => import('../views/cylinder-list'))
 const LandingPage = lazy(() => import('../views/landing-page'))
 const Login = lazy(() => import('../views/login'))
+const Key = lazy(() => import('../views/key'))
 const KeyList = lazy(() => import('../views/key-list'))
 const Property = lazy(() => import('../views/property'))
 const PropertyList = lazy(() => import('../views/property-list'))
@@ -57,6 +58,14 @@ export const App = (): JSX.Element => {
                 element={
                   <Suspense fallback={<Spinner size="xs" p={4} />}>
                     <KeyList />
+                  </Suspense>
+                }
+              />
+              <Route
+                path={AppRoute.KEYS.KEY}
+                element={
+                  <Suspense fallback={<Spinner size="xs" p={4} />}>
+                    <Key />
                   </Suspense>
                 }
               />

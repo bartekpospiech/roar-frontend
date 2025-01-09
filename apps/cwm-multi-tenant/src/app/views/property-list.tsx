@@ -47,7 +47,7 @@ const PropertyList = (): JSX.Element => {
       },
       {
         header: t('property_details.street', { ns: 'translation' }),
-        accessorKey: 'street',
+        accessorKey: 'address.street',
         id: 'Street',
         cell: ({ getValue }) => (
           <Text noOfLines={1} w={60} fontSize="sm">
@@ -57,7 +57,7 @@ const PropertyList = (): JSX.Element => {
       },
       {
         header: t('property_details.zip_code', { ns: 'translation' }),
-        accessorKey: 'zipCode',
+        accessorKey: 'address.zipCode',
         id: 'Zip Code',
         cell: ({ getValue }) => (
           <Text noOfLines={1} w={60} fontSize="sm">
@@ -123,11 +123,9 @@ const PropertyList = (): JSX.Element => {
               searchFormState={propertiesState}
               tagsState={tagsPropertiesState}
               options={[
-                { label: 'Name', id: 'name', value: 'name' },
-                { label: 'Marking', id: 'marking', value: 'marking' },
-                { label: 'Status', id: 'status', value: 'status' },
-                { label: 'First name', id: 'firstName', value: 'firstName' },
-                { label: 'Last name', id: 'lastName', value: 'lastName' },
+                { label: 'Location', id: 'location', value: 'location' },
+                { label: 'Street', id: 'street', value: 'street' },
+                { label: 'Zip code', id: 'zipcode', value: 'zipcode' },
               ]}
               optionsFilter={[{ label: 'Type', id: 'type', value: 'type' }]}
               onFilterClick={onOpen}

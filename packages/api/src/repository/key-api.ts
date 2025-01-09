@@ -1,4 +1,4 @@
-import { keyListUrl } from '../constants'
+import { keyListUrl, keyUrl } from '../constants'
 
 import { request } from '../utils'
 import { Methods } from '../types'
@@ -23,3 +23,6 @@ export const fetchKeyList = async ({ limit, page, status, type, searchValue }: K
       name_like: searchValue,
     },
   })
+
+export const fetchKey = async ({ id }: { id: string }): Promise<unknown> =>
+  await request<unknown, unknown>({ method: Methods.get, url: keyUrl({ id }) })
