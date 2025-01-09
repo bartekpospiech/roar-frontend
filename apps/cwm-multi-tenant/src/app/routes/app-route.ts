@@ -3,7 +3,8 @@ export const AppRoute = {
     LOGIN: '/',
   },
   CYLINDERS: {
-    CYLINDER_LIST: '/cylinder-list',
+    CYLINDER_LIST: '/cylinders',
+    CYLINDER: '/cylinders/:uuid',
   },
   DASHBOARD: '/dashboard',
   HAND_OUT_KEY: '/hand-out-key',
@@ -14,7 +15,7 @@ export const AppRoute = {
   },
   PROPERTIES: {
     PROPERTY_LIST: '/properties',
-    PROPERTY: '/properties/:id',
+    PROPERTY: '/properties/:uuid',
   },
   SYSTEM_SETTINGS: '/system-settings',
   USER: {

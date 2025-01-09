@@ -6,7 +6,7 @@ import { ActivateAppUser } from '@/components'
 
 type PropertyInformationTabProps = {
   data: {
-    id: string
+    uuid: string
     identifier: string
     location: string
     status: string
@@ -39,8 +39,8 @@ export const PropertyInformationTab = ({ data }: PropertyInformationTabProps): J
     return words.join(' ')
   }
   return (
-    <Stack direction="row" spacing={6} w="full" my={6}>
-      <Flex direction="column" justifyContent="center" alignItems="center">
+    <Stack direction="row" spacing={6} w="full" my={6} alignItems="stretch">
+      <Flex direction="column" justifyContent="flex-start" alignItems="center">
         <Flex
           direction="initial"
           bgColor="brand.200"
@@ -61,6 +61,8 @@ export const PropertyInformationTab = ({ data }: PropertyInformationTabProps): J
           bgColor="white"
           p={14}
           pt={20}
+          w="274px"
+          h="full"
           borderRadius="lg"
           mt="-2.5rem"
           zIndex={1}
@@ -78,10 +80,10 @@ export const PropertyInformationTab = ({ data }: PropertyInformationTabProps): J
           <ActivateAppUser />
         </Flex>
       </Flex>
-      <Box bgColor="white" py={9} px={7} w="full" borderRadius="lg" height="auto">
+      <Box bgColor="white" py={9} px={7} w="full" borderRadius="lg" height="auto" flex="1">
         <Flex justifyContent="space-between" alignItems="center" mb={6}>
-          <Heading color="brand.600" fontSize="sm">
-            {t('property_details.information')}
+          <Heading color="brand.600" fontSize="md">
+            {t('information')}
           </Heading>
           <Button variant="outline" size="sm" px={5}>
             <EditIcon mr={3} color="transparent" /> {t('edit')}
@@ -119,7 +121,7 @@ export const PropertyInformationTab = ({ data }: PropertyInformationTabProps): J
             <Heading fontSize="sm" mb={2}>
               {t('property_details.other_information')}
             </Heading>
-            <Text fontSize="md" mb={4}>
+            <Text fontSize="sm" mb={4}>
               Very important notes
             </Text>
           </Flex>

@@ -1,4 +1,5 @@
 export * from './administartion-tab/administartion-tab'
+export * from './cylinder-information-tab/cylinder-information-tab'
 export * from './footer/footer'
 export * from './key-box/key-box'
 export * from './key-information-tab/key-information-tab'
