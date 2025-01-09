@@ -1382,7 +1382,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "07a74823-4065-4590-ac78-35693b514111",
@@ -1394,7 +1394,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": "DONE"
+      "pendingUpdate": "DONE"
     },
     {
       "uuid": "2708d455-82bc-4502-8dc2-9b6755418807",
@@ -1406,7 +1406,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": "PENDING_APPROVAL"
+      "pendingUpdate": "PENDING_APPROVAL"
     },
     {
       "uuid": "4d18dac5-f355-4034-a0bc-59cf9f513f9b",
@@ -1418,7 +1418,7 @@
       "location": "Location",
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": "CANCELLED"
+      "pendingUpdate": "CANCELLED"
     },
     {
       "uuid": "73998569-029e-4d32-bd59-9e4000367b87",
@@ -1430,7 +1430,7 @@
       "location": "Location",
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "fb08f7b4-9ca6-493f-bd57-91f8f6955588",
@@ -1442,7 +1442,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": "REPLACED"
+      "pendingUpdate": "REPLACED"
     },
     {
       "uuid": "1babc7c3-3a8c-4753-9d98-4c5b9867234c",
@@ -1454,7 +1454,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": "CREATED"
+      "pendingUpdate": "CREATED"
     },
     {
       "uuid": "88eb4fcc-7eca-4755-a64f-49fd5c7c949b",
@@ -1466,7 +1466,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "ce4a7ff6-34e4-4ac7-b8c6-cce56f78f058",
@@ -1478,7 +1478,7 @@
       "location": null,
       "group": "Fake Group 1111",
       "status": "INSTALLED",
-      "pendingUpdates": "STARTED"
+      "pendingUpdate": "STARTED"
     },
     {
       "uuid": "a9a572c2-a4c1-4d70-bedc-9000aad16754",
@@ -1490,7 +1490,7 @@
       "location": null,
       "group": "Fake Group 1112",
       "status": "INSTALLED",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "e1d3b401-7416-4491-a5ec-281ef6b59675",
@@ -1502,7 +1502,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "d0096f22-4fd4-4722-84f0-ad10f3b78bfe",
@@ -1514,7 +1514,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "a5b803b6-60b5-47ba-aee3-38c0702a951c",
@@ -1526,7 +1526,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "12b8cbe5-0f35-4e0f-900d-648c5e29bda1",
@@ -1538,7 +1538,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "4e8f583a-0898-481c-b781-04da12adec95",
@@ -1550,7 +1550,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "07c835e6-0f7c-432e-91d7-e1d961f1ef2c",
@@ -1562,7 +1562,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "3f55f989-16c8-4013-84ba-3942f9fbbcdd",
@@ -1574,7 +1574,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "cf08d646-4e9d-40e4-8c4b-e433e8e148a6",
@@ -1586,7 +1586,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "30e61e02-e8c0-4b08-b587-10b65f6aaa91",
@@ -1598,7 +1598,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "3736b63e-0cd1-4769-bd7e-7e10028daeef",
@@ -1610,7 +1610,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "02bb405b-6c41-4338-8366-adfe66a176e2",
@@ -1622,7 +1622,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "d036f70f-8530-48de-96c9-0cfad4eb0773",
@@ -1634,7 +1634,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "52e2045a-6f35-4fe6-b9b0-3c4b682d9765",
@@ -1646,7 +1646,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "75896098-40dd-4c32-abda-9b6728474c5a",
@@ -1658,7 +1658,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "70b7f8f3-4bbe-4ff6-b8c5-a31342a2c7d3",
@@ -1670,7 +1670,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "14a85a75-01be-4f0a-b820-84d4ae3180cb",
@@ -1682,7 +1682,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "99a18e1f-26a9-4603-b5c5-0cc1e72d08da",
@@ -1694,7 +1694,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "21ea8f53-3aa9-4ae2-8d10-38d76edd35d1",
@@ -1706,7 +1706,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "fd249fa7-f34d-46ec-bd26-ff202a137732",
@@ -1718,7 +1718,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "88ec626c-3931-4ec3-8156-8578fd1959e3",
@@ -1730,7 +1730,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "a1713733-c16b-4e71-93b3-a86f0f5e3e6e",
@@ -1742,7 +1742,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "857c592f-ebe8-4026-8bcf-fbdcd8b51dd2",
@@ -1754,7 +1754,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "5c85fdf6-1e85-47cc-9443-fedb1d13d91f",
@@ -1766,7 +1766,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "b2167b29-2f85-4f7c-9343-59ee2863edd5",
@@ -1778,7 +1778,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "dec6d3ab-4ea0-4cf6-b208-738e52dd872d",
@@ -1790,7 +1790,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "f59cbc27-4741-4c81-b9d1-b8119d76b5b4",
@@ -1802,7 +1802,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "97057c02-ff1c-4d8f-8791-8bc1bc638bd4",
@@ -1814,7 +1814,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "8a74433f-2518-400a-8f1f-c09d30965f9d",
@@ -1826,7 +1826,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "c6c34c1a-9528-4870-86d1-75b262f729fe",
@@ -1838,7 +1838,7 @@
       "location": null,
       "group": "Group1",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "33b457c0-a6f1-427b-94b1-f3849dd73748",
@@ -1850,7 +1850,7 @@
       "location": null,
       "group": "Group2",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "5f739a33-4279-47df-a854-ed652ae2a097",
@@ -1862,7 +1862,7 @@
       "location": null,
       "group": "Group2",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "9d8c30e9-e923-4f2f-8042-cd5627a4b67e",
@@ -1874,7 +1874,7 @@
       "location": null,
       "group": "Group2",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "f73e94da-9e3d-48c8-b013-9e058a772fbf",
@@ -1886,7 +1886,7 @@
       "location": null,
       "group": "Group2",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "17a45d6f-8f89-441c-8625-effbc38efda9",
@@ -1898,7 +1898,7 @@
       "location": null,
       "group": "Group2",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "2ec59dec-dc5f-4570-afa8-019625596010",
@@ -1910,7 +1910,7 @@
       "location": null,
       "group": "Group2",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "de7379c9-87a4-44bc-ba59-68240fcc0225",
@@ -1922,7 +1922,7 @@
       "location": null,
       "group": "Group2",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "06698d23-ed0c-44fc-be95-9b91367a578f",
@@ -1934,7 +1934,7 @@
       "location": null,
       "group": "Group2",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "3228974c-a18a-4f67-8007-dd9be3d8e308",
@@ -1946,7 +1946,7 @@
       "location": null,
       "group": "Group2",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "43b83af9-4a7e-4618-aa42-3e8337990e06",
@@ -1958,7 +1958,7 @@
       "location": null,
       "group": "Group2",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "55931e6b-fd67-4d06-b0b3-e3ac04da6a9d",
@@ -1970,7 +1970,7 @@
       "location": null,
       "group": "Group2",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "c7d652e4-9550-4972-9eb0-bd31df1b95aa",
@@ -1982,7 +1982,7 @@
       "location": null,
       "group": "Group2",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "a4dfd51d-4c89-4050-82c1-af7106a826a2",
@@ -1994,7 +1994,7 @@
       "location": null,
       "group": "Group2",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "5cde9168-92df-42fc-bc25-50b72a021a28",
@@ -2006,7 +2006,7 @@
       "location": null,
       "group": "Group2",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "4fa3c161-b7f7-45ae-bfcc-8701e676f861",
@@ -2018,7 +2018,7 @@
       "location": null,
       "group": "Group2",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "584339d1-1330-4d22-bfdc-72108985a0f3",
@@ -2030,7 +2030,7 @@
       "location": null,
       "group": "Group2",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "d13df883-7a63-4a9d-9abf-eb1c4f72820f",
@@ -2042,7 +2042,7 @@
       "location": null,
       "group": "Group2",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "ed720d86-bffa-4f86-b6e7-d189e5afd08a",
@@ -2054,7 +2054,7 @@
       "location": null,
       "group": "Group2",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "bcbc0b87-bbef-42dc-a3ca-c33f1522b02a",
@@ -2066,7 +2066,7 @@
       "location": null,
       "group": "Group2",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "ba7af54f-60e0-4817-bd4e-f706ddb81af1",
@@ -2078,7 +2078,7 @@
       "location": null,
       "group": "Group2",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "67c35d61-dd6b-4308-b9b9-4efc025f97ac",
@@ -2090,7 +2090,7 @@
       "location": null,
       "group": "Group2",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "22d161aa-ca2d-48a9-a48b-146705816a0b",
@@ -2102,7 +2102,7 @@
       "location": null,
       "group": "Group2",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "391e78cd-f8af-4396-83a4-85a6e8a71f56",
@@ -2114,7 +2114,7 @@
       "location": null,
       "group": "Group2",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "9086287c-d65b-47e7-868b-39770c03bd95",
@@ -2126,7 +2126,7 @@
       "location": null,
       "group": "Group2",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "9d37d9bd-da80-4861-a301-5fb53d439b51",
@@ -2138,7 +2138,7 @@
       "location": null,
       "group": "Group2",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "896a4cec-a932-4178-a010-e2c2a6c7b98a",
@@ -2150,7 +2150,7 @@
       "location": null,
       "group": "Group3",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "c4a50a3f-6393-4b1a-8fef-8111e758217c",
@@ -2162,7 +2162,7 @@
       "location": null,
       "group": "Group3",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "4e083018-6814-4d84-bd80-0fe6212b9dbd",
@@ -2174,7 +2174,7 @@
       "location": null,
       "group": "Group3",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "e2f49cf4-9d67-4396-aaa1-4e01316adff4",
@@ -2186,7 +2186,7 @@
       "location": null,
       "group": "Group3",
       "status": "BROKEN",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "2edbc5ad-7bbc-46be-926a-149929398bed",
@@ -2198,7 +2198,7 @@
       "location": null,
       "group": "Group3",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "7dff3143-076d-4fcc-a59f-483433f35748",
@@ -2210,7 +2210,7 @@
       "location": null,
       "group": "Group3",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "a28771e6-147c-4812-8983-ee64e2aca3fe",
@@ -2222,7 +2222,7 @@
       "location": null,
       "group": "Group3",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "b6f96a8e-c7b0-4194-820a-2ddb9fc9d717",
@@ -2234,7 +2234,7 @@
       "location": null,
       "group": "Group4",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "ae107388-fee2-4d0a-b4a4-d90a31a63005",
@@ -2246,7 +2246,7 @@
       "location": null,
       "group": "Group4",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "5cd55236-ce27-4f01-bb31-4583d4317b5b",
@@ -2258,7 +2258,7 @@
       "location": null,
       "group": "Group4",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "e9bddfb5-9f3a-4d07-ae5a-f5eb9cac847a",
@@ -2270,7 +2270,7 @@
       "location": null,
       "group": "Group4",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "058c28e4-0a4e-493b-9d0e-78907826af92",
@@ -2282,7 +2282,7 @@
       "location": null,
       "group": "Group4",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "da363b23-1cda-4fac-8c27-ce81e4b32cff",
@@ -2294,7 +2294,7 @@
       "location": null,
       "group": "Group4",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "da488a1f-8394-40cd-b98f-8375c36e7620",
@@ -2306,7 +2306,7 @@
       "location": null,
       "group": "Group4",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "67c18db8-5239-425b-baf6-264066d03750",
@@ -2318,7 +2318,7 @@
       "location": null,
       "group": "Group4",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "81cb3632-7508-4480-aeaf-2b534518a001",
@@ -2330,7 +2330,7 @@
       "location": null,
       "group": "Group4",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "ef25317d-6d8a-41aa-a9ea-1d8e7e973557",
@@ -2342,7 +2342,7 @@
       "location": null,
       "group": "Group4",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "ae9397c1-2e1e-4722-80ea-9d9db06d4033",
@@ -2354,7 +2354,7 @@
       "location": null,
       "group": "Group4",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "5addbcdb-0685-4c34-a237-e5af76bd2cc7",
@@ -2366,7 +2366,7 @@
       "location": null,
       "group": "Group4",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "417f419e-365a-467f-aa09-5fc62807c653",
@@ -2378,7 +2378,7 @@
       "location": null,
       "group": "Group4",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "2cee3e6c-cb48-4200-854b-2b6302c0a866",
@@ -2390,7 +2390,7 @@
       "location": null,
       "group": "Group4",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "5c9810bf-0d0c-48d0-8cd8-66b287ca5f2e",
@@ -2402,7 +2402,7 @@
       "location": null,
       "group": "Group4",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "ca9dd2c2-a55e-47cc-899a-a9351b28008b",
@@ -2414,7 +2414,7 @@
       "location": null,
       "group": "Group4",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "06b481f1-4827-4f68-a7f9-f5bacb410113",
@@ -2426,7 +2426,7 @@
       "location": null,
       "group": "Group4",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "0b8d7770-4ab7-4298-8561-852d969d4de6",
@@ -2438,7 +2438,7 @@
       "location": null,
       "group": "Group4",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "5e4c09a7-7e15-417e-98f6-72f8052d9d32",
@@ -2450,7 +2450,7 @@
       "location": null,
       "group": "Group4",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "64358846-1acd-4fdd-9d7f-70d2d82e19c6",
@@ -2462,7 +2462,7 @@
       "location": null,
       "group": "Group4",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "2bbed0cc-a5b3-4c3d-ae0b-c657da117bce",
@@ -2474,7 +2474,7 @@
       "location": null,
       "group": "Group4",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "d48e3bb7-cedc-4536-9cdd-d3abe2b2a281",
@@ -2486,7 +2486,7 @@
       "location": null,
       "group": "Group4",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "388c7516-68f9-4aea-ab79-4749683b25d7",
@@ -2498,7 +2498,7 @@
       "location": null,
       "group": "Group4",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "7a3ca97a-057f-4189-bbf3-5d7827c1ede6",
@@ -2510,7 +2510,7 @@
       "location": null,
       "group": "Group4",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "139faf20-7c04-4ad5-8fb2-dcd7e174434b",
@@ -2522,7 +2522,7 @@
       "location": null,
       "group": "SoapUI Group1",
       "status": "INSTALLED",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "e1bcc6e6-900a-41ba-b649-d7003f9f6867",
@@ -2534,7 +2534,7 @@
       "location": null,
       "group": "WallPD Lock Group",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "bd983d31-b75e-4a91-9fc7-a8f6249f8e60",
@@ -2546,7 +2546,7 @@
       "location": null,
       "group": null,
       "status": "INSTALLED",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "e24e56c5-61e5-4c15-af55-fbd2c5503b08",
@@ -2558,7 +2558,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "402cfa5a-1596-426f-8bff-65ebeb641999",
@@ -2570,7 +2570,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "7a98f4e8-46bb-4dce-9f00-cd80490b3ab8",
@@ -2582,7 +2582,7 @@
       "location": null,
       "group": "WSTestCylinderGroup",
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "0a169670-75dc-46ae-9b9f-4efe8990bfaa",
@@ -2594,7 +2594,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "4f6ffe73-1a39-4901-a45f-cca8503cd1ef",
@@ -2606,7 +2606,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "02b46199-f660-41d2-b65d-c97b0a8b6264",
@@ -2618,7 +2618,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "140d74e8-b8f7-4bb2-8fd7-d1d695dd947e",
@@ -2630,7 +2630,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "02515340-5b45-43f8-a544-8be8f2af4b46",
@@ -2642,7 +2642,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "641656b4-d392-4df3-92d3-6d3ac1df052b",
@@ -2654,7 +2654,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "4c7f1e03-74eb-4724-9ea1-b521488728a3",
@@ -2666,7 +2666,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "32d6686c-d481-43ac-bc99-b7ca3f047ce9",
@@ -2678,7 +2678,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "3630635e-fe3f-43ee-9077-13791dcf0b8f",
@@ -2690,7 +2690,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "b85bedf1-5c6f-4195-b24a-8b8bae007042",
@@ -2702,7 +2702,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "c7d1ddce-b657-415f-b55f-caa3f25e4f60",
@@ -2714,7 +2714,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "78b02125-e408-400f-92f0-752a423401b5",
@@ -2726,7 +2726,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "bab34b79-dfef-4eea-9594-e5901f2527b1",
@@ -2738,7 +2738,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "f49b601c-93ff-4b4e-b0cd-393b7ade0128",
@@ -2750,7 +2750,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "aeb9714a-f37e-4b20-ae4a-94c5a3632fae",
@@ -2762,7 +2762,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "d4f4788f-e420-4bb8-a4e7-e850692adf8d",
@@ -2774,7 +2774,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "52bbee16-fe0c-46c2-863e-824751e3c001",
@@ -2786,7 +2786,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "3a0dd3ff-78cb-4f21-a4bd-bc326f63ad4e",
@@ -2798,7 +2798,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "74c53104-46bb-420c-a7a2-1281255ab559",
@@ -2810,7 +2810,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "921319bc-a006-4359-bc55-3ab22e2b9887",
@@ -2822,7 +2822,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "6d4e730b-4db2-447c-ab68-5713d51aa6b2",
@@ -2834,7 +2834,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "9c7f588b-8b14-4726-83cd-4d849311b86c",
@@ -2846,7 +2846,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "472fb32e-5a31-4160-8a55-1405b66750f6",
@@ -2858,7 +2858,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "30e48ae4-82b6-4891-ad79-4ae5b37fc785",
@@ -2870,7 +2870,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "581ad3ee-eaec-4a24-b502-f3a1cc4004ab",
@@ -2882,7 +2882,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "418f2897-5291-4a2e-bde4-5ea48495ffc3",
@@ -2894,7 +2894,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "1d428107-6471-4b21-9253-6f02799f040f",
@@ -2906,7 +2906,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "e924a349-70b8-4dc6-b380-839f56362155",
@@ -2918,7 +2918,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     },
     {
       "uuid": "e829652f-0a6f-42fc-995c-91ad817eac25",
@@ -2930,7 +2930,7 @@
       "location": null,
       "group": null,
       "status": "IN_STOCK",
-      "pendingUpdates": null
+      "pendingUpdate": null
     }
   ]
 }

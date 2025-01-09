@@ -1,3 +1,4 @@
+import { CylinderResult } from '@roar/api'
 import {
   CogWheelIcon,
   CylinderDoubleABIcon,
@@ -33,20 +34,6 @@ import { CylinderListFilters, SearchForm, useSearchForm } from '@/components'
 import { useCylinders } from '@/hooks'
 import { cylindersState, tagsCylindersState } from '@/store'
 
-type RowData = {
-  doubleCylinder: boolean
-  typeSideA: string | null
-  typeSideB: string | null
-  marking: string
-  name: string
-  status: string
-  assignedTo?: {
-    firstName: string
-    lastName: string
-  }
-  pendingUpdates: boolean
-}
-
 export const JobStatusIconMap: Record<string, JSX.Element | null> = {
   CREATED: <CogWheelIcon fill="primary.light" color="transparent" />,
   STARTED: <CogWheelIcon fill="transparent" color="primary.light" />,
@@ -64,7 +51,7 @@ const CylinderList = (): JSX.Element => {
   const { t } = useTranslation('keys')
   const count = JSON.parse(sessionStorage.getItem('count') || '0')
   const { isOpen, onOpen, onClose } = useDisclosure()
-  const keysColumns = useMemo<ColumnDef<RowData>[]>(
+  const keysColumns = useMemo<ColumnDef<CylinderResult>[]>(
     () => [
       {
         header: t('type'),
@@ -74,7 +61,7 @@ const CylinderList = (): JSX.Element => {
         },
         id: 'Type',
         cell: ({ getValue }) => {
-          const { doubleCylinder, typeSideA, typeSideB } = getValue() as RowData
+          const { doubleCylinder, typeSideA, typeSideB } = getValue() as CylinderResult
 
           let icon
           if (doubleCylinder) {
@@ -179,7 +166,7 @@ const CylinderList = (): JSX.Element => {
             p={0.5}
           />
         ),
-        accessorFn: row => row.pendingUpdates,
+        accessorFn: row => row.pendingUpdate,
         cell: ({ getValue }) => {
           const value = getValue() as string
           const iconStatus = JobStatusIconMap[value] || null
@@ -245,7 +232,7 @@ const CylinderList = (): JSX.Element => {
             />
           </Box>
           <Table
-            data={data as RowData[]}
+            data={data as CylinderResult[]}
             columns={keysColumns}
             page={page}
             count={Number(count)}

@@ -1,3 +1,4 @@
+import { PropertyResult } from '@roar/api'
 import { useTranslation } from '@roar/locales'
 import {
   Box,
@@ -22,8 +23,7 @@ const PropertyList = (): JSX.Element => {
   const { t } = useTranslation(['keys', 'translation'])
   const { isOpen, onOpen, onClose } = useDisclosure()
   const count = JSON.parse(sessionStorage.getItem('count') || '0')
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const keysColumns = useMemo<ColumnDef<any, any>[]>(
+  const keysColumns = useMemo<ColumnDef<PropertyResult>[]>(
     () => [
       {
         header: t('identifier', { ns: 'keys' }),
@@ -31,7 +31,7 @@ const PropertyList = (): JSX.Element => {
         id: 'Identifier',
         cell: ({ getValue }) => (
           <Text noOfLines={1} w={48} fontSize="sm">
-            {getValue()}
+            {getValue() as string}
           </Text>
         ),
       },
@@ -41,7 +41,7 @@ const PropertyList = (): JSX.Element => {
         id: 'Location',
         cell: ({ getValue }) => (
           <Text noOfLines={1} w={60} fontSize="sm">
-            {getValue()}
+            {getValue() as string}
           </Text>
         ),
       },
@@ -51,7 +51,7 @@ const PropertyList = (): JSX.Element => {
         id: 'Street',
         cell: ({ getValue }) => (
           <Text noOfLines={1} w={60} fontSize="sm">
-            {getValue()}
+            {getValue() as string}
           </Text>
         ),
       },
@@ -61,7 +61,7 @@ const PropertyList = (): JSX.Element => {
         id: 'Zip Code',
         cell: ({ getValue }) => (
           <Text noOfLines={1} w={60} fontSize="sm">
-            {getValue()}
+            {getValue() as string}
           </Text>
         ),
       },
@@ -135,7 +135,7 @@ const PropertyList = (): JSX.Element => {
             />
           </Box>
           <Table
-            data={data as unknown[]}
+            data={data as PropertyResult[]}
             columns={keysColumns}
             page={page}
             count={Number(count)}

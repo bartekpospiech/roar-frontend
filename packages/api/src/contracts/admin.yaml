@@ -1,0 +1,4149 @@
+openapi: '3.1.0'
+info:
+  x-api-id: 4ca64c1b-3b4d-4275-a605-53a8e88e3ef0
+  x-audience: company-internal
+  title: CLIQ Web Manager Administrator API
+  description: This is CLIQ Web Manager API for Master Key System administration.
+  version: 0.1.0
+  contact:
+    name: CWM API Development team
+    email: cwm-api-team@assaabloy.com
+    url: https://keyholder-app-lab.cliqcwm.aa.st:8082/cliq-web-manager/contact
+
+servers:
+  - url: https://keyholder-app-lab.cliqcwm.aa.st:8082
+    description: Token + mTLS
+
+paths:
+  /administrator/system-info:
+    get:
+      summary: System information - pre login page
+      description: Parse C-Key certificate and extract details identifying Master Key System and C-key.
+        If the certificate is valid and system has been found then returns basic system information and C-key marking for login page customization.
+      operationId: administrator.getSystemInfo
+      responses:
+        200:
+          description: "Successful operation"
+          content:
+            application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json:
+              schema:
+                $ref: '#/components/schemas/SystemInfo'
+        401:
+          description: Request without a valid C-Key certificate.
+        404:
+          description: |
+            Any of the following:
+            * Master Key System with identifier extracted from certificate has not been found
+            * c-key with marking extracted from certificate has not been found  
+            * c-key is blocked
+            * normal c-key is not handed out
+            * normal c-key is not authorized in any domains
+            * normal c-key has no assigned roles
+        406:
+          $ref: '#/components/responses/406'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - MutualTLS: [ ]
+
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/c-key/{c_key_marking}/login/init:
+    post:
+      tags:
+        - authentication
+      summary: Login initiation
+      description: Initiates the login process by providing information about the C-Key and PIN used to authenticate.
+        If the request data are valid, CWM kicks off communication with CLIQ Connect PC.<br>
+        Returns unique interaction request id which is necessary for further login process to keep login flow cohesion.<br>
+        To complete the authentication flow, please use the *login/status* endpoint.
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/CKeyMarking'
+      requestBody:
+        description: PIN for C-Key
+        required: true
+        content:
+          application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json:
+            schema:
+              $ref: '#/components/schemas/LoginInitRequest'
+      responses:
+        201:
+          description: Successful operation, the identifier of started login flow is returned.
+            Returned identifier is mandatory to verify status of the login process.
+          content:
+            application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json:
+              schema:
+                $ref: '#/components/schemas/InteractionRequestId'
+        400:
+          description: Incorrect body syntax or incorrect pin format
+        401:
+          description: Request without a valid C-Key certificate.
+        404:
+          description: Master Key System not found or C-Key not found. This response code is possible when a normal C-key is not hand-outed
+        415:
+          $ref: '#/components/responses/415'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - MutualTLS: []
+
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/c-key/{c_key_marking}/login/status:
+    post:
+      tags:
+        - authentication
+      summary: Login status
+      description: Allows you to determine a login state. Performs authentication and returns tokens.
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/CKeyMarking'
+      requestBody:
+        description: Interaction request id should come from *login/init* body.
+        content:
+          application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json:
+            schema:
+              $ref: '#/components/schemas/InteractionRequestId'
+      responses:
+        200:
+          description: Successful operation. Details about current login state has been returned.
+          content:
+            application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json:
+              schema:
+                $ref: '#/components/schemas/LoginStatusResponse'
+              examples:
+                Response with state=AUTHENTICATED:
+                  value:
+                    - state: 'AUTHENTICATED'
+                      accessToken: 'eyJhbGciOiJSUzI1NiIsInR5cC...'
+                      refreshToken: 'eyJhbGciOiJIUzI1NiIsInR5cC...'
+                Response with state=ERROR:
+                  value:
+                    - state: 'ERROR'
+                      error:
+                        code: CWM.0001
+                        message: An already started login attempt discovered for the same certificate.
+                      accessToken: 'null'
+                      refreshToken: 'null'
+        400:
+          description: Empty or invalid interaction request id.
+        401:
+          description: Request without a valid C-Key certificate.
+        404:
+          description: Master Key System not found or C-Key not found.<br>
+            404 is possible when interaction request id is not still valid (Login process is over/Login process is not yet initialized).
+        415:
+          $ref: '#/components/responses/415'
+        500:
+          description: Internal server error (i.e. communication between CWM and Keycloak failed).
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - MutualTLS: []
+
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/c-key/{c_key_marking}/login/cancel:
+    post:
+      tags:
+        - authentication
+      summary: Login cancel
+      description: Cancel started login process.
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/CKeyMarking'
+      requestBody:
+        description: Interaction request id should come from */login/init* body.
+        content:
+          application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json:
+            schema:
+              $ref: '#/components/schemas/InteractionRequestId'
+      responses:
+        204:
+          description: Successful operation. Previously initialized login process has been canceled.
+        400:
+          description: Empty or invalid interaction request id.
+        401:
+          description: Request without a valid C-Key certificate.
+        404:
+          description: Master Key System not found or C-Key not found.<br>
+            404 is possible when interaction request id is not still valid (Login process is over/Login process is not yet initialized).
+        415:
+          $ref: '#/components/responses/415'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - MutualTLS: [ ]
+
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/c-key/{c_key_marking}/logout:
+    post:
+      tags:
+        - authentication
+      summary: Logout
+      description: Destroy authentication details, including token revocation and invalidate http session on backend side.
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/CKeyMarking'
+      requestBody:
+        content:
+          application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json: {}
+      security:
+        - MutualTLS: []
+      responses:
+        204:
+          description: Successful logout operation.
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          description: Request without a valid C-Key certificate or access token has expired.
+        404:
+          $ref: '#/components/responses/404'
+        415:
+          $ref: '#/components/responses/415'
+        500:
+          description: Internal server error (i.e. communication between CWM and Keycloak failed).
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/c-key/{c_key_marking}/access-token/refresh:
+    post:
+      tags:
+        - session
+      summary: Creates a new access token using refresh token
+      description: Access tokens used for administator interface have short expiry time (5 minutes).
+        When endpoints are called with an expired token, HttpStatus 401 is returned.
+        This method should be called to get a new valid access token based on a valid refresh token.
+        Additionally a new refresh token is also created, and previous one invalidated.
+        Both access and refresh tokens are stored encrypted in cookies in user browser. They are sent as input to a request in Cookie header. They are returned as a result via Set-Cookie header.
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/CKeyMarking'
+      requestBody:
+        content:
+          application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json: { }
+      responses:
+        200:
+          description: Successful operation, new access token and refresh token sent in Set-Cookie header.
+        400:
+          description: Invalid refresh token. This can happen e.g. when refresh token already has been used to generate an access token.
+        401:
+          description: Request without a valid C-Key certificate or refresh token is expired.
+        403:
+          description: Request without attached refresh token. Please authenticate first.
+        404:
+          description: Master Key System not found or C-Key not found. This response code is possible when a normal C-key is not hand-outed
+        415:
+          $ref: '#/components/responses/415'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - MutualTLS: [ ]
+
+
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/system-settings:
+    get:
+      tags:
+        - system-settings
+      summary: Get configuration for Master Key System identified by {operating_company_code} and {system_name}.
+      description: Return Master Key System settings, information about system status and details for current license.
+        Attributes in the response depends on administrator's permissions and enabled licensed features.
+      operationId: administrator.systemSettings
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+      responses:
+        200:
+          description: Successful operation.
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+          content:
+            'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json':
+              schema:
+                $ref: '#/components/schemas/SystemSettings'
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          $ref: '#/components/responses/404'
+        406:
+          $ref: '#/components/responses/406'
+        415:
+          $ref: '#/components/responses/415'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - MutualTLS: []
+        - OpenId:
+            - SYSTEM_SETTING:VIEW
+            - SYSTEM_STATUS:VIEW
+            - LDAP_INTEGRATION:VIEW
+
+
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/property/{property_id}/tenant:
+    post:
+      tags:
+        - landlord-ui
+      summary: Activate user access to CLIQ Mobile Manager app
+      description: Activate access to CLIQ Mobile Manager app and send activation code to user
+      operationId: administrator.activateTenant
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/PropertyIdentifier'
+      requestBody:
+        content:
+          application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json: {}
+      responses:
+        201:
+          description: Activation code generated and email sent.
+          headers:
+            Location:
+              description: Location where to find newly created entity.
+              schema:
+                type: string
+                example: /administrator/operating-company/3/system/V1002594/property/ac6df71d-cce2-4c55-895b-cb91bc2e6db1/tanant/1b6df71d-cce2-4c55-895b-cb91bc2e6d11
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          description: Tenant with given uuid not found
+            or MKS is not multi-tenant.
+        409:
+          description: Tenant has already been activated.
+        415:
+          $ref: '#/components/responses/415'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - MutualTLS: []
+        - OpenId:
+            - VISITOR:FULL
+
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/property/{property_id}/tenant/{tenant_id}/send-account-activation-email:
+    post:
+      tags:
+        - landlord-ui
+      summary: Resend email with activation code to CLIQ Mobile Manager app
+      description: Resend email with activation code to CLIQ Mobile Manager app
+      operationId: administrator.sendTenantActivationEmail
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/PropertyIdentifier'
+        - $ref: '#/components/parameters/TenantIdentifier'
+      requestBody:
+        content:
+          application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json: {}
+      responses:
+        204:
+          description: Email with activation code was sent.
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          description: Tenant with given uuid not found
+            or MKS is not multi-tenant.
+        415:
+          $ref: '#/components/responses/415'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - MutualTLS: []
+        - OpenId:
+            - VISITOR:FULL
+
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/property/search:
+    post:
+      tags:
+        - landlord-ui
+      summary: Gets list of Properties according to search criteria
+      description: Allows to get list of Properties that fulfils search criteria. If no search criteria provided
+        it returns first 10 Properties sorted by IDENTIFIER.
+      operationId: administrator.property.search
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/MaxPages'
+        - $ref: '#/components/parameters/PropertySortBy'
+        - $ref: '#/components/parameters/SortOrder'
+      requestBody:
+        content:
+          application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json:
+            schema:
+              $ref: '#/components/schemas/SearchPropertyRequest'
+            examples:
+              No search criteria:
+                value: {}
+              Id starts with 1.2.:
+                value:
+                  identifier: 1.2.
+              Location starts with 'location' and filter status IN_STOCK:
+                value:
+                  location: location
+                  status: ["IN_STOCK"]
+      responses:
+        200:
+          description: Successful operation.
+          headers:
+            X-Total-Count:
+              $ref: '#/components/headers/X-Total-Count'
+          content:
+            application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json:
+              schema:
+                $ref: '#/components/schemas/SearchPropertyResponse'
+              examples:
+                One page of results:
+                  value:
+                    properties:
+                      - uuid: "312aa87a-b9v8-4b06-b122-11127f35fb5a"
+                        identifier: 1.3.57
+                        location: Location 1
+                        managedBY: "ADMIN"
+                        address:
+                          street: street 1
+                          zipCode: 30-256
+                          city: Cracow
+                        status: "HANDED_OUT"
+                No results:
+                  value:
+                    properties: [ ]
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          $ref: '#/components/responses/404_multiTenant'
+        415:
+          $ref: '#/components/responses/415'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - OpenId:
+            - VISITOR:LIST
+
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/key/search:
+    post:
+      tags:
+        - key
+      summary: Gets list of keys according to search criteria
+      description: Allows to get list of keys that fulfill search criteria. If no search criteria provided
+        it returns first 10 keys sorted by MARKING with ascending order.
+      operationId: administrator.searchKey
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/MaxPages'
+        - $ref: '#/components/parameters/KeySortBy'
+        - $ref: '#/components/parameters/SortOrder'
+      requestBody:
+        content:
+          application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json:
+            schema:
+              $ref: '#/components/schemas/SearchKeysRequest'
+            examples:
+              No search criteria:
+                value: {}
+              name started with Dup:
+                value: {
+                  name: "Dup"
+                }
+              marking started with 1.37 and key type is dynamic:
+                value: {
+                  marking: "1.37",
+                  types: ["DYNAMIC"]
+                }
+      responses:
+        200:
+          description: Successful operation.
+          headers:
+            X-Total-Count:
+              $ref: '#/components/headers/X-Total-Count'
+          content:
+            'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json':
+              schema:
+                $ref: '#/components/schemas/SearchKeysResponse'
+              examples:
+                One page of results:
+                  value:
+                    keys:
+                      - uuid: "312aa87a-b9v8-420b-b122-14527f35fb5a"
+                        type: "DYNAMIC"
+                        marking: "3.14"
+                        name: "key-1"
+                        assignedTo: {
+                          identifier: "123-123",
+                          firstName: "Janusz",
+                          lastName: "Brodka",
+                          employee: true
+                        }
+                        status: "HANDED_OUT"
+                        secondMarking:
+                        pendingUpdates: false
+                      - uuid: "312aa87a-b9v8-4b06-2137-12327f35fb5a"
+                        type: "DYNAMIC"
+                        marking: "3.15"
+                        name: "key-0"
+                        assignedTo:
+                        status: "IN_STOCK"
+                        secondMarking: "3.15-second"
+                        pendingUpdates: false
+                No results:
+                  value:
+                    keys: [ ]
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          $ref: '#/components/responses/404'
+        415:
+          $ref: '#/components/responses/415'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - OpenId:
+            - KEY:LIST
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/cylinder/search:
+    post:
+      tags:
+        - cylinder
+      summary: Gets list of cylinders according to search criteria
+      description: Allows to get list of cylinders that fulfill search criteria. If no search criteria provided
+        it returns first 10 cylinders sorted by MARKING with ascending order.
+      operationId: administrator.searchCylinder
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/MaxPages'
+        - $ref: '#/components/parameters/CylinderSortBy'
+        - $ref: '#/components/parameters/SortOrder'
+      requestBody:
+        content:
+          application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json:
+            schema:
+              $ref: '#/components/schemas/SearchCylindersRequest'
+            examples:
+              No search criteria:
+                value: { }
+              name started with doom:
+                value: {
+                  name: "doom"
+                }
+              marking started with 2.37 and status IN_STOCK:
+                value: {
+                  marking: "2.37",
+                  statuses: [ "IN_STOCK" ]
+                }
+      responses:
+        200:
+          description: Successful operation.
+          headers:
+            X-Total-Count:
+              $ref: '#/components/headers/X-Total-Count'
+          content:
+            'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json':
+              schema:
+                $ref: '#/components/schemas/SearchCylindersResponse'
+              examples:
+                One page of results:
+                  value:
+                    cylinders:
+                      - uuid: "312aa87a-b9v8-420b-b122-14527f35fbxd"
+                        doubleCylinder: false
+                        typeSideA: "ELECTRONIC"
+                        typeSideB: null
+                        marking: "2.14"
+                        name: "cylinder-1"
+                        location: "somewhere 21/37"
+                        group: "APARTAMENT_1_CYL"
+                        status: "IN_STOCK"
+                        pendingUpdate: null
+                      - uuid: "312aa87a-b9v8-4b06-2137-12327f35fbjp"
+                        doubleCylinder: true
+                        typeSideA: "ELECTRONIC"
+                        typeSideB: "MECHANICAL"
+                        marking: "2.15"
+                        name: "cylinder-0"
+                        group: "APARTAMENT_1_CYL"
+                        status: "IN_STOCK"
+                        pendingUpdate: "CREATED"
+                No results:
+                  value:
+                    cylinders: [ ]
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          $ref: '#/components/responses/404'
+        415:
+          $ref: '#/components/responses/415'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - OpenId:
+            - CYLINDER:LIST
+
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/key/{key_id}:
+    get:
+      tags:
+        - key
+      summary: Gets key details
+      description: Allows to get key details. Currently logged-in administrator must have at least KEY:VIEW permission.
+      operationId: administrator.keyDetails
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/KeyIdentifier'
+      responses:
+        200:
+          description: Successful operation.
+          content:
+            'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json':
+              schema:
+                $ref: '#/components/schemas/KeyDetails'
+              examples:
+                Dynamic key handed out to property with pending updates:
+                  value: {
+                    "uuid": "c5ca7665-9563-4a25-9026-f9ffeefc0170",
+                    "marking": "key-assigned-to-property-managed-by-admin-with-tenant",
+                    "name": "key-assigned-to-property-managed-by-admin-with-tenant",
+                    "secondMarking": null,
+                    "status": "HANDED_OUT",
+                    "type": "DYNAMIC",
+                    "assignedTo": {
+                      "uuid": "4e7e0172-61c0-4f19-b2b1-20fd0f4ed1fd",
+                      "displayName": "property-managed-by-admin-with-tenant",
+                      "managedBy": "ADMIN",
+                      "type": "PROPERTY"
+                    },
+                    "bluetoothSupported": false,
+                    "firmwareVersion": "10.0.0",
+                    "pendingUpdates": [
+                      {
+                        type: 'REMOTE_KEY_AUDITTRAIL_REQUEST',
+                        status: 'STARTED'
+                      },
+                      {
+                        type: 'REMOTE_KEY_SCHEDULE_UPDATE',
+                        status: 'CREATED'
+                      }
+                    ],
+                    "currentLoalSize": 0,
+                    "maxLoalSize": null
+                  }
+                Dynamic key without pending updates:
+                  value: {
+                    "uuid": "c5ca7665-9563-4a25-9026-f9ffeefc0170",
+                    "marking": "key-assigned-to-property-managed-by-tenant",
+                    "name": null,
+                    "secondMarking": null,
+                    "status": "HANDED_OUT",
+                    "type": "DYNAMIC",
+                    "assignedTo": {
+                      "uuid": "c830804a-8baf-4255-9efe-09d0965fceb6",
+                      "displayName": "property-managed-by-tenant",
+                      "managedBy": "TENANT",
+                      "type": "PROPERTY"
+                    },
+                    "bluetoothSupported": false,
+                    "firmwareVersion": "10.0.0",
+                    "pendingUpdates": [],
+                    "currentLoalSize": 0,
+                    "maxLoalSize": null
+                  }
+                Dynamic key handed out to employee:
+                  value: {
+                    "uuid": "c5ca7665-9563-4a25-9026-f9ffeefc0170",
+                    "marking": "key-assigned-to-landlord-employee",
+                    "name": "key-assigned-to-landlord-employee",
+                    "secondMarking": null,
+                    "status": "HANDED_OUT",
+                    "type": "DYNAMIC",
+                    "assignedTo": {
+                      "uuid": "7a01897d-5244-4548-84de-3c2986e93969",
+                      "displayName": "Landlord Employee",
+                      "type": "EMPLOYEE"
+                    },
+                    "bluetoothSupported": false,
+                    "firmwareVersion": "10.0.0",
+                    "pendingUpdates": [],
+                    "currentLoalSize": 0,
+                    "maxLoalSize": null
+                  }
+                Dynamic key in stock:
+                  value: {
+                    "uuid": "655474f7-5fe2-44e7-82fe-0649fb2d2cc2",
+                    "marking": "key-in-stock",
+                    "name": "key-in-stock",
+                    "secondMarking": null,
+                    "status": "IN_STOCK",
+                    "type": "DYNAMIC",
+                    "assignedTo": null,
+                    "bluetoothSupported": false,
+                    "firmwareVersion": "10.0.0",
+                    "pendingUpdates": [],
+                    "currentLoalSize": 0,
+                    "maxLoalSize": null
+                  }
+                Mechanical key handed out to employee:
+                  value: {
+                    "uuid": "c5ca7665-9563-4a25-9026-f9ffeefc0170",
+                    "marking": "mechanical key 1",
+                    "name": null,
+                    "secondMarking": null,
+                    "status": "HANDED_OUT",
+                    "type": "MECHANICAL",
+                    "assignedTo": {
+                      "uuid": "7a01897d-5244-4548-84de-3c2986e94959",
+                      "displayName": "Jan Nowak",
+                      "type": "EMPLOYEE"
+                    }
+                  }
+                Normal key handed out to property with pending update:
+                  value: {
+                    "uuid": "c5ca7665-9563-4a25-9026-f9ffeefc0170",
+                    "marking": "property_tenant normal key",
+                    "name": "property_tenant normal key",
+                    "secondMarking": "NK-34",
+                    "status": "HANDED_OUT",
+                    "type": "NORMAL",
+                    "assignedTo": {
+                      "uuid": "bfc1bc5b-ffee-4857-bdf6-0a232560c665",
+                      "displayName": "property-4-tenant",
+                      "managedBy": "ADMIN",
+                      "type": "PROPERTY"
+                    },
+                    "bluetoothSupported": false,
+                    "firmwareVersion": "0.0.2",
+                    "pendingUpdates": [
+                      {
+                        type: 'REMOTE_KEY_FIRMWARE_UPGRADE',
+                        status: 'STARTED'
+                      }
+                    ]
+                  }
+                Normal key handed out to property without pending updates:
+                  value: {
+                    "uuid": "c5ca7665-9563-4a25-9026-f9ffeefc0170",
+                    "marking": "property_tenant normal key",
+                    "name": "property_tenant normal key",
+                    "secondMarking": "NK-34",
+                    "status": "HANDED_OUT",
+                    "type": "NORMAL",
+                    "assignedTo": {
+                      "uuid": "bfc1bc5b-ffee-4857-bdf6-0a232560c665",
+                      "displayName": "property-4-tenant",
+                      "managedBy": "ADMIN",
+                      "type": "PROPERTY"
+                    },
+                    "bluetoothSupported": false,
+                    "firmwareVersion": "0.0.2",
+                    "pendingUpdates": []
+                  }
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          $ref: '#/components/responses/404_multiTenant'
+        406:
+          $ref: '#/components/responses/406'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - OpenId:
+            - KEY:VIEW
+    patch:
+      tags:
+        - key
+      summary: Edit key details.
+      description: Allows to edit key details. Currently logged-in administrator must have KEY:FULL permission.
+                   To edit the key, it must be managed by the administrator.
+      operationId: administrator.keyDetails.edit
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/KeyIdentifier'
+        - $ref: '#/components/parameters/IfMatchHeader'
+      requestBody:
+        content:
+          'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json':
+            schema:
+              $ref: '#/components/schemas/KeyUpdate'
+      responses:
+        204:
+          description: 'Successful operation'
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          $ref: '#/components/responses/404_multiTenant'
+        406:
+          $ref: '#/components/responses/406'
+        412:
+          $ref: '#/components/responses/412'
+        415:
+          $ref: '#/components/responses/415'
+        428:
+          $ref: '#/components/responses/428_if_match_header_missing'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - OpenId:
+            - KEY:FULL
+
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/key/{key_id}/time-settings:
+    get:
+      tags:
+        - key
+      summary: Get "time settings" - information about validation and schedule
+      description: Returns information about validation and schedule for specific key.
+      operationId: administrator.timeSettings
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/KeyIdentifier'
+      responses:
+        200:
+          description: Successful operation.
+          content:
+            'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json':
+              schema:
+                $ref: '#/components/schemas/TimeSettings'
+              examples:
+                Validity type set to ALWAYS without revalidation:
+                  value: {
+                    "validity": {
+                      "validityType": "ALWAYS"
+                    },
+                    "schedule": {
+                      "alwaysActiveSchedule": false,
+                      "timeIntervals": [
+                        {
+                          "timeInterval": "R/-W-1-6T00:00/T23:59"
+                        }
+                      ]
+                    }
+                  }
+                Revalidation configured with period set to 1 day (1440 minutes):
+                  value: {
+                    "validity": {
+                      "validityType": "ALWAYS",
+                      "revalidation": {
+                        "timeIntervalInMinutes": 1440,
+                        "expirationDateTime": "2024-08-30T11:31:51.000Z"
+                      }
+                    },
+                    "schedule": {
+                      "alwaysActiveSchedule": false,
+                      "timeIntervals": [
+                        {
+                          "timeInterval": "R/-W-1-6T00:00/T23:59"
+                        }
+                      ]
+                    }
+                  }
+                Revalidation configured with period set to 1 day (1440 minutes), when configuration not yet downloaded by a key:
+                  value: {
+                    "validity": {
+                      "validityType": "ALWAYS",
+                      "revalidation": {
+                        "timeIntervalInMinutes": 1440
+                      }
+                    },
+                    "schedule": {
+                      "alwaysActiveSchedule": false,
+                      "timeIntervals": [
+                        {
+                          "timeInterval": "R/-W-1-6T00:00/T23:59"
+                        }
+                      ]
+                    }
+                  }
+                Revalidation configured with period set to 1 day (1440 minutes) and one-time update available:
+                  value: {
+                    "validity": {
+                      "validityType": "ALWAYS",
+                      "revalidation": {
+                        "timeIntervalInMinutes": 1440,
+                        "oneTimeUpdate": "AVAILABLE"
+                      }
+                    },
+                    "schedule": {
+                      "alwaysActiveSchedule": false,
+                      "timeIntervals": [
+                        {
+                          "timeInterval": "R/-W-1-6T00:00/T23:59"
+                        }
+                      ]
+                    }
+                  }
+                Revalidation configured with period set to 1 day (1440 minutes) and one-time update consumed:
+                  value: {
+                    "validity": {
+                      "validityType": "ALWAYS",
+                      "revalidation": {
+                        "timeIntervalInMinutes": 1440,
+                        "expirationDateTime": "2024-08-30T11:39:57.000Z",
+                        "oneTimeUpdate": "CONSUMED"
+                      }
+                    },
+                    "schedule": {
+                      "alwaysActiveSchedule": false,
+                      "timeIntervals": [
+                        {
+                          "timeInterval": "R/-W-1-6T00:00/T23:59"
+                        }
+                      ]
+                    }
+                  }
+                Validity type set to DATES without end date and time defined:
+                  value: {
+                    "validity": {
+                      "validityType": "DATES",
+                      "startDateTime": "2024-12-30T23:54:00.000Z",
+                    },
+                    "schedule": {
+                      "alwaysActiveSchedule": false,
+                      "timeIntervals": [
+                        {
+                          "timeInterval": "R/-W-1-6T00:00/T23:59"
+                        }
+                      ]
+                    }
+                  }
+                Validity type set to DATES without revalidation:
+                  value: {
+                    "validity": {
+                      "validityType": "DATES",
+                      "startDateTime": "2024-12-30T23:54:00.000Z",
+                      "endDateTime": "2034-01-01T00:00:00.000Z"
+                    },
+                    "schedule": {
+                      "alwaysActiveSchedule": false,
+                      "timeIntervals": [
+                        {
+                          "timeInterval": "R/-W-1-6T00:00/T23:59"
+                        }
+                      ]
+                    }
+                  }
+                Validity type set to DATES with revalidation:
+                  value: {
+                    "validity": {
+                      "validityType": "DATES",
+                      "startDateTime": "2024-08-29T11:58:00.000Z",
+                      "endDateTime": "2034-08-29T11:58:00.000Z",
+                      "revalidation": {
+                        "timeIntervalInMinutes": 5,
+                        "expirationDateTime": "2024-08-29T12:05:22.000Z"
+                      }
+                    },
+                    "schedule": {
+                      "alwaysActiveSchedule": false,
+                      "timeIntervals": [
+                        {
+                          "timeInterval": "R/-W-1-6T00:00/T23:59"
+                        }
+                      ]
+                    }
+                  }
+                Validity type set to NEVER:
+                  value: {
+                    "validity": {
+                      "validityType": "NEVER"
+                    },
+                    "schedule": {
+                      "alwaysActiveSchedule": false,
+                      "timeIntervals": [
+                        {
+                          "timeInterval": "R/-W-1-6T00:00/T23:59"
+                        }
+                      ]
+                    }
+                  }
+                A Key with never valid schedule:
+                  value: {
+                    "validity": {
+                      "validityType": "DATES",
+                      "startDateTime": "2024-08-29T12:19:00.000Z",
+                      "endDateTime": "2026-08-29T12:19:00.000Z"
+                    },
+                    "schedule": {
+                      "alwaysActiveSchedule": false,
+                      "timeIntervals": [ ]
+                    }
+                  }
+                A Key with no Schedules support:
+                  value: {
+                    "validity": {
+                      "validityType": "DATES",
+                      "startDateTime": "2024-08-29T12:19:00.000Z",
+                      "endDateTime": "2026-08-29T12:19:00.000Z"
+                    }
+                  }
+                A Key is ALWAYS active, from Monday to Sunday, at all times:
+                  value: {
+                    "validity": {
+                      "validityType": "ALWAYS",
+                    },
+                    "schedule": {
+                      "alwaysActiveSchedule": true,
+                      "timeIntervals": [
+                        {
+                          "timeInterval": "R/-W-1T00:00/T23:59"
+                        },
+                        {
+                          "timeInterval": "R/-W-2T00:00/T23:59"
+                        },
+                        {
+                          "timeInterval": "R/-W-3T00:00/T23:59"
+                        },
+                        {
+                          "timeInterval": "R/-W-4T00:00/T23:59"
+                        },
+                        {
+                          "timeInterval": "R/-W-5T00:00/T23:59"
+                        },
+                        {
+                          "timeInterval": "R/-W-6T00:00/T23:59"
+                        },
+                        {
+                          "timeInterval": "R/-W-7T00:00/T23:59"
+                        }
+                      ]
+                    }
+                  }
+                A Key is ALWAYS active, from Monday to Sunday, at all times when no explicit time intervals configured:
+                  value: {
+                    "validity": {
+                      "validityType": "ALWAYS",
+                    },
+                    "schedule": {
+                      "alwaysActiveSchedule": true,
+                      "timeIntervals": [ ]
+                    }
+                  }
+                A Key is active from Monday to Tuesday, at all times:
+                  value: {
+                    "validity": {
+                      "validityType": "ALWAYS",
+                    },
+                    "schedule": {
+                      "alwaysActiveSchedule": false,
+                      "timeIntervals": [
+                        {
+                          "timeInterval": "R/-W-1-2T00:00/T23:59"
+                        }
+                      ]
+                    }
+                  }
+                A Key is active from Monday to Friday, at office hours:
+                  value: {
+                    "validity": {
+                      "validityType": "ALWAYS",
+                    },
+                    "schedule": {
+                      "alwaysActiveSchedule": false,
+                      "timeIntervals": [
+                        {
+                          "timeInterval": "R/-W-1T09:00/T17:00"
+                        },
+                        {
+                          "timeInterval": "R/-W-2T09:00/T17:00"
+                        },
+                        {
+                          "timeInterval": "R/-W-3T09:00/T17:00"
+                        },
+                        {
+                          "timeInterval": "R/-W-4T09:00/T17:00"
+                        },
+                        {
+                          "timeInterval": "R/-W-5T09:00/T17:00"
+                        }
+                      ]
+                    }
+                  }
+                A Key is active for individual Cylinder Plug only on Monday:
+                  value: {
+                    "validity": {
+                      "validityType": "ALWAYS",
+                    },
+                    "schedule": {
+                      "alwaysActiveSchedule": false,
+                      "timeIntervals": [
+                        {
+                          "timeInterval": "R/-W-1T00:00/T23:59",
+                          "cylinderPlugUuid": "0ecb7b98-af6b-4ebc-b571-8b14d16f7dcb"
+                        }
+                      ]
+                    }
+                  }
+                A Key is ALWAYS active, but for individual Cylinder Plug only on Monday:
+                  value: {
+                    "validity": {
+                      "validityType": "ALWAYS",
+                    },
+                    "schedule": {
+                      "alwaysActiveSchedule": false,
+                      "timeIntervals": [
+                        {
+                          "timeInterval": "R/-W-7-6T00:00/T23:59"
+                        },
+                        {
+                          "timeInterval": "R/-W-1T00:00/T23:59",
+                          "cylinderPlugUuid": "0ecb7b98-af6b-4ebc-b571-8b14d16f7dcb"
+                        }
+                      ]
+                    }
+                  }
+                A Key with pending validity and schedule:
+                  value: {
+                    "pendingValidity": {
+                      "validityType": "ALWAYS",
+                    },
+                    "pendingSchedule": {
+                      "alwaysActiveSchedule": false,
+                      "timeIntervals": [
+                        {
+                          "timeInterval": "R/-W-7-6T00:00/T23:59"
+                        },
+                        {
+                          "timeInterval": "R/-W-1T00:00/T23:59",
+                          "cylinderPlugUuid": "0ecb7b98-af6b-4ebc-b571-8b14d16f7dcb"
+                        }
+                      ]
+                    }
+                  }
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          $ref: '#/components/responses/404_multiTenant'
+        406:
+          $ref: '#/components/responses/406'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - OpenId:
+            - KEY_SCHEDULE:VIEW
+              KEY_VALIDITY:VIEW
+            - KEY_SCHEDULE:FULL
+              KEY_VALIDITY:VIEW
+            - KEY_SCHEDULE:FULL
+              KEY_VALIDITY:FULL
+            - KEY_SCHEDULE:VIEW
+              KEY_VALIDITY:FULL
+
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/key/{key_id}/report-found:
+    post:
+      tags:
+        - key
+      summary: Reports key found
+      description: Allows to report key as found. Currently logged-in administrator must have at least KEY:FULL permission
+        and key domain has to be in administrator's authorized domain.
+      operationId: administrator.reportKeyFound
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/KeyIdentifier'
+      responses:
+        204:
+          description: Successful operation, blacklisting jobs are cancelled.
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          $ref: '#/components/responses/404_multiTenant'
+        406:
+          $ref: '#/components/responses/406'
+        409:
+          description: Provided key cannot be reported as found.
+        412:
+          $ref: '#/components/responses/412'
+        428:
+          $ref: '#/components/responses/428_if_match_header_missing'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - OpenId:
+            - KEY:FULL
+
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/cylinder/{cylinder_id}:
+    get:
+      tags:
+        - cylinder
+      summary: Gets cylinder details
+      description: Allows to get cylinder details. Currently logged-in administrator must have at least CYLINDER:VIEW permission.
+      operationId: administrator.cylinderDetails
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/CylinderIdentifier'
+      responses:
+        200:
+          description: Successful operation.
+          content:
+            'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json':
+              schema:
+                $ref: '#/components/schemas/CylinderDetails'
+              examples:
+                Double cylinder (Electronic/Electronic):
+                  value: {
+                    "name": "Cylinder EE",
+                    "marking": "EE_marking",
+                    "status": "IN_STOCK",
+                    "location": "Office",
+                    "cylinderModel": "EE model",
+                    "lineNumber": "60",
+                    "lengthSideA": "40",
+                    "lengthSideB": "60",
+                    "plugA": {
+                      "type": "ELECTRONIC",
+                      "domain": {
+                        "uuid": "376fa87a-b9b8-4b06-b122-11887f35fb41",
+                        "name": "Default"
+                      },
+                      "group":
+                        {
+                          "uuid": "576fa87a-b9b8-4b06-b122-11887f35fb71",
+                          "name": "Group 1"
+                        },
+                      "firmware": "16.3.3",
+                      "timeZoneOffset": "30",
+                      "pendingUpdates": [
+                          {
+                            type: 'REPROGRAMMING',
+                            status: 'CREATED'
+                          },
+                          {
+                            type: 'READ_AUDIT_TRAIL',
+                            status: 'CREATED'
+                          }
+                      ]
+                    },
+                    "plugB": {
+                      "type": "ELECTRONIC",
+                      "domain": {
+                        "uuid": "376fa87a-b9b8-4b06-b122-11887f35fb41",
+                        "name": "Default"
+                      },
+                      "group":
+                        {
+                          "uuid": "576fa87a-b9b8-4b06-b122-11887f35fb71",
+                          "name": "Group 1"
+                        },
+                      "firmware": "16.3.3",
+                      "timeZoneOffset": "30",
+                      "pendingUpdates": [
+                          {
+                            type: 'CYLINDER_AUTHORISATION_UPDATE',
+                            status: 'CREATED'
+                          },
+                          {
+                            type: 'CYLINDER_GROUP_CHANGE',
+                            status: 'CREATED'
+                          }
+                      ]
+                    }
+                  }
+                Double cylinder (Electronic/Mechanical):
+                  value: {
+                    "name": "Cylinder EM",
+                    "marking": "EM_marking",
+                    "status": "INSTALLED",
+                    "location": null,
+                    "cylinderModel": null,
+                    "lineNumber": "60",
+                    "lengthSideA": "40",
+                    "lengthSideB": "60",
+                    "plugA": {
+                      "type": "ELECTRONIC",
+                      "domain": {
+                        "uuid": "376fa87a-b9b8-4b06-b122-11887f35fb41",
+                        "name": "Default"
+                      },
+                      "group":
+                        {
+                          "uuid": "576fa87a-b9b8-4b06-b122-11887f35fb71",
+                          "name": "Group 1"
+                        },
+                      "firmware": "16.3.3",
+                      "timeZoneOffset": "30",
+                      "pendingUpdates": [],
+                    },
+                    "plugB": {
+                      "type": "MECHANICAL",
+                      "domain": {
+                        "uuid": "376fa87a-b9b8-4b06-b122-11887f35fb41",
+                        "name": "Default"
+                      }
+                    }
+                  }
+                Double cylinder (Mechanical/Mechanical):
+                  value: {
+                    "name": "Cylinder MM",
+                    "marking": "MM_marking",
+                    "status": "BROKEN",
+                    "location": "Office",
+                    "cylinderModel": "MM model",
+                    "lineNumber": "60",
+                    "lengthSideA": null,
+                    "lengthSideB": null,
+                    "plugA": {
+                      "type": "MECHANICAL",
+                      "domain": {
+                        "uuid": "376fa87a-b9b8-4b06-b122-11887f35fb41",
+                        "name": "Default"
+                      }
+                    },
+                    "plugB": {
+                      "type": "MECHANICAL",
+                      "domain": {
+                        "uuid": "376fa87a-b9b8-4b06-b122-11887f35fb41",
+                        "name": "Default"
+                      }
+                    },
+                  }
+                One-side electronic cylinder:
+                  value: {
+                    "name": "Cylinder MM",
+                    "marking": "MM_marking",
+                    "status": "IN_STOCK",
+                    "location": "Office",
+                    "cylinderModel": "MM model",
+                    "lineNumber": "60",
+                    "lengthSideA": null,
+                    "lengthSideB": null,
+                    "plugA": {
+                      "type": "ELECTRONIC",
+                      "domain": {
+                        "uuid": "376fa87a-b9b8-4b06-b122-11887f35fb41",
+                        "name": "Default"
+                      },
+                      "pendingUpdates": []
+                    }
+                  }
+                One-side mechanical cylinder:
+                  value: {
+                    "name": "Cylinder MM",
+                    "marking": "MM_marking",
+                    "status": "IN_STOCK",
+                    "location": null,
+                    "cylinderModel": null,
+                    "lineNumber": null,
+                    "lengthSideA": null,
+                    "lengthSideB": null,
+                    "plugA": {
+                      "type": "MECHANICAL",
+                      "domain": {
+                        "uuid": "376fa87a-b9b8-4b06-b122-11887f35fb41",
+                        "name": "Default"
+                      }
+                    }
+                  }
+
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          $ref: '#/components/responses/404_multiTenant'
+        406:
+          $ref: '#/components/responses/406'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - OpenId:
+            - CYLINDER:VIEW
+
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/property/{property_id}:
+    get:
+      tags:
+        - landlord-ui
+      summary: Get property details.
+      description: Get property details. Currently logged-in administrator must have VISITOR:VIEW permissions or above.
+      operationId: administrator.property
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/PropertyIdentifier'
+      responses:
+        200:
+          description: Successful operation.
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+          content:
+            'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json':
+              schema:
+                $ref: '#/components/schemas/PropertyDetails'
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          $ref: '#/components/responses/404_multiTenant'
+        406:
+          $ref: '#/components/responses/406'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - OpenId:
+            - VISITOR:VIEW
+    patch:
+      tags:
+        - landlord-ui
+      summary: Edit property details.
+      description: Currently logged-in administrator must have VISITOR:FULL permission.
+        When tenant is already activated it is not possible to change its email.
+      operationId: administrator.property.edit
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/PropertyIdentifier'
+        - $ref: '#/components/parameters/IfMatchHeader'
+      requestBody:
+        description: Must include only property parameters which are editable. 
+          Request body should contain only the fields which were edited. If the field was not edited then it should not be included in the request.
+          To remove the value of an optional field, an empty string should be passed.
+          Please note that only tenant can change value of `managedBy` parameter.
+        required: true
+        content:
+          application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json:
+            schema:
+              $ref: '#/components/schemas/PropertyDetailsUpdateRequest'
+      responses:
+        204:
+          description: Successful operation.
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          $ref: '#/components/responses/404'
+        409:
+          description: Provided email address belongs to another Mobile Manager user. If property has created Mobile Manager account then its email address must be unique.
+        412:
+          $ref: '#/components/responses/412'
+        415:
+          $ref: '#/components/responses/415'
+        422:
+          description: Attempt to change the email of an already activated tenant 
+            or attempt to remove the email of a property with an already created user account.
+        428:
+          $ref: '#/components/responses/428_if_match_header_missing'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - OpenId:
+            - VISITOR:FULL
+
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/session:
+    get:
+      summary: Get session details
+      description: Returns session related information about currently logged in administrator (including permissions).
+      operationId: administrator.session
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+      tags:
+        - session
+      responses:
+        200:
+          description: Successful operation
+          content:
+            application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json:
+              schema:
+                $ref: '#/components/schemas/AdministratorSession'
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          description: Master Key System not found or user account does not exist.
+        406:
+          $ref: '#/components/responses/406'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - MutualTLS: []
+        - OpenId: []
+
+components:
+  securitySchemes:
+    OpenId:
+      type: openIdConnect
+      openIdConnectUrl: https://keyholder-app-lab.cliqcwm.aa.st:8082/realms/keyholder/.well-known/openid-configuration
+    MutualTLS:
+      type: mutualTLS
+
+  headers:
+    X-Total-Count:
+      description: Total number of entities that match a search criteria. '0' when there is no matching entities. '-1' where there is more results than (page-size * max-pages)
+      schema:
+        type: integer
+      example: 153
+    ETag:
+      description: Version of the requested resource.
+      schema:
+        type: string
+      example: "1"
+  parameters:
+    OperatingCompanyCode:
+      name: operating_company_code
+      in: path
+      description: ASSA ABLOY operating company codes from 0 to 29 inclusive as of August 2023.
+        New additions will start from 30.
+      required: true
+      schema:
+        type: integer
+        minimum: 0
+        maximum: 255
+      example: 3
+    SystemName:
+      name: system_name
+      in: path
+      description: Master Key System name.
+      required: true
+      schema:
+        type: string
+        maxLength: 15
+      example: V1002594
+    CKeyMarking:
+      name: c_key_marking
+      in: path
+      description: C-Key marking.
+      required: true
+      schema:
+        type: string
+        maxLength: 255
+      example: PR03
+    Page:
+      name: page
+      in: query
+      description: One-based number of results page.
+      required: false
+      schema:
+        type: integer
+        format: int32
+        minimum: 1
+        maximum: 1000
+        default: 1
+    PageSize:
+      name: page-size
+      in: query
+      description: Maximal number of rows returned on results page.
+      required: false
+      schema:
+        type: integer
+        format: int32
+        minimum: 1
+        maximum: 100
+        default: 10
+    MaxPages:
+      name: max-pages
+      in: query
+      description: Maximal number of pages returned to results.
+      required: false
+      schema:
+        type: integer
+        format: int32
+        minimum: 1
+        maximum: 1000
+        default: 100
+    PropertySortBy:
+      name: sort-by
+      in: query
+      description: Field for sorting properties results.
+      required: false
+      schema:
+        type: string
+        enum: [ IDENTIFIER, STREET, LOCATION, CITY, ZIP_CODE ]
+        default: IDENTIFIER
+    KeySortBy:
+      name: sort-by
+      in: query
+      description: Field for sorting keys results.
+      required: false
+      schema:
+        type: string
+        enum: [ MARKING, NAME, STATUS, ASSIGNED, SECOND_MARKING, LINE_NUMBER ]
+        default: MARKING
+    CylinderSortBy:
+      name: sort-by
+      in: query
+      description: Field for sorting cylinders results.
+      required: false
+      schema:
+        type: string
+        enum: [ MARKING, NAME, LOCATION, GROUP, LINE_NUMBER ]
+        default: MARKING
+    SortBy:
+      name: sort-by
+      in: query
+      description: Field for sorting results.
+      required: false
+      schema:
+        type: string
+        maxLength: 256
+    SortOrder:
+      name: sort-order
+      in: query
+      description: Sort order of results.
+      required: false
+      schema:
+        type: string
+        enum: [ ASC, DESC ]
+    PropertyIdentifier:
+      name: property_id
+      in: path
+      description: Unique identifier of Property(Visitor).
+      required: true
+      schema:
+        type: string
+        format: uuid
+        minLength: 36
+        maxLength: 36
+      example: 4e7e0172-61c0-4f19-b2b1-20fd0f4ed1fd
+    TenantIdentifier:
+      name: tenant_id
+      in: path
+      description: Unique identifier of Tenant(Property administrator).
+      required: true
+      schema:
+        type: string
+        format: uuid
+        minLength: 36
+        maxLength: 36
+    KeyIdentifier:
+      name: key_id
+      in: path
+      description: Unique identifier of Key.
+      required: true
+      schema:
+        type: string
+        format: uuid
+        minLength: 36
+        maxLength: 36
+    CylinderIdentifier:
+      name: cylinder_id
+      in: path
+      description: Unique identifier of Cylinder.
+      required: true
+      schema:
+        type: string
+        format: uuid
+        minLength: 36
+        maxLength: 36
+    IfMatchHeader:
+      name: If-Match
+      in: header
+      schema:
+        type: string
+      description: Version of the resource. It can be retrieved from `ETag` header in GET request.
+      example: "1"
+
+  schemas:
+    VersionNumber:
+      type: integer
+      description: Used internally for optimistic locking if we add possibility to update an entity
+        It should not be displayed presented, its value should be resend unchanged in case update operation.
+
+    LoginInitRequest:
+      type: object
+      description: Necessary to authenticate by C-Key
+      properties:
+        pin:
+          type: string
+          minLength: 6
+          maxLength: 6
+      required:
+        - pin
+      example:
+        pin: '123456'
+
+    LoginStatusResponse:
+      type: object
+      properties:
+        state:
+          $ref: '#/components/schemas/LoginState'
+        error:
+          $ref: '#/components/schemas/ErrorResponse'
+        accessToken:
+          type: string
+          nullable: true
+        refreshToken:
+          type: string
+          nullable: true
+      required:
+        - state
+        - accessToken
+        - refreshToken
+      example:
+        - state: 'AUTHENTICATED'
+          accessToken: 'eyJhbGciOiJSUzI1NiIsInR5cC...'
+          refreshToken: 'eyJhbGciOiJIUzI1NiIsInR5cC...'
+
+    LoginState:
+      type: string
+      description: INITIATING - Login process started but CLIQ Connect PC is inactive or no C-Key in Local PD<br>
+        WAITING_PARING - CLIQ Connect PC is active and popup has been shown<br>
+        COMMUNICATING - During authentication process (i.e. PIN verification)<br>
+        AUTHENTICATED - Login process is successful<br>
+        ERROR - When previous request has been canceled/new login request started/incorrect PIN entered
+      enum:
+        - INITIATING
+        - WAITING_PARING
+        - COMMUNICATING
+        - AUTHENTICATED
+        - ERROR
+
+    InteractionRequestId:
+      type: object
+      description: Random value that ensures the uniqueness of login process
+      properties:
+        interactionRequestId:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+      required:
+        - interactionRequestId
+      example:
+        interactionRequestId: '4047e105-1a92-4804-8b98-2411eb63aa8a'
+
+    CreateEmployeeRequest:
+      type: object
+      properties:
+        firstName:
+          type: string
+          minLength: 1
+          maxLength: 49
+        lastName:
+          type: string
+          minLength: 1
+          maxLength: 49
+        domainUuid:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+          description: Domain in which the Employee should be created. Set to MKS's initial Domain if not provided.
+        identifier:
+          type: string
+          minLength: 1
+          maxLength: 256
+        email:
+          type: string
+          format: email
+          minLength: 0
+          maxLength: 100
+        phone:
+          type: string
+          minLength: 0
+          maxLength: 100
+        title:
+          type: string
+          minLength: 0
+          maxLength: 100
+        organisation:
+          type: string
+          minLength: 0
+          maxLength: 100
+        department:
+          type: string
+          minLength: 0
+          maxLength: 100
+        street:
+          type: string
+          minLength: 0
+          maxLength: 100
+        zipCode:
+          type: string
+          minLength: 0
+          maxLength: 100
+        language:
+          type: string
+          minLength: 0
+          maxLength: 100
+        region:
+          type: string
+          minLength: 0
+          maxLength: 100
+        job:
+          type: string
+          minLength: 0
+          maxLength: 100
+        city:
+          type: string
+          minLength: 0
+          maxLength: 100
+        state:
+          type: string
+          minLength: 0
+          maxLength: 100
+        country:
+          type: string
+          minLength: 0
+          maxLength: 100
+        companyAddress:
+          type: string
+          minLength: 0
+          maxLength: 100
+        location:
+          type: string
+          minLength: 0
+          maxLength: 100
+        mobilePhone:
+          type: string
+          minLength: 0
+          maxLength: 100
+        gmdText:
+          type: string
+          minLength: 0
+          maxLength: 100
+      required:
+        - firstName
+        - lastName
+      example:
+        firstName: Jan
+        lastName: Kowalski
+        domainUuid: 376fa87a-b9b8-4b06-b122-11887f35fb51
+        identifier: jankowalski
+        email: jan.kowalski@example.com
+        phone: '+48123456789'
+        title: Mr.
+        organisation: Sample Company
+        department: Electrical Infrastructure Department
+        street: Aleja Słowackiego
+        zipCode: 11-111
+        language: Polish
+        region: Powiat Krakowski
+        job: Receptionist
+        city: Kraków
+        state: Małopolska
+        country: Poland
+        companyAddress: Aleja Słowackiego
+        location: Aleja Mickiewicza
+        mobilePhone: '+48987654321'
+        gmdText: Some text
+
+    CreateVisitorRequest:
+      type: object
+      properties:
+        firstName:
+          type: string
+          minLength: 1
+          maxLength: 49
+        lastName:
+          type: string
+          minLength: 1
+          maxLength: 49
+        domainUuid:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+          description: Domain in which the Visitor should be created. Set to MKS's initial Domain if not provided.
+        identifier:
+          type: string
+          minLength: 1
+          maxLength: 256
+        email:
+          type: string
+          format: email
+          minLength: 0
+          maxLength: 100
+        phone:
+          type: string
+          minLength: 0
+          maxLength: 100
+        title:
+          type: string
+          minLength: 0
+          maxLength: 100
+        organisation:
+          type: string
+          minLength: 0
+          maxLength: 100
+        department:
+          type: string
+          minLength: 0
+          maxLength: 100
+        street:
+          type: string
+          minLength: 0
+          maxLength: 100
+        zipCode:
+          type: string
+          minLength: 0
+          maxLength: 100
+        language:
+          type: string
+          minLength: 0
+          maxLength: 100
+        region:
+          type: string
+          minLength: 0
+          maxLength: 100
+        job:
+          type: string
+          minLength: 0
+          maxLength: 100
+        city:
+          type: string
+          minLength: 0
+          maxLength: 100
+        state:
+          type: string
+          minLength: 0
+          maxLength: 100
+        country:
+          type: string
+          minLength: 0
+          maxLength: 100
+        companyAddress:
+          type: string
+          minLength: 0
+          maxLength: 100
+        location:
+          type: string
+          minLength: 0
+          maxLength: 100
+        mobilePhone:
+          type: string
+          minLength: 0
+          maxLength: 100
+      required:
+        - firstName
+        - lastName
+      example:
+        firstName: Jan
+        lastName: Kowalski
+        domainUuid: 376fa87a-b9b8-4b06-b122-11887f35fb51
+        identifier: jankowalski
+        email: jan.kowalski@example.com
+        phone: '+48123456789'
+        title: Mr.
+        organisation: Sample Company
+        department: Electrical Infrastructure Department
+        street: Aleja Słowackiego
+        zipCode: 11-111
+        language: Polish
+        region: Powiat Krakowski
+        job: Receptionist
+        city: Kraków
+        state: Małopolska
+        country: Poland
+        companyAddress: Aleja Słowackiego
+        location: Aleja Mickiewicza
+        mobilePhone: '+48987654321'
+
+    Employee:
+      type: object
+      properties:
+        uuid:
+          type: string
+          minLength: 36
+          maxLength: 36
+        version:
+          $ref: '#/components/schemas/VersionNumber'
+        firstName:
+          type: string
+          minLength: 1
+          maxLength: 49
+        lastName:
+          type: string
+          minLength: 1
+          maxLength: 49
+        domainUuid:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+        identifier:
+          type: string
+          minLength: 1
+          maxLength: 256
+        source:
+          type: string
+          enum: [ CWM, LDAP ]
+        connectPlusUser:
+          type: boolean
+        deleted:
+          type: boolean
+          default: false
+        deactivated:
+          type: boolean
+          default: false
+        email:
+          type: string
+          format: email
+          minLength: 0
+          maxLength: 100
+        phone:
+          type: string
+          minLength: 0
+          maxLength: 100
+        title:
+          type: string
+          minLength: 0
+          maxLength: 100
+        organisation:
+          type: string
+          minLength: 0
+          maxLength: 100
+        department:
+          type: string
+          minLength: 0
+          maxLength: 100
+        street:
+          type: string
+          minLength: 0
+          maxLength: 100
+        zipCode:
+          type: string
+          minLength: 0
+          maxLength: 100
+        language:
+          type: string
+          minLength: 0
+          maxLength: 100
+        region:
+          type: string
+          minLength: 0
+          maxLength: 100
+        job:
+          type: string
+          minLength: 0
+          maxLength: 100
+        city:
+          type: string
+          minLength: 0
+          maxLength: 100
+        state:
+          type: string
+          minLength: 0
+          maxLength: 100
+        country:
+          type: string
+          minLength: 0
+          maxLength: 100
+        companyAddress:
+          type: string
+          minLength: 0
+          maxLength: 100
+        location:
+          type: string
+          minLength: 0
+          maxLength: 100
+        mobilePhone:
+          type: string
+          minLength: 0
+          maxLength: 100
+        gmdText:
+          type: string
+          minLength: 0
+          maxLength: 100
+      required:
+        - uuid
+        - version
+        - firstName
+        - lastName
+        - domainUuid
+        - identifier
+        - source
+      example:
+        uuid: ac6df71d-cce2-4c55-895b-cb91bc2e6db1
+        version: 12
+        firstName: Jan
+        lastName: Kowalski
+        domainUuid: 376fa87a-b9b8-4b06-b122-11887f35fb51
+        identifier: jankowalski
+        connectPlusUser: true
+        source: CWM
+        email: jan.kowalski@example.com
+        phone: '+48123456789'
+        title: Mr.
+        organisation: Sample Company
+        department: Electrical Infrastructure Department
+        street: Aleja Słowackiego
+        zipCode: 11-111
+        language: Polish
+        region: Powiat Krakowski
+        job: Receptionist
+        city: Kraków
+        state: Małopolska
+        country: Poland
+        companyAddress: Aleja Słowackiego
+        location: Aleja Mickiewicza
+        mobilePhone: '+48987654321'
+        gmdText: Some text
+
+    Visitor:
+      type: object
+      properties:
+        uuid:
+          type: string
+          minLength: 36
+          maxLength: 36
+        version:
+          $ref: '#/components/schemas/VersionNumber'
+        firstName:
+          type: string
+          minLength: 1
+          maxLength: 49
+        lastName:
+          type: string
+          minLength: 1
+          maxLength: 49
+        domainUuid:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+        identifier:
+          type: string
+          minLength: 1
+          maxLength: 256
+        connectPlusUser:
+          type: boolean
+        deleted:
+          type: boolean
+          default: false
+        email:
+          type: string
+          format: email
+          minLength: 0
+          maxLength: 100
+        phone:
+          type: string
+          minLength: 0
+          maxLength: 100
+        title:
+          type: string
+          minLength: 0
+          maxLength: 100
+        organisation:
+          type: string
+          minLength: 0
+          maxLength: 100
+        department:
+          type: string
+          minLength: 0
+          maxLength: 100
+        street:
+          type: string
+          minLength: 0
+          maxLength: 100
+        zipCode:
+          type: string
+          minLength: 0
+          maxLength: 100
+        language:
+          type: string
+          minLength: 0
+          maxLength: 100
+        region:
+          type: string
+          minLength: 0
+          maxLength: 100
+        job:
+          type: string
+          minLength: 0
+          maxLength: 100
+        city:
+          type: string
+          minLength: 0
+          maxLength: 100
+        state:
+          type: string
+          minLength: 0
+          maxLength: 100
+        country:
+          type: string
+          minLength: 0
+          maxLength: 100
+        companyAddress:
+          type: string
+          minLength: 0
+          maxLength: 100
+        location:
+          type: string
+          minLength: 0
+          maxLength: 100
+        mobilePhone:
+          type: string
+          minLength: 0
+          maxLength: 100
+      required:
+        - uuid
+        - version
+        - firstName
+        - lastName
+        - domainUuid
+        - identifier
+      example:
+        uuid: ac6df71d-cce2-4c55-895b-cb91bc2e6db1
+        version: 12
+        firstName: Jan
+        lastName: Kowalski
+        domainUuid: 376fa87a-b9b8-4b06-b122-11887f35fb51
+        identifier: jankowalski
+        connectPlusUser: true
+        email: jan.kowalski@example.com
+        phone: '+48123456789'
+        title: Mr.
+        organisation: Sample Company
+        department: Electrical Infrastructure Department
+        street: Aleja Słowackiego
+        zipCode: 11-111
+        language: Polish
+        region: Powiat Krakowski
+        job: Receptionist
+        city: Kraków
+        state: Małopolska
+        country: Poland
+        companyAddress: Aleja Słowackiego
+        location: Aleja Mickiewicza
+        mobilePhone: '+48987654321'
+
+    SearchEmployeeRequest:
+      type: object
+      properties:
+        identifier:
+          description: StartsWith criteria for Identifier
+          type: string
+          minLength: 0
+          maxLength: 256
+          default: ''
+        title:
+          description: StartsWith criteria for Title
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        firstName:
+          description: StartsWith criteria for First name
+          type: string
+          minLength: 0
+          maxLength: 49
+          default: ''
+        lastName:
+          description: StartsWith criteria for Last name
+          type: string
+          minLength: 0
+          maxLength: 49
+          default: ''
+        domain:
+          description: StartsWith criteria for Name of Domain of Employee
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        organisation:
+          description: StartsWith criteria for Organisation
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        department:
+          description: StartsWith criteria for Department
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        companyAddress:
+          description: StartsWith criteria for Company address
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        region:
+          description: StartsWith criteria for Region
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        location:
+          description: StartsWith criteria for Location
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        street:
+          description: StartsWith criteria for Street
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        postcode:
+          description: StartsWith criteria for Postcode
+          type: string
+          default: ''
+        city:
+          description: StartsWith criteria for City
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        state:
+          description: StartsWith criteria for State
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        country:
+          description: StartsWith criteria for Country
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        phone:
+          description: StartsWith criteria for Phone
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        mobilePhone:
+          description: StartsWith criteria for Mobile
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        email:
+          description: StartsWith criteria for Email
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        language:
+          description: StartsWith criteria for Language
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        job:
+          description: StartsWith criteria for Job
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        gmdText:
+          description: StartsWith criteria for Gmd Text
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        accessProfile:
+          description: StartsWith criteria for Name of Access Profile assigned to Employee
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        showDeletedUsers:
+          description: Show deleted users
+          type: boolean
+          default: false
+        showDeactivatedUsers:
+          description: Show deactivated users
+          type: boolean
+          default: false
+        showConnectPlusUsers:
+          description: Show Connect+ users
+          type: boolean
+          default: true
+        showNonConnectPlusUsers:
+          description: Show Non Connect+ users
+          type: boolean
+          default: true
+
+    SearchEmployeeResponse:
+      type: object
+      properties:
+        employees:
+          type: array
+          items:
+            $ref: '#/components/schemas/EmployeeResult'
+      required:
+        - employees
+
+    EmployeeResult:
+      type: object
+      properties:
+        uuid:
+          type: string
+          minLength: 36
+          maxLength: 36
+        firstName:
+          type: string
+          minLength: 1
+          maxLength: 49
+        lastName:
+          type: string
+          minLength: 1
+          maxLength: 49
+        domainUuid:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+        identifier:
+          type: string
+          minLength: 1
+          maxLength: 256
+        deleted:
+          type: boolean
+          default: false
+        deactivated:
+          type: boolean
+          default: false
+      required:
+        - uuid
+        - firstName
+        - lastName
+        - domainUuid
+        - identifier
+        - deleted
+        - deactivated
+    SearchCylindersRequest:
+      type: object
+      properties:
+        marking:
+          description: StartsWith criteria for Marking
+          type: string
+          minLength: 0
+          maxLength: 255
+          default: ''
+        name:
+          description: StartsWith criteria for Name
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        location:
+          description: StartsWith criteria for Location
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        group:
+          description: StartsWith criteria for cylinder group
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        statuses:
+          description: filter criteria for cylinder Status
+          type: array
+          items:
+            $ref: '#/components/schemas/CylinderStatus'
+
+    SearchCylindersResponse:
+      type: object
+      properties:
+        cylinders:
+          type: array
+          items:
+            $ref: '#/components/schemas/CylinderResult'
+      required:
+        - cylinders
+
+    CylinderResult:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+        doubleCylinder:
+          type: boolean
+          default: false
+        typeSideA:
+          $ref: '#/components/schemas/CylinderType'
+        typeSideB:
+          $ref: '#/components/schemas/CylinderType'
+        marking:
+          type: string
+          minLength: 1
+          maxLength: 255
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        location:
+          type: string
+          minLength: 0
+          maxLength: 255
+        group:
+          type: string
+          minLength: 1
+          maxLength: 100
+        status:
+          $ref: '#/components/schemas/CylinderStatus'
+        pendingUpdate:
+          $ref: '#/components/schemas/JobStatus'
+      required:
+        - uuid
+        - marking
+        - doubleCylinder
+        - typeSideA
+        - typeSideB
+        - group
+        - name
+        - status
+        - location
+        - pendingUpdate
+    CylinderType:
+      type: string
+      enum:
+        - ELECTRONIC
+        - MECHANICAL
+    JobStatus:
+      type: string
+      enum:
+        - CREATED
+        - STARTED
+        - DONE
+        - FAILED
+        - CANCELLED
+        - PENDING_APPROVAL
+        - PENDING_CANCEL
+        - REJECTED
+        - REPLACED
+        - OVERFLOWED
+
+    SearchKeysRequest:
+      type: object
+      properties:
+        marking:
+          description: StartsWith criteria for Marking
+          type: string
+          minLength: 0
+          maxLength: 255
+          default: ''
+        name:
+          description: StartsWith criteria for Name
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        assignedToIdentifier:
+          description: StartsWith criteria for Assigned Keyholder Identifier or Property Name
+          type: string
+          minLength: 0
+          maxLength: 255
+          default: ''
+        assignedToFirstName:
+          description: StartsWith criteria for assigned Keyholder First Name
+          type: string
+          minLength: 0
+          maxLength: 49
+          default: ''
+        assignedToLastName:
+          description: StartsWith criteria for assigned keyholder Last Name
+          type: string
+          minLength: 0
+          maxLength: 49
+          default: ''
+        types:
+          description: filter criteria for Key Type
+          type: array
+          items:
+            $ref: '#/components/schemas/KeyType'
+        cliqConnectKeys:
+          description: filter criteria for key is CLIQ Connect Support
+          type: array
+          items:
+            $ref: '#/components/schemas/CLIQConnectKey'
+        assigned:
+          description: filter criteria for Key Assigned
+          type: array
+          items:
+            $ref: '#/components/schemas/Assigned'
+        statuses:
+          description: filter criteria for Key Status
+          type: array
+          items:
+            $ref: '#/components/schemas/Status'
+
+    SearchKeysResponse:
+      type: object
+      properties:
+        keys:
+          type: array
+          items:
+            $ref: '#/components/schemas/KeyResult'
+      required:
+        - keys
+
+    KeyType:
+      type: string
+      enum:
+        - NORMAL
+        - QUARTZ
+        - DYNAMIC
+        - MECHANICAL
+    CLIQConnectKey:
+      type: string
+      enum:
+        - CLIQ_CONNECT_KEY
+        - NON_CLIQ_CONNECT_KEY
+    Assigned:
+      type: string
+      enum:
+        - VISITOR
+        - EMPLOYEE
+        - UNASSIGNED
+    Status:
+      type: string
+      enum:
+        - HANDED_OUT
+        - IN_STOCK
+        - LOST
+        - BROKEN
+    CylinderStatus:
+      type: string
+      enum:
+        - IN_STOCK
+        - INSTALLED
+        - BROKEN
+    Domain:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+        name:
+          type: string
+          minLength: 0
+          maxLength: 255
+    CylinderGroup:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+        name:
+          type: string
+          minLength: 0
+          maxLength: 255
+    KeyHolder:
+      type: object
+      properties:
+        identifier:
+          type: string
+          minLength: 1
+          maxLength: 255
+        firstName:
+          type: string
+          minLength: 0
+          maxLength: 49
+        lastName:
+          type: string
+          minLength: 0
+          maxLength: 49
+        employee:
+          type: boolean
+    KeyResult:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+        type:
+          $ref: '#/components/schemas/KeyType'
+        marking:
+          type: string
+          minLength: 1
+          maxLength: 255
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        assignedTo:
+          $ref: '#/components/schemas/KeyHolder'
+        status:
+          $ref: '#/components/schemas/Status'
+        secondMarking:
+          type: string
+          minLength: 0
+          maxLength: 255
+        pendingUpdate:
+          type: boolean
+          default: false
+      required:
+        - type
+        - marking
+        - name
+        - assignedTo
+        - status
+        - secondMarking
+        - pendingUpdate
+
+    SystemInfo:
+      type: object
+      properties:
+        aaCompanyCode:
+          type: integer
+          minimum: 0
+          maximum: 255
+          nullable: false
+          description: ASSA ABLOY operating company codes from 0 to 29 inclusive as of April 2024.
+            New additions will start from 30.
+          example: 3
+        mksName:
+          type: string
+          maxLength: 15
+          nullable: false
+          description: Master Key System name.
+          example: V1002594
+        mksType:
+          type: string
+          enum:
+            - STANDARD
+            - MULTI_TENANT
+          nullable: false
+          description: Type of Master Key System.
+          example: STANDARD
+        brandingCode:
+          type: integer
+          minimum: 256
+          maximum: 270
+          nullable: false
+          description: Branding identity code for Master Key System from 256 to 270 inclusive as of April 2024.
+          example: 256
+        remoteSystem:
+          type: boolean
+          nullable: false
+          description: Remote Master Key System.
+          example: true
+        cKeyMarking:
+          type: string
+          maxLength: 255
+          nullable: false
+          description: C-Key marking.
+          example: PR03
+      required:
+        - aaCompanyCode
+        - mksName
+        - mksType
+        - brandingCode
+        - remoteSystem
+        - cKeyMarking
+
+    SystemSettings:
+      type: object
+      properties:
+        generalSettings:
+          $ref: '#/components/schemas/SystemSettingsGeneralSettings'
+          description: Property is set when license is ACTIVE
+        remoteSettings:
+          $ref: '#/components/schemas/SystemSettingsRemoteSettings'
+          description: Property is set when license is ACTIVE, MKS is marked as Remote and administrator has permission SYSTEM_SETTING:VIEW
+        keySettings:
+          $ref: '#/components/schemas/SystemSettingsKeySettings'
+          description: Property is set when license is ACTIVE and administrator has permission SYSTEM_SETTING:VIEW
+        administrationSettings:
+          $ref: '#/components/schemas/SystemSettingsAdministrationSettings'
+          description: Property is set when license is ACTIVE and administrator has permission SYSTEM_SETTING:VIEW
+        notificationSettings:
+          $ref: '#/components/schemas/SystemSettingsNotificationSettings'
+          description: Property is set when license is ACTIVE and administrator has permission SYSTEM_SETTINGS:VIEW
+        license:
+          $ref: '#/components/schemas/SystemSettingsLicense'
+        systemStatus:
+          $ref: '#/components/schemas/SystemSettingsServicesStatus'
+          description: Property is set when license is ACTIVE and administrator has permission SYSTEM_STATUS:VIEW
+        identityIntegrationSettings:
+          $ref: '#/components/schemas/SystemSettingsIdentityIntegrationSettings'
+          description: Property is set when license is ACTIVE and administrator has permission LDAP_INTEGRATION:VIEW and MKS feature LDAP is enabled in the license
+        wallPDGeneration2_802_1x_authenticationSettings:
+          $ref: '#/components/schemas/SystemSettingsWallPdGeneration2_802_1x_settings'
+          description: Property is set when license is ACTIVE, MKS is marked as Remote and administrator has permission SYSTEM_SETTING:VIEW
+        connectPlusIntegrationSettings:
+          $ref: '#/components/schemas/SystemSettingsConnectPlusIntegrationSettings'
+          description: Property is set when license is ACTIVE and administrator has permission SYSTEM_SETTINGS:VIEW and MKS feature CONNECT_APP_INTEGRATION is enabled in the license
+      required:
+        - license
+
+    SystemSettingsGeneralSettings:
+      type: object
+      properties:
+        approvalsEnabled:
+          type: boolean
+        supportsCylinderGroups:
+          type: boolean
+        systemBaseTimeZone:
+          type: string
+          minLength: 1
+          maxLength: 255
+          example: "Europe/Warsaw"
+        flexibleRevalidationEnabled:
+          type: boolean
+          description: Property is set when MKS feature FLEXIBLE_REVALIDATION is enabled in the license
+        webServiceIntegrationEnabled:
+          type: boolean
+          description: Property is set when MKS feature WEB_SERVICES is enabled in the license
+        silentlyBlockLostKeysEnabled:
+          type: boolean
+        blockingLostKeysWithUserKeysEnabled:
+          type: boolean
+        hierarchicalAdministratorsEnabled:
+          type: boolean
+      required:
+        - approvalsEnabled
+        - supportsCylinderGroups
+        - systemBaseTimeZone
+        - silentlyBlockLostKeysEnabled
+        - blockingLostKeysWithUserKeysEnabled
+        - hierarchicalAdministratorsEnabled
+
+    SystemSettingsRemoteSettings:
+      type: object
+      properties:
+        globalUrl:
+          type: string
+          minLength: 1
+          maxLength: 255
+          description: Remote Service URL that is set in CWM Server configuration and is used for communication between CWM Service and Remote Service.
+        url:
+          type: string
+          minLength: 1
+          maxLength: 255
+          description: Remote Service URL that will be used by Programing Devices. Usually it should be the same as globalUrl.
+        alternativeUrl:
+          type: string
+          minLength: 1
+          maxLength: 255
+        serverCaCertificate:
+          $ref: '#/components/schemas/CertificateDescription'
+      required:
+        - globalUrl
+        - url
+        - alternativeUrl
+        - serverCaCertificate
+
+    CertificateDescription:
+      type: object
+      properties:
+        subject:
+          type: string
+          minLength: 1
+          example: 'O=ASSA ABLOY AB, OU=ASSA ABLOY Japan, CN=CLIQ ASSA ABLOY Japan CA'
+        status:
+          type: string
+          enum:
+            - VALID
+            - NOT_VALID_YET
+            - EXPIRED
+            - MISSING
+            - PARSE_ERROR
+        notBeforeDateTime:
+          type: string
+          format: 'date-time'
+        notAfterDateTime:
+          type: string
+          format: 'date-time'
+      required:
+        - subject
+        - status
+        - notBeforeDateTime
+        - notAfterDateTime
+
+    SystemSettingsKeySettings:
+      type: object
+      properties:
+        defaultHandOutDays:
+          type: integer
+          minimum: 0
+          maximum: 36500
+        maxValidityDays:
+          type: integer
+          minimum: 0
+          maximum: 36500
+        validityType:
+          type: string
+          enum:
+            - ALWAYS
+            - DATES
+            - NEVER
+        revalidationInHandOutEnabled:
+          type: boolean
+          description: Property set when license has REVALIDATION feature
+        revalidationInHandOutIntervalMinutes:
+          type: integer
+          minimum: 5
+          maximum: 1051200
+          description: Property set when license has REVALIDATION feature
+        pinValidationInHandOutEnabled:
+          type: boolean
+          description: Property set when license has PIN_VALIDATION feature
+        pinValidationInHandOutIntervalMinutes:
+          type: integer
+          minimum: 1
+          maximum: 64800
+          description: Property set when license has PIN_VALIDATION feature
+      required:
+        - defaultHandOutDays
+        - maxValidityDays
+        - validityType
+
+    SystemSettingsAdministrationSettings:
+      type: object
+      properties:
+        defaultDaysInOverdueKeySearch:
+          type: integer
+          minimum: 0
+        useCombinedKeyReceipts:
+          type: boolean
+        removeAuditTrailsAndEventsOlderThanDays:
+          type: integer
+          minimum: 1
+          maximum: 36600
+        permanentlyDeleteKeyHoldersEnabled:
+          type: boolean
+        defaultLanguage:
+          type: string
+          enum:
+            - ar_SA
+            - zh_CN
+            - zh_TW
+            - cs_CZ
+            - da_DK
+            - nl_NL
+            - en_GB
+            - en_US
+            - fi_FI
+            - fr_FR
+            - de_DE
+            - hu_HU
+            - it_IT
+            - ja_JP
+            - ko_KR
+            - no_NO
+            - pl_PL
+            - pt_BR
+            - ro_RO
+            - ru_RU
+            - sr_RS
+            - es_ES
+            - sv_SE
+            - tr_TR
+        externalLinksRootUrl:
+          type: string
+        globalExportDelimiter:
+          type: string
+          enum:
+            - ','
+            - ';'
+        collectLastLoginDateTimeEnabled:
+          type: boolean
+        cylinderCustomFields:
+          type: array
+          minItems: 0
+          maxItems: 30
+          items:
+            $ref: '#/components/schemas/SystemSettingsCylinderCustomField'
+        initialCylinderDomain:
+          $ref: '#/components/schemas/Domain'
+        initialPersonDomain:
+          $ref: '#/components/schemas/Domain'
+        initialKeyDomain:
+          $ref: '#/components/schemas/Domain'
+      required:
+        - defaultDaysInOverdueKeySearch
+        - useCombinedKeyReceipts
+        - removeAuditTrailsAndEventsOlderThanDays
+        - permanentlyDeleteKeyHoldersEnabled
+        - defaultLanguage
+        - externalLinksRootUrl
+        - globalExportDelimiter
+        - collectLastLoginDateTimeEnabled
+        - cylinderCustomFields
+        - initialCylinderDomain
+        - initialPersonDomain
+        - initialKeyDomain
+
+    SystemSettingsCylinderCustomField:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+      required:
+        - uuid
+        - name
+
+    SystemSettingsNotificationSettings:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+        afterRemoteUpdate:
+          $ref: '#/components/schemas/AfterRemoteUpdateNotificationSettings'
+          description: Property set when license has REMOTE feature
+        afterEmployeeDataUpdate:
+          $ref: '#/components/schemas/KeyHolderNotificationSettings'
+        afterVisitorDataUpdate:
+          $ref: '#/components/schemas/KeyHolderNotificationSettings'
+        afterWallPdGoOffline:
+          $ref: '#/components/schemas/WallPdGoOfflineNotificationSettings'
+          description: Property set when license has REMOTE feature
+      required:
+          - enabled
+          - afterEmployeeDataUpdate
+          - afterVisitorDataUpdate
+
+    AfterRemoteUpdateNotificationSettings:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+        includeMechanicalCylinders:
+          type: boolean
+      required:
+        - enabled
+        - includeMechanicalCylinders
+
+    WallPdGoOfflineNotificationSettings:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+        recipientEmail:
+          type: string
+          format: 'email'
+          maxLength: 20000
+        consecutiveMissingHeartBeats:
+          type: integer
+          minimum: 1
+          maximum: 100
+          example: 10
+      required:
+        - enabled
+        - recipientEmail
+        - consecutiveMissingHeartBeats
+
+    KeyHolderNotificationSettings:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+        uniqueIdentifier:
+          type: boolean
+        title:
+          type: boolean
+        firstName:
+          type: boolean
+        surname:
+          type: boolean
+        domain:
+          type: boolean
+        email:
+          type: boolean
+        phone:
+          type: boolean
+        company:
+          type: boolean
+        department:
+          type: boolean
+        street:
+          type: boolean
+        zipCode:
+          type: boolean
+        language:
+          type: boolean
+        region:
+          type: boolean
+        job:
+          type: boolean
+        city:
+          type: boolean
+        state:
+          type: boolean
+        country:
+          type: boolean
+        companyAddress:
+          type: boolean
+        location:
+          type: boolean
+        mobilePhone:
+          type: boolean
+      required:
+        - enabled
+        - uniqueIdentifier
+        - title
+        - firstName
+        - surname
+        - domain
+        - email
+        - phone
+        - company
+        - department
+        - street
+        - zipCode
+        - language
+        - region
+        - job
+        - city
+        - state
+        - country
+        - companyAddress
+        - location
+        - mobilePhone
+
+    SystemSettingsLicense:
+      type: object
+      properties:
+        licensedFeatures:
+          $ref: '#/components/schemas/SystemSettingsLicenseFeatures'
+        expirationDateTime:
+          type: string
+          format: 'date-time'
+        status:
+          type: string
+          description: |
+            License status:
+            * ACTIVE - license is valid
+            * EXPIRED - license expirationDateTime is between soft and hard expiration time
+            * MISSING - there is no license for given MKS
+            * LOCKED - license hard expiration time passed, or license issue time is in the future
+          enum:
+            - ACTIVE
+            - EXPIRED
+            - LOCKED
+            - MISSING
+      required:
+        - licensedFeatures
+        - expirationDateTime
+        - status
+
+    SystemSettingsLicenseFeatures:
+      type: object
+      properties:
+        accessProfiles:
+          type: boolean
+        cylinderGroups:
+          type: boolean
+        domains:
+          type: boolean
+        flexibleRevalidation:
+          type: boolean
+        ldapIntegration:
+          type: boolean
+        remote:
+          type: boolean
+        revalidation:
+          type: boolean
+        webServices:
+          type: boolean
+        temporaryAccessGroups:
+          type: boolean
+        pinValidation:
+          type: boolean
+        extendedAuditTrail:
+          type: boolean
+        connectAppIntegration:
+          type: boolean
+      required:
+        - accessProfiles
+        - cylinderGroups
+        - domains
+        - flexibleRevalidation
+        - ldapIntegration
+        - remote
+        - revalidation
+        - webServices
+        - temporaryAccessGroups
+        - pinValidation
+        - extendedAuditTrail
+        - connectAppIntegration
+
+    SystemSettingsServicesStatus:
+      type: object
+      properties:
+        mailServiceStatus:
+          type: string
+          enum:
+            - UNKNOWN
+            - ONLINE
+            - OFFLINE
+        remoteServiceStatus:
+          type: string
+          enum:
+            - UNKNOWN
+            - ONLINE
+            - OFFLINE
+      required:
+        - mailServiceStatus
+        - remoteServiceStatus
+
+    SystemSettingsIdentityIntegrationSettings:
+      type: object
+      properties:
+        ldap:
+          $ref: '#/components/schemas/SystemSettingsLdapSettings'
+      required:
+        - ldap
+
+    SystemSettingsLdapSettings:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+        serverType:
+          type: string
+        connectionType:
+          type: string
+          enum:
+            - START_TLS
+            - LDAPS
+        host:
+          type: string
+        port:
+          type: integer
+        userName:
+          type: string
+        baseDn:
+          type: string
+        searchFilter:
+          type: string
+      required:
+        - enabled
+        - serverType
+        - connectionType
+        - host
+        - port
+        - userName
+        - baseDn
+        - searchFilter
+
+    SystemSettingsWallPdGeneration2_802_1x_settings:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+        host:
+          type: string
+        serverCaCertificate:
+          $ref: '#/components/schemas/CertificateDescription'
+      required:
+        - enabled
+        - host
+        - serverCaCertificate
+
+    SystemSettingsConnectPlusIntegrationSettings:
+      type: object
+      properties:
+        accessibleCylindersListingEnabled:
+          type: boolean
+        includeMechanicalCylinders:
+          type: boolean
+        accessProfilesListingEnabled:
+          type: boolean
+      required:
+        - accessibleCylindersListingEnabled
+        - includeMechanicalCylinders
+        - accessProfilesListingEnabled
+
+    SearchPropertyRequest:
+      type: object
+      properties:
+        identifier:
+          description: StartsWith criteria for Identifier
+          type: string
+          minLength: 1
+          maxLength: 256
+          default: ''
+        location:
+          description: StartsWith criteria for Location
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        street:
+          description: StartsWith criteria for Street
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        zipCode:
+          description: StartsWith criteria for ZipCode
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        city:
+          description: StartsWith criteria for City
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        status:
+          description: Filter criteria for Status
+          type: array
+          items:
+            $ref: '#/components/schemas/PropertyStatus'
+    SearchPropertyResponse:
+      type: object
+      properties:
+        properties:
+          type: array
+          items:
+            $ref: '#/components/schemas/PropertyResult'
+    PropertyResult:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+        identifier:
+          type: string
+          minLength: 0
+          maxLength: 256
+        location:
+          type: string
+          minLength: 0
+          maxLength: 100
+        managedBy:
+          $ref: '#/components/schemas/PropertyManagedBy'
+        status:
+          $ref: '#/components/schemas/PropertyStatus'
+        address:
+          $ref: '#/components/schemas/Address'
+      required:
+        - uuid
+        - identifier
+        - managedBy
+        - address
+        - status
+    PropertyDetails:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+        identifier:
+          type: string
+          minLength: 1
+          maxLength: 256
+        email:
+          type: string
+          format: email
+          minLength: 0
+          maxLength: 100
+        location:
+          type: string
+          nullable: true
+          minLength: 0
+          maxLength: 100
+        otherInformation:
+          type: string
+          nullable: true
+          minLength: 0
+          maxLength: 100
+        rooms:
+          type: string
+          nullable: true
+          minLength: 0
+          maxLength: 100
+        managedBy:
+          $ref: '#/components/schemas/PropertyManagedBy'
+        status:
+          $ref: '#/components/schemas/PropertyStatus'
+        address:
+          $ref: '#/components/schemas/Address'
+        activated:
+          type: boolean
+        emailUnique:
+          type: boolean
+      required:
+        - uuid
+        - identifier
+        - email
+        - location
+        - managedBy
+        - otherInformation
+        - rooms
+        - address
+        - status
+        - activated
+      example:
+        uuid: 2ed16679-cb2b-4238-87d7-2c771508a35c
+        identifier: property-1
+        email: property-1@assaabloy.com
+        location: Location 1
+        otherInformation: Extra property info
+        rooms: 2+
+        managedBy: "ADMIN"
+        status: "HANDED_OUT"
+        address:
+          street: street 1
+          zipCode: 30-256
+          city: Cracow
+        activated: true
+        emailUnique: true
+    PropertyDetailsUpdateRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 0
+          maxLength: 100
+        location:
+          type: string
+          minLength: 0
+          maxLength: 100
+        otherInformation:
+          type: string
+          minLength: 0
+          maxLength: 100
+        rooms:
+          type: string
+          minLength: 0
+          maxLength: 100
+        address:
+          $ref: '#/components/schemas/Address'
+      minProperties: 1
+      example:
+        email: property-1@assaabloy.com
+        location: Location 1
+        otherInformation: Extra property info
+        rooms: 2+
+        address:
+          street: street 1
+          zipCode: 30-256
+          city: Cracow
+    Address:
+      type: object
+      properties:
+        street:
+          type: string
+          minLength: 0
+          maxLength: 100
+        zipCode:
+          type: string
+          minLength: 0
+          maxLength: 100
+        city:
+          type: string
+          minLength: 0
+          maxLength: 100
+    PropertyStatus:
+      type: string
+      enum:
+        - HANDED_OUT
+        - IN_STOCK
+    PropertyManagedBy:
+      type: string
+      enum:
+        - ADMIN
+        - TENANT
+    KeyHolderType:
+      type: string
+      enum:
+        - EMPLOYEE
+        - VISITOR
+        - PROPERTY
+    AdministratorSession:
+      type: object
+      properties:
+        administrator:
+          $ref: '#/components/schemas/LoggedInAdministrator'
+        permissions:
+          $ref: '#/components/schemas/Permissions'
+        authorisedDomains:
+          $ref: '#/components/schemas/AuthorisedDomains'
+      required:
+        - administrator
+        - permissions
+        - authorisedDomains
+    Permissions:
+      type: object
+      properties:
+        CYLINDER:
+          $ref: '#/components/schemas/PermissionLevel'
+        KEY:
+          $ref: '#/components/schemas/PermissionLevel'
+        KEY_AUTHORISATION:
+          $ref: '#/components/schemas/PermissionLevel'
+        CYLINDER_AUTHORISATION:
+          $ref: '#/components/schemas/PermissionLevel'
+        PROGRAMMING:
+          $ref: '#/components/schemas/PermissionLevel'
+        EMPLOYEE:
+          $ref: '#/components/schemas/PermissionLevel'
+        VISITOR:
+          $ref: '#/components/schemas/PermissionLevel'
+        HAND_IN_HAND_OUT:
+          $ref: '#/components/schemas/PermissionLevel'
+        AUDIT_TRAIL:
+          $ref: '#/components/schemas/PermissionLevel'
+        APPROVAL:
+          $ref: '#/components/schemas/PermissionLevel'
+        REMOTE_PD:
+          $ref: '#/components/schemas/PermissionLevel'
+        SYSTEM_SETTING:
+          $ref: '#/components/schemas/PermissionLevel'
+        MAINTENANCE:
+          $ref: '#/components/schemas/PermissionLevel'
+        FIRMWARE:
+          $ref: '#/components/schemas/PermissionLevel'
+        IMPORT_EMPLOYEES:
+          $ref: '#/components/schemas/PermissionLevel'
+        SYSTEM_STATUS:
+          $ref: '#/components/schemas/PermissionLevel'
+        STATISTICS:
+          $ref: '#/components/schemas/PermissionLevel'
+        SCHEDULE_TEMPLATE:
+          $ref: '#/components/schemas/PermissionLevel'
+        RECEIPT_TEMPLATE:
+          $ref: '#/components/schemas/PermissionLevel'
+        CKEY:
+          $ref: '#/components/schemas/PermissionLevel'
+        ROLE:
+          $ref: '#/components/schemas/PermissionLevel'
+        USER_ACCOUNT:
+          $ref: '#/components/schemas/PermissionLevel'
+        DOMAIN:
+          $ref: '#/components/schemas/PermissionLevel'
+        ACCESS_PROFILE:
+          $ref: '#/components/schemas/PermissionLevel'
+        ACCESS_PROFILE_AUTHORISATION:
+          $ref: '#/components/schemas/PermissionLevel'
+        FLEXIBLE_REVALIDATION:
+          $ref: '#/components/schemas/PermissionLevel'
+        TEMPORARY_ACCESS_GROUP:
+          $ref: '#/components/schemas/PermissionLevel'
+        KEY_VALIDITY:
+          $ref: '#/components/schemas/PermissionLevel'
+        KEY_SCHEDULE_BY_TEMPLATE:
+          $ref: '#/components/schemas/PermissionLevel'
+        KEY_SCHEDULE:
+          $ref: '#/components/schemas/PermissionLevel'
+        AUTOMATIC_AUDIT_TRAIL:
+          $ref: '#/components/schemas/PermissionLevel'
+        KEY_HOLDER_DEACTIVATION:
+          $ref: '#/components/schemas/PermissionLevel'
+        LDAP_INTEGRATION:
+          $ref: '#/components/schemas/PermissionLevel'
+        CKEY_HAND_IN_HAND_OUT:
+          $ref: '#/components/schemas/PermissionLevel'
+        KEY_UPDATE_HISTORY:
+          $ref: '#/components/schemas/PermissionLevel'
+    PermissionLevel:
+      type: string
+      enum:
+        - FULL
+        - VIEW
+        - LIST
+        - NONE
+    AuthorisedDomains:
+      type: array
+      items:
+        $ref: '#/components/schemas/Domain'
+    LoggedInAdministrator:
+      type: object
+      description: Primary information about currently logged in administrator.
+      properties:
+        userAccount:
+          type: object
+          description: CKey user account.
+          properties:
+            uuid:
+              type: string
+              format: uuid
+              minLength: 36
+              maxLength: 36
+              example: 2b923c4b-c70d-4e45-81a4-bd92d80d5f58
+            displayName:
+              type: string
+              minLength: 0
+              maxLength: 255
+              example: PR03
+          required:
+            - uuid
+            - displayName
+        keyHolder:
+          type: object
+          description: Key holder who has been handed out CKey. When the MasterCkey used for login is not handed out `keyHolder` is not included in the response.
+          properties:
+            uuid:
+              type: string
+              format: uuid
+              minLength: 36
+              maxLength: 36
+              example: 2ed16679-cb2b-4238-87d7-2c771508a35
+            email:
+              type: string
+              format: email
+              minLength: 1
+              maxLength: 100
+              example: johnsmith@assaabloy.com
+            firstName:
+              type: string
+              minLength: 1
+              maxLength: 50
+              example: John
+            lastName:
+              type: string
+              minLength: 1
+              maxLength: 50
+              example: Smith
+          required:
+            - uuid
+            - email
+            - firstName
+            - lastName
+      required:
+        - userAccount
+
+    TimeSettings:
+      type: object
+      properties:
+        validity:
+          $ref: '#/components/schemas/KeyValidity'
+        schedule:
+          $ref: '#/components/schemas/KeySchedule'
+        pendingValidity:
+          $ref: '#/components/schemas/KeyValidity'
+        pendingSchedule:
+          $ref: '#/components/schemas/KeySchedule'
+      example:
+        {
+          "validity": {
+            "validityType": "DATES",
+            "startDateTime": "2059-12-30T23:54:00.000Z",
+            "endDateTime": "2060-01-01T00:00:00.000Z",
+            "revalidation": {
+              "timeIntervalInMinutes": 10080,
+              "expirationDateTime": "2024-12-30T23:54:00.000Z",
+              "oneTimeUpdate": "CONSUMED"
+            }
+          },
+          "schedule": {
+            "timeIntervals": [
+              {
+                "timeInterval": "R/-W-1-5T02:03/T20:34"
+              },
+              {
+                "timeInterval": "R/-W-7-3T11:06/T23:40",
+                "cylinderPlugUuid": "9f32191b-7172-497c-b10b-79de14d1f1e2"
+              }
+            ]
+          },
+          "pendingValidity": {
+            "validityType": "ALWAYS"
+          },
+          "pendingSchedule": {
+            "timeIntervals": [
+              {
+                "timeInterval": "R/-W-1-6T02:03/T20:34"
+              },
+              {
+                "timeInterval": "R/-W-7-3T22:06/T23:40",
+                "cylinderPlugUuid": "9f32191b-7172-497c-b10b-79de14d1f1e2"
+              }
+            ]
+          }
+        }
+
+    KeyValidity:
+      type: object
+      description: Available for Normal, Quartz and Dynamic keys. No validity means that the key does not support this
+        feature (i.e. it may be mechanical key or C-key).
+      properties:
+        validityType:
+          type: string
+          enum: [ ALWAYS, DATES, NEVER ]
+          example: 'DATES'
+        startDateTime:
+          type: string
+          format: 'date-time'
+          description: The date and time in UTC. Only applies to DATES validity type.
+        endDateTime:
+          type: string
+          format: 'date-time'
+          description: The date and time in UTC. Only applies to DATES validity type. No endDateTime means that the key is valid without upper time limit.
+        revalidation:
+          $ref: '#/components/schemas/KeyRevalidation'
+      required:
+        - validityType
+
+    KeyRevalidation:
+      type: object
+      description: No revalidation in response means that revalidation is disabled for the key.
+      properties:
+        timeIntervalInMinutes:
+          type: integer
+          minimum: 1
+          example: 15
+        expirationDateTime:
+          type: string
+          format: 'date-time'
+          description: No expirationDateTime means the revalidation feature is enabled in the software but the configuration is not yet programmed to the key. A key update is needed in order for this value to be set.
+        oneTimeUpdate:
+          type: string
+          enum: [ AVAILABLE, CONSUMED ]
+          description: No oneTimeUpdate means that feature is disabled
+          example: 'CONSUMED'
+      required:
+        - timeIntervalInMinutes
+
+    KeySchedule:
+      type: object
+      description: Available for quartz and dynamic keys. Schedule with empty timeIntervals list means that the schedule
+        for this key is never valid. No schedule property means that the key does not support schedule
+        feature (i.e. it may be mechanical key or C-Key).
+      properties:
+        alwaysActiveSchedule:
+          type: boolean
+        timeIntervals:
+          type: array
+          items:
+            $ref: '#/components/schemas/TimeInterval'
+      required:
+        - alwaysActiveSchedule
+        - timeIntervals
+      example:
+        {
+          "alwaysActiveSchedule": false,
+          "timeIntervals": [
+            {
+              "timeInterval": "R/-W-5T01:39/T16:39"
+            },
+            {
+              "timeInterval": "R/-W-3-5T08:20/T16:40"
+            },
+            {
+              "timeInterval": "R/-W-7-5T01:28/T14:48",
+              "cylinderPlugUuid": "aea13eef-e1e3-45c3-bacb-2170842ed973"
+            },
+            {
+              "timeInterval": "R/-W-2-6T00:00/T23:59",
+              "cylinderPlugUuid": "ac6df71d-cce2-4c55-895b-cb91bc2e6db3"
+            }
+          ]
+        }
+
+    TimeInterval:
+      type: object
+      description: For time intervals applicable to all cylinder plugs there will be no cylinderPlugUuid
+      properties:
+        timeInterval:
+          type: string
+          description: "A time interval representation follows from the ISO 8601 representation of unbounded repeating 
+            time intervals.
+            Important: Time interval should be defined in the MKS timezone.
+            The representation for a single day interval starts from 'R/-W-' prefix, then comes the day
+            in a number format from 1 (Monday) to 7 (Sunday), then the start and the end time of the interval each beginning
+            with the letter T so 'R/-W-5T01:39/T16:39' means Friday from 1:39 to 16:39.
+            The representation for a multiday interval starts from 'R/-W-' prefix, then comes the start day
+            in a number format from 1 (Monday) to 7 (Sunday), then '-', then the end day,
+            then the start and the end time of the interval each beginning
+            with the letter T so 'R/-W-2-6T00:00/T06:00' means from Tuesday 00:00 to Saturday 06:00."
+          example: 'R/-W-3-5T08:20/T16:40'
+        cylinderPlugUuid:
+          type: string
+          description: CylinerPlugUuid of the cylinder plug associated with this time interval.
+          minLength: 36
+          maxLength: 36
+          example: 'ac6df71d-cce2-4c55-895b-cb91bc2e6db3'
+      required:
+        - timeInterval
+      example:
+        {
+          "timeInterval": "R/-W-2-6T00:00/T23:59",
+          "cylinderPlugUuid": "ac6df71d-cce2-4c55-895b-cb91bc2e6db3"
+        }
+
+    KeyUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+      required:
+        - name
+
+    KeyDetails:
+      type: object
+      oneOf:
+        - $ref: '#/components/schemas/DynamicKey'
+        - $ref: '#/components/schemas/BasicKey'
+        - $ref: '#/components/schemas/CLIQKey'
+
+    BasicKey:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+        marking:
+          type: string
+          minLength: 0
+          maxLength: 255
+        name:
+          type: string
+          minLength: 0
+          maxLength: 100
+        secondMarking:
+          type: string
+          minLength: 0
+          maxLength: 255
+        assignedTo:
+          $ref: '#/components/schemas/AssignedTo'
+        status:
+          $ref: '#/components/schemas/Status'
+        type:
+          $ref: '#/components/schemas/KeyType'
+
+    CLIQKey:
+      allOf:
+        - $ref: '#/components/schemas/BasicKey'
+        - type: object
+          properties:
+            firmwareVersion:
+              type: string
+              pattern: '^([0-9]+\.[0-9]+\.[0-9]+)$'
+              example: '16.3.3'
+            pendingUpdates:
+              type: array
+              items:
+                $ref: '#/components/schemas/KeyPendingUpdates'
+            bluetoothSupported:
+              type: boolean
+              default: false
+
+    DynamicKey:
+      allOf:
+        - $ref: '#/components/schemas/CLIQKey'
+        - type: object
+          properties:
+            currentLoalSize:
+              type: integer
+              minimum: 0
+              default: 0
+            maxLoalSize:
+              type: integer
+              minimum: 0
+              default: null
+    CylinderDetails:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/Cylinder'
+
+    Cylinder:
+      title: 'Cylinder'
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        marking:
+          type: string
+          minLength: 1
+          maxLength: 255
+        status:
+          $ref: '#/components/schemas/CylinderStatus'
+        location:
+          type: string
+          minLength: 0
+          maxLength: 255
+          nullable: true
+        cylinderModel:
+          type: string
+          minLength: 0
+          maxLength: 255
+          nullable: true
+        lineNumber:
+          type: integer
+          nullable: true
+        lengthSideA:
+          type: integer
+          nullable: true
+        lengthSideB:
+          type: integer
+          nullable: true
+        plugA:
+          oneOf:
+            - $ref: '#/components/schemas/MechanicalPlug'
+            - $ref: '#/components/schemas/ElectronicPlug'
+        plugB:
+          oneOf:
+            - $ref: '#/components/schemas/MechanicalPlug'
+            - $ref: '#/components/schemas/ElectronicPlug'
+
+    MechanicalPlug:
+      title: 'Mechanical Plug'
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - MECHANICAL
+        domain:
+          $ref: '#/components/schemas/Domain'
+    ElectronicPlug:
+      title: 'Electronic Plug'
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - ELECTRONIC
+        domain:
+          $ref: '#/components/schemas/Domain'
+        group:
+          $ref: '#/components/schemas/CylinderGroup'
+        firmware:
+          type: string
+        timeZoneOffset:
+          description: 'Null means that a cylinder does not support this functionality'
+          type: integer
+          nullable: true
+        pendingUpdates:
+          type: array
+          items:
+            $ref: '#/components/schemas/CylinderPlugPendingUpdates'
+
+    AssignedTo:
+      oneOf:
+        - $ref: '#/components/schemas/AssignedToProperty'
+        - $ref: '#/components/schemas/AssignedToPerson'
+
+    AssignedToPerson:
+      type: object
+      properties:
+        displayName:
+          type: string
+          minLength: 0
+          maxLength: 255
+        uuid:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+        type:
+          $ref: '#/components/schemas/KeyHolderType'
+
+    AssignedToProperty:
+      allOf:
+        - $ref: '#/components/schemas/AssignedToPerson'
+        - type: object
+          properties:
+            managedBy:
+              $ref: '#/components/schemas/PropertyManagedBy'
+
+    KeyPendingUpdates:
+      type: object
+      description: Information about pending key updates
+      properties:
+        type:
+          $ref: '#/components/schemas/KeyJobType'
+        status:
+          $ref: '#/components/schemas/PendingUpdatesJobStatus'
+
+    KeyJobType:
+      type: string
+      description: Represents a key job type
+      enum: [ LOCAL_KEY_VALIDITY_AUTHORISATION_SCHEDULE_UPDATE,
+              LOCAL_KEY_VALIDITY_AUTHORISATION_SCHEDULE_PIN_VALIDATION_UPDATE,
+              LOCAL_KEY_VALIDITY_SCHEDULE_UPDATE,
+              LOCAL_KEY_VALIDITY_SCHEDULE_PIN_VALIDATION_UPDATE,
+              LOCAL_KEY_AUTHORISATION_UPDATE,
+              LOCAL_KEY_VALIDITY_UPDATE,
+              LOCAL_KEY_PIN_VALIDATION_UPDATE,
+              LOCAL_KEY_SCHEDULE_UPDATE,
+              LOCAL_KEY_READ_AUDIT_TRAIL,
+              LOCAL_KEY_VALIDITY_PIN_VALIDATION_UPDATE,
+              LOCAL_KEY_ENABLE_AUDIT_TRAIL,
+              LOCAL_KEY_DISABLE_AUDIT_TRAIL,
+              REMOTE_KEY_ENABLE_AUDIT_TRAIL,
+              REMOTE_KEY_DISABLE_AUDIT_TRAIL,
+              REMOTE_KEY_AUTHORISATION_UPDATE,
+              REMOTE_KEY_VALIDITY_UPDATE,
+              REMOTE_KEY_AUDITTRAIL_REQUEST,
+              REMOTE_KEY_FIRMWARE_UPGRADE,
+              REMOTE_KEY_SCHEDULE_UPDATE,
+              REMOTE_KEY_PIN_VALIDATION_UPDATE,
+              AUTOMATIC_READ_AUDIT_TRAIL ]
+
+    CylinderPlugPendingUpdates:
+      type: object
+      description: Information about pending cylinder plug updates
+      properties:
+        type:
+          $ref: '#/components/schemas/CylinderPlugJobType'
+        status:
+          $ref: '#/components/schemas/PendingUpdatesJobStatus'
+
+    CylinderPlugJobType:
+      type: string
+      description: Represents a cylinder plug job type
+      enum: [ REPROGRAMMING, LOST_KEY_PROGRAMMING, READ_AUDIT_TRAIL, CYLINDER_AUTHORISATION_UPDATE
+        CYLINDER_GROUP_CHANGE, CYLINDER_OFFSET_UPDATE, CYLINDER_AUDIT_TRAIL_ENABLE, CYLINDER_AUDIT_TRAIL_DISABLE ]
+
+    PendingUpdatesJobStatus:
+      type: string
+      description: Represents state of a job
+      enum: [ CREATED, STARTED, PENDING_APPROVAL ]
+
+    ErrorResponse:
+      type: object
+      description: Information about occurred errors with error code and detailed message.
+      properties:
+        code:
+          $ref: '#/components/schemas/ErrorCode'
+        message:
+          type: string
+      example:
+        code: CWM.0001
+        message: An already started login attempt discovered for the same certificate.
+
+    ErrorCode:
+      type: string
+      enum: [CWM.0000, CWM.0001, CWM.0002, CWM.0003, CWM.0004, CWM.0005, CWM.0006, CWM.0007, CWM.0008, CWM.0009, CWM.0010,
+             CWM.0011, CWM.0012, CWM.0013, CWM.0014, CWM.0015, CWM.0016, CWM.0017, CWM.0018, CWM.0019, CWM.0020,
+             CWM.0021, CWM.0022, CWM.0023, CWM.0024, CWM.0025, CWM.0026, CWM.0027, CWM.0028, CWM.0029]
+      description: >
+        CWM.0000 - Unknown error. Server was not able to find a proper error code to describe occurred error.<br>
+        CWM.0001 - An already started login attempt discovered for the same certificate.<br>
+        CWM.0002 - Multiple pairing requests.<br>
+        CWM.0003 - Communication with the key failed.<br>
+        CWM.0004 - The request timed out.<br>
+        CWM.0005 - C-key is not in the C-key port, insert C-key used during login<br>
+        CWM.0006 - No key in the user key port.<br>
+        CWM.0007 - C-key in C-key port belongs to another system, insert C-key used during login<br>
+        CWM.0008 - Key in the user key port belongs to a different system.<br>
+        CWM.0009 - The battery level of the key in the user key port is critically low, the battery must be replaced.<br>
+        CWM.0010 - The battery level of the key in the user key port is low.<br>
+        CWM.0011 - Time and date is not set in the key, program time settings on this key to make sure the key works correctly.<br>
+        CWM.0012 - The C-key contained unknown tasks. Unrecognised tasks will be removed from the C-key<br>
+        CWM.0013 - Not all tasks were downloaded successfully, the tasks will be deleted from the C-key<br>
+        CWM.0014 - An error occurred when communicating with the programming device.<br>
+        CWM.0015 - Wrong user key is inserted in the programming device.<br>
+        CWM.0016 - Wrong c-key is inserted in the programming device.<br>
+        CWM.0017 - Failed to read user key.<br>
+        CWM.0018 - An error occurred when processing the result from programming device.<br>
+        CWM.0019 - C-key programming failed because the C-key does not have room for all the tasks.<br>
+        CWM.0020 - The key is missing in the programming device.<br>
+        CWM.0021 - The programming was interrupted and could not be completed.<br>
+        CWM.0022 - Out of memory.<br>
+        CWM.0023 - The programming was interrupted and could not be completed.<br>
+        CWM.0024 - C-key not found. Make sure the key is properly inserted into the programming device.<br>
+        CWM.0025 - Incorrect PIN. Note that the c-key will be locked after 5 incorrect attempts.<br>
+        CWM.0026 - The PIN has been disabled. Use the PUK code to unlock the key (Settings -> C-key settings).<br>
+        CWM.0027 - User key not found. Make sure the key is properly inserted into the programming device.<br>
+        CWM.0028 - Incorrect PUK. Unlock failed. Note that the c-key will be permanently locked after 25 incorrect unlock attempts.<br>
+        CWM.0029 - The key in the first port of the programming device is not a C-key.<br>
+      example:
+        code: CWM.0001
+
+  responses:
+    400:
+      description: Server cannot process this request because the received syntax is invalid,
+        nonsensical, or exceeds some limitation on what the server is able to process.
+    401:
+      description: The user not authenticated or access token has expired.
+    404:
+      description: Master Key System not found
+        or the logged user is not authorised to Domain from which he wants to perform operation
+        or the entity does not exist
+        or not sufficient permissions to perform this operation.
+    404_multiTenant:
+      description: Master Key System not found
+        or Master Key System is not multi-tenant
+        or the logged user is not authorised to Domain from which he wants to perform operation
+        or the entity does not exist
+        or not sufficient permissions to perform this operation.
+    406:
+      description: Not acceptable - incorrect 'Accept' header e.g. requested version not supported.
+    412:
+      description: The resource you are trying to edit has been modified by another user. 
+        Please perform a GET request to retrieve the latest resource state and try again.
+    415:
+      description: Unsupported Media Type - incorrect 'Content-Type' header e.g. requested version not supported.
+    428_if_match_header_missing:
+      description: Precondition Required - The request must include the `If-Match` header with the current entity version.
+    GeneralError:
+      description: Unexpected error.
+    503:
+      description: Server is currently unavailable.
+tags:
+  - name: authentication
+    description: These endpoints relate to Authentication.
+  - name: landlord-ui
+    description: Endpoints for Landlord UI
+  - name: key
+    description: Keys management
+  - name: cylinder
+    description: Cylinders management
+  - name: system-settings
+    description: Master Key System settings

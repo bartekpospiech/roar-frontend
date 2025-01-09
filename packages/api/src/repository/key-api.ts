@@ -1,7 +1,7 @@
 import { keyListUrl, keyUrl } from '../constants'
 
 import { request } from '../utils'
-import { Methods } from '../types'
+import { Methods, SearchKeysResponse } from '../types'
 
 type KeyListRequest = {
   limit: number
@@ -12,7 +12,7 @@ type KeyListRequest = {
 }
 
 export const fetchKeyList = async ({ limit, page, status, type, searchValue }: KeyListRequest): Promise<unknown> =>
-  await request<unknown, unknown>({
+  await request<unknown, SearchKeysResponse>({
     method: Methods.get,
     url: keyListUrl,
     data: {
