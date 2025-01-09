@@ -1,6 +1,7 @@
 export * from './administartion-tab/administartion-tab'
 export * from './footer/footer'
 export * from './key-box/key-box'
+export * from './key-information-tab/key-information-tab'
 export * from './key-settings-tab/key-settings-tab'
 export * from './navbar/navbar'
 export * from './notifications-tab/notifications-tab'
