@@ -16,6 +16,7 @@ export const TableHeader = ({ getHeaderGroups }: TableHeaderProps) => (
           <Th
             key={header.id}
             w={header.column.getSize()}
+            colSpan={header.colSpan}
             borderBottomColor={header.column.getIsSorted() ? 'primary.light!important' : ''}
           >
             {header.isPlaceholder ? null : header.column.getCanSort() ? (

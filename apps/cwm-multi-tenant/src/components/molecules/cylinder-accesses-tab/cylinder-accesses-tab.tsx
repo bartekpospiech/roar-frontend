@@ -20,15 +20,15 @@ import {
 import { useMemo } from 'react'
 
 import { KeyListFilters, NotFound, SearchForm } from '@/components'
-import { keysState, tagsKeysState } from '@/store'
+import { cylinderActualAccessesSearchFormState, tagsCylinderActualAccessesState } from '@/store'
 
 import { accessKeysDummy } from './cylinder-access-keys-dummy'
 
 export const CylinderAccessesTab = () => {
-  const { t } = useTranslation('keys')
+  const { t } = useTranslation('cylinders')
   const { isOpen, onOpen, onClose } = useDisclosure()
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const keysColumns = useMemo<ColumnDef<any, any>[]>(
+  const cylinderAccessesColumns = useMemo<ColumnDef<any, any>[]>(
     () => [
       {
         header: t('type'),
@@ -36,7 +36,7 @@ export const CylinderAccessesTab = () => {
         id: 'Type',
         cell: ({ getValue }) => (
           <IconButton
-            aria-label={getValue() as string}
+            aria-label={getValue()}
             bg="brand.100"
             size="sm"
             variant="round"
@@ -48,7 +48,7 @@ export const CylinderAccessesTab = () => {
         enableSorting: false,
       },
       {
-        header: 'Name',
+        header: t('name'),
         accessorKey: 'name',
         id: 'Name',
         cell: ({ getValue }) => (
@@ -58,7 +58,7 @@ export const CylinderAccessesTab = () => {
         ),
       },
       {
-        header: 'Marking',
+        header: t('marking'),
         accessorKey: 'marking',
         id: 'Marking',
         cell: ({ getValue }) => (
@@ -72,12 +72,12 @@ export const CylinderAccessesTab = () => {
         accessorFn: row => (row.assignedTo ? `${row.assignedTo?.firstName} ${row.assignedTo?.lastName}` : ''),
         cell: ({ getValue }) => (
           <Text noOfLines={1} w={60} fontSize="sm">
-            {getValue() as string}
+            {getValue()}
           </Text>
         ),
       },
     ],
-    []
+    [t]
   )
   const [status, setStatus] = useControllableState<string[]>({
     defaultValue: [],
@@ -88,23 +88,16 @@ export const CylinderAccessesTab = () => {
   return (
     <Stack spacing={6} w="full" my={6} alignItems="stretch">
       <Flex justifyContent="space-between" alignItems="center" mb={3}>
-        <Heading as="h3" size="md">
-          Accesses
+        <Heading as="h3" fontSize="lg">
+          {t('accesses')}
         </Heading>
         <Button fontWeight="normal" variant="solid" size="sm" px={4} py={5}>
-          Change authorizations
+          {t('change_authorizations')}
         </Button>
       </Flex>
-
       <Flex gap={4}>
-        <Text size="sm">
-          Currently keys that can open this cylinder are displayed. Click change authorizations to edit accesses
-        </Text>
-        <Tooltip
-          hasArrow
-          label="Keys that can open the cylinder  are authorised in both the key access list and the cylinder access list"
-          placement="bottom-start"
-        >
+        <Text size="sm">{t('accesses_tab_subtitle')}</Text>
+        <Tooltip hasArrow label={t('accesses_tab_tooltip')} placement="bottom-start">
           <Box w="20px" h="20px" borderRadius="full" bg="primary.light" cursor="pointer">
             <Text textAlign="center" fontSize="xs" color="white">
               ?
@@ -113,15 +106,15 @@ export const CylinderAccessesTab = () => {
         </Tooltip>
       </Flex>
       <Accordion allowToggle defaultIndex={[0]}>
-        <AccordionItem title="Actual accesses">
+        <AccordionItem title={t('actual_accesses')}>
           <Stack bg="white">
             {Array.isArray(accessKeysDummy) && accessKeysDummy.length > 0 ? (
               <>
-                <Text my={4}>Keys that can open this cylinder</Text>
+                <Text my={4}>{t('keys_open_cylinder')}</Text>
                 <Box w="75%">
                   <SearchForm
-                    searchFormState={keysState}
-                    tagsState={tagsKeysState}
+                    searchFormState={cylinderActualAccessesSearchFormState}
+                    tagsState={tagsCylinderActualAccessesState}
                     options={[
                       { label: 'Name', id: 'name', value: 'name' },
                       { label: 'Marking', id: 'marking', value: 'marking' },
@@ -135,7 +128,7 @@ export const CylinderAccessesTab = () => {
                 </Box>
                 <Table
                   data={accessKeysDummy}
-                  columns={keysColumns}
+                  columns={cylinderAccessesColumns}
                   page={1}
                   count={3}
                   pageSize={10}
@@ -147,7 +140,7 @@ export const CylinderAccessesTab = () => {
                 </Drawer>
               </>
             ) : (
-              <NotFound title="property_details.no_keys" />
+              <NotFound title={t('no_access_profiles')} />
             )}
           </Stack>
         </AccordionItem>

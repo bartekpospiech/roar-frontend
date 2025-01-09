@@ -7,12 +7,12 @@ import { NotFound } from '@/components'
 import { eventsDummy } from './cylinder-events-dummy'
 
 export const CylinderEventsTab = () => {
-  const { t } = useTranslation('keys')
+  const { t } = useTranslation('cylinders')
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const keysColumns = useMemo<ColumnDef<any, any>[]>(
+  const cylinderEventsColumns = useMemo<ColumnDef<any, any>[]>(
     () => [
       {
-        header: t('Date'),
+        header: t('date'),
         accessorKey: 'date',
         id: 'date',
         cell: ({ getValue }) => (
@@ -22,7 +22,7 @@ export const CylinderEventsTab = () => {
         ),
       },
       {
-        header: t('Event'),
+        header: t('event'),
         accessorKey: 'event',
         id: 'event',
         cell: ({ getValue }) => (
@@ -33,27 +33,27 @@ export const CylinderEventsTab = () => {
         enableSorting: false,
       },
       {
-        header: t('Performed by'),
+        header: t('performed_by'),
         accessorKey: 'performedBy',
         cell: ({ getValue }) => (
           <Text noOfLines={1} w={60} fontSize="sm">
-            {getValue() as string}
+            {getValue()}
           </Text>
         ),
         enableSorting: false,
       },
     ],
-    []
+    [t]
   )
   return (
     <Stack spacing={6} w="full" my={6} alignItems="stretch">
-      <Heading as="h3" size="md">
-        Events
+      <Heading as="h3" fontSize="lg">
+        {t('events')}
       </Heading>
       {Array.isArray(eventsDummy) && eventsDummy.length > 0 ? (
         <Table
           data={eventsDummy}
-          columns={keysColumns}
+          columns={cylinderEventsColumns}
           page={1}
           count={3}
           pageSize={10}
@@ -61,7 +61,7 @@ export const CylinderEventsTab = () => {
           isCustomize={false}
         />
       ) : (
-        <NotFound title="There are no events" />
+        <NotFound title={t('no_events')} />
       )}
     </Stack>
   )

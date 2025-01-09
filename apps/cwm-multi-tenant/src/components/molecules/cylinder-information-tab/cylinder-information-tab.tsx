@@ -17,7 +17,7 @@ type CylinderInformationTabProps = {
 }
 
 export const CylinderInformationTab = ({ data }: CylinderInformationTabProps): JSX.Element => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('cylinders')
   let icon
   if (data?.doubleCylinder) {
     if (data.typeSideA === 'ELECTRONIC' && data.typeSideB === 'ELECTRONIC') {
