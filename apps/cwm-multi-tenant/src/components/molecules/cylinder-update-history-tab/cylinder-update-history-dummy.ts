@@ -8,7 +8,7 @@ export const historyDummy = [
     finishedTime: '20-Oct-2023 17:41',
   },
   {
-    uuid: '7249dcab-8c98-453f-989c-95f631cb231b',
+    uuid: '7249dcab-8c98-453f-989c-95f631cb231f',
     created: '18-Oct-2024 16:22',
     type: 'Reprogram cylinder',
     status: 'FINISHED',
