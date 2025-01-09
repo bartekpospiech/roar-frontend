@@ -1,0 +1,42 @@
+export const historyDummy = [
+  {
+    uuid: '7249dcab-8c98-453f-989c-95f631ca231b',
+    created: '20-Oct-2024 17:41',
+    type: 'Reprogram cylinder',
+    status: 'NEW',
+    requestedBy: 'PR03',
+    finishedTime: '20-Oct-2023 17:41',
+  },
+  {
+    uuid: '7249dcab-8c98-453f-989c-95f631cb231b',
+    created: '18-Oct-2024 16:22',
+    type: 'Reprogram cylinder',
+    status: 'FINISHED',
+    requestedBy: 'PR03',
+    finishedTime: '18-Oct-2024 16:22',
+  },
+  {
+    uuid: 'e1bead99-daa7-4fb9-a4fb-d3e8b04358ae',
+    created: '18-Oct-2024 16:22',
+    type: 'Reprogram cylinder',
+    status: 'FINISHED',
+    requestedBy: 'PR03',
+    finishedTime: '18-Oct-2024 16:22',
+  },
+  {
+    uuid: '70616a92-4efc-4a1e-84c2-d6cfbede8120',
+    created: '18-Oct-2024 16:22',
+    type: 'Reprogram cylinder',
+    status: 'FINISHED',
+    requestedBy: 'PR03',
+    finishedTime: '18-Oct-2024 16:22',
+  },
+  {
+    uuid: '20616a92-4efc-4a1e-84c2-d6cfbede8120',
+    created: '12-Oct-2024 08:17',
+    type: 'Reprogram cylinder',
+    status: 'CANCELLED',
+    requestedBy: 'PR03',
+    finishedTime: '12-Oct-2024 08:17',
+  },
+]

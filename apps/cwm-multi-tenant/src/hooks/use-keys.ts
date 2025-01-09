@@ -25,10 +25,10 @@ export const useKeys = ({
   return { data, error, status, isError, isSuccess, isPending }
 }
 
-export const useSingleKey = ({ id }: { id: string }) => {
+export const useSingleKey = ({ uuid }: { uuid: string }) => {
   const { data, error, status, isError, isSuccess, isPending } = useQuery({
-    queryFn: () => fetchKey({ id }),
-    queryKey: [queryKeys.KEY, id],
+    queryFn: () => fetchKey({ uuid }),
+    queryKey: [queryKeys.KEY, uuid],
   })
 
   return { data, error, status, isError, isSuccess, isPending }

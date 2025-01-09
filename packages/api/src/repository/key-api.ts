@@ -24,5 +24,5 @@ export const fetchKeyList = async ({ limit, page, status, type, searchValue }: K
     },
   })
 
-export const fetchKey = async ({ id }: { id: string }): Promise<unknown> =>
-  await request<unknown, unknown>({ method: Methods.get, url: keyUrl({ id }) })
+export const fetchKey = async ({ uuid }: { uuid: string }): Promise<unknown> =>
+  await request<unknown, unknown>({ method: Methods.get, url: keyUrl({ uuid }) })

@@ -28,9 +28,9 @@ export const Radio: Dict = defineStyleConfig({
         boxShadow: 'none',
         _before: {
           content: '""',
-          bg: "primary.light",
-          width: "70%",
-          height: "70%",
+          bg: 'primary.light',
+          width: '70%',
+          height: '70%',
         },
         _hover: {
           borderColor: 'primary.light',

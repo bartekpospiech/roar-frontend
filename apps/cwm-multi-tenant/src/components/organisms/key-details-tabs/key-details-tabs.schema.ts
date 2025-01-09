@@ -2,7 +2,7 @@ import i18n from '@roar/locales/src/i18n'
 
 export const KeyDetailsTabsSchema = (t: (typeof i18n)['t']) => [
   {
-    title: t('property_details.information'),
+    title: t('information'),
     id: 1,
   },
   {

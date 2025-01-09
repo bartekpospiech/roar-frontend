@@ -13,7 +13,7 @@ export const Input: Dict = defineStyleConfig({
         bg: 'blackAlpha.100',
         borderColor: 'blackAlpha.500',
         _placeholder: { color: 'blackAlpha.800' },
-        _focus: { borderColor: 'blackAlpha.500'},
+        _focus: { borderColor: 'blackAlpha.500' },
         _hover: { bg: 'blackAlpha.100' },
       },
       addon: {

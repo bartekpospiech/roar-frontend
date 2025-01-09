@@ -3,7 +3,7 @@ import { Tag as ChakraTag, TagProps as ChakraTagProps, TagCloseButton, TagLabel,
 type TagProps = {
   isClosable?: boolean
   size?: 'sm' | 'md' | 'lg'
-  variant?: 'subtle' | 'solid' | 'outline' | 'gray' | 'warning' | 'danger'
+  variant?: 'subtle' | 'solid' | 'outline' | 'gray' | 'warning' | 'danger' | 'success'
   label?: string
   name?: string
   onClose?: () => void

@@ -32,9 +32,9 @@ export const Switch: Dict = defineStyleConfig({
             transform: 'rotate(45deg)',
             height: '7px',
           },
-        }
-      }
-    }
+        },
+      },
+    },
   },
   defaultProps: {
     size: 'lg',

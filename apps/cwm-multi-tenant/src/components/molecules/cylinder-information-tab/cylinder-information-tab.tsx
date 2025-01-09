@@ -19,15 +19,15 @@ type CylinderInformationTabProps = {
 export const CylinderInformationTab = ({ data }: CylinderInformationTabProps): JSX.Element => {
   const { t } = useTranslation()
   let icon
-  if (data.plugB !== null || undefined) {
-    if (data.plugA.type === 'ELECTRONIC' && data.plugB?.type === 'ELECTRONIC') {
+  if (data?.doubleCylinder) {
+    if (data.typeSideA === 'ELECTRONIC' && data.typeSideB === 'ELECTRONIC') {
       icon = <CylinderDoubleABIcon color="transparent" w={16} h={16} />
-    } else if (data.plugA.type === 'ELECTRONIC' && data.plugB?.type === 'MECHANICAL') {
+    } else if (data.typeSideA === 'ELECTRONIC' && data.typeSideB === 'MECHANICAL') {
       icon = <CylinderDoubleEMIcon color="transparent" w={16} h={16} />
     } else {
       icon = <CylinderDoubleMEIcon color="transparent" w={16} h={16} />
     }
-  } else if (data.plugA.type === 'ELECTRONIC') {
+  } else if (data.typeSideA === 'ELECTRONIC') {
     icon = <CylinderEIcon color="transparent" w={16} h={16} />
   } else {
     icon = <CylinderMIcon color="transparent" w={16} h={16} />
@@ -83,7 +83,7 @@ export const CylinderInformationTab = ({ data }: CylinderInformationTabProps): J
           </Button>
         </Flex>
         <Divider orientation="horizontal" borderColor="blackAlpha.300" mb={6} />
-        {data.plugB !== null && data.plugB !== undefined ? (
+        {data?.doubleCylinder ? (
           <Stack direction="row" gap={6}>
             <Flex direction="column" flex="1">
               <Heading fontSize="sm" mb={2}>
@@ -92,7 +92,7 @@ export const CylinderInformationTab = ({ data }: CylinderInformationTabProps): J
               <Text fontSize="sm" mb={4}>
                 {data.location}
               </Text>
-              {data.plugA && 'group' in data.plugA && data.plugA.group?.name && (
+              {/* {data.plugA && 'group' in data.plugA && data.plugA.group?.name && (
                 <>
                   <Heading fontSize="sm" mb={2}>
                     {t('group')}
@@ -101,12 +101,19 @@ export const CylinderInformationTab = ({ data }: CylinderInformationTabProps): J
                     {data.plugA.group.name}
                   </Text>
                 </>
-              )}
+              )} */}
+              <Heading fontSize="sm" mb={2}>
+                {t('group')}
+              </Heading>
+              <Text fontSize="sm" mb={4}>
+                {data.group}
+              </Text>
               <Heading fontSize="sm" mb={2}>
                 {t('cylinder_model')}
               </Heading>
               <Text fontSize="sm" mb={4}>
-                {data.cylinderModel}
+                {/* {data.cylinderModel} */}
+                2901
               </Text>
               <Heading fontSize="sm" mb={2}>
                 {t('length')}
@@ -131,15 +138,21 @@ export const CylinderInformationTab = ({ data }: CylinderInformationTabProps): J
                 </Heading>
                 <Flex alignItems="center" mb={4}>
                   <CylinderDoubleAIcon color="transparent" />
-                  <Text fontSize="sm" ml={2}>
+                  {/* <Text fontSize="sm" ml={2}>
                     {data.plugA.type}
+                  </Text> */}
+                  <Text fontSize="sm" ml={2}>
+                    Electronic cylinder
                   </Text>
                 </Flex>
                 <Heading fontSize="sm" mb={2}>
                   {t('firmware')}
                 </Heading>
-                <Text fontSize="sm" mb={4}>
+                {/* <Text fontSize="sm" mb={4}>
                   {'firmware' in data.plugA && data.plugA.firmware !== null ? data.plugA.firmware : t('uknown')}
+                </Text> */}
+                <Text fontSize="sm" mb={4}>
+                  Uknown
                 </Text>
               </Box>
               <Heading fontSize="md" mb={2} p={3} bg="blackAlpha.200">
@@ -152,14 +165,18 @@ export const CylinderInformationTab = ({ data }: CylinderInformationTabProps): J
                 <Flex alignItems="center" mb={4}>
                   <CylinderDoubleBIcon color="transparent" />
                   <Text fontSize="sm" ml={2}>
-                    {data.plugB?.type}
+                    {/* {data.plugB?.type} */}
+                    Electronic cylinder
                   </Text>
                 </Flex>
                 <Heading fontSize="sm" mb={2}>
                   {t('firmware')}
                 </Heading>
-                <Text fontSize="sm" mb={4}>
+                {/* <Text fontSize="sm" mb={4}>
                   {'firmware' in data.plugB && data.plugB.firmware !== null ? data.plugB.firmware : t('uknown')}
+                </Text> */}
+                <Text fontSize="sm" mb={4}>
+                  Uknown
                 </Text>
               </Box>
             </Flex>
@@ -173,7 +190,7 @@ export const CylinderInformationTab = ({ data }: CylinderInformationTabProps): J
               <Text fontSize="sm" mb={4}>
                 {data.location}
               </Text>
-              {'group' in data.plugA && data.plugA.group?.name && (
+              {/* {'group' in data.plugA && data.plugA.group?.name && (
                 <>
                   <Heading fontSize="sm" mb={2}>
                     {t('group')}
@@ -182,18 +199,30 @@ export const CylinderInformationTab = ({ data }: CylinderInformationTabProps): J
                     {data.plugA.group.name}
                   </Text>
                 </>
-              )}
+              )} */}
+              <Heading fontSize="sm" mb={2}>
+                {t('group')}
+              </Heading>
+              <Text fontSize="sm" mb={4}>
+                {data.group}
+              </Text>
               <Heading fontSize="sm" mb={2}>
                 {t('firmware')}
               </Heading>
-              <Text fontSize="sm" mb={4}>
+              {/* <Text fontSize="sm" mb={4}>
                 {'firmware' in data.plugA && data.plugA.firmware !== null ? data.plugA.firmware : t('uknown')}
+              </Text> */}
+              <Text fontSize="sm" mb={4}>
+                Uknown
               </Text>
               <Heading fontSize="sm" mb={2}>
                 {t('type')}
               </Heading>
-              <Text fontSize="sm" mb={4}>
+              {/* <Text fontSize="sm" mb={4}>
                 {data.plugA.type}
+              </Text> */}
+              <Text fontSize="sm" mb={4}>
+                Electronic cylinder
               </Text>
             </Flex>
             <Flex direction="column" flex="1">
@@ -201,7 +230,8 @@ export const CylinderInformationTab = ({ data }: CylinderInformationTabProps): J
                 {t('cylinder_model')}
               </Heading>
               <Text fontSize="sm" mb={4}>
-                {data.cylinderModel}
+                {/* {data.cylinderModel} */}
+                2901
               </Text>
               <Heading fontSize="sm" mb={2}>
                 {t('length')}

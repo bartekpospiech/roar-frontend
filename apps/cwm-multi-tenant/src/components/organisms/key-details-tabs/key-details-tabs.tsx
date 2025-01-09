@@ -9,11 +9,11 @@ import { useSingleKey } from '@/hooks'
 import { KeyDetailsTabsSchema } from './key-details-tabs.schema.js'
 
 export const KeyDetailsTabs = (): JSX.Element => {
-  const { id } = useParams<{ id: string }>()
-  if (!id) {
+  const { uuid } = useParams<{ uuid: string }>()
+  if (!uuid) {
     return <div>Error: Key ID is required</div>
   }
-  const { data, isPending } = useSingleKey({ id })
+  const { data, isPending } = useSingleKey({ uuid })
   const { t } = useTranslation()
 
   if (isPending) {

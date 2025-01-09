@@ -9,7 +9,7 @@ export const cylinderListUrl = '/cylinder'
 
 export const cylinderUrl = ({ uuid }: { uuid: string }) => `/cylinder/${uuid}`
 export const propertylUrl = ({ uuid }: { uuid: string }) => `/property/${uuid}`
-export const keyUrl = ({ id }: { id: string }) => `/key/${id}`
+export const keyUrl = ({ uuid }: { uuid: string }) => `/key/${uuid}`
 
 export const loginCancelUrl = ({ operatingCompanyCode, systemName, cKeyMarking }: LoginUrlProps) =>
   `/administrator/operating-company/${operatingCompanyCode}/system/${systemName}/c-key/${cKeyMarking}/login/cancel`

@@ -22,5 +22,5 @@ export const fetchCylinderList = async ({ limit, page, status, searchValue }: Cy
     },
   })
 
-export const fetchCylinder= async ({ uuid }: { uuid: string }): Promise<unknown> =>
-    await request<unknown, CylinderDetails>({ method: Methods.get, url: cylinderUrl({ uuid }) })
+export const fetchCylinder = async ({ uuid }: { uuid: string }): Promise<unknown> =>
+  await request<unknown, CylinderDetails>({ method: Methods.get, url: cylinderUrl({ uuid }) })

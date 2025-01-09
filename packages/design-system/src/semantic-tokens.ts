@@ -1,7 +1,7 @@
 export const semantic_tokens = {
   colors: {
     error: '#BA1A1A',
-    success: '#3A8600',
+    success: '#366B00',
     warning: '#FFAE00',
     text: {
       default: 'black',
