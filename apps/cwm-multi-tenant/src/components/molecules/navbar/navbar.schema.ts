@@ -1,4 +1,4 @@
-import { KeyIcon, PropertyIcon, SettingsIcon, SquarePlusIcon } from '@roar/icons'
+import { KeyIcon, PropertyIcon, SettingsIcon, ThunderIcon } from '@roar/icons'
 
 import type { As } from '@roar/ui'
 
@@ -13,33 +13,18 @@ type NavbarSchemaProps = {
 
 export const navbarSchema: NavbarSchemaProps = [
   {
-    name: 'dashboard',
+    name: 'Work',
     id: crypto.randomUUID(),
-    icon: SquarePlusIcon,
-    paths: [{ name: 'home', path: AppRoute.DASHBOARD, id: crypto.randomUUID(), icon: SquarePlusIcon }],
-  },
-  {
-    name: 'cylinders',
-    id: crypto.randomUUID(),
-    icon: KeyIcon,
-    paths: [{ name: 'cylinders', path: AppRoute.CYLINDERS.CYLINDER_LIST, id: crypto.randomUUID(), icon: KeyIcon }],
-  },
-  {
-    name: 'keys',
-    id: crypto.randomUUID(),
-    icon: KeyIcon,
-    paths: [{ name: 'keys', path: AppRoute.KEYS.KEY_LIST, id: crypto.randomUUID(), icon: KeyIcon }],
-  },
-  {
-    name: 'properties',
-    id: crypto.randomUUID(),
-    icon: PropertyIcon,
+    icon: ThunderIcon,
     paths: [
+      { name: 'cylinders', path: AppRoute.CYLINDERS.CYLINDER_LIST, id: crypto.randomUUID(), icon: KeyIcon },
+      { name: 'keys', path: AppRoute.KEYS.KEY_LIST, id: crypto.randomUUID(), icon: KeyIcon },
       { name: 'properties', path: AppRoute.PROPERTIES.PROPERTY_LIST, id: crypto.randomUUID(), icon: PropertyIcon },
     ],
   },
+
   {
-    name: 'system',
+    name: 'Settings',
     id: crypto.randomUUID(),
     icon: SettingsIcon,
     paths: [{ name: 'system_settings', path: AppRoute.SYSTEM_SETTINGS, id: crypto.randomUUID(), icon: SettingsIcon }],
