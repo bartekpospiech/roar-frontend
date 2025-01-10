@@ -11,7 +11,7 @@ export const NotFound = ({ title = 'not_found', description }: NotFoundProps): J
   return (
     <Center>
       <Stack>
-        <img src="/not_found.png" />
+        <img src="/landlord/not_found.png" />
         <Heading size="md" textAlign="center">
           {t(title)}
         </Heading>

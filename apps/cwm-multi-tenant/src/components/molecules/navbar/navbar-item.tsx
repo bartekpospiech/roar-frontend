@@ -2,7 +2,7 @@ import { useTranslation } from '@roar/locales'
 import { As, Box, Button, Collapse, Flex, Icon, Stack, Text, useDisclosure } from '@roar/ui'
 import { NavLink, useLocation } from 'react-router-dom'
 
-import { PopoverIcon } from '@/components'
+import { ChevronDownIcon, ChevronUpIcon } from '@roar/icons'
 
 type NavbarItemProps = {
   name: string
@@ -18,14 +18,14 @@ export const NavbarItem = ({ name, icon, paths }: NavbarItemProps) => {
 
   return (
     <Box>
-      <Button variant="ghost" onClick={onToggle} justifyContent="space-between" width="full" size="md">
-        <Flex gap="3" alignItems="center">
+      <Button variant="ghost" onClick={onToggle} justifyContent="space-between" width="full" size="md" w="full">
+        <Flex gap="3" alignItems="center" justifyContent="space-between">
           <Icon icon={icon} fill="whiteAlpha.600" stroke="whiteAlpha.600" strokeWidth="1" />
           <Text color="blackAlpha.300" fontSize="sm">
             {name}
           </Text>
         </Flex>
-        <PopoverIcon isOpen={isOpen} />
+        {isOpen ? <ChevronDownIcon fill="whiteAlpha.600" stroke="whiteAlpha.600" strokeWidth="1" ml="auto" w={4} /> : <ChevronUpIcon fill="whiteAlpha.600" stroke="whiteAlpha.600" strokeWidth="1" ml="auto" w={4}/>}
       </Button>
       <Collapse in={isOpen} animateOpacity>
         <Stack spacing="1" alignItems="stretch" ps="8" py="1">
