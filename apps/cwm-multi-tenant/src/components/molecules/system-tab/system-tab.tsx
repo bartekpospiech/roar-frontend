@@ -3,7 +3,7 @@ import { useTranslation } from '@roar/locales'
 import { Card, Checkbox, Flex, Stack, Text } from '@roar/ui'
 
 export const SystemTab = (): JSX.Element => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('settings')
   return (
     <Card isStepper={false} height="auto">
       <Stack spacing={6} w={['100%', '100%', '80%', '60%', '60%']}>

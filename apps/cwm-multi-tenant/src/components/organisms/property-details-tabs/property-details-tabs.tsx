@@ -14,7 +14,7 @@ export const PropertyDetailsTabs = (): JSX.Element => {
     return <div>Error: Property UUID is required</div>
   }
   const { data, isPending } = useSingleProperty({ uuid })
-  const { t } = useTranslation()
+  const { t } = useTranslation('properties')
 
   if (isPending) {
     return <div>Loading...</div>

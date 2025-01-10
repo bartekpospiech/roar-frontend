@@ -148,11 +148,11 @@ const KeyList = (): JSX.Element => {
               searchFormState={keysState}
               tagsState={tagsKeysState}
               options={[
-                { label: 'Name', id: 'name', value: 'name' },
-                { label: 'Marking', id: 'marking', value: 'marking' },
-                { label: 'Status', id: 'status', value: 'status' },
-                { label: 'First name', id: 'firstName', value: 'firstName' },
-                { label: 'Last name', id: 'lastName', value: 'lastName' },
+                { label: t('searchForm.name'), id: 'name', value: 'name' },
+                { label: t('searchForm.marking'), id: 'marking', value: 'marking' },
+                { label: t('searchForm.status'), id: 'status', value: 'status' },
+                { label: t('searchForm.firstName'), id: 'firstName', value: 'firstName' },
+                { label: t('searchForm.lastName'), id: 'lastName', value: 'lastName' },
               ]}
               optionsFilter={[{ label: 'Type', id: 'type', value: 'type' }]}
               onFilterClick={onOpen}

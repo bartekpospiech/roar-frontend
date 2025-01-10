@@ -4,7 +4,7 @@ import { Breadcrumb, Container, Heading } from '@roar/ui'
 import { PropertyDetailsTabs } from '@/components'
 
 const Property = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('properties')
   const paths = location.pathname.split('/').filter(Boolean)
   return (
     <Container p={4} spacing={2}>

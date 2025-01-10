@@ -12,7 +12,7 @@ export const NotificationsTab = (): JSX.Element => {
   const { isOpen: remoteUpdateIsOpen, onOpen: onRemoteUpdateOpen, onClose: onRemoteUpdateClose } = useDisclosure()
   const { isOpen: dataChangeIsOpen, onOpen: onDataChangeOpen, onClose: onDataChangeClose } = useDisclosure()
   const { isOpen: wallPdOfflineIsOpen, onOpen: onWallPdOfflineOpen, onClose: onWallPdOfflineClose } = useDisclosure()
-  const { t } = useTranslation()
+  const { t } = useTranslation('settings')
   const { value, getCheckboxProps, setValue } = useCheckboxGroup({})
 
   const onRemoteUpdateLabelClick = (e: MouseEvent<HTMLElement>) => {

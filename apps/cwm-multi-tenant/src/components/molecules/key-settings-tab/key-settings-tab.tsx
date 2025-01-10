@@ -7,7 +7,7 @@ import { systemSettingsStore, SystemSettingsStoreProps } from '@/store'
 
 export const KeySettingsTab = (): JSX.Element => {
   const [keySettings, setKeySettings] = useRecoilState<SystemSettingsStoreProps>(systemSettingsStore)
-  const { t } = useTranslation()
+  const { t } = useTranslation('settings')
   const orientation = useBreakpointValue<'horizontal' | 'vertical'>(
     { base: 'horizontal', lg: 'vertical' },
     { ssr: false }

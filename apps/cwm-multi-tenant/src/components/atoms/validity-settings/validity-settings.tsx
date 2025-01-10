@@ -7,7 +7,7 @@ type ValiditySettingsProps = {
 }
 
 export const ValiditySettings = ({ value, onChange }: ValiditySettingsProps): JSX.Element => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('settings')
   return (
     <Flex direction="column" mt={8} gap={4}>
       <Text fontSize="sm" fontWeight="semibold" color="black">

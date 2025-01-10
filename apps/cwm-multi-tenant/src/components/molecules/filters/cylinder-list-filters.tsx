@@ -10,7 +10,7 @@ type CylinderListFiltersProps = {
 }
 
 export const CylinderListFilters = ({ status = [], type = [], setStatus, setType }: CylinderListFiltersProps) => {
-  const { t } = useTranslation(['keys', 'translation'])
+  const { t } = useTranslation(['cylinders', 'translation'])
   const { setValue: setValueStatus, getCheckboxProps: getStatusCheckboxProps } = useCheckboxGroup({
     defaultValue: status,
     onChange: value => {
@@ -38,36 +38,36 @@ export const CylinderListFilters = ({ status = [], type = [], setStatus, setType
   return (
     <Flex direction="column" h="full">
       <Text fontSize="md" mb={2}>
-        {t('cylinder_type', { ns: 'keys' })}
+        {t('cylinder_type', { ns: 'cylinders' })}
       </Text>
       <hr />
       <Flex direction="column" gap={4} mt={4}>
         <Checkbox
           {...getTypeCheckboxProps({ value: 'ELECTRONIC' })}
-          label={<Text color="blackAlpha.800">{t('Electronic', { ns: 'keys' })}</Text>}
+          label={<Text color="blackAlpha.800">{t('Electronic', { ns: 'cylinders' })}</Text>}
         />
         <Checkbox
           {...getTypeCheckboxProps({ value: 'MECHANICAL' })}
-          label={<Text color="blackAlpha.800">{t('Mechanical', { ns: 'keys' })}</Text>}
+          label={<Text color="blackAlpha.800">{t('Mechanical', { ns: 'cylinders' })}</Text>}
         />
       </Flex>
 
       <Text fontSize="md" mb={2} mt={8}>
-        {t('status', { ns: 'keys' })}
+        {t('status', { ns: 'cylinders' })}
       </Text>
       <hr />
       <Flex direction="column" gap={4} mt={4}>
         <Checkbox
           {...getStatusCheckboxProps({ value: 'INSTALLED' })}
-          label={<Text color="blackAlpha.800">{t('installed', { ns: 'keys' })}</Text>}
+          label={<Text color="blackAlpha.800">{t('installed', { ns: 'cylinders' })}</Text>}
         />
         <Checkbox
           {...getStatusCheckboxProps({ value: 'IN_STOCK' })}
-          label={<Text color="blackAlpha.800">{t('in_stock', { ns: 'keys' })}</Text>}
+          label={<Text color="blackAlpha.800">{t('in_stock', { ns: 'cylinders' })}</Text>}
         />
         <Checkbox
           {...getStatusCheckboxProps({ value: 'BROKEN' })}
-          label={<Text color="blackAlpha.800">{t('broken', { ns: 'keys' })}</Text>}
+          label={<Text color="blackAlpha.800">{t('broken', { ns: 'cylinders' })}</Text>}
         />
       </Flex>
       <Button size="md" variant="outline" alignSelf="flex-end" mt="auto" onClick={handleClearFilters}>

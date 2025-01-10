@@ -4,8 +4,11 @@ import { useMemo } from 'react'
 import { NotFound } from '@/components'
 
 import { cylindersProperty } from './property-cylinders-dummy'
+import { useTranslation } from '@roar/locales'
 
 export const PropertyCylindersTab = () => {
+  const { t } = useTranslation('properties')
+
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const keysColumns = useMemo<ColumnDef<any, any>[]>(
     () => [
@@ -45,7 +48,7 @@ export const PropertyCylindersTab = () => {
           isCustomize={false}
         />
       ) : (
-        <NotFound title="property_details.no_cylinders" />
+        <NotFound title={t('property_details.no_cylinders')} />
       )}
     </>
   )

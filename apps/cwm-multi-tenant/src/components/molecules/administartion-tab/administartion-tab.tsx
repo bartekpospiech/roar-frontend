@@ -11,7 +11,7 @@ import { csvDelimiter, userMessagingLanguage } from './administartion-tab.schema
 export const AdministartionTab = (): JSX.Element => {
   const [administartionSettings, setAdministartionSettings] =
     useRecoilState<SystemSettingsStoreProps>(systemSettingsStore)
-  const { t } = useTranslation()
+  const { t } = useTranslation('settings')
   const [overdueKey, setOverdueKey] = useControllableState({
     defaultValue: 0,
     onChange: value => {
