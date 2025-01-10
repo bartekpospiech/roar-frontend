@@ -39,11 +39,9 @@ export const navbarSchema: NavbarSchemaProps = [
     ],
   },
   {
-    name: 'system_settings.system',
+    name: 'system',
     id: crypto.randomUUID(),
     icon: SettingsIcon,
-    paths: [
-      { name: 'system_settings.title', path: AppRoute.SYSTEM_SETTINGS, id: crypto.randomUUID(), icon: SettingsIcon },
-    ],
+    paths: [{ name: 'system_settings', path: AppRoute.SYSTEM_SETTINGS, id: crypto.randomUUID(), icon: SettingsIcon }],
   },
 ]

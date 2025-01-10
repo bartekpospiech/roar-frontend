@@ -5,7 +5,7 @@ import { useResetRecoilState } from 'recoil'
 import { systemSettingsStore } from '@/store'
 
 export const SystemSettingsHeader = (): JSX.Element => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('settings')
   const resetSystemSettings = useResetRecoilState(systemSettingsStore)
 
   return (

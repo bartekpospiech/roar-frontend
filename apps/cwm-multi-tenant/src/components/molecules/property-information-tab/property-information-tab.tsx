@@ -20,7 +20,7 @@ type PropertyInformationTabProps = {
 }
 
 export const PropertyInformationTab = ({ data }: PropertyInformationTabProps): JSX.Element => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('properties')
   const valueStatus = data.status
 
   const variantMap: Record<string, 'subtle' | 'gray' | 'warning' | 'danger'> = {

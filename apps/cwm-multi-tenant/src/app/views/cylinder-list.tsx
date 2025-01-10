@@ -48,7 +48,7 @@ export const JobStatusIconMap: Record<string, JSX.Element | null> = {
 }
 
 const CylinderList = (): JSX.Element => {
-  const { t } = useTranslation('keys')
+  const { t } = useTranslation('cylinders')
   const count = JSON.parse(sessionStorage.getItem('count') || '0')
   const { isOpen, onOpen, onClose } = useDisclosure()
   const keysColumns = useMemo<ColumnDef<CylinderResult>[]>(
@@ -220,9 +220,9 @@ const CylinderList = (): JSX.Element => {
               searchFormState={cylindersState}
               tagsState={tagsCylindersState}
               options={[
-                { label: 'Name', id: 'name', value: 'name' },
-                { label: 'Marking', id: 'marking', value: 'marking' },
-                { label: 'Status', id: 'status', value: 'status' },
+                { label: t('searchForm.name'), id: 'name', value: 'name' },
+                { label: t('searchForm.marking'), id: 'marking', value: 'marking' },
+                { label: t('searchForm.status'), id: 'status', value: 'status' },
               ]}
               optionsFilter={[{ label: 'Type', id: 'type', value: 'type' }]}
               onFilterClick={onOpen}

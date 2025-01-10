@@ -7,7 +7,7 @@ type DeletePersonProps = {
 }
 
 export const DeletePerson = ({ value, onChange }: DeletePersonProps): JSX.Element => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('settings')
   return (
     <Flex direction="column" mt={8} gap={4}>
       <Text fontSize="sm" fontWeight="semibold" color="black">

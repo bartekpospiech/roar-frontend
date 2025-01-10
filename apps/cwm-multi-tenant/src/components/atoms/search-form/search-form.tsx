@@ -50,7 +50,7 @@ export const SearchForm = ({
   titleMenuList,
   onFilterClick,
 }: SearchFormProps) => {
-  const { t } = useTranslation(['translation', 'keys'])
+  const { t } = useTranslation()
   const {
     searchValue,
     setSearchValue,
@@ -81,7 +81,7 @@ export const SearchForm = ({
                 translationNamespace="keys"
               >
                 <Flex direction="row" justify="space-between" align="center" py={2}>
-                  <Text color="brand.600">{t(selectedAttribute, { ns: 'keys' })}</Text>
+                  <Text color="brand.600">{selectedAttribute}</Text>
                   <ArrowDownIcon ml={2} mt={1} p={0.5} color="primary.light" />
                 </Flex>
               </Menu>
@@ -107,7 +107,7 @@ export const SearchForm = ({
           </InputRightElement>
         </InputGroup>
         <Button type="submit" fontWeight="normal" ml={3} onClick={handleSearch} h={10} px={10}>
-          {t('search', { ns: 'translation' })}
+          {t('search')}
         </Button>
         {isFilter && (
           <Button
@@ -123,13 +123,13 @@ export const SearchForm = ({
             onClick={onFilterClick}
           >
             <FilterIcon mr={2} color="primary.light" fill="primary.light" />
-            {t('filter', { ns: 'keys' })}
+            {t('filter')}
           </Button>
         )}
       </Stack>
 
       <Wrap mt={6} spacing={2} align="center">
-        {tags.length > 0 && <Text>{t('searches', { ns: 'translation' })}: </Text>}
+        {tags.length > 0 && <Text>{t('searches')}: </Text>}
         {tags.map(tag => (
           <WrapItem key={tag}>
             <Tag label={tag} isClosable onClose={() => handleClearTag(tag)}></Tag>
@@ -137,7 +137,7 @@ export const SearchForm = ({
         ))}
         {tags.length > 0 && (
           <Button onClick={handleClearAllTags} variant="link" position="static">
-            {t('clear_all', { ns: 'translation' })}
+            {t('clear_all')}
           </Button>
         )}
       </Wrap>

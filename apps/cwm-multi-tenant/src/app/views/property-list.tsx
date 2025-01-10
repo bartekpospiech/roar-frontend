@@ -20,13 +20,13 @@ import { useProperty } from '@/hooks'
 import { propertiesState, tagsPropertiesState } from '@/store'
 
 const PropertyList = (): JSX.Element => {
-  const { t } = useTranslation(['keys', 'translation'])
+  const { t } = useTranslation('properties')
   const { isOpen, onOpen, onClose } = useDisclosure()
   const count = JSON.parse(sessionStorage.getItem('count') || '0')
   const keysColumns = useMemo<ColumnDef<PropertyResult>[]>(
     () => [
       {
-        header: t('identifier', { ns: 'keys' }),
+        header: t('identifier'),
         accessorKey: 'identifier',
         id: 'Identifier',
         cell: ({ getValue }) => (
@@ -36,7 +36,7 @@ const PropertyList = (): JSX.Element => {
         ),
       },
       {
-        header: t('property_details.location', { ns: 'translation' }),
+        header: t('property_details.location'),
         accessorKey: 'location',
         id: 'Location',
         cell: ({ getValue }) => (
@@ -46,7 +46,7 @@ const PropertyList = (): JSX.Element => {
         ),
       },
       {
-        header: t('property_details.street', { ns: 'translation' }),
+        header: t('property_details.street'),
         accessorKey: 'address.street',
         id: 'Street',
         cell: ({ getValue }) => (
@@ -56,7 +56,7 @@ const PropertyList = (): JSX.Element => {
         ),
       },
       {
-        header: t('property_details.zip_code', { ns: 'translation' }),
+        header: t('property_details.zip_code'),
         accessorKey: 'address.zipCode',
         id: 'Zip Code',
         cell: ({ getValue }) => (
@@ -66,7 +66,7 @@ const PropertyList = (): JSX.Element => {
         ),
       },
       {
-        header: t('status', { ns: 'keys' }),
+        header: t('status'),
         accessorKey: 'status',
         id: 'Status',
         cell: ({ getValue }) => {
@@ -115,7 +115,7 @@ const PropertyList = (): JSX.Element => {
       <Container p={4} spacing={0}>
         <Breadcrumb paths={['properties']} />
         <Heading as="h1" fontSize="xl" mb={6} mt={4}>
-          {t('properties', { ns: 'translation' })}
+          {t('properties')}
         </Heading>
         <Box bg="white" p={4} borderRadius={'sm'}>
           <Box w="75%">
@@ -148,7 +148,7 @@ const PropertyList = (): JSX.Element => {
           />
         </Box>
       </Container>
-      <Drawer header={t('filter', { ns: 'keys' })} isOpen={isOpen} onClose={onClose} id="key_filters">
+      <Drawer header={t('filter')} isOpen={isOpen} onClose={onClose} id="key_filters">
         <PropertyListFilters status={status} setStatus={setStatus} />
       </Drawer>
     </>

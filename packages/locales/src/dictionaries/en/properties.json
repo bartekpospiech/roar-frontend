@@ -1,0 +1,41 @@
+{
+  "identifier": "Identifier",
+  "property_details": {
+    "activate": "Activate",
+    "activate_app_user": "Activate app user",
+    "activate_app_user_info": "An activation email will be sent with instructions for the tenant to start using the app. The app account can be deactivated if the tenant gives you administration rights.",
+    "add_app_user": "Add app user",
+    "adress": "Adress",
+    "events": "Events",
+    "handed_out": "Handed out",
+    "information": "Information",
+    "location": "Location",
+    "no_cylinders": "No viewable cylinders",
+    "no_keys": "No viewable keys",
+    "other_information": "Other information",
+    "one_user": "One user per property",
+    "rooms": "Rooms",
+    "street": "Street",
+    "who_administrating": "Who’s administrating",
+    "zip_code": "Zip code"
+  },
+  "status": "Status",
+  "filter": "Filter",
+  "in_stock": "In stock",
+  "lost": "Lost",
+  "broken": "Broken",
+  "keys": "Keys",
+  "cylinders": "Cylinders",
+  "hand_out_key": "Hand out key",
+  "edit": "Edit",
+  "property-details": "Property details",
+  "handed_out": "Handed out",
+  "properties": "Properties",
+  "searchForm": {
+    "name": "Name",
+    "marking": "Marking",
+    "status": "Status",
+    "firstName": "First name",
+    "lastName": "Last name"
+  }
+}
