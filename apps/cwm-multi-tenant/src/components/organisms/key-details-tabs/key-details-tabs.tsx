@@ -14,7 +14,7 @@ export const KeyDetailsTabs = (): JSX.Element => {
     return <div>Error: Key ID is required</div>
   }
   const { data, isPending } = useSingleKey({ uuid })
-  const { t } = useTranslation()
+  const { t } = useTranslation('keys')
 
   if (isPending) {
     return <div>Loading...</div>

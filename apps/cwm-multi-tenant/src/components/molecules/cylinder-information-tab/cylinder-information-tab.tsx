@@ -57,6 +57,7 @@ export const CylinderInformationTab = ({ data }: CylinderInformationTabProps): J
           direction="column"
           textAlign="center"
           bgColor="white"
+          p={8}
           pt={20}
           w="274px"
           h="full"

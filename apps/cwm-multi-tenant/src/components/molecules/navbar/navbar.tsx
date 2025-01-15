@@ -10,7 +10,7 @@ import { Views } from './navbar.enum'
 import { navbarSchema } from './navbar.schema'
 
 export const Navbar = (): JSX.Element => {
-  const { t } = useTranslation()
+  const { t } = useTranslation('translation')
 
   return (
     <Flex as="section" minH="100vh">
@@ -40,29 +40,30 @@ export const Navbar = (): JSX.Element => {
               </Button>
             </NavLink>
             {navbarSchema.map(({ name, id, icon, paths }) => (
-              <NavbarItem key={id} name={t(name)} icon={icon} paths={paths} />
+              <NavbarItem key={id} name={name} icon={icon} paths={paths} />
             ))}
             <Divider borderColor="blackAlpha.600" h="1px" w="100%" orientation="horizontal" my="4" />
             <NavLink to={AppRoute.DASHBOARD}>
               <Button size="md" variant="ghost" {...butonStyles}>
                 <Flex alignItems="center" justifyContent="space-between" w="full">
-                  <ClipboardIcon mr="4" ml="-2" /> Approvals
+                  <ClipboardIcon mr="4" ml="-2" /> {t('approvals')}
                   <Tag label="2" variant="danger" size="sm" borderRadius="full" ml="auto" fontWeight="700" />
                 </Flex>
               </Button>
             </NavLink>
             <NavLink to={AppRoute.DASHBOARD}>
               <Button size="md" variant="ghost" {...butonStyles}>
-                <BulbIcon mr="4" ml="-2" /> Help
+                <BulbIcon mr="4" ml="-2" /> {t('help')}
               </Button>
             </NavLink>
             <Divider borderColor="blackAlpha.600" h="1px" w="100%" orientation="horizontal" my="4" />
-            <Text fontSize="sm" color="blackAlpha.300">
-              SHORTCUTS
+            <Text fontSize="sm" color="blackAlpha.300" casing="uppercase">
+              {t('my_shortcuts')}
             </Text>
             <NavLink to={AppRoute.PROPERTIES.PROPERTY_LIST}>
               <Button size="md" variant="ghost" {...butonStyles}>
-                <PropertyIcon mr="4" ml="-2" h="6" w="6" stroke="blackAlpha.200" /> {t('properties')}
+                <PropertyIcon mr="4" ml="-2" h="6" w="6" fill="white" />
+                {t('properties')}
               </Button>
             </NavLink>
             <NavLink to={AppRoute.KEYS.KEY_LIST}>

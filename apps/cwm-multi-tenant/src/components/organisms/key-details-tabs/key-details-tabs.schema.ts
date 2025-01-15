@@ -6,23 +6,23 @@ export const KeyDetailsTabsSchema = (t: (typeof i18n)['t']) => [
     id: 1,
   },
   {
-    title: 'Accesses',
+    title: t('accesses'),
     id: 2,
   },
   {
-    title: 'Time settings',
+    title: t('time_settings'),
     id: 3,
   },
   {
-    title: 'Update history',
+    title: t('update_history'),
     id: 4,
   },
   {
-    title: 'Audit trail',
+    title: t('audit_trail'),
     id: 5,
   },
   {
-    title: 'Events',
+    title: t('events'),
     id: 6,
   },
 ]

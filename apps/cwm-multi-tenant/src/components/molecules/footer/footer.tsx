@@ -27,7 +27,7 @@ export const Footer = (): JSX.Element => {
           ))}
         </Flex>
         <Box ml="auto" mr={6}>
-          <img src="/logo_icon.png" alt="Assa Abloy IKON" />
+          <img src="/landlord/logo_icon.png" alt="Assa Abloy IKON" />
         </Box>
       </Flex>
     </Box>
