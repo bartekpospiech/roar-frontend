@@ -44,12 +44,12 @@ export const Navbar = (): JSX.Element => {
             ))}
             <Divider borderColor="blackAlpha.600" h="1px" w="100%" orientation="horizontal" my="4" />
             <NavLink to={AppRoute.DASHBOARD}>
-                <Button size="md" variant="ghost" {...butonStyles}>
-                  <Flex alignItems="center" justifyContent="space-between" w="full">
+              <Button size="md" variant="ghost" {...butonStyles}>
+                <Flex alignItems="center" justifyContent="space-between" w="full">
                   <ClipboardIcon mr="4" ml="-2" /> Approvals
                   <Tag label="2" variant="danger" size="sm" borderRadius="full" ml="auto" fontWeight="700" />
-                  </Flex>
-                </Button>
+                </Flex>
+              </Button>
             </NavLink>
             <NavLink to={AppRoute.DASHBOARD}>
               <Button size="md" variant="ghost" {...butonStyles}>

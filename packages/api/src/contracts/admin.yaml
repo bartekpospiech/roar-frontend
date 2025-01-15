@@ -23,7 +23,7 @@ paths:
       operationId: administrator.getSystemInfo
       responses:
         200:
-          description: "Successful operation"
+          description: 'Successful operation'
           content:
             application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json:
               schema:
@@ -46,7 +46,7 @@ paths:
         default:
           $ref: '#/components/responses/GeneralError'
       security:
-        - MutualTLS: [ ]
+        - MutualTLS: []
 
   /administrator/operating-company/{operating_company_code}/system/{system_name}/c-key/{c_key_marking}/login/init:
     post:
@@ -179,7 +179,7 @@ paths:
         default:
           $ref: '#/components/responses/GeneralError'
       security:
-        - MutualTLS: [ ]
+        - MutualTLS: []
 
   /administrator/operating-company/{operating_company_code}/system/{system_name}/c-key/{c_key_marking}/logout:
     post:
@@ -230,7 +230,7 @@ paths:
         - $ref: '#/components/parameters/CKeyMarking'
       requestBody:
         content:
-          application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json: { }
+          application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json: {}
       responses:
         200:
           description: Successful operation, new access token and refresh token sent in Set-Cookie header.
@@ -249,8 +249,7 @@ paths:
         default:
           $ref: '#/components/responses/GeneralError'
       security:
-        - MutualTLS: [ ]
-
+        - MutualTLS: []
 
   /administrator/operating-company/{operating_company_code}/system/{system_name}/system-settings:
     get:
@@ -291,7 +290,6 @@ paths:
             - SYSTEM_SETTING:VIEW
             - SYSTEM_STATUS:VIEW
             - LDAP_INTEGRATION:VIEW
-
 
   /administrator/operating-company/{operating_company_code}/system/{system_name}/property/{property_id}/tenant:
     post:
@@ -402,7 +400,7 @@ paths:
               Location starts with 'location' and filter status IN_STOCK:
                 value:
                   location: location
-                  status: ["IN_STOCK"]
+                  status: ['IN_STOCK']
       responses:
         200:
           description: Successful operation.
@@ -417,18 +415,18 @@ paths:
                 One page of results:
                   value:
                     properties:
-                      - uuid: "312aa87a-b9v8-4b06-b122-11127f35fb5a"
+                      - uuid: '312aa87a-b9v8-4b06-b122-11127f35fb5a'
                         identifier: 1.3.57
                         location: Location 1
-                        managedBY: "ADMIN"
+                        managedBY: 'ADMIN'
                         address:
                           street: street 1
                           zipCode: 30-256
                           city: Cracow
-                        status: "HANDED_OUT"
+                        status: 'HANDED_OUT'
                 No results:
                   value:
-                    properties: [ ]
+                    properties: []
         400:
           $ref: '#/components/responses/400'
         401:
@@ -470,14 +468,9 @@ paths:
               No search criteria:
                 value: {}
               name started with Dup:
-                value: {
-                  name: "Dup"
-                }
+                value: { name: 'Dup' }
               marking started with 1.37 and key type is dynamic:
-                value: {
-                  marking: "1.37",
-                  types: ["DYNAMIC"]
-                }
+                value: { marking: '1.37', types: ['DYNAMIC'] }
       responses:
         200:
           description: Successful operation.
@@ -492,30 +485,25 @@ paths:
                 One page of results:
                   value:
                     keys:
-                      - uuid: "312aa87a-b9v8-420b-b122-14527f35fb5a"
-                        type: "DYNAMIC"
-                        marking: "3.14"
-                        name: "key-1"
-                        assignedTo: {
-                          identifier: "123-123",
-                          firstName: "Janusz",
-                          lastName: "Brodka",
-                          employee: true
-                        }
-                        status: "HANDED_OUT"
+                      - uuid: '312aa87a-b9v8-420b-b122-14527f35fb5a'
+                        type: 'DYNAMIC'
+                        marking: '3.14'
+                        name: 'key-1'
+                        assignedTo: { identifier: '123-123', firstName: 'Janusz', lastName: 'Brodka', employee: true }
+                        status: 'HANDED_OUT'
                         secondMarking:
                         pendingUpdates: false
-                      - uuid: "312aa87a-b9v8-4b06-2137-12327f35fb5a"
-                        type: "DYNAMIC"
-                        marking: "3.15"
-                        name: "key-0"
+                      - uuid: '312aa87a-b9v8-4b06-2137-12327f35fb5a'
+                        type: 'DYNAMIC'
+                        marking: '3.15'
+                        name: 'key-0'
                         assignedTo:
-                        status: "IN_STOCK"
-                        secondMarking: "3.15-second"
+                        status: 'IN_STOCK'
+                        secondMarking: '3.15-second'
                         pendingUpdates: false
                 No results:
                   value:
-                    keys: [ ]
+                    keys: []
         400:
           $ref: '#/components/responses/400'
         401:
@@ -554,16 +542,11 @@ paths:
               $ref: '#/components/schemas/SearchCylindersRequest'
             examples:
               No search criteria:
-                value: { }
+                value: {}
               name started with doom:
-                value: {
-                  name: "doom"
-                }
+                value: { name: 'doom' }
               marking started with 2.37 and status IN_STOCK:
-                value: {
-                  marking: "2.37",
-                  statuses: [ "IN_STOCK" ]
-                }
+                value: { marking: '2.37', statuses: ['IN_STOCK'] }
       responses:
         200:
           description: Successful operation.
@@ -578,28 +561,28 @@ paths:
                 One page of results:
                   value:
                     cylinders:
-                      - uuid: "312aa87a-b9v8-420b-b122-14527f35fbxd"
+                      - uuid: '312aa87a-b9v8-420b-b122-14527f35fbxd'
                         doubleCylinder: false
-                        typeSideA: "ELECTRONIC"
+                        typeSideA: 'ELECTRONIC'
                         typeSideB: null
-                        marking: "2.14"
-                        name: "cylinder-1"
-                        location: "somewhere 21/37"
-                        group: "APARTAMENT_1_CYL"
-                        status: "IN_STOCK"
+                        marking: '2.14'
+                        name: 'cylinder-1'
+                        location: 'somewhere 21/37'
+                        group: 'APARTAMENT_1_CYL'
+                        status: 'IN_STOCK'
                         pendingUpdate: null
-                      - uuid: "312aa87a-b9v8-4b06-2137-12327f35fbjp"
+                      - uuid: '312aa87a-b9v8-4b06-2137-12327f35fbjp'
                         doubleCylinder: true
-                        typeSideA: "ELECTRONIC"
-                        typeSideB: "MECHANICAL"
-                        marking: "2.15"
-                        name: "cylinder-0"
-                        group: "APARTAMENT_1_CYL"
-                        status: "IN_STOCK"
-                        pendingUpdate: "CREATED"
+                        typeSideA: 'ELECTRONIC'
+                        typeSideB: 'MECHANICAL'
+                        marking: '2.15'
+                        name: 'cylinder-0'
+                        group: 'APARTAMENT_1_CYL'
+                        status: 'IN_STOCK'
+                        pendingUpdate: 'CREATED'
                 No results:
                   value:
-                    cylinders: [ ]
+                    cylinders: []
         400:
           $ref: '#/components/responses/400'
         401:
@@ -636,143 +619,146 @@ paths:
                 $ref: '#/components/schemas/KeyDetails'
               examples:
                 Dynamic key handed out to property with pending updates:
-                  value: {
-                    "uuid": "c5ca7665-9563-4a25-9026-f9ffeefc0170",
-                    "marking": "key-assigned-to-property-managed-by-admin-with-tenant",
-                    "name": "key-assigned-to-property-managed-by-admin-with-tenant",
-                    "secondMarking": null,
-                    "status": "HANDED_OUT",
-                    "type": "DYNAMIC",
-                    "assignedTo": {
-                      "uuid": "4e7e0172-61c0-4f19-b2b1-20fd0f4ed1fd",
-                      "displayName": "property-managed-by-admin-with-tenant",
-                      "managedBy": "ADMIN",
-                      "type": "PROPERTY"
-                    },
-                    "bluetoothSupported": false,
-                    "firmwareVersion": "10.0.0",
-                    "pendingUpdates": [
-                      {
-                        type: 'REMOTE_KEY_AUDITTRAIL_REQUEST',
-                        status: 'STARTED'
-                      },
-                      {
-                        type: 'REMOTE_KEY_SCHEDULE_UPDATE',
-                        status: 'CREATED'
-                      }
-                    ],
-                    "currentLoalSize": 0,
-                    "maxLoalSize": null
-                  }
-                Dynamic key without pending updates:
-                  value: {
-                    "uuid": "c5ca7665-9563-4a25-9026-f9ffeefc0170",
-                    "marking": "key-assigned-to-property-managed-by-tenant",
-                    "name": null,
-                    "secondMarking": null,
-                    "status": "HANDED_OUT",
-                    "type": "DYNAMIC",
-                    "assignedTo": {
-                      "uuid": "c830804a-8baf-4255-9efe-09d0965fceb6",
-                      "displayName": "property-managed-by-tenant",
-                      "managedBy": "TENANT",
-                      "type": "PROPERTY"
-                    },
-                    "bluetoothSupported": false,
-                    "firmwareVersion": "10.0.0",
-                    "pendingUpdates": [],
-                    "currentLoalSize": 0,
-                    "maxLoalSize": null
-                  }
-                Dynamic key handed out to employee:
-                  value: {
-                    "uuid": "c5ca7665-9563-4a25-9026-f9ffeefc0170",
-                    "marking": "key-assigned-to-landlord-employee",
-                    "name": "key-assigned-to-landlord-employee",
-                    "secondMarking": null,
-                    "status": "HANDED_OUT",
-                    "type": "DYNAMIC",
-                    "assignedTo": {
-                      "uuid": "7a01897d-5244-4548-84de-3c2986e93969",
-                      "displayName": "Landlord Employee",
-                      "type": "EMPLOYEE"
-                    },
-                    "bluetoothSupported": false,
-                    "firmwareVersion": "10.0.0",
-                    "pendingUpdates": [],
-                    "currentLoalSize": 0,
-                    "maxLoalSize": null
-                  }
-                Dynamic key in stock:
-                  value: {
-                    "uuid": "655474f7-5fe2-44e7-82fe-0649fb2d2cc2",
-                    "marking": "key-in-stock",
-                    "name": "key-in-stock",
-                    "secondMarking": null,
-                    "status": "IN_STOCK",
-                    "type": "DYNAMIC",
-                    "assignedTo": null,
-                    "bluetoothSupported": false,
-                    "firmwareVersion": "10.0.0",
-                    "pendingUpdates": [],
-                    "currentLoalSize": 0,
-                    "maxLoalSize": null
-                  }
-                Mechanical key handed out to employee:
-                  value: {
-                    "uuid": "c5ca7665-9563-4a25-9026-f9ffeefc0170",
-                    "marking": "mechanical key 1",
-                    "name": null,
-                    "secondMarking": null,
-                    "status": "HANDED_OUT",
-                    "type": "MECHANICAL",
-                    "assignedTo": {
-                      "uuid": "7a01897d-5244-4548-84de-3c2986e94959",
-                      "displayName": "Jan Nowak",
-                      "type": "EMPLOYEE"
+                  value:
+                    {
+                      'uuid': 'c5ca7665-9563-4a25-9026-f9ffeefc0170',
+                      'marking': 'key-assigned-to-property-managed-by-admin-with-tenant',
+                      'name': 'key-assigned-to-property-managed-by-admin-with-tenant',
+                      'secondMarking': null,
+                      'status': 'HANDED_OUT',
+                      'type': 'DYNAMIC',
+                      'assignedTo':
+                        {
+                          'uuid': '4e7e0172-61c0-4f19-b2b1-20fd0f4ed1fd',
+                          'displayName': 'property-managed-by-admin-with-tenant',
+                          'managedBy': 'ADMIN',
+                          'type': 'PROPERTY',
+                        },
+                      'bluetoothSupported': false,
+                      'firmwareVersion': '10.0.0',
+                      'pendingUpdates':
+                        [
+                          { type: 'REMOTE_KEY_AUDITTRAIL_REQUEST', status: 'STARTED' },
+                          { type: 'REMOTE_KEY_SCHEDULE_UPDATE', status: 'CREATED' },
+                        ],
+                      'currentLoalSize': 0,
+                      'maxLoalSize': null,
                     }
-                  }
+                Dynamic key without pending updates:
+                  value:
+                    {
+                      'uuid': 'c5ca7665-9563-4a25-9026-f9ffeefc0170',
+                      'marking': 'key-assigned-to-property-managed-by-tenant',
+                      'name': null,
+                      'secondMarking': null,
+                      'status': 'HANDED_OUT',
+                      'type': 'DYNAMIC',
+                      'assignedTo':
+                        {
+                          'uuid': 'c830804a-8baf-4255-9efe-09d0965fceb6',
+                          'displayName': 'property-managed-by-tenant',
+                          'managedBy': 'TENANT',
+                          'type': 'PROPERTY',
+                        },
+                      'bluetoothSupported': false,
+                      'firmwareVersion': '10.0.0',
+                      'pendingUpdates': [],
+                      'currentLoalSize': 0,
+                      'maxLoalSize': null,
+                    }
+                Dynamic key handed out to employee:
+                  value:
+                    {
+                      'uuid': 'c5ca7665-9563-4a25-9026-f9ffeefc0170',
+                      'marking': 'key-assigned-to-landlord-employee',
+                      'name': 'key-assigned-to-landlord-employee',
+                      'secondMarking': null,
+                      'status': 'HANDED_OUT',
+                      'type': 'DYNAMIC',
+                      'assignedTo':
+                        {
+                          'uuid': '7a01897d-5244-4548-84de-3c2986e93969',
+                          'displayName': 'Landlord Employee',
+                          'type': 'EMPLOYEE',
+                        },
+                      'bluetoothSupported': false,
+                      'firmwareVersion': '10.0.0',
+                      'pendingUpdates': [],
+                      'currentLoalSize': 0,
+                      'maxLoalSize': null,
+                    }
+                Dynamic key in stock:
+                  value:
+                    {
+                      'uuid': '655474f7-5fe2-44e7-82fe-0649fb2d2cc2',
+                      'marking': 'key-in-stock',
+                      'name': 'key-in-stock',
+                      'secondMarking': null,
+                      'status': 'IN_STOCK',
+                      'type': 'DYNAMIC',
+                      'assignedTo': null,
+                      'bluetoothSupported': false,
+                      'firmwareVersion': '10.0.0',
+                      'pendingUpdates': [],
+                      'currentLoalSize': 0,
+                      'maxLoalSize': null,
+                    }
+                Mechanical key handed out to employee:
+                  value:
+                    {
+                      'uuid': 'c5ca7665-9563-4a25-9026-f9ffeefc0170',
+                      'marking': 'mechanical key 1',
+                      'name': null,
+                      'secondMarking': null,
+                      'status': 'HANDED_OUT',
+                      'type': 'MECHANICAL',
+                      'assignedTo':
+                        {
+                          'uuid': '7a01897d-5244-4548-84de-3c2986e94959',
+                          'displayName': 'Jan Nowak',
+                          'type': 'EMPLOYEE',
+                        },
+                    }
                 Normal key handed out to property with pending update:
-                  value: {
-                    "uuid": "c5ca7665-9563-4a25-9026-f9ffeefc0170",
-                    "marking": "property_tenant normal key",
-                    "name": "property_tenant normal key",
-                    "secondMarking": "NK-34",
-                    "status": "HANDED_OUT",
-                    "type": "NORMAL",
-                    "assignedTo": {
-                      "uuid": "bfc1bc5b-ffee-4857-bdf6-0a232560c665",
-                      "displayName": "property-4-tenant",
-                      "managedBy": "ADMIN",
-                      "type": "PROPERTY"
-                    },
-                    "bluetoothSupported": false,
-                    "firmwareVersion": "0.0.2",
-                    "pendingUpdates": [
-                      {
-                        type: 'REMOTE_KEY_FIRMWARE_UPGRADE',
-                        status: 'STARTED'
-                      }
-                    ]
-                  }
+                  value:
+                    {
+                      'uuid': 'c5ca7665-9563-4a25-9026-f9ffeefc0170',
+                      'marking': 'property_tenant normal key',
+                      'name': 'property_tenant normal key',
+                      'secondMarking': 'NK-34',
+                      'status': 'HANDED_OUT',
+                      'type': 'NORMAL',
+                      'assignedTo':
+                        {
+                          'uuid': 'bfc1bc5b-ffee-4857-bdf6-0a232560c665',
+                          'displayName': 'property-4-tenant',
+                          'managedBy': 'ADMIN',
+                          'type': 'PROPERTY',
+                        },
+                      'bluetoothSupported': false,
+                      'firmwareVersion': '0.0.2',
+                      'pendingUpdates': [{ type: 'REMOTE_KEY_FIRMWARE_UPGRADE', status: 'STARTED' }],
+                    }
                 Normal key handed out to property without pending updates:
-                  value: {
-                    "uuid": "c5ca7665-9563-4a25-9026-f9ffeefc0170",
-                    "marking": "property_tenant normal key",
-                    "name": "property_tenant normal key",
-                    "secondMarking": "NK-34",
-                    "status": "HANDED_OUT",
-                    "type": "NORMAL",
-                    "assignedTo": {
-                      "uuid": "bfc1bc5b-ffee-4857-bdf6-0a232560c665",
-                      "displayName": "property-4-tenant",
-                      "managedBy": "ADMIN",
-                      "type": "PROPERTY"
-                    },
-                    "bluetoothSupported": false,
-                    "firmwareVersion": "0.0.2",
-                    "pendingUpdates": []
-                  }
+                  value:
+                    {
+                      'uuid': 'c5ca7665-9563-4a25-9026-f9ffeefc0170',
+                      'marking': 'property_tenant normal key',
+                      'name': 'property_tenant normal key',
+                      'secondMarking': 'NK-34',
+                      'status': 'HANDED_OUT',
+                      'type': 'NORMAL',
+                      'assignedTo':
+                        {
+                          'uuid': 'bfc1bc5b-ffee-4857-bdf6-0a232560c665',
+                          'displayName': 'property-4-tenant',
+                          'managedBy': 'ADMIN',
+                          'type': 'PROPERTY',
+                        },
+                      'bluetoothSupported': false,
+                      'firmwareVersion': '0.0.2',
+                      'pendingUpdates': [],
+                    }
         400:
           $ref: '#/components/responses/400'
         401:
@@ -793,7 +779,7 @@ paths:
         - key
       summary: Edit key details.
       description: Allows to edit key details. Currently logged-in administrator must have KEY:FULL permission.
-                   To edit the key, it must be managed by the administrator.
+        To edit the key, it must be managed by the administrator.
       operationId: administrator.keyDetails.edit
       parameters:
         - $ref: '#/components/parameters/OperatingCompanyCode'
@@ -850,309 +836,248 @@ paths:
                 $ref: '#/components/schemas/TimeSettings'
               examples:
                 Validity type set to ALWAYS without revalidation:
-                  value: {
-                    "validity": {
-                      "validityType": "ALWAYS"
-                    },
-                    "schedule": {
-                      "alwaysActiveSchedule": false,
-                      "timeIntervals": [
+                  value:
+                    {
+                      'validity': { 'validityType': 'ALWAYS' },
+                      'schedule':
                         {
-                          "timeInterval": "R/-W-1-6T00:00/T23:59"
-                        }
-                      ]
+                          'alwaysActiveSchedule': false,
+                          'timeIntervals': [{ 'timeInterval': 'R/-W-1-6T00:00/T23:59' }],
+                        },
                     }
-                  }
                 Revalidation configured with period set to 1 day (1440 minutes):
-                  value: {
-                    "validity": {
-                      "validityType": "ALWAYS",
-                      "revalidation": {
-                        "timeIntervalInMinutes": 1440,
-                        "expirationDateTime": "2024-08-30T11:31:51.000Z"
-                      }
-                    },
-                    "schedule": {
-                      "alwaysActiveSchedule": false,
-                      "timeIntervals": [
+                  value:
+                    {
+                      'validity':
                         {
-                          "timeInterval": "R/-W-1-6T00:00/T23:59"
-                        }
-                      ]
+                          'validityType': 'ALWAYS',
+                          'revalidation':
+                            { 'timeIntervalInMinutes': 1440, 'expirationDateTime': '2024-08-30T11:31:51.000Z' },
+                        },
+                      'schedule':
+                        {
+                          'alwaysActiveSchedule': false,
+                          'timeIntervals': [{ 'timeInterval': 'R/-W-1-6T00:00/T23:59' }],
+                        },
                     }
-                  }
                 Revalidation configured with period set to 1 day (1440 minutes), when configuration not yet downloaded by a key:
-                  value: {
-                    "validity": {
-                      "validityType": "ALWAYS",
-                      "revalidation": {
-                        "timeIntervalInMinutes": 1440
-                      }
-                    },
-                    "schedule": {
-                      "alwaysActiveSchedule": false,
-                      "timeIntervals": [
+                  value:
+                    {
+                      'validity': { 'validityType': 'ALWAYS', 'revalidation': { 'timeIntervalInMinutes': 1440 } },
+                      'schedule':
                         {
-                          "timeInterval": "R/-W-1-6T00:00/T23:59"
-                        }
-                      ]
+                          'alwaysActiveSchedule': false,
+                          'timeIntervals': [{ 'timeInterval': 'R/-W-1-6T00:00/T23:59' }],
+                        },
                     }
-                  }
                 Revalidation configured with period set to 1 day (1440 minutes) and one-time update available:
-                  value: {
-                    "validity": {
-                      "validityType": "ALWAYS",
-                      "revalidation": {
-                        "timeIntervalInMinutes": 1440,
-                        "oneTimeUpdate": "AVAILABLE"
-                      }
-                    },
-                    "schedule": {
-                      "alwaysActiveSchedule": false,
-                      "timeIntervals": [
+                  value:
+                    {
+                      'validity':
                         {
-                          "timeInterval": "R/-W-1-6T00:00/T23:59"
-                        }
-                      ]
+                          'validityType': 'ALWAYS',
+                          'revalidation': { 'timeIntervalInMinutes': 1440, 'oneTimeUpdate': 'AVAILABLE' },
+                        },
+                      'schedule':
+                        {
+                          'alwaysActiveSchedule': false,
+                          'timeIntervals': [{ 'timeInterval': 'R/-W-1-6T00:00/T23:59' }],
+                        },
                     }
-                  }
                 Revalidation configured with period set to 1 day (1440 minutes) and one-time update consumed:
-                  value: {
-                    "validity": {
-                      "validityType": "ALWAYS",
-                      "revalidation": {
-                        "timeIntervalInMinutes": 1440,
-                        "expirationDateTime": "2024-08-30T11:39:57.000Z",
-                        "oneTimeUpdate": "CONSUMED"
-                      }
-                    },
-                    "schedule": {
-                      "alwaysActiveSchedule": false,
-                      "timeIntervals": [
+                  value:
+                    {
+                      'validity':
                         {
-                          "timeInterval": "R/-W-1-6T00:00/T23:59"
-                        }
-                      ]
+                          'validityType': 'ALWAYS',
+                          'revalidation':
+                            {
+                              'timeIntervalInMinutes': 1440,
+                              'expirationDateTime': '2024-08-30T11:39:57.000Z',
+                              'oneTimeUpdate': 'CONSUMED',
+                            },
+                        },
+                      'schedule':
+                        {
+                          'alwaysActiveSchedule': false,
+                          'timeIntervals': [{ 'timeInterval': 'R/-W-1-6T00:00/T23:59' }],
+                        },
                     }
-                  }
                 Validity type set to DATES without end date and time defined:
-                  value: {
-                    "validity": {
-                      "validityType": "DATES",
-                      "startDateTime": "2024-12-30T23:54:00.000Z",
-                    },
-                    "schedule": {
-                      "alwaysActiveSchedule": false,
-                      "timeIntervals": [
+                  value:
+                    {
+                      'validity': { 'validityType': 'DATES', 'startDateTime': '2024-12-30T23:54:00.000Z' },
+                      'schedule':
                         {
-                          "timeInterval": "R/-W-1-6T00:00/T23:59"
-                        }
-                      ]
+                          'alwaysActiveSchedule': false,
+                          'timeIntervals': [{ 'timeInterval': 'R/-W-1-6T00:00/T23:59' }],
+                        },
                     }
-                  }
                 Validity type set to DATES without revalidation:
-                  value: {
-                    "validity": {
-                      "validityType": "DATES",
-                      "startDateTime": "2024-12-30T23:54:00.000Z",
-                      "endDateTime": "2034-01-01T00:00:00.000Z"
-                    },
-                    "schedule": {
-                      "alwaysActiveSchedule": false,
-                      "timeIntervals": [
+                  value:
+                    {
+                      'validity':
                         {
-                          "timeInterval": "R/-W-1-6T00:00/T23:59"
-                        }
-                      ]
+                          'validityType': 'DATES',
+                          'startDateTime': '2024-12-30T23:54:00.000Z',
+                          'endDateTime': '2034-01-01T00:00:00.000Z',
+                        },
+                      'schedule':
+                        {
+                          'alwaysActiveSchedule': false,
+                          'timeIntervals': [{ 'timeInterval': 'R/-W-1-6T00:00/T23:59' }],
+                        },
                     }
-                  }
                 Validity type set to DATES with revalidation:
-                  value: {
-                    "validity": {
-                      "validityType": "DATES",
-                      "startDateTime": "2024-08-29T11:58:00.000Z",
-                      "endDateTime": "2034-08-29T11:58:00.000Z",
-                      "revalidation": {
-                        "timeIntervalInMinutes": 5,
-                        "expirationDateTime": "2024-08-29T12:05:22.000Z"
-                      }
-                    },
-                    "schedule": {
-                      "alwaysActiveSchedule": false,
-                      "timeIntervals": [
+                  value:
+                    {
+                      'validity':
                         {
-                          "timeInterval": "R/-W-1-6T00:00/T23:59"
-                        }
-                      ]
+                          'validityType': 'DATES',
+                          'startDateTime': '2024-08-29T11:58:00.000Z',
+                          'endDateTime': '2034-08-29T11:58:00.000Z',
+                          'revalidation':
+                            { 'timeIntervalInMinutes': 5, 'expirationDateTime': '2024-08-29T12:05:22.000Z' },
+                        },
+                      'schedule':
+                        {
+                          'alwaysActiveSchedule': false,
+                          'timeIntervals': [{ 'timeInterval': 'R/-W-1-6T00:00/T23:59' }],
+                        },
                     }
-                  }
                 Validity type set to NEVER:
-                  value: {
-                    "validity": {
-                      "validityType": "NEVER"
-                    },
-                    "schedule": {
-                      "alwaysActiveSchedule": false,
-                      "timeIntervals": [
+                  value:
+                    {
+                      'validity': { 'validityType': 'NEVER' },
+                      'schedule':
                         {
-                          "timeInterval": "R/-W-1-6T00:00/T23:59"
-                        }
-                      ]
+                          'alwaysActiveSchedule': false,
+                          'timeIntervals': [{ 'timeInterval': 'R/-W-1-6T00:00/T23:59' }],
+                        },
                     }
-                  }
                 A Key with never valid schedule:
-                  value: {
-                    "validity": {
-                      "validityType": "DATES",
-                      "startDateTime": "2024-08-29T12:19:00.000Z",
-                      "endDateTime": "2026-08-29T12:19:00.000Z"
-                    },
-                    "schedule": {
-                      "alwaysActiveSchedule": false,
-                      "timeIntervals": [ ]
+                  value:
+                    {
+                      'validity':
+                        {
+                          'validityType': 'DATES',
+                          'startDateTime': '2024-08-29T12:19:00.000Z',
+                          'endDateTime': '2026-08-29T12:19:00.000Z',
+                        },
+                      'schedule': { 'alwaysActiveSchedule': false, 'timeIntervals': [] },
                     }
-                  }
                 A Key with no Schedules support:
-                  value: {
-                    "validity": {
-                      "validityType": "DATES",
-                      "startDateTime": "2024-08-29T12:19:00.000Z",
-                      "endDateTime": "2026-08-29T12:19:00.000Z"
+                  value:
+                    {
+                      'validity':
+                        {
+                          'validityType': 'DATES',
+                          'startDateTime': '2024-08-29T12:19:00.000Z',
+                          'endDateTime': '2026-08-29T12:19:00.000Z',
+                        },
                     }
-                  }
                 A Key is ALWAYS active, from Monday to Sunday, at all times:
-                  value: {
-                    "validity": {
-                      "validityType": "ALWAYS",
-                    },
-                    "schedule": {
-                      "alwaysActiveSchedule": true,
-                      "timeIntervals": [
+                  value:
+                    {
+                      'validity': { 'validityType': 'ALWAYS' },
+                      'schedule':
                         {
-                          "timeInterval": "R/-W-1T00:00/T23:59"
+                          'alwaysActiveSchedule': true,
+                          'timeIntervals':
+                            [
+                              { 'timeInterval': 'R/-W-1T00:00/T23:59' },
+                              { 'timeInterval': 'R/-W-2T00:00/T23:59' },
+                              { 'timeInterval': 'R/-W-3T00:00/T23:59' },
+                              { 'timeInterval': 'R/-W-4T00:00/T23:59' },
+                              { 'timeInterval': 'R/-W-5T00:00/T23:59' },
+                              { 'timeInterval': 'R/-W-6T00:00/T23:59' },
+                              { 'timeInterval': 'R/-W-7T00:00/T23:59' },
+                            ],
                         },
-                        {
-                          "timeInterval": "R/-W-2T00:00/T23:59"
-                        },
-                        {
-                          "timeInterval": "R/-W-3T00:00/T23:59"
-                        },
-                        {
-                          "timeInterval": "R/-W-4T00:00/T23:59"
-                        },
-                        {
-                          "timeInterval": "R/-W-5T00:00/T23:59"
-                        },
-                        {
-                          "timeInterval": "R/-W-6T00:00/T23:59"
-                        },
-                        {
-                          "timeInterval": "R/-W-7T00:00/T23:59"
-                        }
-                      ]
                     }
-                  }
                 A Key is ALWAYS active, from Monday to Sunday, at all times when no explicit time intervals configured:
-                  value: {
-                    "validity": {
-                      "validityType": "ALWAYS",
-                    },
-                    "schedule": {
-                      "alwaysActiveSchedule": true,
-                      "timeIntervals": [ ]
+                  value:
+                    {
+                      'validity': { 'validityType': 'ALWAYS' },
+                      'schedule': { 'alwaysActiveSchedule': true, 'timeIntervals': [] },
                     }
-                  }
                 A Key is active from Monday to Tuesday, at all times:
-                  value: {
-                    "validity": {
-                      "validityType": "ALWAYS",
-                    },
-                    "schedule": {
-                      "alwaysActiveSchedule": false,
-                      "timeIntervals": [
+                  value:
+                    {
+                      'validity': { 'validityType': 'ALWAYS' },
+                      'schedule':
                         {
-                          "timeInterval": "R/-W-1-2T00:00/T23:59"
-                        }
-                      ]
+                          'alwaysActiveSchedule': false,
+                          'timeIntervals': [{ 'timeInterval': 'R/-W-1-2T00:00/T23:59' }],
+                        },
                     }
-                  }
                 A Key is active from Monday to Friday, at office hours:
-                  value: {
-                    "validity": {
-                      "validityType": "ALWAYS",
-                    },
-                    "schedule": {
-                      "alwaysActiveSchedule": false,
-                      "timeIntervals": [
+                  value:
+                    {
+                      'validity': { 'validityType': 'ALWAYS' },
+                      'schedule':
                         {
-                          "timeInterval": "R/-W-1T09:00/T17:00"
+                          'alwaysActiveSchedule': false,
+                          'timeIntervals':
+                            [
+                              { 'timeInterval': 'R/-W-1T09:00/T17:00' },
+                              { 'timeInterval': 'R/-W-2T09:00/T17:00' },
+                              { 'timeInterval': 'R/-W-3T09:00/T17:00' },
+                              { 'timeInterval': 'R/-W-4T09:00/T17:00' },
+                              { 'timeInterval': 'R/-W-5T09:00/T17:00' },
+                            ],
                         },
-                        {
-                          "timeInterval": "R/-W-2T09:00/T17:00"
-                        },
-                        {
-                          "timeInterval": "R/-W-3T09:00/T17:00"
-                        },
-                        {
-                          "timeInterval": "R/-W-4T09:00/T17:00"
-                        },
-                        {
-                          "timeInterval": "R/-W-5T09:00/T17:00"
-                        }
-                      ]
                     }
-                  }
                 A Key is active for individual Cylinder Plug only on Monday:
-                  value: {
-                    "validity": {
-                      "validityType": "ALWAYS",
-                    },
-                    "schedule": {
-                      "alwaysActiveSchedule": false,
-                      "timeIntervals": [
+                  value:
+                    {
+                      'validity': { 'validityType': 'ALWAYS' },
+                      'schedule':
                         {
-                          "timeInterval": "R/-W-1T00:00/T23:59",
-                          "cylinderPlugUuid": "0ecb7b98-af6b-4ebc-b571-8b14d16f7dcb"
-                        }
-                      ]
+                          'alwaysActiveSchedule': false,
+                          'timeIntervals':
+                            [
+                              {
+                                'timeInterval': 'R/-W-1T00:00/T23:59',
+                                'cylinderPlugUuid': '0ecb7b98-af6b-4ebc-b571-8b14d16f7dcb',
+                              },
+                            ],
+                        },
                     }
-                  }
                 A Key is ALWAYS active, but for individual Cylinder Plug only on Monday:
-                  value: {
-                    "validity": {
-                      "validityType": "ALWAYS",
-                    },
-                    "schedule": {
-                      "alwaysActiveSchedule": false,
-                      "timeIntervals": [
+                  value:
+                    {
+                      'validity': { 'validityType': 'ALWAYS' },
+                      'schedule':
                         {
-                          "timeInterval": "R/-W-7-6T00:00/T23:59"
+                          'alwaysActiveSchedule': false,
+                          'timeIntervals':
+                            [
+                              { 'timeInterval': 'R/-W-7-6T00:00/T23:59' },
+                              {
+                                'timeInterval': 'R/-W-1T00:00/T23:59',
+                                'cylinderPlugUuid': '0ecb7b98-af6b-4ebc-b571-8b14d16f7dcb',
+                              },
+                            ],
                         },
-                        {
-                          "timeInterval": "R/-W-1T00:00/T23:59",
-                          "cylinderPlugUuid": "0ecb7b98-af6b-4ebc-b571-8b14d16f7dcb"
-                        }
-                      ]
                     }
-                  }
                 A Key with pending validity and schedule:
-                  value: {
-                    "pendingValidity": {
-                      "validityType": "ALWAYS",
-                    },
-                    "pendingSchedule": {
-                      "alwaysActiveSchedule": false,
-                      "timeIntervals": [
+                  value:
+                    {
+                      'pendingValidity': { 'validityType': 'ALWAYS' },
+                      'pendingSchedule':
                         {
-                          "timeInterval": "R/-W-7-6T00:00/T23:59"
+                          'alwaysActiveSchedule': false,
+                          'timeIntervals':
+                            [
+                              { 'timeInterval': 'R/-W-7-6T00:00/T23:59' },
+                              {
+                                'timeInterval': 'R/-W-1T00:00/T23:59',
+                                'cylinderPlugUuid': '0ecb7b98-af6b-4ebc-b571-8b14d16f7dcb',
+                              },
+                            ],
                         },
-                        {
-                          "timeInterval": "R/-W-1T00:00/T23:59",
-                          "cylinderPlugUuid": "0ecb7b98-af6b-4ebc-b571-8b14d16f7dcb"
-                        }
-                      ]
                     }
-                  }
         401:
           $ref: '#/components/responses/401'
         404:
@@ -1179,7 +1104,8 @@ paths:
       tags:
         - key
       summary: Reports key found
-      description: Allows to report key as found. Currently logged-in administrator must have at least KEY:FULL permission
+      description:
+        Allows to report key as found. Currently logged-in administrator must have at least KEY:FULL permission
         and key domain has to be in administrator's authorized domain.
       operationId: administrator.reportKeyFound
       parameters:
@@ -1229,159 +1155,126 @@ paths:
                 $ref: '#/components/schemas/CylinderDetails'
               examples:
                 Double cylinder (Electronic/Electronic):
-                  value: {
-                    "name": "Cylinder EE",
-                    "marking": "EE_marking",
-                    "status": "IN_STOCK",
-                    "location": "Office",
-                    "cylinderModel": "EE model",
-                    "lineNumber": "60",
-                    "lengthSideA": "40",
-                    "lengthSideB": "60",
-                    "plugA": {
-                      "type": "ELECTRONIC",
-                      "domain": {
-                        "uuid": "376fa87a-b9b8-4b06-b122-11887f35fb41",
-                        "name": "Default"
-                      },
-                      "group":
+                  value:
+                    {
+                      'name': 'Cylinder EE',
+                      'marking': 'EE_marking',
+                      'status': 'IN_STOCK',
+                      'location': 'Office',
+                      'cylinderModel': 'EE model',
+                      'lineNumber': '60',
+                      'lengthSideA': '40',
+                      'lengthSideB': '60',
+                      'plugA':
                         {
-                          "uuid": "576fa87a-b9b8-4b06-b122-11887f35fb71",
-                          "name": "Group 1"
+                          'type': 'ELECTRONIC',
+                          'domain': { 'uuid': '376fa87a-b9b8-4b06-b122-11887f35fb41', 'name': 'Default' },
+                          'group': { 'uuid': '576fa87a-b9b8-4b06-b122-11887f35fb71', 'name': 'Group 1' },
+                          'firmware': '16.3.3',
+                          'timeZoneOffset': '30',
+                          'pendingUpdates':
+                            [
+                              { type: 'REPROGRAMMING', status: 'CREATED' },
+                              { type: 'READ_AUDIT_TRAIL', status: 'CREATED' },
+                            ],
                         },
-                      "firmware": "16.3.3",
-                      "timeZoneOffset": "30",
-                      "pendingUpdates": [
-                          {
-                            type: 'REPROGRAMMING',
-                            status: 'CREATED'
-                          },
-                          {
-                            type: 'READ_AUDIT_TRAIL',
-                            status: 'CREATED'
-                          }
-                      ]
-                    },
-                    "plugB": {
-                      "type": "ELECTRONIC",
-                      "domain": {
-                        "uuid": "376fa87a-b9b8-4b06-b122-11887f35fb41",
-                        "name": "Default"
-                      },
-                      "group":
+                      'plugB':
                         {
-                          "uuid": "576fa87a-b9b8-4b06-b122-11887f35fb71",
-                          "name": "Group 1"
+                          'type': 'ELECTRONIC',
+                          'domain': { 'uuid': '376fa87a-b9b8-4b06-b122-11887f35fb41', 'name': 'Default' },
+                          'group': { 'uuid': '576fa87a-b9b8-4b06-b122-11887f35fb71', 'name': 'Group 1' },
+                          'firmware': '16.3.3',
+                          'timeZoneOffset': '30',
+                          'pendingUpdates':
+                            [
+                              { type: 'CYLINDER_AUTHORISATION_UPDATE', status: 'CREATED' },
+                              { type: 'CYLINDER_GROUP_CHANGE', status: 'CREATED' },
+                            ],
                         },
-                      "firmware": "16.3.3",
-                      "timeZoneOffset": "30",
-                      "pendingUpdates": [
-                          {
-                            type: 'CYLINDER_AUTHORISATION_UPDATE',
-                            status: 'CREATED'
-                          },
-                          {
-                            type: 'CYLINDER_GROUP_CHANGE',
-                            status: 'CREATED'
-                          }
-                      ]
                     }
-                  }
                 Double cylinder (Electronic/Mechanical):
-                  value: {
-                    "name": "Cylinder EM",
-                    "marking": "EM_marking",
-                    "status": "INSTALLED",
-                    "location": null,
-                    "cylinderModel": null,
-                    "lineNumber": "60",
-                    "lengthSideA": "40",
-                    "lengthSideB": "60",
-                    "plugA": {
-                      "type": "ELECTRONIC",
-                      "domain": {
-                        "uuid": "376fa87a-b9b8-4b06-b122-11887f35fb41",
-                        "name": "Default"
-                      },
-                      "group":
+                  value:
+                    {
+                      'name': 'Cylinder EM',
+                      'marking': 'EM_marking',
+                      'status': 'INSTALLED',
+                      'location': null,
+                      'cylinderModel': null,
+                      'lineNumber': '60',
+                      'lengthSideA': '40',
+                      'lengthSideB': '60',
+                      'plugA':
                         {
-                          "uuid": "576fa87a-b9b8-4b06-b122-11887f35fb71",
-                          "name": "Group 1"
+                          'type': 'ELECTRONIC',
+                          'domain': { 'uuid': '376fa87a-b9b8-4b06-b122-11887f35fb41', 'name': 'Default' },
+                          'group': { 'uuid': '576fa87a-b9b8-4b06-b122-11887f35fb71', 'name': 'Group 1' },
+                          'firmware': '16.3.3',
+                          'timeZoneOffset': '30',
+                          'pendingUpdates': [],
                         },
-                      "firmware": "16.3.3",
-                      "timeZoneOffset": "30",
-                      "pendingUpdates": [],
-                    },
-                    "plugB": {
-                      "type": "MECHANICAL",
-                      "domain": {
-                        "uuid": "376fa87a-b9b8-4b06-b122-11887f35fb41",
-                        "name": "Default"
-                      }
+                      'plugB':
+                        {
+                          'type': 'MECHANICAL',
+                          'domain': { 'uuid': '376fa87a-b9b8-4b06-b122-11887f35fb41', 'name': 'Default' },
+                        },
                     }
-                  }
                 Double cylinder (Mechanical/Mechanical):
-                  value: {
-                    "name": "Cylinder MM",
-                    "marking": "MM_marking",
-                    "status": "BROKEN",
-                    "location": "Office",
-                    "cylinderModel": "MM model",
-                    "lineNumber": "60",
-                    "lengthSideA": null,
-                    "lengthSideB": null,
-                    "plugA": {
-                      "type": "MECHANICAL",
-                      "domain": {
-                        "uuid": "376fa87a-b9b8-4b06-b122-11887f35fb41",
-                        "name": "Default"
-                      }
-                    },
-                    "plugB": {
-                      "type": "MECHANICAL",
-                      "domain": {
-                        "uuid": "376fa87a-b9b8-4b06-b122-11887f35fb41",
-                        "name": "Default"
-                      }
-                    },
-                  }
+                  value:
+                    {
+                      'name': 'Cylinder MM',
+                      'marking': 'MM_marking',
+                      'status': 'BROKEN',
+                      'location': 'Office',
+                      'cylinderModel': 'MM model',
+                      'lineNumber': '60',
+                      'lengthSideA': null,
+                      'lengthSideB': null,
+                      'plugA':
+                        {
+                          'type': 'MECHANICAL',
+                          'domain': { 'uuid': '376fa87a-b9b8-4b06-b122-11887f35fb41', 'name': 'Default' },
+                        },
+                      'plugB':
+                        {
+                          'type': 'MECHANICAL',
+                          'domain': { 'uuid': '376fa87a-b9b8-4b06-b122-11887f35fb41', 'name': 'Default' },
+                        },
+                    }
                 One-side electronic cylinder:
-                  value: {
-                    "name": "Cylinder MM",
-                    "marking": "MM_marking",
-                    "status": "IN_STOCK",
-                    "location": "Office",
-                    "cylinderModel": "MM model",
-                    "lineNumber": "60",
-                    "lengthSideA": null,
-                    "lengthSideB": null,
-                    "plugA": {
-                      "type": "ELECTRONIC",
-                      "domain": {
-                        "uuid": "376fa87a-b9b8-4b06-b122-11887f35fb41",
-                        "name": "Default"
-                      },
-                      "pendingUpdates": []
+                  value:
+                    {
+                      'name': 'Cylinder MM',
+                      'marking': 'MM_marking',
+                      'status': 'IN_STOCK',
+                      'location': 'Office',
+                      'cylinderModel': 'MM model',
+                      'lineNumber': '60',
+                      'lengthSideA': null,
+                      'lengthSideB': null,
+                      'plugA':
+                        {
+                          'type': 'ELECTRONIC',
+                          'domain': { 'uuid': '376fa87a-b9b8-4b06-b122-11887f35fb41', 'name': 'Default' },
+                          'pendingUpdates': [],
+                        },
                     }
-                  }
                 One-side mechanical cylinder:
-                  value: {
-                    "name": "Cylinder MM",
-                    "marking": "MM_marking",
-                    "status": "IN_STOCK",
-                    "location": null,
-                    "cylinderModel": null,
-                    "lineNumber": null,
-                    "lengthSideA": null,
-                    "lengthSideB": null,
-                    "plugA": {
-                      "type": "MECHANICAL",
-                      "domain": {
-                        "uuid": "376fa87a-b9b8-4b06-b122-11887f35fb41",
-                        "name": "Default"
-                      }
+                  value:
+                    {
+                      'name': 'Cylinder MM',
+                      'marking': 'MM_marking',
+                      'status': 'IN_STOCK',
+                      'location': null,
+                      'cylinderModel': null,
+                      'lineNumber': null,
+                      'lengthSideA': null,
+                      'lengthSideB': null,
+                      'plugA':
+                        {
+                          'type': 'MECHANICAL',
+                          'domain': { 'uuid': '376fa87a-b9b8-4b06-b122-11887f35fb41', 'name': 'Default' },
+                        },
                     }
-                  }
 
         401:
           $ref: '#/components/responses/401'
@@ -1444,7 +1337,7 @@ paths:
         - $ref: '#/components/parameters/PropertyIdentifier'
         - $ref: '#/components/parameters/IfMatchHeader'
       requestBody:
-        description: Must include only property parameters which are editable. 
+        description: Must include only property parameters which are editable.
           Request body should contain only the fields which were edited. If the field was not edited then it should not be included in the request.
           To remove the value of an optional field, an empty string should be passed.
           Please note that only tenant can change value of `managedBy` parameter.
@@ -1469,7 +1362,7 @@ paths:
         415:
           $ref: '#/components/responses/415'
         422:
-          description: Attempt to change the email of an already activated tenant 
+          description: Attempt to change the email of an already activated tenant
             or attempt to remove the email of a property with an already created user account.
         428:
           $ref: '#/components/responses/428_if_match_header_missing'
@@ -1530,7 +1423,7 @@ components:
       description: Version of the requested resource.
       schema:
         type: string
-      example: "1"
+      example: '1'
   parameters:
     OperatingCompanyCode:
       name: operating_company_code
@@ -1601,7 +1494,7 @@ components:
       required: false
       schema:
         type: string
-        enum: [ IDENTIFIER, STREET, LOCATION, CITY, ZIP_CODE ]
+        enum: [IDENTIFIER, STREET, LOCATION, CITY, ZIP_CODE]
         default: IDENTIFIER
     KeySortBy:
       name: sort-by
@@ -1610,7 +1503,7 @@ components:
       required: false
       schema:
         type: string
-        enum: [ MARKING, NAME, STATUS, ASSIGNED, SECOND_MARKING, LINE_NUMBER ]
+        enum: [MARKING, NAME, STATUS, ASSIGNED, SECOND_MARKING, LINE_NUMBER]
         default: MARKING
     CylinderSortBy:
       name: sort-by
@@ -1619,7 +1512,7 @@ components:
       required: false
       schema:
         type: string
-        enum: [ MARKING, NAME, LOCATION, GROUP, LINE_NUMBER ]
+        enum: [MARKING, NAME, LOCATION, GROUP, LINE_NUMBER]
         default: MARKING
     SortBy:
       name: sort-by
@@ -1636,7 +1529,7 @@ components:
       required: false
       schema:
         type: string
-        enum: [ ASC, DESC ]
+        enum: [ASC, DESC]
     PropertyIdentifier:
       name: property_id
       in: path
@@ -1684,7 +1577,7 @@ components:
       schema:
         type: string
       description: Version of the resource. It can be retrieved from `ETag` header in GET request.
-      example: "1"
+      example: '1'
 
   schemas:
     VersionNumber:
@@ -2010,7 +1903,7 @@ components:
           maxLength: 256
         source:
           type: string
-          enum: [ CWM, LDAP ]
+          enum: [CWM, LDAP]
         connectPlusUser:
           type: boolean
         deleted:
@@ -2829,7 +2722,7 @@ components:
           type: string
           minLength: 1
           maxLength: 255
-          example: "Europe/Warsaw"
+          example: 'Europe/Warsaw'
         flexibleRevalidationEnabled:
           type: boolean
           description: Property is set when MKS feature FLEXIBLE_REVALIDATION is enabled in the license
@@ -3051,9 +2944,9 @@ components:
           $ref: '#/components/schemas/WallPdGoOfflineNotificationSettings'
           description: Property set when license has REMOTE feature
       required:
-          - enabled
-          - afterEmployeeDataUpdate
-          - afterVisitorDataUpdate
+        - enabled
+        - afterEmployeeDataUpdate
+        - afterVisitorDataUpdate
 
     AfterRemoteUpdateNotificationSettings:
       type: object
@@ -3440,8 +3333,8 @@ components:
         location: Location 1
         otherInformation: Extra property info
         rooms: 2+
-        managedBy: "ADMIN"
-        status: "HANDED_OUT"
+        managedBy: 'ADMIN'
+        status: 'HANDED_OUT'
         address:
           street: street 1
           zipCode: 30-256
@@ -3670,41 +3563,41 @@ components:
           $ref: '#/components/schemas/KeySchedule'
       example:
         {
-          "validity": {
-            "validityType": "DATES",
-            "startDateTime": "2059-12-30T23:54:00.000Z",
-            "endDateTime": "2060-01-01T00:00:00.000Z",
-            "revalidation": {
-              "timeIntervalInMinutes": 10080,
-              "expirationDateTime": "2024-12-30T23:54:00.000Z",
-              "oneTimeUpdate": "CONSUMED"
-            }
-          },
-          "schedule": {
-            "timeIntervals": [
-              {
-                "timeInterval": "R/-W-1-5T02:03/T20:34"
-              },
-              {
-                "timeInterval": "R/-W-7-3T11:06/T23:40",
-                "cylinderPlugUuid": "9f32191b-7172-497c-b10b-79de14d1f1e2"
-              }
-            ]
-          },
-          "pendingValidity": {
-            "validityType": "ALWAYS"
-          },
-          "pendingSchedule": {
-            "timeIntervals": [
-              {
-                "timeInterval": "R/-W-1-6T02:03/T20:34"
-              },
-              {
-                "timeInterval": "R/-W-7-3T22:06/T23:40",
-                "cylinderPlugUuid": "9f32191b-7172-497c-b10b-79de14d1f1e2"
-              }
-            ]
-          }
+          'validity':
+            {
+              'validityType': 'DATES',
+              'startDateTime': '2059-12-30T23:54:00.000Z',
+              'endDateTime': '2060-01-01T00:00:00.000Z',
+              'revalidation':
+                {
+                  'timeIntervalInMinutes': 10080,
+                  'expirationDateTime': '2024-12-30T23:54:00.000Z',
+                  'oneTimeUpdate': 'CONSUMED',
+                },
+            },
+          'schedule':
+            {
+              'timeIntervals':
+                [
+                  { 'timeInterval': 'R/-W-1-5T02:03/T20:34' },
+                  {
+                    'timeInterval': 'R/-W-7-3T11:06/T23:40',
+                    'cylinderPlugUuid': '9f32191b-7172-497c-b10b-79de14d1f1e2',
+                  },
+                ],
+            },
+          'pendingValidity': { 'validityType': 'ALWAYS' },
+          'pendingSchedule':
+            {
+              'timeIntervals':
+                [
+                  { 'timeInterval': 'R/-W-1-6T02:03/T20:34' },
+                  {
+                    'timeInterval': 'R/-W-7-3T22:06/T23:40',
+                    'cylinderPlugUuid': '9f32191b-7172-497c-b10b-79de14d1f1e2',
+                  },
+                ],
+            },
         }
 
     KeyValidity:
@@ -3714,7 +3607,7 @@ components:
       properties:
         validityType:
           type: string
-          enum: [ ALWAYS, DATES, NEVER ]
+          enum: [ALWAYS, DATES, NEVER]
           example: 'DATES'
         startDateTime:
           type: string
@@ -3743,7 +3636,7 @@ components:
           description: No expirationDateTime means the revalidation feature is enabled in the software but the configuration is not yet programmed to the key. A key update is needed in order for this value to be set.
         oneTimeUpdate:
           type: string
-          enum: [ AVAILABLE, CONSUMED ]
+          enum: [AVAILABLE, CONSUMED]
           description: No oneTimeUpdate means that feature is disabled
           example: 'CONSUMED'
       required:
@@ -3766,23 +3659,14 @@ components:
         - timeIntervals
       example:
         {
-          "alwaysActiveSchedule": false,
-          "timeIntervals": [
-            {
-              "timeInterval": "R/-W-5T01:39/T16:39"
-            },
-            {
-              "timeInterval": "R/-W-3-5T08:20/T16:40"
-            },
-            {
-              "timeInterval": "R/-W-7-5T01:28/T14:48",
-              "cylinderPlugUuid": "aea13eef-e1e3-45c3-bacb-2170842ed973"
-            },
-            {
-              "timeInterval": "R/-W-2-6T00:00/T23:59",
-              "cylinderPlugUuid": "ac6df71d-cce2-4c55-895b-cb91bc2e6db3"
-            }
-          ]
+          'alwaysActiveSchedule': false,
+          'timeIntervals':
+            [
+              { 'timeInterval': 'R/-W-5T01:39/T16:39' },
+              { 'timeInterval': 'R/-W-3-5T08:20/T16:40' },
+              { 'timeInterval': 'R/-W-7-5T01:28/T14:48', 'cylinderPlugUuid': 'aea13eef-e1e3-45c3-bacb-2170842ed973' },
+              { 'timeInterval': 'R/-W-2-6T00:00/T23:59', 'cylinderPlugUuid': 'ac6df71d-cce2-4c55-895b-cb91bc2e6db3' },
+            ],
         }
 
     TimeInterval:
@@ -3791,7 +3675,7 @@ components:
       properties:
         timeInterval:
           type: string
-          description: "A time interval representation follows from the ISO 8601 representation of unbounded repeating 
+          description: "A time interval representation follows from the ISO 8601 representation of unbounded repeating
             time intervals.
             Important: Time interval should be defined in the MKS timezone.
             The representation for a single day interval starts from 'R/-W-' prefix, then comes the day
@@ -3810,11 +3694,7 @@ components:
           example: 'ac6df71d-cce2-4c55-895b-cb91bc2e6db3'
       required:
         - timeInterval
-      example:
-        {
-          "timeInterval": "R/-W-2-6T00:00/T23:59",
-          "cylinderPlugUuid": "ac6df71d-cce2-4c55-895b-cb91bc2e6db3"
-        }
+      example: { 'timeInterval': 'R/-W-2-6T00:00/T23:59', 'cylinderPlugUuid': 'ac6df71d-cce2-4c55-895b-cb91bc2e6db3' }
 
     KeyUpdate:
       type: object
@@ -3905,7 +3785,7 @@ components:
         - required:
             - currentLoalSize
             - maxLoalSize
-            
+
     CylinderDetails:
       type: object
       allOf:
@@ -4046,27 +3926,30 @@ components:
     KeyJobType:
       type: string
       description: Represents a key job type
-      enum: [ LOCAL_KEY_VALIDITY_AUTHORISATION_SCHEDULE_UPDATE,
-              LOCAL_KEY_VALIDITY_AUTHORISATION_SCHEDULE_PIN_VALIDATION_UPDATE,
-              LOCAL_KEY_VALIDITY_SCHEDULE_UPDATE,
-              LOCAL_KEY_VALIDITY_SCHEDULE_PIN_VALIDATION_UPDATE,
-              LOCAL_KEY_AUTHORISATION_UPDATE,
-              LOCAL_KEY_VALIDITY_UPDATE,
-              LOCAL_KEY_PIN_VALIDATION_UPDATE,
-              LOCAL_KEY_SCHEDULE_UPDATE,
-              LOCAL_KEY_READ_AUDIT_TRAIL,
-              LOCAL_KEY_VALIDITY_PIN_VALIDATION_UPDATE,
-              LOCAL_KEY_ENABLE_AUDIT_TRAIL,
-              LOCAL_KEY_DISABLE_AUDIT_TRAIL,
-              REMOTE_KEY_ENABLE_AUDIT_TRAIL,
-              REMOTE_KEY_DISABLE_AUDIT_TRAIL,
-              REMOTE_KEY_AUTHORISATION_UPDATE,
-              REMOTE_KEY_VALIDITY_UPDATE,
-              REMOTE_KEY_AUDITTRAIL_REQUEST,
-              REMOTE_KEY_FIRMWARE_UPGRADE,
-              REMOTE_KEY_SCHEDULE_UPDATE,
-              REMOTE_KEY_PIN_VALIDATION_UPDATE,
-              AUTOMATIC_READ_AUDIT_TRAIL ]
+      enum:
+        [
+          LOCAL_KEY_VALIDITY_AUTHORISATION_SCHEDULE_UPDATE,
+          LOCAL_KEY_VALIDITY_AUTHORISATION_SCHEDULE_PIN_VALIDATION_UPDATE,
+          LOCAL_KEY_VALIDITY_SCHEDULE_UPDATE,
+          LOCAL_KEY_VALIDITY_SCHEDULE_PIN_VALIDATION_UPDATE,
+          LOCAL_KEY_AUTHORISATION_UPDATE,
+          LOCAL_KEY_VALIDITY_UPDATE,
+          LOCAL_KEY_PIN_VALIDATION_UPDATE,
+          LOCAL_KEY_SCHEDULE_UPDATE,
+          LOCAL_KEY_READ_AUDIT_TRAIL,
+          LOCAL_KEY_VALIDITY_PIN_VALIDATION_UPDATE,
+          LOCAL_KEY_ENABLE_AUDIT_TRAIL,
+          LOCAL_KEY_DISABLE_AUDIT_TRAIL,
+          REMOTE_KEY_ENABLE_AUDIT_TRAIL,
+          REMOTE_KEY_DISABLE_AUDIT_TRAIL,
+          REMOTE_KEY_AUTHORISATION_UPDATE,
+          REMOTE_KEY_VALIDITY_UPDATE,
+          REMOTE_KEY_AUDITTRAIL_REQUEST,
+          REMOTE_KEY_FIRMWARE_UPGRADE,
+          REMOTE_KEY_SCHEDULE_UPDATE,
+          REMOTE_KEY_PIN_VALIDATION_UPDATE,
+          AUTOMATIC_READ_AUDIT_TRAIL,
+        ]
 
     CylinderPlugPendingUpdates:
       type: object
@@ -4080,13 +3963,21 @@ components:
     CylinderPlugJobType:
       type: string
       description: Represents a cylinder plug job type
-      enum: [ REPROGRAMMING, LOST_KEY_PROGRAMMING, READ_AUDIT_TRAIL, CYLINDER_AUTHORISATION_UPDATE
-        CYLINDER_GROUP_CHANGE, CYLINDER_OFFSET_UPDATE, CYLINDER_AUDIT_TRAIL_ENABLE, CYLINDER_AUDIT_TRAIL_DISABLE ]
+      enum: [
+          REPROGRAMMING,
+          LOST_KEY_PROGRAMMING,
+          READ_AUDIT_TRAIL,
+          CYLINDER_AUTHORISATION_UPDATE
+          CYLINDER_GROUP_CHANGE,
+          CYLINDER_OFFSET_UPDATE,
+          CYLINDER_AUDIT_TRAIL_ENABLE,
+          CYLINDER_AUDIT_TRAIL_DISABLE,
+        ]
 
     PendingUpdatesJobStatus:
       type: string
       description: Represents state of a job
-      enum: [ CREATED, STARTED, PENDING_APPROVAL ]
+      enum: [CREATED, STARTED, PENDING_APPROVAL]
 
     ErrorResponse:
       type: object
@@ -4102,9 +3993,39 @@ components:
 
     ErrorCode:
       type: string
-      enum: [CWM.0000, CWM.0001, CWM.0002, CWM.0003, CWM.0004, CWM.0005, CWM.0006, CWM.0007, CWM.0008, CWM.0009, CWM.0010,
-             CWM.0011, CWM.0012, CWM.0013, CWM.0014, CWM.0015, CWM.0016, CWM.0017, CWM.0018, CWM.0019, CWM.0020,
-             CWM.0021, CWM.0022, CWM.0023, CWM.0024, CWM.0025, CWM.0026, CWM.0027, CWM.0028, CWM.0029]
+      enum:
+        [
+          CWM.0000,
+          CWM.0001,
+          CWM.0002,
+          CWM.0003,
+          CWM.0004,
+          CWM.0005,
+          CWM.0006,
+          CWM.0007,
+          CWM.0008,
+          CWM.0009,
+          CWM.0010,
+          CWM.0011,
+          CWM.0012,
+          CWM.0013,
+          CWM.0014,
+          CWM.0015,
+          CWM.0016,
+          CWM.0017,
+          CWM.0018,
+          CWM.0019,
+          CWM.0020,
+          CWM.0021,
+          CWM.0022,
+          CWM.0023,
+          CWM.0024,
+          CWM.0025,
+          CWM.0026,
+          CWM.0027,
+          CWM.0028,
+          CWM.0029,
+        ]
       description: >
         CWM.0000 - Unknown error. Server was not able to find a proper error code to describe occurred error.<br>
         CWM.0001 - An already started login attempt discovered for the same certificate.<br>
@@ -4159,7 +4080,7 @@ components:
     406:
       description: Not acceptable - incorrect 'Accept' header e.g. requested version not supported.
     412:
-      description: The resource you are trying to edit has been modified by another user. 
+      description: The resource you are trying to edit has been modified by another user.
         Please perform a GET request to retrieve the latest resource state and try again.
     415:
       description: Unsupported Media Type - incorrect 'Content-Type' header e.g. requested version not supported.

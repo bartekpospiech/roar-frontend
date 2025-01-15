@@ -1,4 +1,4 @@
-import { KeyNormal, PropertyIcon, SettingsIcon } from '@roar/icons'
+import { KeyNormal, PropertyIcon } from '@roar/icons'
 import { As } from '@roar/ui'
 
 import { AppRoute } from '@/app/routes'

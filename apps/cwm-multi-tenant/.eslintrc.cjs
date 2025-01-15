@@ -1,6 +1,0 @@
-module.exports = {
-  root: true,
-  extends: ['@roar/eslint-config/react.js'],
-  parser: '@typescript-eslint/parser',
-  ignorePatterns: ['playwright-report'],
-}

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "lint": "eslint . --fix --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "lint": "eslint . --fix --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "test": "pnpm playwright test",
     "test:snapshot": "pnpm playwright test --update-snapshots",
@@ -34,7 +34,7 @@
     "@types/react": "^18.2.45",
     "@types/react-dom": "^18.2.18",
     "@vitejs/plugin-react-swc": "^3.5.0",
-    "eslint": "^8.56.0",
+    "eslint": "^9.17.0",
     "typescript": "^5.3.3",
     "vite": "^5.0.12",
     "vite-plugin-mkcert": "^1.17.3"

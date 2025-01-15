@@ -1,8 +1,7 @@
+import { ChevronDownIcon, ChevronUpIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { As, Box, Button, Collapse, Flex, Icon, Stack, Text, useDisclosure } from '@roar/ui'
 import { NavLink, useLocation } from 'react-router-dom'
-
-import { ChevronDownIcon, ChevronUpIcon } from '@roar/icons'
 
 type NavbarItemProps = {
   name: string
@@ -25,7 +24,11 @@ export const NavbarItem = ({ name, icon, paths }: NavbarItemProps) => {
             {name}
           </Text>
         </Flex>
-        {isOpen ? <ChevronDownIcon fill="whiteAlpha.600" stroke="whiteAlpha.600" strokeWidth="1" ml="auto" w={4} /> : <ChevronUpIcon fill="whiteAlpha.600" stroke="whiteAlpha.600" strokeWidth="1" ml="auto" w={4}/>}
+        {isOpen ? (
+          <ChevronDownIcon fill="whiteAlpha.600" stroke="whiteAlpha.600" strokeWidth="1" ml="auto" w={4} />
+        ) : (
+          <ChevronUpIcon fill="whiteAlpha.600" stroke="whiteAlpha.600" strokeWidth="1" ml="auto" w={4} />
+        )}
       </Button>
       <Collapse in={isOpen} animateOpacity>
         <Stack spacing="1" alignItems="stretch" ps="8" py="1">
