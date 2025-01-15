@@ -1,10 +1,10 @@
+import { useTranslation } from '@roar/locales'
 import { ColumnDef, Table, Text } from '@roar/ui'
 import { useMemo } from 'react'
 
 import { NotFound } from '@/components'
 
 import { cylindersProperty } from './property-cylinders-dummy'
-import { useTranslation } from '@roar/locales'
 
 export const PropertyCylindersTab = () => {
   const { t } = useTranslation('properties')

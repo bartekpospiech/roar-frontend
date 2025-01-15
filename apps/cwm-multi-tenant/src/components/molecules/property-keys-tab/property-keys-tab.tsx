@@ -1,10 +1,10 @@
+import { useTranslation } from '@roar/locales'
 import { ColumnDef, Table, Text } from '@roar/ui'
 import { useMemo } from 'react'
 
 import { NotFound } from '@/components'
 
 import { keysProperty } from './property-keys-dummy'
-import { useTranslation } from '@roar/locales'
 
 export const PropertyKeysTab = () => {
   const { t } = useTranslation('properties')

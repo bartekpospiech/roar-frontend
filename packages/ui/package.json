@@ -24,11 +24,11 @@
     "@roar/icons": "workspace:*",
     "@roar/typescript-config": "workspace:*",
     "@turbo/gen": "^2.0.4",
-    "@types/eslint": "^8.56.10",
+    "@types/eslint": "^9.6.1",
     "@types/node": "^20.14.5",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
-    "eslint": "^8.57.0",
+    "eslint": "^9.17.0",
     "react": "^18.3.1",
     "react-router-dom": "^6.23.1",
     "typescript": "^5.4.5"
