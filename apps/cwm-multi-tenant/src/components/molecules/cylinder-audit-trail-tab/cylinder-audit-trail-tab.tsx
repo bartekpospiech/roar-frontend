@@ -16,7 +16,7 @@ export const CylinderAuditTrailTab = () => {
         accessorKey: 'date',
         id: 'date',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={60} fontSize="sm">
+          <Text noOfLines={1} maxW={60} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -27,7 +27,7 @@ export const CylinderAuditTrailTab = () => {
         accessorKey: 'name',
         id: 'Name',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={60} fontSize="sm">
+          <Text noOfLines={1} maxW={48} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -38,7 +38,7 @@ export const CylinderAuditTrailTab = () => {
         accessorKey: 'marking',
         id: 'Marking',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={48} fontSize="sm" fontWeight="bold">
+          <Text noOfLines={1} maxW={48} fontSize="sm" fontWeight="bold">
             {getValue()}
           </Text>
         ),
@@ -49,7 +49,7 @@ export const CylinderAuditTrailTab = () => {
         accessorKey: 'assignedTo',
         id: 'assignedTo',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={60} fontSize="sm">
+          <Text noOfLines={1} maxW={60} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -59,7 +59,7 @@ export const CylinderAuditTrailTab = () => {
         header: t('command'),
         accessorKey: 'command',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={60} fontSize="sm">
+          <Text noOfLines={1} maxW={48} fontSize="sm">
             {getValue()}
           </Text>
         ),

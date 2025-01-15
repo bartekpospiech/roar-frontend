@@ -1,6 +1,7 @@
 {
   "broken": "Broken",
   "accesses": "Accesses",
+  "audit_trail": "Audit trail",
   "add_input_field": "Add input field",
   "battery_status": "Battery status",
   "c_key": "C-key",
@@ -38,6 +39,8 @@
   "customize": "Customize",
   "customize_table": "Customize table",
   "dynamic": "Dynamic",
+  "event": "Event",
+  "events": "Events",
   "handed_out": "Handed out",
   "cylinder": "Cylinder",
   "cylinder_list": "Cylinder list",
@@ -55,6 +58,7 @@
   "hand_in_key_title": "Hand in key",
   "hand_out_key_title": "Hand out key",
   "identifier": "Identifier",
+  "information": "Information",
   "in_stock": "In stock",
   "job-status": {
     "CANCELLED": "Cancelled",
@@ -69,6 +73,7 @@
     "STARTED": "Started"
   },
   "key": "Key",
+  "key_details": "Key Details",
   "key_holder": "Key Holder",
   "key_name": "Key name",
   "key_type": "Key type",
@@ -89,7 +94,9 @@
   "status": "Status",
   "summary": "Summary",
   "time_in_key": "Time in key",
+  "time_settings": "Time Settings",
   "type": "Type",
+  "update_history": "Update history",
   "validationErrors": {
     "adress_long": "Address is too long",
     "city_long": "City is too long",

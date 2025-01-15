@@ -52,7 +52,7 @@ export const CylinderAccessesTab = () => {
         accessorKey: 'name',
         id: 'Name',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={60} fontSize="sm">
+          <Text noOfLines={1} maxW={60} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -62,7 +62,7 @@ export const CylinderAccessesTab = () => {
         accessorKey: 'marking',
         id: 'Marking',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={48} fontSize="sm" fontWeight="bold">
+          <Text noOfLines={1} maxW={48} fontSize="sm" fontWeight="bold">
             {getValue()}
           </Text>
         ),
@@ -71,7 +71,7 @@ export const CylinderAccessesTab = () => {
         header: t('key_holder'),
         accessorFn: row => (row.assignedTo ? `${row.assignedTo?.firstName} ${row.assignedTo?.lastName}` : ''),
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={60} fontSize="sm">
+          <Text noOfLines={1} maxW={60} fontSize="sm">
             {getValue()}
           </Text>
         ),

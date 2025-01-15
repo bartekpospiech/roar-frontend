@@ -21,7 +21,7 @@ export const CylinderDetailsTabs = (): JSX.Element => {
   }
   const { data, isPending } = useSingleCylinder({ uuid })
 
-  const { t } = useTranslation()
+  const { t } = useTranslation('cylinders')
 
   if (isPending) {
     return <div>Loading...</div>

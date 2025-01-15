@@ -26,7 +26,7 @@ export const CylinderUpdateHistoryTab = () => {
         accessorKey: 'type',
         id: 'type',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={60} fontSize="sm">
+          <Text noOfLines={1} maxW={60} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -58,7 +58,7 @@ export const CylinderUpdateHistoryTab = () => {
         header: t('requested_by'),
         accessorKey: 'requestedBy',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={60} fontSize="sm">
+          <Text noOfLines={1} maxW={60} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -68,7 +68,7 @@ export const CylinderUpdateHistoryTab = () => {
         header: t('finished'),
         accessorKey: 'finishedTime',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={60} fontSize="sm">
+          <Text noOfLines={1} maxW={60} fontSize="sm">
             {getValue()}
           </Text>
         ),

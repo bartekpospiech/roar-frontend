@@ -30,7 +30,7 @@ const PropertyList = (): JSX.Element => {
         accessorKey: 'identifier',
         id: 'Identifier',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={48} fontSize="sm">
+          <Text noOfLines={1} maxW={48} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -40,7 +40,7 @@ const PropertyList = (): JSX.Element => {
         accessorKey: 'location',
         id: 'Location',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={60} fontSize="sm">
+          <Text noOfLines={1} maxW={60} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -50,7 +50,7 @@ const PropertyList = (): JSX.Element => {
         accessorKey: 'address.street',
         id: 'Street',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={60} fontSize="sm">
+          <Text noOfLines={1} maxW={60} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -60,7 +60,7 @@ const PropertyList = (): JSX.Element => {
         accessorKey: 'address.zipCode',
         id: 'Zip Code',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={60} fontSize="sm">
+          <Text noOfLines={1} maxW={48} fontSize="sm">
             {getValue() as string}
           </Text>
         ),

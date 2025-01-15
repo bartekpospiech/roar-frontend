@@ -39,8 +39,8 @@ export const KeyInformationTab = ({ data }: KeyInformationTabProps): JSX.Element
   }
 
   return (
-    <Stack direction="row" spacing={6} w="full" my={6}>
-      <Flex direction="column" justifyContent="center" alignItems="center">
+    <Stack direction="row" spacing={6} w="full" my={6} alignItems="stretch">
+      <Flex direction="column" justifyContent="flex-start" alignItems="center">
         <Flex direction="initial" justifyContent="center" alignItems="center" p={4} mt="0px" zIndex={2}>
           {data.type === 'DYNAMIC' ? <KeyDynamic {...iconStyle} /> : <KeyNormal {...iconStyle} />}
         </Flex>
@@ -48,17 +48,18 @@ export const KeyInformationTab = ({ data }: KeyInformationTabProps): JSX.Element
           direction="column"
           textAlign="center"
           bgColor="white"
-          p={14}
+          p={8}
           pt={20}
+          w="274px"
+          h="full"
           borderRadius="lg"
           mt="-2.5rem"
           zIndex={1}
-          maxW={96}
         >
           <Heading fontSize="lg" mb={2}>
             {data.name}
           </Heading>
-          <Text fontSize="lg" mb={4} noOfLines={1} isTruncated>
+          <Text fontSize="lg" mb={4}>
             {data.marking}
           </Text>
           <Tag label={formatLabel(valueStatus)} mb={6} variant={variant} width="auto" alignSelf="center" />
@@ -72,7 +73,7 @@ export const KeyInformationTab = ({ data }: KeyInformationTabProps): JSX.Element
           </Button>
         </Flex>
       </Flex>
-      <Box bgColor="white" py={9} px={7} w="full" borderRadius="lg" height="auto">
+      <Box bgColor="white" py={9} px={7} w="full" borderRadius="lg" height="auto" flex={1}>
         <Flex justifyContent="space-between" alignItems="center" mb={6}>
           <Heading color="brand.600" fontSize="sm">
             {t('information')}

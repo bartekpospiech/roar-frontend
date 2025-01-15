@@ -13,7 +13,7 @@ export const NavbarItem = ({ name, icon, paths }: NavbarItemProps) => {
   const { pathname } = useLocation()
   const currentPath = paths.find(item => item.path === pathname)
   const { isOpen, onToggle } = useDisclosure({ defaultIsOpen: currentPath?.path === pathname })
-  const { t } = useTranslation()
+  const { t } = useTranslation('translation')
 
   return (
     <Box>
@@ -21,13 +21,13 @@ export const NavbarItem = ({ name, icon, paths }: NavbarItemProps) => {
         <Flex gap="3" alignItems="center" justifyContent="space-between">
           <Icon icon={icon} fill="whiteAlpha.600" stroke="whiteAlpha.600" strokeWidth="1" />
           <Text color="blackAlpha.300" fontSize="sm">
-            {name}
+            {t(name)}
           </Text>
         </Flex>
         {isOpen ? (
-          <ChevronDownIcon fill="whiteAlpha.600" stroke="whiteAlpha.600" strokeWidth="1" ml="auto" w={4} />
-        ) : (
           <ChevronUpIcon fill="whiteAlpha.600" stroke="whiteAlpha.600" strokeWidth="1" ml="auto" w={4} />
+        ) : (
+          <ChevronDownIcon fill="whiteAlpha.600" stroke="whiteAlpha.600" strokeWidth="1" ml="auto" w={4} />
         )}
       </Button>
       <Collapse in={isOpen} animateOpacity>

@@ -13,7 +13,7 @@ type NavbarSchemaProps = {
 
 export const navbarSchema: NavbarSchemaProps = [
   {
-    name: 'Work',
+    name: 'work',
     id: crypto.randomUUID(),
     icon: ThunderIcon,
     paths: [
@@ -24,7 +24,7 @@ export const navbarSchema: NavbarSchemaProps = [
   },
 
   {
-    name: 'Settings',
+    name: 'settings',
     id: crypto.randomUUID(),
     icon: SettingsIcon,
     paths: [{ name: 'system_settings', path: AppRoute.SYSTEM_SETTINGS, id: crypto.randomUUID(), icon: SettingsIcon }],

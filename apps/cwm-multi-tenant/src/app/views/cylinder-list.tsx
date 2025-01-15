@@ -96,7 +96,7 @@ const CylinderList = (): JSX.Element => {
         accessorKey: 'marking',
         id: 'Marking',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={48} fontSize="sm">
+          <Text noOfLines={1} maxW={48} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -106,7 +106,7 @@ const CylinderList = (): JSX.Element => {
         accessorKey: 'name',
         id: 'Name',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={60} fontSize="sm">
+          <Text noOfLines={1} maxW={60} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -116,7 +116,7 @@ const CylinderList = (): JSX.Element => {
         accessorKey: 'location',
         id: 'Location',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={60} fontSize="sm">
+          <Text noOfLines={1} maxW={60} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -126,7 +126,7 @@ const CylinderList = (): JSX.Element => {
         accessorKey: 'group',
         id: 'Group',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={60} fontSize="sm">
+          <Text noOfLines={1} w={36} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
