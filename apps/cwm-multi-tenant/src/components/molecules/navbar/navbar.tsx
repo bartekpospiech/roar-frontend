@@ -1,25 +1,45 @@
-import { AppLogoIcon, BulbIcon, ClipboardIcon, HomeIcon, KeyIcon, PropertyIcon } from '@roar/icons'
+import {
+  AppLogoIcon,
+  BulbIcon,
+  ClipboardIcon,
+  CogWheelMenuIcon,
+  CylinderWhiteIcon,
+  HomeIcon,
+  KeyIcon,
+  PropertyIcon,
+} from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Button, Divider, Flex, Stack, Tag, Text } from '@roar/ui'
+import { Box, Button, CloseButton, Divider, Flex, Stack, Tag, Text, useMediaQuery } from '@roar/ui'
+import { useDeferredValue, useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 
 import { AppRoute } from '@/app/routes/app-route'
 
 import { NavbarItem } from './navbar-item'
+import { NavbarPopoverItem } from './navbar-popover-item'
+import { buttonStyles } from './navbar-styles'
 import { Views } from './navbar.enum'
 import { navbarSchema } from './navbar.schema'
 
 export const Navbar = (): JSX.Element => {
   const { t } = useTranslation('translation')
+  const [isLargeDesktop] = useMediaQuery('(min-width: 1440px)')
+  const defferedIsLargeDesktop = useDeferredValue(isLargeDesktop)
+  const [isCollapsed, setIsCollapsed] = useState(false)
+  useEffect(() => {
+    setIsCollapsed(!defferedIsLargeDesktop)
+  }, [defferedIsLargeDesktop])
+
+  const toggleNavbar = () => setIsCollapsed(prev => !prev)
 
   return (
     <Flex as="section" minH="100vh">
       <Stack
         flex="1"
-        maxW={{ base: 'full', sm: 'xs' }}
+        maxW={isCollapsed ? 14 : 72}
         py={{ base: '6', sm: '8' }}
-        px={{ base: '4', sm: '6' }}
-        w="sm"
+        px={{ base: '4', sm: isCollapsed ? '2' : '6' }}
+        w={isCollapsed ? 14 : 72}
         bg="blackAlpha.900"
         color="whiteAlpha.300"
         borderRightWidth="1px"
@@ -28,47 +48,67 @@ export const Navbar = (): JSX.Element => {
       >
         <Box>
           <Flex mb="8" alignItems="flex-start">
-            <AppLogoIcon />
-            <Text fontSize="lg" fontWeight="bold" ml="1" color="white">
-              Web manager
-            </Text>
+            <AppLogoIcon onClick={toggleNavbar} cursor="pointer" mt={0.5} />
+            {!isCollapsed && (
+              <>
+                <Text fontSize="lg" fontWeight="bold" ml="1" color="white" transition="max-width 0.3s ease">
+                  Web manager
+                </Text>
+                <CloseButton onClick={toggleNavbar} color="primary.light" ml="auto" />
+              </>
+            )}
           </Flex>
           <Stack spacing="2" w="full">
             <NavLink to={AppRoute.DASHBOARD}>
-              <Button size="md" variant="ghost" {...butonStyles}>
-                <HomeIcon mr="4" ml="-2" /> {t('home')}
+              <Button size="md" variant="ghost" {...buttonStyles} pl={4}>
+                <HomeIcon mr="4" ml="-2" /> {!isCollapsed && t('home')}
               </Button>
             </NavLink>
-            {navbarSchema.map(({ name, id, icon, paths }) => (
-              <NavbarItem key={id} name={name} icon={icon} paths={paths} />
-            ))}
-            <Divider borderColor="blackAlpha.600" h="1px" w="100%" orientation="horizontal" my="4" />
+            {navbarSchema.map(({ name, id, icon, paths }) => {
+              const Component = isCollapsed ? NavbarPopoverItem : NavbarItem
+              return <Component key={id} name={name} icon={icon} paths={paths} />
+            })}
+            <Divider borderColor="blackAlpha.600" h="1px" w="100%" orientation="horizontal" my="1" />
             <NavLink to={AppRoute.DASHBOARD}>
-              <Button size="md" variant="ghost" {...butonStyles}>
+              <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
                 <Flex alignItems="center" justifyContent="space-between" w="full">
-                  <ClipboardIcon mr="4" ml="-2" /> {t('approvals')}
-                  <Tag label="2" variant="danger" size="sm" borderRadius="full" ml="auto" fontWeight="700" />
+                  <ClipboardIcon mr="4" ml={isCollapsed ? '-1' : '-2'} /> {!isCollapsed && t('approvals')}
+                  {!isCollapsed && (
+                    <Tag label="2" variant="error" size="sm" borderRadius="full" ml="auto" fontWeight="700" />
+                  )}
                 </Flex>
               </Button>
             </NavLink>
             <NavLink to={AppRoute.DASHBOARD}>
-              <Button size="md" variant="ghost" {...butonStyles}>
-                <BulbIcon mr="4" ml="-2" /> {t('help')}
+              <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
+                <BulbIcon mr="4" ml={isCollapsed ? '-1' : '-2'} /> {!isCollapsed && t('help')}
               </Button>
             </NavLink>
-            <Divider borderColor="blackAlpha.600" h="1px" w="100%" orientation="horizontal" my="4" />
-            <Text fontSize="sm" color="blackAlpha.300" casing="uppercase">
-              {t('my_shortcuts')}
+            <Divider borderColor="blackAlpha.600" h="1px" w="100%" orientation="horizontal" my="1" />
+            <Text fontSize="xs" color="blackAlpha.300" casing="uppercase">
+              {!isCollapsed && t('shortcuts')}
             </Text>
             <NavLink to={AppRoute.PROPERTIES.PROPERTY_LIST}>
-              <Button size="md" variant="ghost" {...butonStyles}>
-                <PropertyIcon mr="4" ml="-2" h="6" w="6" fill="white" />
-                {t('properties')}
+              <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
+                <PropertyIcon mr="4" ml={isCollapsed ? '-1' : '-2'} h="6" w="6" fill="white" color="transparent" />
+                {!isCollapsed && t('properties')}
               </Button>
             </NavLink>
             <NavLink to={AppRoute.KEYS.KEY_LIST}>
-              <Button size="md" variant="ghost" {...butonStyles}>
-                <KeyIcon mr="4" ml="-2" /> {t('keys')}
+              <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
+                <KeyIcon fill="white" color="transparent" mr="4" ml={isCollapsed ? '-1' : '-2'} />{' '}
+                {!isCollapsed && t('keys')}
+              </Button>
+            </NavLink>
+            <NavLink to={AppRoute.CYLINDERS.CYLINDER_LIST}>
+              <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
+                <CylinderWhiteIcon mr="4" ml={isCollapsed ? '-1' : '-2'} /> {!isCollapsed && t('cylinders')}
+              </Button>
+            </NavLink>
+            <NavLink to={AppRoute.SYSTEM_SETTINGS}>
+              <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
+                <CogWheelMenuIcon fill="white" color="transparent" mr="4" ml={isCollapsed ? '-1' : '-2'} />{' '}
+                {!isCollapsed && t('system_settings')}
               </Button>
             </NavLink>
           </Stack>
@@ -76,16 +116,4 @@ export const Navbar = (): JSX.Element => {
       </Stack>
     </Flex>
   )
-}
-
-const butonStyles = {
-  justifyContent: 'flex-start',
-  w: 'full',
-  color: 'blackAlpha.300',
-  pl: '3',
-  fontSize: 'sm',
-  _hover: {
-    bg: 'brand.200',
-    color: 'brand.800',
-  },
 }

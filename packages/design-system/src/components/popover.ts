@@ -1,8 +1,8 @@
-import { defineStyle, defineStyleConfig } from '@chakra-ui/react'
+import { defineStyle } from '@chakra-ui/react'
 
 type Dict = Record<string, unknown>
 
-export const Popover: Dict = defineStyleConfig({
+export const Popover: Dict = defineStyle({
   sizes: {
     md: {
       content: {
@@ -12,6 +12,21 @@ export const Popover: Dict = defineStyleConfig({
     sm: {
       content: {
         width: '266px',
+      },
+    },
+  },
+  variants: {
+    base: {
+      content: {
+        bg: 'white',
+      },
+    },
+    dark: {
+      content: {
+        bg: 'blackAlpha.900',
+      },
+      arrow: {
+        bg: 'blackAlpha.900!important',
       },
     },
   },
