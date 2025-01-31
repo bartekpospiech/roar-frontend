@@ -7,7 +7,7 @@ import { keys, Views } from './key-box.schema'
 export const KeyBox = (): JSX.Element => {
   const { t } = useTranslation('keys')
   return (
-    <Flex px={8} gap={6} data-testid={Views.KEY_BOX} position="relative" alignItems="center">
+    <Flex px={8} gap={6} data-testid={Views.KEY_BOX} alignItems="center">
       {keys.map(key => (
         <Flex alignItems="center" key={key.id} pr={3}>
           <IconButton
@@ -24,12 +24,14 @@ export const KeyBox = (): JSX.Element => {
         </Flex>
       ))}
       <Popover
-        contentTopMargin={16}
         buttonTrigger={
-          <Button variant="ghost">
-            <ChevronDownIcon fill="primary.light" mt={2} />
-          </Button>
+          <Box>
+            <Button variant="ghost">
+              <ChevronDownIcon fill="primary.light" mt={2} />
+            </Button>
+          </Box>
         }
+        placement="bottom-end"
       >
         <Stack>
           {keys.map((key, index) => (

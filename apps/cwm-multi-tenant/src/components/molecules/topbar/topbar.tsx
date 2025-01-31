@@ -49,7 +49,8 @@ export const Topbar = (): JSX.Element => {
         <Divider orientation="vertical" color="blackAlpha.300" h="48px" />
         <Popover
           size="sm"
-          contentTopMargin={1}
+          placement="bottom"
+          contentMargin={2}
           buttonTrigger={
             <Box>
               <IconButton

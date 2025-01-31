@@ -7,7 +7,7 @@ export const Shortcuts = () => {
   const { t } = useTranslation()
   return (
     <Box mt={16}>
-      <Text fontSize="base" fontWeight="semibold" color="blackAlpha.700">
+      <Text fontSize="base" fontWeight="semibold" color="primary.default">
         {t('shortcuts')}
       </Text>
       <Flex direction="row" align="center" gap={6}>
@@ -22,11 +22,11 @@ export const Shortcuts = () => {
                   h={16}
                   w={16}
                   isRound
-                  icon={<Icon fill="brand.600" color="brand.500" icon={shortcut.icon} />}
+                  icon={<Icon fill="primary.light" color="transparent" icon={shortcut.icon} />}
                   aria-label={t('key')}
                 />
 
-                <Text fontSize="md" lineHeight="10" noOfLines={1}>
+                <Text fontSize="md" lineHeight="10" fontWeight="semibold" noOfLines={1}>
                   {t(shortcut.label)}
                 </Text>
               </Flex>

@@ -67,6 +67,16 @@ export const Tag: Dict = defineStyleConfig({
         fontWeight: '400',
       },
     },
+    error: {
+      container: {
+        bg: 'error',
+        borderColor: 'error',
+      },
+      label: {
+        color: 'white',
+        fontWeight: '400',
+      },
+    },
     gray: {
       container: {
         bg: 'blackAlpha.100',
