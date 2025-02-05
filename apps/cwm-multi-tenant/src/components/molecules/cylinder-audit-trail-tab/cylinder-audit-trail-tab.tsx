@@ -1,5 +1,6 @@
 import { useTranslation } from '@roar/locales'
-import { ColumnDef, Flex, Heading, Stack, Table, Tag, Text } from '@roar/ui'
+import { ColumnDef, Flex, Heading, Stack, Table, Text } from '@roar/ui'
+import { Tag } from '@roar/ui-v2'
 import { useMemo } from 'react'
 
 import { NotFound, RequestAuditTrail } from '@/components'
@@ -82,7 +83,11 @@ export const CylinderAuditTrailTab = () => {
             words[0] = words[0].charAt(0).toUpperCase() + words[0].slice(1)
             return `• ${words.join(' ')}`
           }
-          return <Tag label={formatLabel(value)} size="sm" fontWeight="bold" variant={variant} />
+          return (
+            <Tag size="sm" fontWeight="bold" variant={variant}>
+              {formatLabel(value)}
+            </Tag>
+          )
         },
         enableSorting: false,
       },

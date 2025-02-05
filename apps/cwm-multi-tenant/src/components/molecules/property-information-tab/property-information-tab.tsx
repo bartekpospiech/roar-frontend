@@ -1,6 +1,7 @@
 import { EditIcon, PropertyIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Button, Divider, Flex, Heading, Stack, Tag, Text } from '@roar/ui'
+import { Box, Button, Divider, Flex, Heading, Stack, Text } from '@roar/ui'
+import { Tag } from '@roar/ui-v2'
 
 import { ActivateAppUser } from '@/components'
 
@@ -73,7 +74,9 @@ export const PropertyInformationTab = ({ data }: PropertyInformationTabProps): J
           <Text fontSize="lg" mb={4}>
             {data.location}
           </Text>
-          <Tag label={formatLabel(valueStatus)} mb={6} variant={variant} width="auto" alignSelf="center" />
+          <Tag mb={6} variant={variant} width="auto" alignSelf="center">
+            {formatLabel(valueStatus)}
+          </Tag>
           <Button size="md" mb={4}>
             {t('hand_out_key')}
           </Button>

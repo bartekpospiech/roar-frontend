@@ -11,11 +11,11 @@ import {
   InputRightElement,
   Menu,
   Stack,
-  Tag,
   Text,
   Wrap,
   WrapItem,
 } from '@roar/ui'
+import { Tag } from '@roar/ui-v2'
 import { RecoilState } from 'recoil'
 
 import { useSearchForm } from './search-form.hook'
@@ -132,7 +132,9 @@ export const SearchForm = ({
         {tags.length > 0 && <Text>{t('searches')}: </Text>}
         {tags.map(tag => (
           <WrapItem key={tag}>
-            <Tag label={tag} isClosable onClose={() => handleClearTag(tag)}></Tag>
+            <Tag closable onClose={() => handleClearTag(tag)}>
+              {tag}
+            </Tag>
           </WrapItem>
         ))}
         {tags.length > 0 && (
