@@ -10,11 +10,11 @@ import {
   Heading,
   IconButton,
   Table,
-  Tag,
   Text,
   useControllableState,
   useDisclosure,
 } from '@roar/ui'
+import { Tag } from '@roar/ui-v2'
 import { useMemo } from 'react'
 
 import { KeyListFilters, SearchForm, useSearchForm } from '@/components'
@@ -83,7 +83,11 @@ const KeyList = (): JSX.Element => {
             words[0] = words[0].charAt(0).toUpperCase() + words[0].slice(1)
             return words.join(' ')
           }
-          return <Tag label={formatLabel(value)} size="sm" fontWeight="bold" variant={variant} />
+          return (
+            <Tag size="sm" fontWeight="bold" variant={variant}>
+              {formatLabel(value)}
+            </Tag>
+          )
         },
       },
       {

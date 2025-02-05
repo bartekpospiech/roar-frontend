@@ -1,0 +1,32 @@
+{
+  "name": "@roar/design-system-v2",
+  "version": "0.0.0",
+  "description": "",
+  "private": false,
+  "main": "src/index.ts",
+  "scripts": {
+    "lint": "eslint . --max-warnings 0"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@chakra-ui-v3/react": "npm:@chakra-ui/react@^3.5.1",
+    "@fontsource/noto-sans": "^5.0.22"
+  },
+  "devDependencies": {
+    "@roar/eslint-config": "workspace:*",
+    "@roar/typescript-config": "workspace:*",
+    "@roar/utils": "workspace:*",
+    "@types/eslint": "^9.6.1",
+    "eslint": "^9.17.0",
+    "typescript": "^5.4.5"
+  },
+  "publishConfig": {
+    "registry": "https://sourcery.assaabloy.net/api/v4/projects/3877/packages/npm/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@sourcery.assaabloy.net:emeia/cliq/cwm/cwm-frontend.git"
+  },
+  "type": "module"
+}

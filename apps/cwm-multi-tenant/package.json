@@ -17,6 +17,7 @@
     "@roar/icons": "workspace:*",
     "@roar/locales": "workspace:*",
     "@roar/ui": "workspace:*",
+    "@roar/ui-v2": "workspace:*",
     "@roar/utils": "workspace:*",
     "@tanstack/react-query": "^5.15.3",
     "@tanstack/react-query-devtools": "^5.15.3",

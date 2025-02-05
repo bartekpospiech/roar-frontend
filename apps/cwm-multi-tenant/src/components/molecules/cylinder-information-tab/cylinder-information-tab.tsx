@@ -10,7 +10,8 @@ import {
   EditIcon,
 } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Button, Divider, Flex, Heading, Stack, Tag, Text } from '@roar/ui'
+import { Box, Button, Divider, Flex, Heading, Stack, Text } from '@roar/ui'
+import { Tag } from '@roar/ui-v2'
 
 type CylinderInformationTabProps = {
   data: CylinderDetails
@@ -71,7 +72,9 @@ export const CylinderInformationTab = ({ data }: CylinderInformationTabProps): J
           <Text fontSize="lg" mb={4}>
             {data.marking}
           </Text>
-          <Tag label={formatLabel(valueStatus)} mb={6} variant={variant} width="auto" alignSelf="center" />
+          <Tag mb={6} variant={variant} width="auto" alignSelf="center">
+            {formatLabel(valueStatus)}
+          </Tag>
         </Flex>
       </Flex>
       <Box bgColor="white" py={9} px={7} w="full" borderRadius="lg" height="auto" flex={1}>

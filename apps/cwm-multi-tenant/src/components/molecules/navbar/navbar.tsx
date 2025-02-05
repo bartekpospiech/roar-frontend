@@ -9,7 +9,8 @@ import {
   PropertyIcon,
 } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Button, CloseButton, Divider, Flex, Stack, Tag, Text, useMediaQuery } from '@roar/ui'
+import { Box, Button, CloseButton, Divider, Flex, Stack, Text, useMediaQuery } from '@roar/ui'
+import { Tag } from '@roar/ui-v2'
 import { useDeferredValue, useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 
@@ -74,7 +75,9 @@ export const Navbar = (): JSX.Element => {
                 <Flex alignItems="center" justifyContent="space-between" w="full">
                   <ClipboardIcon mr="4" ml={isCollapsed ? '-1' : '-2'} /> {!isCollapsed && t('approvals')}
                   {!isCollapsed && (
-                    <Tag label="2" variant="error" size="sm" borderRadius="full" ml="auto" fontWeight="700" />
+                    <Tag variant="error" size="sm" borderRadius="full" ml="auto" fontWeight="700">
+                      2
+                    </Tag>
                   )}
                 </Flex>
               </Button>
