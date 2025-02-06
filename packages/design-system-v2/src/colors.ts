@@ -40,7 +40,7 @@ export const colors = {
     500: { value: '#FA6161' },
     600: { value: '#F04444' },
     700: { value: '#93000A' },
-    800: { value: '#690005' },
+    800: { value: '#BA1A1A' },
     900: { value: '#410002' },
   },
   green: {
