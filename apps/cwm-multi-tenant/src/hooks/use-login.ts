@@ -1,31 +1,40 @@
-import { loginInit } from '@roar/api'
+import { loginInit, loginStatus } from '@roar/api'
 import { useToast } from '@roar/ui'
-import { useMutation } from '@tanstack/react-query'
+import { errorCodes } from '@roar/utils'
+import { useNavigate } from 'react-router-dom'
 
-import { mutationKeys } from './keys'
-
-type LoginInitRequest = {
-  pin: string
-}
-
-export const useLogin = async ({ pin }: LoginInitRequest) => {
+export const useLogin = () => {
+  const navigate = useNavigate()
   const toast = useToast()
-  const { data, error, status, isError, isSuccess, isPending, mutate } = useMutation({
-    mutationFn: () => loginInit({ pin }),
-    onError: (error, variables, context) => {
-      console.error('Login failed', { error, variables, context })
-      toast({
-        title: error.name,
-        description: error.message,
-        status: 'error',
-      })
-    },
-    onSuccess: (data, variables, context) => {
-      console.info('Login initiated', { data, variables, context })
-    },
-    throwOnError: true,
-    mutationKey: [mutationKeys.LOGIN],
-  })
 
-  return { data, error, status, isError, isSuccess, isPending, mutate }
+  const handleSubmit = async (value: string) => {
+    await loginInit({ pin: value }).then(data => {
+      if (data) {
+        const loginStatusLoop = setInterval(
+          () =>
+            loginStatus({ interactionRequestId: data.interactionRequestId })
+              .then(data => {
+                if (data && data.state === 'ERROR') {
+                  toast({
+                    title: errorCodes(data.error?.code).title,
+                    description: errorCodes(data.error?.code).description,
+                    status: 'error',
+                    duration: 5000,
+                    isClosable: true,
+                  })
+                  clearInterval(loginStatusLoop)
+                }
+                if (data && data.state === 'AUTHENTICATED') {
+                  navigate('/dashboard')
+                  clearInterval(loginStatusLoop)
+                }
+              })
+              .catch(error => console.error(error)),
+          3000
+        )
+      }
+    })
+  }
+
+  return handleSubmit
 }

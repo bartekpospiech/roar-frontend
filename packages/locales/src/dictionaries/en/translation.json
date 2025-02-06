@@ -97,5 +97,11 @@
   "user_settings": "User Settings",
   "welcome_CWM": "Welcome to CLIQ Web Manager",
   "welcome_to": "Welcome to",
-  "work": "Work"
+  "work": "Work",
+  "error_codes": {
+    "incorrect_pin": "Incorrect PIN",
+    "incorrect_pin_description": "Incorrect PIN. Note that the c-key will be locked after 5 incorrect attempts.",
+    "pin_blocked": "PIN blocked",
+    "pin_blocked_description": "The PIN has been disabled. Use the PUK code to unlock the key (Settings -> C-key settings)."
+  }
 }

@@ -1,7 +1,7 @@
-import { loginInit } from '@roar/api'
 import { useTranslation } from '@roar/locales'
 import { Button, Flex, PinInput } from '@roar/ui'
-import { useNavigate } from 'react-router-dom'
+
+import { useLogin } from '@/hooks'
 
 type PinInputFormProps = {
   value: string
@@ -10,17 +10,7 @@ type PinInputFormProps = {
 
 export const PinInputForm = ({ value, setValue }: PinInputFormProps): JSX.Element => {
   const { t } = useTranslation()
-  const navigate = useNavigate()
-
-  const onLogin = () => {
-    loginInit({ pin: value })
-      .then(() => {
-        navigate('/dashboard')
-      })
-      .catch(() => {
-        setValue('')
-      })
-  }
+  const handleSubmit = useLogin()
 
   return (
     <Flex direction="column" gap={10}>
@@ -33,7 +23,14 @@ export const PinInputForm = ({ value, setValue }: PinInputFormProps): JSX.Elemen
         value={value}
         onChange={setValue}
       />
-      <Button variant="solid" size="md" w="100%" type="submit" isDisabled={value.length !== 6} onClick={onLogin}>
+      <Button
+        variant="solid"
+        size="md"
+        w="100%"
+        type="submit"
+        isDisabled={value.length !== 6}
+        onClick={() => handleSubmit(value)}
+      >
         {t('continue')}
       </Button>
     </Flex>

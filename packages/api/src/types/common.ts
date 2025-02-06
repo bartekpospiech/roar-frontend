@@ -11,3 +11,7 @@ export enum Methods {
   patch = 'PATCH',
   delete = 'DELETE',
 }
+
+export type AxiosRequestHeaders = {
+  [key: string]: string | null
+}

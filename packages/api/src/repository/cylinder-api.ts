@@ -1,7 +1,7 @@
 import { cylinderListUrl, cylinderUrl } from '../constants'
 
 import { request } from '../utils'
-import { CylinderDetails, Methods, SearchCylindersResponse } from '../types'
+import { CylinderDetails, CylinderResult, Methods, SearchCylindersResponse } from '../types'
 
 type CylinderListRequest = {
   limit: number
@@ -10,17 +10,29 @@ type CylinderListRequest = {
   searchValue: string
 }
 
-export const fetchCylinderList = async ({ limit, page, status, searchValue }: CylinderListRequest): Promise<unknown> =>
+export const fetchCylinderList = async ({
+  limit,
+  page,
+  status,
+  searchValue,
+}: CylinderListRequest): Promise<SearchCylindersResponse> =>
   await request<unknown, SearchCylindersResponse>({
-    method: Methods.get,
+    method: Methods.post,
     url: cylinderListUrl,
-    data: {
-      _limit: limit,
-      _page: page,
-      status,
-      name_like: searchValue,
+    params: {
+      'page-size': limit,
+      page: page,
+    },
+    withCredentials: true,
+    headers: {
+      'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
     },
   })
 
-export const fetchCylinder = async ({ uuid }: { uuid: string }): Promise<unknown> =>
-  await request<unknown, CylinderDetails>({ method: Methods.get, url: cylinderUrl({ uuid }) })
+export const fetchCylinder = async ({ uuid }: { uuid: string }): Promise<CylinderResult> =>
+  await request<unknown, CylinderResult>({
+    method: Methods.get,
+    url: cylinderUrl({ uuid }),
+    withCredentials: true,
+    headers: { 'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token') },
+  })

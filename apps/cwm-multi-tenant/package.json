@@ -19,8 +19,8 @@
     "@roar/ui": "workspace:*",
     "@roar/ui-v2": "workspace:*",
     "@roar/utils": "workspace:*",
-    "@tanstack/react-query": "^5.15.3",
-    "@tanstack/react-query-devtools": "^5.15.3",
+    "@tanstack/react-query": "^5.66.0",
+    "@tanstack/react-query-devtools": "^5.66.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^6.21.3",
@@ -34,10 +34,10 @@
     "@types/node": "^20.10.5",
     "@types/react": "^18.2.45",
     "@types/react-dom": "^18.2.18",
-    "@vitejs/plugin-react-swc": "^3.5.0",
+    "@vitejs/plugin-react-swc": "^3.7.2",
     "eslint": "^9.17.0",
     "typescript": "^5.3.3",
-    "vite": "^5.0.12",
-    "vite-plugin-mkcert": "^1.17.3"
+    "vite": "^5.4.14",
+    "vite-plugin-mkcert": "^1.17.6"
   }
 }

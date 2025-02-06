@@ -92,7 +92,7 @@ const KeyList = (): JSX.Element => {
       },
       {
         header: t('key_holder'),
-        accessorFn: row => (row.assignedTo ? `${row.assignedTo?.displayName}` : ''),
+        accessorFn: row => (row.assignedTo ? `${row.assignedTo?.firstName} ${row.assignedTo?.lastName}` : ''),
         cell: ({ getValue }) => (
           <Text noOfLines={1} w={60} fontSize="sm">
             {getValue() as string}
@@ -166,7 +166,7 @@ const KeyList = (): JSX.Element => {
             />
           </Box>
           <Table
-            data={data as KeyResult[]}
+            data={data?.keys || []}
             columns={keysColumns}
             page={page}
             count={Number(count)}

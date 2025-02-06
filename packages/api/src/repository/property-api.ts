@@ -1,4 +1,4 @@
-import { propertyListUrl, propertylUrl } from '../constants'
+import { propertyListUrl, propertyUrl } from '../constants'
 
 import { request } from '../utils'
 import { Methods, PropertyDetails, SearchPropertyResponse } from '../types'
@@ -9,12 +9,26 @@ type PropertyListRequest = {
   status: string[]
 }
 
-export const fetchPropertyList = async ({ limit, page, status }: PropertyListRequest): Promise<unknown> =>
+export const fetchPropertyList = async ({ limit, page }: PropertyListRequest): Promise<unknown> =>
   await request<unknown, SearchPropertyResponse>({
-    method: Methods.get,
+    method: Methods.post,
     url: propertyListUrl,
-    data: { _limit: limit, _page: page, status },
+    params: {
+      'page-size': limit,
+      page: page,
+    },
+    withCredentials: true,
+    headers: {
+      'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
+    },
   })
 
 export const fetchProperty = async ({ uuid }: { uuid: string }): Promise<unknown> =>
-  await request<unknown, PropertyDetails>({ method: Methods.get, url: propertylUrl({ uuid }) })
+  await request<unknown, PropertyDetails>({
+    method: Methods.get,
+    url: propertyUrl({ uuid }),
+    withCredentials: true,
+    headers: {
+      'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
+    },
+  })
