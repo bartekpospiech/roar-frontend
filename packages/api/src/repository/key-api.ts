@@ -1,7 +1,7 @@
 import { keyListUrl, keyUrl } from '../constants'
 
 import { request } from '../utils'
-import { Methods, SearchKeysResponse } from '../types'
+import { KeyResult, Methods, SearchKeysResponse } from '../types'
 
 type KeyListRequest = {
   limit: number
@@ -11,18 +11,26 @@ type KeyListRequest = {
   searchValue: string
 }
 
-export const fetchKeyList = async ({ limit, page, status, type, searchValue }: KeyListRequest): Promise<unknown> =>
+export const fetchKeyList = async ({ limit, page }: KeyListRequest): Promise<SearchKeysResponse> =>
   await request<unknown, SearchKeysResponse>({
-    method: Methods.get,
+    method: Methods.post,
     url: keyListUrl,
-    data: {
-      _limit: limit,
-      _page: page,
-      status,
-      type,
-      name_like: searchValue,
+    params: {
+      'page-size': limit,
+      page: page,
+    },
+    withCredentials: true,
+    headers: {
+      'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
     },
   })
 
-export const fetchKey = async ({ uuid }: { uuid: string }): Promise<unknown> =>
-  await request<unknown, unknown>({ method: Methods.get, url: keyUrl({ uuid }) })
+export const fetchKey = async ({ uuid }: { uuid: string }): Promise<KeyResult> =>
+  await request<unknown, KeyResult>({
+    method: Methods.get,
+    url: keyUrl({ uuid }),
+    withCredentials: true,
+    headers: {
+      'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
+    },
+  })

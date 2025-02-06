@@ -236,7 +236,7 @@ const CylinderList = (): JSX.Element => {
             />
           </Box>
           <Table
-            data={data as CylinderResult[]}
+            data={data?.cylinders || []}
             columns={keysColumns}
             page={page}
             count={Number(count)}

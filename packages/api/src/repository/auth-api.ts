@@ -1,56 +1,52 @@
-import { loginCancelUrl, loginInitUrl, loginStatusUrl, logoutUrl, systemInfoUrl } from '../constants'
+import { loginInitUrl, loginStatusUrl, logoutUrl, refreshTokenUrl } from '../constants'
 import { request } from '../utils'
 import { Methods } from '../types'
 
-import type { InteractionRequestId, LoginStatusResponse, LoginUrlProps } from '../types'
+import type { InteractionRequestId, LoginStatusResponse } from '../types'
 
 type LoginInitRequest = {
   pin: string
 }
 
-type LoginStatusRequest = {
-  InteractionRequestId: InteractionRequestId
-} & LoginUrlProps
-
-type LoginCancelRequest = {
-  InteractionRequestId: InteractionRequestId
-} & LoginUrlProps
-
-export const fetchSystemInfo = async (): Promise<unknown> =>
-  await request<unknown, unknown>({
-    method: Methods.get,
-    url: systemInfoUrl,
-    withCredentials: true,
-  })
-
 export const loginInit = async ({ pin }: LoginInitRequest): Promise<InteractionRequestId> =>
-  await request<unknown, InteractionRequestId>({
+  await request<LoginInitRequest, InteractionRequestId>({
     method: Methods.post,
     url: loginInitUrl,
     data: { pin },
+    withCredentials: true,
+    headers: {
+      'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
+    },
   })
 
-export const loginStatus = async ({ InteractionRequestId }: LoginStatusRequest): Promise<LoginStatusResponse> =>
+export const loginStatus = async ({ interactionRequestId }: InteractionRequestId): Promise<LoginStatusResponse> =>
   await request<InteractionRequestId, LoginStatusResponse>({
     method: Methods.post,
     url: loginStatusUrl,
-    data: InteractionRequestId,
+    data: { interactionRequestId },
+    withCredentials: true,
+    headers: {
+      'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
+    },
   })
 
-export const loginCancel = async ({
-  InteractionRequestId,
-  operatingCompanyCode,
-  systemName,
-  cKeyMarking,
-}: LoginCancelRequest): Promise<unknown> =>
-  await request<InteractionRequestId, unknown>({
-    method: Methods.post,
-    url: loginCancelUrl({ operatingCompanyCode, systemName, cKeyMarking }),
-    data: InteractionRequestId,
-  })
-
-export const logout = async ({ operatingCompanyCode, systemName, cKeyMarking }: LoginUrlProps): Promise<unknown> =>
+export const refreshToken = async () => {
   await request<unknown, unknown>({
     method: Methods.post,
-    url: logoutUrl({ operatingCompanyCode, systemName, cKeyMarking }),
+    url: refreshTokenUrl,
+    withCredentials: true,
+    headers: {
+      'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
+    },
+  })
+}
+
+export const logout = async (): Promise<unknown> =>
+  await request<unknown, unknown>({
+    method: Methods.post,
+    url: logoutUrl,
+    withCredentials: true,
+    headers: {
+      'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
+    },
   })

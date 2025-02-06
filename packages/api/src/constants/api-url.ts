@@ -1,18 +1,29 @@
-import type { LoginUrlProps } from '../types'
+const aaCompanyCode = sessionStorage.getItem('aaCompanyCode')
+const mksName = sessionStorage.getItem('mksName')
+const cKeyMarking = sessionStorage.getItem('cKeyMarking')
 
-export const systemInfoUrl = '/system-info'
-export const loginInitUrl = '/login-init'
-export const loginStatusUrl = '/login-status'
-export const keyListUrl = '/key'
-export const propertyListUrl = '/property'
-export const cylinderListUrl = '/cylinder'
+//system api urls
+export const systemInfoUrl = '/administrator/system-info'
+export const systemSessionUrl = `/administrator/operating-company/${aaCompanyCode}/system/${mksName}/session`
 
-export const cylinderUrl = ({ uuid }: { uuid: string }) => `/cylinder/${uuid}`
-export const propertylUrl = ({ uuid }: { uuid: string }) => `/property/${uuid}`
-export const keyUrl = ({ uuid }: { uuid: string }) => `/key/${uuid}`
+//auth api urls
+export const loginInitUrl = `administrator/operating-company/${aaCompanyCode}/system/${mksName}/c-key/${cKeyMarking}/login/init`
+export const loginStatusUrl = `administrator/operating-company/${aaCompanyCode}/system/${mksName}/c-key/${cKeyMarking}/login/status`
+export const loginCancelUrl = `administrator/operating-company/${aaCompanyCode}/system/${mksName}/c-key/${cKeyMarking}/login/cancel`
+export const logoutUrl = `administrator/operating-company/${aaCompanyCode}/system/${mksName}/c-key/${cKeyMarking}/logout`
+export const refreshTokenUrl = `administrator/operating-company/${aaCompanyCode}/system/${mksName}/c-key/${cKeyMarking}/access-token/refresh`
 
-export const loginCancelUrl = ({ operatingCompanyCode, systemName, cKeyMarking }: LoginUrlProps) =>
-  `/administrator/operating-company/${operatingCompanyCode}/system/${systemName}/c-key/${cKeyMarking}/login/cancel`
+//key api urls
+export const keyListUrl = `administrator/operating-company/${aaCompanyCode}/system/${mksName}/key/search`
+export const keyUrl = ({ uuid }: { uuid: string }) =>
+  `administrator/operating-company/${aaCompanyCode}/system/${mksName}/key/${uuid}`
 
-export const logoutUrl = ({ operatingCompanyCode, systemName, cKeyMarking }: LoginUrlProps) =>
-  `/administrator/operating-company/${operatingCompanyCode}/system/${systemName}/c-key/${cKeyMarking}/logout`
+//property api urls
+export const propertyListUrl = `administrator/operating-company/${aaCompanyCode}/system/${mksName}/property/search`
+export const propertyUrl = ({ uuid }: { uuid: string }) =>
+  `administrator/operating-company/${aaCompanyCode}/system/${mksName}/property/${uuid}`
+
+//cylinder api urls
+export const cylinderListUrl = `administrator/operating-company/${aaCompanyCode}/system/${mksName}/cylinder/search`
+export const cylinderUrl = ({ uuid }: { uuid: string }) =>
+  `administrator/operating-company/${aaCompanyCode}/system/${mksName}/cylinder/${uuid}`

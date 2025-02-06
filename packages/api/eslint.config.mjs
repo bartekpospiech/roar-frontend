@@ -8,6 +8,8 @@ export default [
       parser,
       globals: {
         window: true,
+        sessionStorage: true,
+        localStorage: true,
       },
     },
   },

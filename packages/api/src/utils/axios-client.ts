@@ -1,8 +1,8 @@
-import axios, { AxiosError, AxiosRequestConfig, AxiosRequestHeaders } from 'axios'
-import { Methods } from '../types'
+import axios, { AxiosError, AxiosRequestConfig } from 'axios'
+import { AxiosRequestHeaders, Methods } from '../types'
+import { refreshToken } from '../repository'
 
-const env = process.env.NODE_ENV === 'development' ? { DEBUG_ENABLED: true } : { DEBUG_ENABLED: false }
-const getApiBaseUrl = window.RUNTIME_CONFIG?.BASE_API_URL || 'http://localhost:4000'
+const getApiBaseUrl = window.RUNTIME_CONFIG?.BASE_API_URL || 'https://cwm-frontend1-gateway.cliqcwm.aa.st:8082/'
 
 const axiosInstance = axios.create({
   baseURL: getApiBaseUrl,
@@ -14,27 +14,29 @@ const axiosInstance = axios.create({
 
 axiosInstance.interceptors.response.use(
   axiosResponse => {
-    env.DEBUG_ENABLED && console.log(axiosResponse)
     return axiosResponse
   },
   (error: AxiosError) => {
-    env.DEBUG_ENABLED && console.log(error)
+    if (error.response?.status === 401) {
+      refreshToken()
+    }
+    if (error.response?.status === 403) {
+      refreshToken()
+    }
     return Promise.reject(error)
   }
 )
 
 axiosInstance.interceptors.request.use(
   axiosRequest => {
-    env.DEBUG_ENABLED && console.log(axiosRequest)
     return axiosRequest
   },
   (error: AxiosError) => {
-    env.DEBUG_ENABLED && console.log(error)
     if (error.response?.status === 401) {
-      //TODO: handle unauthorized requests
+      refreshToken()
     }
     if (error.response?.status === 403) {
-      //TODO: handle unauthorized requests
+      refreshToken()
     }
     return Promise.reject(error)
   }
@@ -44,12 +46,14 @@ export const request = async <RequestDataType, ResponseType>({
   url,
   method = Methods.get,
   data,
+  params,
   withCredentials = false,
   headers,
   responseType = 'json',
 }: {
   url: string
   method?: Methods
+  params?: RequestDataType
   data?: RequestDataType
   withCredentials?: boolean
   headers?: AxiosRequestHeaders
@@ -60,11 +64,11 @@ export const request = async <RequestDataType, ResponseType>({
     url,
   }
 
-  if (data && method === Methods.get) {
-    requestConfig.params = data
+  if (params) {
+    requestConfig.params = params
   }
 
-  if (data && method !== Methods.get) {
+  if (data) {
     requestConfig.data = data
   }
 
@@ -81,10 +85,9 @@ export const request = async <RequestDataType, ResponseType>({
   }
 
   const response = await axiosInstance(requestConfig)
-  // eslint-disable-next-line no-undef
   sessionStorage.setItem(
-    'count',
-    JSON.stringify(response.headers['x-total-count'] ? response.headers['x-total-count'] : 0)
+    'xsrf-token',
+    response.headers['x-xsrf-token'] ? response.headers['x-xsrf-token'] : sessionStorage.getItem('xsrf-token')
   )
   return response.data ?? response
 }

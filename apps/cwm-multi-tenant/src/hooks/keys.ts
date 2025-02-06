@@ -1,5 +1,6 @@
 export const queryKeys = {
-  GET_SYSTEM_INFO: 'getSystemInfo',
+  GET_SYSTEM_INFO: 'get-system-info',
+  GET_SYSTEM_SESSION: 'get-system-session',
   CYLINDERS_LIST: 'cylinders-list',
   CYLINDER: 'cylinder',
   KEYS_LIST: 'keys-list',

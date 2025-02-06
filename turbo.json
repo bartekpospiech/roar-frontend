@@ -1,7 +1,7 @@
 {
   "$schema": "https://turbo.build/schema.json",
-  "globalEnv": ["[A-Z]_APP_URL", "ROBOTS_TAG_HEADER_VALUE", "DEPLOYMENT_ENV"],
-  "globalDependencies": ["**/.env.*", ".env.production", ".env.development"],
+  "globalEnv": ["REACT_APP_BASE_API_URL", "ROBOTS_TAG_HEADER_VALUE", "DEPLOYMENT_ENV"],
+  "globalDependencies": ["**/.env.*", ".env.production", ".env"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
@@ -12,7 +12,9 @@
     },
     "dev": {
       "cache": false,
-      "persistent": false
+      "persistent": false,
+      "inputs": ["$TURBO_DEFAULT$", ".env.development.local", ".env.local", ".env.development", ".env"],
+      "env": ["NODE_ENV=development", "REACT_APP_BASE_API_URL"]
     },
     "test": {
       "dependsOn": ["^test"]
