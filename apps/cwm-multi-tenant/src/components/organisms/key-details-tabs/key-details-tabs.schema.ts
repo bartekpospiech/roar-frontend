@@ -21,8 +21,4 @@ export const KeyDetailsTabsSchema = (t: (typeof i18n)['t']) => [
     title: t('audit_trail'),
     id: 5,
   },
-  {
-    title: t('events'),
-    id: 6,
-  },
 ]
