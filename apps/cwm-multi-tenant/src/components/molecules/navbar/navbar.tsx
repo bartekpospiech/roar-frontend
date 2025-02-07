@@ -74,11 +74,21 @@ export const Navbar = (): JSX.Element => {
               <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
                 <Flex alignItems="center" justifyContent="space-between" w="full">
                   <ClipboardIcon mr="4" ml={isCollapsed ? '-1' : '-2'} /> {!isCollapsed && t('approvals')}
-                  {!isCollapsed && (
-                    <Tag variant="error" size="sm" borderRadius="full" ml="auto" fontWeight="700">
-                      2
-                    </Tag>
-                  )}
+                  <Tag
+                    size="sm"
+                    borderRadius="full"
+                    ml="auto"
+                    fontWeight="700"
+                    bgColor="red.800"
+                    color="white"
+                    borderColor="red.800"
+                    boxShadow="md"
+                    position={isCollapsed ? 'absolute' : 'relative'}
+                    right={isCollapsed ? '-1' : 'auto'}
+                    top={isCollapsed ? '-1' : 'auto'}
+                  >
+                    2
+                  </Tag>
                 </Flex>
               </Button>
             </NavLink>
