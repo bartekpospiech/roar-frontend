@@ -4,12 +4,10 @@ import {
   Accordion,
   AccordionItem,
   Box,
-  Button,
   ColumnDef,
   Drawer,
   Flex,
   Heading,
-  IconButton,
   Stack,
   Table,
   Text,
@@ -17,6 +15,7 @@ import {
   useControllableState,
   useDisclosure,
 } from '@roar/ui'
+import { Button, IconButton } from '@roar/ui-v2'
 import { useMemo } from 'react'
 
 import { KeyListFilters, NotFound, SearchForm } from '@/components'
@@ -37,11 +36,11 @@ export const KeyAccessesTab = () => {
         cell: ({ getValue }) => (
           <IconButton
             aria-label={getValue()}
-            bg="brand.100"
+            bg="{colors.brand.100}"
             size="sm"
-            variant="round"
+            variant="plain"
+            rounded="full"
             position="static"
-            isRound
             icon={getValue() === 'DYNAMIC' ? <KeyDynamic color="brand.800" /> : <KeyNormal color="brand.800" />}
           />
         ),
@@ -96,8 +95,8 @@ export const KeyAccessesTab = () => {
           <Button fontWeight="normal" variant="solid" size="sm" px={4} py={5}>
             {t('change_authorizations')}
           </Button>
-          <Button fontWeight="normal" variant="outline" size="sm" px={4} py={5} rightIcon={<KeyDynamic />}>
-            {t('Update key')}
+          <Button fontWeight="normal" variant="outline" size="sm" px={4} py={5}>
+            {t('Update key')} <KeyDynamic flexShrink={0} />
           </Button>
         </Flex>
       </Flex>

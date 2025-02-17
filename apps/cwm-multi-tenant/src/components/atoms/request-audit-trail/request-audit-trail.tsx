@@ -1,5 +1,6 @@
 import { useTranslation } from '@roar/locales'
-import { Button, Flex, Heading, Modal, Select, Text } from '@roar/ui'
+import { Flex, Heading, Modal, Select, Text } from '@roar/ui'
+import { Button } from '@roar/ui-v2'
 import { useState } from 'react'
 
 import { priorities } from './request-audit-trail.schema'

@@ -1,6 +1,7 @@
 import { LogoutIcon, UserIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Button, Divider, Flex, IconButton, LanguagePicker, Popover, Stack, Text } from '@roar/ui'
+import { Box, Divider, Flex, LanguagePicker, Popover, Stack, Text } from '@roar/ui'
+import { Button, IconButton } from '@roar/ui-v2'
 import { useState } from 'react'
 
 import { KeyBox } from '@/components'
@@ -54,15 +55,15 @@ export const Topbar = (): JSX.Element => {
           buttonTrigger={
             <Box>
               <IconButton
-                variant="round"
-                bg="brand.100"
+                variant="plain"
+                rounded="full"
+                bg="{colors.brand.100}"
                 w={10}
                 h={10}
                 p={2}
                 ml={8}
                 mr={2}
                 size="md"
-                isRound
                 icon={<UserIcon color="primary.light" />}
                 aria-label={t('user_profile')}
               />
@@ -78,8 +79,8 @@ export const Topbar = (): JSX.Element => {
           <Divider borderBottom="1px solid" borderColor="blackAlpha.300" my={4} />
           <Text>Account settings</Text>
           <Divider borderBottom="1px solid" borderColor="blackAlpha.300" my={4} />
-          <Button variant="ghost" size="md" color="brand.600" fontWeight="normal" fontSize="sm">
-            <LogoutIcon color="primary.light" mr={2} /> {t('log_out')}
+          <Button variant="ghost" size="md" color="{colors.brand.600}" fontWeight="normal" fontSize="sm">
+            <LogoutIcon color="{colors.primary.light}" /> {t('log_out')}
           </Button>
         </Popover>
       </Flex>

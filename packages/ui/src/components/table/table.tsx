@@ -1,10 +1,10 @@
 import { Table as ChakraTable, TableProps as ChakraTableProps, Skeleton, useDisclosure } from '@chakra-ui/react'
 import { CustomizeIcon } from '@roar/icons'
+import { Button } from '@roar/ui-v2'
 import { ColumnDef, getCoreRowModel, getSortedRowModel, SortingState, useReactTable } from '@tanstack/react-table'
 import { useState } from 'react'
 
 import { Box } from '../box/box'
-import { Button } from '../button/button'
 import { Drawer } from '../drawer/drawer'
 import { Flex } from '../flex/flex'
 import { Stack } from '../stack/stack'
@@ -101,13 +101,12 @@ export const Table = ({
             alignSelf="flex-end"
             size="sm"
             variant="solid"
-            leftIcon={<CustomizeIcon fill="primary.light" color="transparent" />}
-            bg="blackAlpha.200"
-            color="brand.600"
-            border="1px solid"
-            borderColor="blackAlpha.400"
-            _hover={{ bg: 'blackAlpha.300' }}
+            bg="{colors.blackAlpha.200}"
+            color="{colors.brand.600}"
+            border="1px solid {colors.blackAlpha.400}"
+            _hover={{ bg: '{colors.blackAlpha.300}' }}
           >
+            <CustomizeIcon flexShrink={0} fill="primary.light" color="transparent" />
             {customizeString}
           </Button>
         )}

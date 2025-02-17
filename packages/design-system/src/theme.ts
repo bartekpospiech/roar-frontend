@@ -5,7 +5,6 @@ import { colors } from './colors'
 import {
   Accordion,
   Alert,
-  Button,
   Checkbox,
   Divider,
   Drawer,
@@ -51,7 +50,6 @@ export const theme = extendTheme({
   components: {
     Accordion,
     Alert,
-    Button,
     Checkbox,
     Divider,
     Drawer,

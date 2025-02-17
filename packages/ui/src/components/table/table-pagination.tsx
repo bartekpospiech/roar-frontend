@@ -14,10 +14,9 @@ import {
   ChevronRightDoubleIcon,
   ChevronRightIcon,
 } from '@roar/icons'
+import { Button, IconButton } from '@roar/ui-v2'
 
 import { Box } from '../box/box'
-import { Button } from '../button/button'
-import { IconButton } from '../button/icon-button'
 import { Center } from '../center/center'
 import { Flex } from '../flex/flex'
 import { Menu } from '../menu/menu'
@@ -31,12 +30,12 @@ type TablePaginationProps = Omit<PaginationProps, 'children'> & {
 }
 
 const ButtonStyle = {
-  color: 'blackAlpha.800',
+  color: '{colors.blackAlpha.800}',
   fontWeight: 'medium',
-  borderRadius: 'full',
+  rounded: 'full',
   _selected: {
-    bgColor: 'brand.400',
-    color: 'blackAlpha.800',
+    bgColor: '{colors.brand.400}',
+    color: '{colors.blackAlpha.800}',
     fontWeight: '600',
   },
 }
@@ -76,9 +75,9 @@ export const TablePagination = (props: TablePaginationProps) => {
             <ListItem>
               <PaginationPageTrigger asChild value={1} type="page">
                 <IconButton
-                  variant="round"
+                  variant="plain"
                   size="md"
-                  isRound
+                  rounded="full"
                   icon={<ChevronLeftDoubleIcon />}
                   aria-label="First Page"
                 />
@@ -88,9 +87,9 @@ export const TablePagination = (props: TablePaginationProps) => {
             <ListItem>
               <PaginationPrevPageTrigger asChild>
                 <IconButton
-                  variant="round"
+                  variant="plain"
                   size="md"
-                  isRound
+                  rounded="full"
                   icon={<ChevronLeftIcon />}
                   aria-label="Previous Page"
                   mr={2}
@@ -103,7 +102,7 @@ export const TablePagination = (props: TablePaginationProps) => {
                 page.type === 'page' ? (
                   <ListItem key={index}>
                     <PaginationPageTrigger asChild {...page}>
-                      <Button variant="ghost" size="sm" {...ButtonStyle}>
+                      <Button variant="plain" size="sm" minW={0} w="32px" h="32px" {...ButtonStyle}>
                         {page.value}
                       </Button>
                     </PaginationPageTrigger>
@@ -111,7 +110,7 @@ export const TablePagination = (props: TablePaginationProps) => {
                 ) : (
                   <ListItem key={index} alignItems="center" display="flex">
                     <PaginationEllipsis index={index} asChild>
-                      <Button variant="ghost" size="md" pointerEvents="none" color="blackAlpha.800">
+                      <Button variant="ghost" size="md" pointerEvents="none" color="{colors.blackAlpha.800}">
                         &#8230;
                       </Button>
                     </PaginationEllipsis>
@@ -129,9 +128,9 @@ export const TablePagination = (props: TablePaginationProps) => {
             <ListItem>
               <PaginationNextPageTrigger asChild>
                 <IconButton
-                  variant="round"
+                  variant="plain"
                   size="md"
-                  isRound
+                  rounded="full"
                   icon={<ChevronRightIcon />}
                   aria-label="Next Page"
                   ml={2}
@@ -146,9 +145,9 @@ export const TablePagination = (props: TablePaginationProps) => {
                 type="page"
               >
                 <IconButton
-                  variant="round"
+                  variant="plain"
                   size="md"
-                  isRound
+                  rounded="full"
                   icon={<ChevronRightDoubleIcon />}
                   aria-label="Last Page"
                 />

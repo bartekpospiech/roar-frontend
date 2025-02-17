@@ -463,6 +463,9 @@ importers:
       '@roar/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
+      '@roar/ui-v2':
+        specifier: workspace:*
+        version: link:../ui-v2
       '@turbo/gen':
         specifier: ^2.0.4
         version: 2.3.3(@types/node@20.17.13)(typescript@5.7.3)

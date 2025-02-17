@@ -1,5 +1,6 @@
 import { useTranslation } from '@roar/locales'
-import { Button, Flex, Heading, Text } from '@roar/ui'
+import { Flex, Heading, Text } from '@roar/ui'
+import { Button } from '@roar/ui-v2'
 import { useResetRecoilState } from 'recoil'
 
 import { systemSettingsStore } from '@/store'

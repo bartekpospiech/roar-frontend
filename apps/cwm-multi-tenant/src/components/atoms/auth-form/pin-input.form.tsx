@@ -1,5 +1,6 @@
 import { useTranslation } from '@roar/locales'
-import { Button, Flex, PinInput } from '@roar/ui'
+import { Flex, PinInput } from '@roar/ui'
+import { Button } from '@roar/ui-v2'
 
 import { useLogin } from '@/hooks'
 
@@ -28,7 +29,7 @@ export const PinInputForm = ({ value, setValue }: PinInputFormProps): JSX.Elemen
         size="md"
         w="100%"
         type="submit"
-        isDisabled={value.length !== 6}
+        disabled={value.length !== 6}
         onClick={() => handleSubmit(value)}
       >
         {t('continue')}

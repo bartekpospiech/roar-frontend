@@ -4,12 +4,10 @@ import {
   Accordion,
   AccordionItem,
   Box,
-  Button,
   ColumnDef,
   Drawer,
   Flex,
   Heading,
-  IconButton,
   Stack,
   Table,
   Text,
@@ -17,6 +15,7 @@ import {
   useControllableState,
   useDisclosure,
 } from '@roar/ui'
+import { Button, IconButton } from '@roar/ui-v2'
 import { useMemo } from 'react'
 
 import { KeyListFilters, NotFound, SearchForm } from '@/components'
@@ -37,11 +36,11 @@ export const CylinderAccessesTab = () => {
         cell: ({ getValue }) => (
           <IconButton
             aria-label={getValue()}
-            bg="brand.100"
+            bg="{colors.brand.100}"
             size="sm"
-            variant="round"
+            rounded="full"
+            variant="plain"
             position="static"
-            isRound
             icon={getValue() === 'DYNAMIC' ? <KeyDynamic color="brand.800" /> : <KeyNormal color="brand.800" />}
           />
         ),

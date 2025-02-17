@@ -1,7 +1,7 @@
 import { EditIcon, PropertyIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Button, Divider, Flex, Heading, Stack, Text } from '@roar/ui'
-import { Tag } from '@roar/ui-v2'
+import { Box, Divider, Flex, Heading, Stack, Text } from '@roar/ui'
+import { Button, Tag } from '@roar/ui-v2'
 
 import { ActivateAppUser } from '@/components'
 
@@ -89,7 +89,7 @@ export const PropertyInformationTab = ({ data }: PropertyInformationTabProps): J
             {t('information')}
           </Heading>
           <Button variant="outline" size="sm" px={5}>
-            <EditIcon mr={3} color="transparent" /> {t('edit')}
+            <EditIcon color="transparent" /> {t('edit')}
           </Button>
         </Flex>
         <Divider orientation="horizontal" borderColor="blackAlpha.300" mb={6} />

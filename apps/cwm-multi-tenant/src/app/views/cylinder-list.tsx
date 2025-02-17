@@ -20,14 +20,13 @@ import {
   Container,
   Drawer,
   Heading,
-  IconButton,
   Table,
   Text,
   Tooltip,
   useControllableState,
   useDisclosure,
 } from '@roar/ui'
-import { Tag } from '@roar/ui-v2'
+import { IconButton, Tag } from '@roar/ui-v2'
 import { useMemo } from 'react'
 
 import { CylinderListFilters, SearchForm, useSearchForm } from '@/components'
@@ -80,11 +79,11 @@ const CylinderList = (): JSX.Element => {
           return (
             <IconButton
               aria-label={doubleCylinder ? t('double_cylinder') : t('single_cylinder')}
-              bg="brand.100"
+              bg="{colors.brand.100}"
               size="sm"
-              variant="round"
+              rounded="full"
+              variant="plain"
               position="static"
-              isRound
               icon={icon}
             />
           )

@@ -1,16 +1,6 @@
 import { useTranslation } from '@roar/locales'
-import {
-  Button,
-  Flex,
-  Heading,
-  Modal,
-  PinInput,
-  Stack,
-  Text,
-  useBoolean,
-  useControllableState,
-  useDisclosure,
-} from '@roar/ui'
+import { Flex, Heading, Modal, PinInput, Stack, Text, useBoolean, useControllableState, useDisclosure } from '@roar/ui'
+import { Button } from '@roar/ui-v2'
 import { useEffect } from 'react'
 
 import { ResetPinPukFormInputs, ResetPinPukFormLabels, ResetPinPukFormValidationSchema } from './reset-pin-puk.schema'
@@ -110,7 +100,7 @@ export const ResetPinPukForm = (): JSX.Element => {
       <Button
         variant="ghost"
         fontWeight="400"
-        color="brand.600"
+        color="{colors.brand.600}"
         justifyContent="start"
         size="sm"
         w={36}
