@@ -10,9 +10,9 @@ import {
   Progress,
   useBreakpointValue,
 } from '@chakra-ui/react'
+import { Button } from '@roar/ui-v2'
 import { ReactNode } from 'react'
 
-import { Button } from '../button/button'
 import { Stack } from '../stack/stack'
 
 type ModalProps = {
@@ -70,7 +70,7 @@ export const Modal = ({
               <Button variant="outline" onClick={onClose} size="md">
                 {cancel}
               </Button>
-              <Button variant="solid" onClick={onSaveHandle} size="md" isDisabled={saveDisabled}>
+              <Button variant="solid" onClick={onSaveHandle} size="md" disabled={saveDisabled}>
                 {save}
               </Button>
             </Stack>

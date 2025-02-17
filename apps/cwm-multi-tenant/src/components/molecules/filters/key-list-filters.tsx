@@ -1,5 +1,6 @@
 import { useTranslation } from '@roar/locales'
-import { Button, Checkbox, Flex, Text, useCheckboxGroup } from '@roar/ui'
+import { Checkbox, Flex, Text, useCheckboxGroup } from '@roar/ui'
+import { Button } from '@roar/ui-v2'
 import { useEffect } from 'react'
 
 type KeyListFiltersProps = {

@@ -1,6 +1,7 @@
 import { BatteryStatus1Icon, BatteryStatus3Icon, ChevronDownIcon, CKeyIcon, KeyNormal, RefreshIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Button, Divider, Flex, IconButton, Popover, Stack, Text } from '@roar/ui'
+import { Box, Divider, Flex, Popover, Stack, Text } from '@roar/ui'
+import { Button, IconButton } from '@roar/ui-v2'
 
 import { keys, Views } from './key-box.schema'
 
@@ -11,10 +12,10 @@ export const KeyBox = (): JSX.Element => {
       {keys.map(key => (
         <Flex alignItems="center" key={key.id} pr={3}>
           <IconButton
-            variant="round"
-            bg="brand.100"
+            variant="plain"
+            bg="{colors.brand.100}"
             size="md"
-            isRound
+            rounded="full"
             icon={key.type === 'c_key' ? <CKeyIcon /> : <KeyNormal />}
             aria-label={t(key.type)}
           />
@@ -42,10 +43,10 @@ export const KeyBox = (): JSX.Element => {
               <Flex gap={12} direction="row">
                 <Flex p={4}>
                   <IconButton
-                    variant="round"
-                    bg="brand.100"
+                    variant="plain"
+                    bg="{colors.brand.100}"
                     size="md"
-                    isRound
+                    rounded="full"
                     mr={3}
                     icon={key.type === 'c_key' ? <CKeyIcon /> : <KeyNormal />}
                     aria-label="Marking"
@@ -108,7 +109,7 @@ export const KeyBox = (): JSX.Element => {
               )}
               {key.type === 'key' && (
                 <Button variant="outline" size="md">
-                  <RefreshIcon fill="primary.light" color="transparent" mr={2} /> {t('get_key_status')}
+                  <RefreshIcon fill="primary.light" color="transparent" /> {t('get_key_status')}
                 </Button>
               )}
               {index < keys.length - 1 && <Divider borderBottom="1px solid" borderColor="blackAlpha.300" />}

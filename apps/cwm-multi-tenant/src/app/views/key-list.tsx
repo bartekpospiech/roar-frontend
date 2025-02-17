@@ -8,13 +8,12 @@ import {
   Container,
   Drawer,
   Heading,
-  IconButton,
   Table,
   Text,
   useControllableState,
   useDisclosure,
 } from '@roar/ui'
-import { Tag } from '@roar/ui-v2'
+import { IconButton, Tag } from '@roar/ui-v2'
 import { useMemo } from 'react'
 
 import { KeyListFilters, SearchForm, useSearchForm } from '@/components'
@@ -34,11 +33,11 @@ const KeyList = (): JSX.Element => {
         cell: ({ getValue }) => (
           <IconButton
             aria-label={getValue() as string}
-            bg="brand.100"
+            bg="{colors.brand.100}"
             size="sm"
-            variant="round"
+            variant="plain"
+            rounded="full"
             position="static"
-            isRound
             icon={getValue() === 'DYNAMIC' ? <KeyDynamic color="brand.800" /> : <KeyNormal color="brand.800" />}
           />
         ),

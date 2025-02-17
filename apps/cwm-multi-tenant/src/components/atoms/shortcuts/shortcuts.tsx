@@ -1,5 +1,6 @@
 import { useTranslation } from '@roar/locales'
-import { Box, Flex, Icon, IconButton, LinkOverlay, Text } from '@roar/ui'
+import { Box, Flex, Icon, LinkOverlay, Text } from '@roar/ui'
+import { IconButton } from '@roar/ui-v2'
 
 import { shortcuts } from './shortcuts.schema'
 
@@ -16,12 +17,12 @@ export const Shortcuts = () => {
             <Box mt={4} bg="white" boxShadow="md" borderRadius="2xl" px={10} py={6} w={56} maxW={56}>
               <Flex direction="column" align="center" justify="center">
                 <IconButton
-                  variant="round"
-                  bg="brand.100"
+                  variant="plain"
+                  rounded="full"
+                  bg="{colors.brand.100}"
                   size="md"
                   h={16}
                   w={16}
-                  isRound
                   icon={<Icon fill="primary.light" color="transparent" icon={shortcut.icon} />}
                   aria-label={t('key')}
                 />

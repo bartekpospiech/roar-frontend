@@ -1,5 +1,6 @@
 import { useTranslation } from '@roar/locales'
-import { Button, Flex, Heading, Input, Modal, Text } from '@roar/ui'
+import { Flex, Heading, Input, Modal, Text } from '@roar/ui'
+import { Button } from '@roar/ui-v2'
 import React, { useState } from 'react'
 
 export const ActivateAppUser = (): JSX.Element => {

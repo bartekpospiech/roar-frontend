@@ -2,8 +2,6 @@ import { ArrowDownIcon, FilterIcon, SearchIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import {
   Box,
-  Button,
-  CloseButton,
   Flex,
   Input,
   InputGroup,
@@ -15,7 +13,7 @@ import {
   Wrap,
   WrapItem,
 } from '@roar/ui'
-import { Tag } from '@roar/ui-v2'
+import { Button, CloseButton, Tag } from '@roar/ui-v2'
 import { RecoilState } from 'recoil'
 
 import { useSearchForm } from './search-form.hook'
@@ -102,7 +100,7 @@ export const SearchForm = ({
             {isIcon && searchValue === '' ? (
               <SearchIcon color="blackAlpha.600" boxSize={6} />
             ) : (
-              <CloseButton color="brand.800" onClick={() => setSearchValue('')} />
+              <CloseButton color="{colors.brand.800}" size="sm" onClick={() => setSearchValue('')} />
             )}
           </InputRightElement>
         </InputGroup>
@@ -113,16 +111,14 @@ export const SearchForm = ({
           <Button
             size="md"
             h={10}
-            px={10}
-            bg="blackAlpha.200"
-            color="brand.600"
-            border="1px solid"
-            fontWeight="normal"
-            borderColor="blackAlpha.400"
-            _hover={{ bg: 'blackAlpha.300' }}
+            px={7}
+            bg="{colors.blackAlpha.200}"
+            color="{colors.brand.600}"
+            border="1px solid {colors.blackAlpha.400}"
+            _hover={{ bg: '{colors.blackAlpha.300}' }}
             onClick={onFilterClick}
           >
-            <FilterIcon mr={2} color="primary.light" fill="primary.light" />
+            <FilterIcon flexShrink={0} color="primary.light" fill="primary.light" />
             {t('filter')}
           </Button>
         )}

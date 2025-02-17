@@ -1,6 +1,5 @@
 export * from './accordion'
 export * from './alert'
-export * from './button'
 export * from './checkbox'
 export * from './divider'
 export * from './drawer'

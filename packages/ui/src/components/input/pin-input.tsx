@@ -9,8 +9,8 @@ import {
   useBoolean,
 } from '@chakra-ui/react'
 import { ErrorAlertIcon, EyeClosedIcon, EyeIcon } from '@roar/icons'
+import { IconButton } from '@roar/ui-v2'
 
-import { IconButton } from '../button/icon-button'
 import { Text } from '../text/text'
 
 type PinInputProps = {

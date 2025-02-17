@@ -1,13 +1,6 @@
-import {
-  chakra,
-  FormControl,
-  FormErrorMessage,
-  FormLabel,
-  IconButton,
-  Input,
-  useControllableState,
-} from '@chakra-ui/react'
+import { chakra, FormControl, FormErrorMessage, FormLabel, Input, useControllableState } from '@chakra-ui/react'
 import { ChevronDownIcon, ChevronUpIcon } from '@roar/icons'
+import { IconButton } from '@roar/ui-v2'
 import { useCombobox } from 'downshift'
 
 import { Flex } from '../flex/flex'
@@ -71,6 +64,7 @@ export const Select = ({
           size="md"
           ml={2}
           variant="ghost"
+          _expanded={{ bg: 'transparent' }}
           position="absolute"
           right={1}
           zIndex={9}

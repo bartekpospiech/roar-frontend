@@ -9,8 +9,8 @@ import {
   PropertyIcon,
 } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Button, CloseButton, Divider, Flex, Stack, Text, useMediaQuery } from '@roar/ui'
-import { Tag } from '@roar/ui-v2'
+import { Box, Divider, Flex, Stack, Text, useMediaQuery } from '@roar/ui'
+import { Button, CloseButton, Tag } from '@roar/ui-v2'
 import { useDeferredValue, useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 
@@ -55,14 +55,22 @@ export const Navbar = (): JSX.Element => {
                 <Text fontSize="lg" fontWeight="bold" ml="1" color="white" transition="max-width 0.3s ease">
                   Web manager
                 </Text>
-                <CloseButton onClick={toggleNavbar} color="primary.light" ml="auto" />
+                <CloseButton
+                  h="32px"
+                  minW={0}
+                  w="32px"
+                  onClick={toggleNavbar}
+                  color="{colors.primary.light}"
+                  _hover={{ bg: '{colors.blackAlpha.100}' }}
+                  ml="auto"
+                />
               </>
             )}
           </Flex>
           <Stack spacing="2" w="full">
             <NavLink to={AppRoute.DASHBOARD}>
               <Button size="md" variant="ghost" {...buttonStyles} pl={4}>
-                <HomeIcon mr="4" ml="-2" /> {!isCollapsed && t('home')}
+                <HomeIcon mr="2" ml="-2" /> {!isCollapsed && t('home')}
               </Button>
             </NavLink>
             {navbarSchema.map(({ name, id, icon, paths }) => {

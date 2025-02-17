@@ -23,6 +23,7 @@
     "@roar/eslint-config": "workspace:*",
     "@roar/icons": "workspace:*",
     "@roar/typescript-config": "workspace:*",
+    "@roar/ui-v2": "workspace:*",
     "@turbo/gen": "^2.0.4",
     "@types/eslint": "^9.6.1",
     "@types/node": "^20.14.5",

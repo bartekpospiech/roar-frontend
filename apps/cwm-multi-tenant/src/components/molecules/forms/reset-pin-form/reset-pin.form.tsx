@@ -1,16 +1,6 @@
 import { useTranslation } from '@roar/locales'
-import {
-  Button,
-  Flex,
-  Heading,
-  Modal,
-  PinInput,
-  Stack,
-  Text,
-  useBoolean,
-  useControllableState,
-  useDisclosure,
-} from '@roar/ui'
+import { Flex, Heading, Modal, PinInput, Stack, Text, useBoolean, useControllableState, useDisclosure } from '@roar/ui'
+import { Button } from '@roar/ui-v2'
 import { useEffect } from 'react'
 
 import { ResetPinFormInputs, ResetPinFormLabels, ResetPinFormValidationSchema } from './reset-pin.schema'
@@ -106,7 +96,7 @@ export const ResetPinForm = (): JSX.Element => {
 
   return (
     <>
-      <Button variant="unstyled" color="black" fontWeight="400" onClick={onOpen} data-testid="reset-pin.button">
+      <Button variant="ghost" color="black" fontWeight="400" onClick={onOpen} data-testid="reset-pin.button">
         {t('forms.change_pin')}
       </Button>
       <Modal

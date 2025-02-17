@@ -1,6 +1,7 @@
 import { ArrowCircleIcon, EditIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Button, Card, Checkbox, Flex, Grid, Input, Select, Text, useControllableState } from '@roar/ui'
+import { Card, Checkbox, Flex, Grid, Input, Select, Text, useControllableState } from '@roar/ui'
+import { Button } from '@roar/ui-v2'
 import { useRecoilState } from 'recoil'
 
 import { DeletePerson, EditableButton, PrintReceipts, TimeReach } from '@/components'
@@ -131,8 +132,8 @@ export const AdministartionTab = (): JSX.Element => {
               <Text fontSize="sm" fontWeight="semibold">
                 {t('system_settings.cylinder_custom_fields')}
               </Text>
-              <Button size="md" rightIcon={<EditIcon />}>
-                {t('configure')}
+              <Button size="md">
+                {t('configure')} <EditIcon />
               </Button>
             </Flex>
           </Flex>

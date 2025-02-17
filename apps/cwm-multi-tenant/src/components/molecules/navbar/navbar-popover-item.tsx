@@ -1,5 +1,6 @@
 import { useTranslation } from '@roar/locales'
-import { Box, Button, Icon, Popover, Stack, Text } from '@roar/ui'
+import { Box, Icon, Popover, Stack, Text } from '@roar/ui'
+import { Button } from '@roar/ui-v2'
 import { NavLink } from 'react-router-dom'
 
 import { buttonStyles } from './navbar-styles'
@@ -30,7 +31,13 @@ export const NavbarPopoverItem = ({ name, icon, paths }: NavbarComponentProps) =
               {({ isActive }) => (
                 <>
                   {isActive ? (
-                    <Button size="md" variant="ghost" {...buttonStyles} bg="brand.200" color="primary.default">
+                    <Button
+                      size="md"
+                      variant="ghost"
+                      {...buttonStyles}
+                      bg="{colors.brand.200}"
+                      color="{colors.primary.default}"
+                    >
                       {t(item.name)}
                     </Button>
                   ) : (
@@ -51,7 +58,13 @@ export const NavbarPopoverItem = ({ name, icon, paths }: NavbarComponentProps) =
                   {({ isActive }) => (
                     <>
                       {isActive ? (
-                        <Button size="md" variant="ghost" {...buttonStyles} bg="brand.200" color="primary.default">
+                        <Button
+                          size="md"
+                          variant="ghost"
+                          {...buttonStyles}
+                          bg="{colors.brand.200}"
+                          color="{colors.primary.default}"
+                        >
                           {t(subItem.name)}
                         </Button>
                       ) : (

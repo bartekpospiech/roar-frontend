@@ -1,2 +1,5 @@
 export * from './components/provider'
-export * from './components/tag'
+export * from './components/tag/tag'
+export * from './components/button/button'
+export * from './components/button/close-button'
+export * from './components/button/icon-button'
