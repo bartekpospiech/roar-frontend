@@ -9,6 +9,6 @@
     }
   },
   "references": [{ "path": "./tsconfig.node.json" }],
-  "include": ["vite.config.js", ".eslintrc.cjs", "**/*.ts", "**/*.tsx", "src"],
+  "include": [".eslintrc.cjs", "**/*.ts", "**/*.tsx", "src"],
   "exclude": ["node_modules", "dist", "build"]
 }
