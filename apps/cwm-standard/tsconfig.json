@@ -5,10 +5,10 @@
     "outDir": "dist",
     "composite": true,
     "paths": {
-      "@/*": ["./src/*"],
-    },
+      "@/*": ["./src/*"]
+    }
   },
   "references": [{ "path": "./tsconfig.node.json" }],
-  "include": ["vite.config.js", ".eslintrc.cjs", "**/*.ts", "**/*.tsx", "src"],
-  "exclude": ["node_modules", "dist", "build"],
+  "include": [".eslintrc.cjs", "**/*.ts", "**/*.tsx", "src"],
+  "exclude": ["node_modules", "dist", "build"]
 }
