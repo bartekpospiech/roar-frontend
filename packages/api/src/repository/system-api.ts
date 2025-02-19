@@ -15,7 +15,7 @@ export const fetchSystemInfo = async (): Promise<SystemInfo> =>
 export const fetchSystemSession = async (): Promise<AdministratorSession> =>
   await request<unknown, AdministratorSession>({
     method: Methods.get,
-    url: systemSessionUrl,
+    url: systemSessionUrl(),
     withCredentials: true,
     headers: {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),

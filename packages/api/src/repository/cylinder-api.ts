@@ -18,7 +18,7 @@ export const fetchCylinderList = async ({
 }: CylinderListRequest): Promise<SearchCylindersResponse> =>
   await request<unknown, SearchCylindersResponse>({
     method: Methods.post,
-    url: cylinderListUrl,
+    url: cylinderListUrl(),
     params: {
       'page-size': limit,
       page: page,

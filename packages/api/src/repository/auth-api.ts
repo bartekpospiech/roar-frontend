@@ -11,7 +11,7 @@ type LoginInitRequest = {
 export const loginInit = async ({ pin }: LoginInitRequest): Promise<InteractionRequestId> =>
   await request<LoginInitRequest, InteractionRequestId>({
     method: Methods.post,
-    url: loginInitUrl,
+    url: loginInitUrl(),
     data: { pin },
     withCredentials: true,
     headers: {
@@ -22,7 +22,7 @@ export const loginInit = async ({ pin }: LoginInitRequest): Promise<InteractionR
 export const loginStatus = async ({ interactionRequestId }: InteractionRequestId): Promise<LoginStatusResponse> =>
   await request<InteractionRequestId, LoginStatusResponse>({
     method: Methods.post,
-    url: loginStatusUrl,
+    url: loginStatusUrl(),
     data: { interactionRequestId },
     withCredentials: true,
     headers: {
@@ -33,7 +33,7 @@ export const loginStatus = async ({ interactionRequestId }: InteractionRequestId
 export const refreshToken = async () => {
   await request<unknown, unknown>({
     method: Methods.post,
-    url: refreshTokenUrl,
+    url: refreshTokenUrl(),
     withCredentials: true,
     headers: {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
@@ -44,7 +44,7 @@ export const refreshToken = async () => {
 export const logout = async (): Promise<unknown> =>
   await request<unknown, unknown>({
     method: Methods.post,
-    url: logoutUrl,
+    url: logoutUrl(),
     withCredentials: true,
     headers: {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),

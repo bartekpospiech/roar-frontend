@@ -14,7 +14,7 @@ type KeyListRequest = {
 export const fetchKeyList = async ({ limit, page }: KeyListRequest): Promise<SearchKeysResponse> =>
   await request<unknown, SearchKeysResponse>({
     method: Methods.post,
-    url: keyListUrl,
+    url: keyListUrl(),
     params: {
       'page-size': limit,
       page: page,
