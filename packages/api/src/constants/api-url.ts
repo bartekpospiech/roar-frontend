@@ -1,29 +1,36 @@
-const aaCompanyCode = sessionStorage.getItem('aaCompanyCode')
-const mksName = sessionStorage.getItem('mksName')
-const cKeyMarking = sessionStorage.getItem('cKeyMarking')
+const aaCompanyCode = () => sessionStorage.getItem('aaCompanyCode') || ''
+const mksName = () => sessionStorage.getItem('mksName') || ''
+const cKeyMarking = () => sessionStorage.getItem('cKeyMarking') || ''
 
 //system api urls
 export const systemInfoUrl = '/administrator/system-info'
-export const systemSessionUrl = `/administrator/operating-company/${aaCompanyCode}/system/${mksName}/session`
+export const systemSessionUrl = () => `/administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/session`
 
 //auth api urls
-export const loginInitUrl = `administrator/operating-company/${aaCompanyCode}/system/${mksName}/c-key/${cKeyMarking}/login/init`
-export const loginStatusUrl = `administrator/operating-company/${aaCompanyCode}/system/${mksName}/c-key/${cKeyMarking}/login/status`
-export const loginCancelUrl = `administrator/operating-company/${aaCompanyCode}/system/${mksName}/c-key/${cKeyMarking}/login/cancel`
-export const logoutUrl = `administrator/operating-company/${aaCompanyCode}/system/${mksName}/c-key/${cKeyMarking}/logout`
-export const refreshTokenUrl = `administrator/operating-company/${aaCompanyCode}/system/${mksName}/c-key/${cKeyMarking}/access-token/refresh`
+export const loginInitUrl = () =>
+  `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/c-key/${cKeyMarking()}/login/init`
+export const loginStatusUrl = () =>
+  `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/c-key/${cKeyMarking()}/login/status`
+export const loginCancelUrl = () =>
+  `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/c-key/${cKeyMarking()}/login/cancel`
+export const logoutUrl = () =>
+  `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/c-key/${cKeyMarking()}/logout`
+export const refreshTokenUrl = () =>
+  `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/c-key/${cKeyMarking()}/access-token/refresh`
 
 //key api urls
-export const keyListUrl = `administrator/operating-company/${aaCompanyCode}/system/${mksName}/key/search`
+export const keyListUrl = () => `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/key/search`
 export const keyUrl = ({ uuid }: { uuid: string }) =>
-  `administrator/operating-company/${aaCompanyCode}/system/${mksName}/key/${uuid}`
+  `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/key/${uuid}`
 
 //property api urls
-export const propertyListUrl = `administrator/operating-company/${aaCompanyCode}/system/${mksName}/property/search`
+export const propertyListUrl = () =>
+  `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/property/search`
 export const propertyUrl = ({ uuid }: { uuid: string }) =>
-  `administrator/operating-company/${aaCompanyCode}/system/${mksName}/property/${uuid}`
+  `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/property/${uuid}`
 
 //cylinder api urls
-export const cylinderListUrl = `administrator/operating-company/${aaCompanyCode}/system/${mksName}/cylinder/search`
+export const cylinderListUrl = () =>
+  `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/cylinder/search`
 export const cylinderUrl = ({ uuid }: { uuid: string }) =>
-  `administrator/operating-company/${aaCompanyCode}/system/${mksName}/cylinder/${uuid}`
+  `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/cylinder/${uuid}`

@@ -12,7 +12,7 @@ type PropertyListRequest = {
 export const fetchPropertyList = async ({ limit, page }: PropertyListRequest): Promise<unknown> =>
   await request<unknown, SearchPropertyResponse>({
     method: Methods.post,
-    url: propertyListUrl,
+    url: propertyListUrl(),
     params: {
       'page-size': limit,
       page: page,
