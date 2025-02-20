@@ -1,5 +1,3 @@
-export * from './components/accordion/accordion'
-export * from './components/accordion/accordion-item'
 export * from './components/alert/alert'
 export * from './components/animations/animations'
 export * from './components/box/box'

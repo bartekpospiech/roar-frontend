@@ -10,8 +10,8 @@ export const accordionRecipe = defineSlotRecipe({
       bg: 'white',
     },
     itemTrigger: {
-      py: 4,
       px: 6,
+      minH: 14,
       borderTop: 'none',
       borderBottom: '1px solid',
       borderColor: '{colors.blackAlpha.300}',
@@ -21,6 +21,7 @@ export const accordionRecipe = defineSlotRecipe({
     },
     itemContent: {
       py: 4,
+      px: 4,
       borderTop: '1px solid',
       borderColor: '{colors.blackAlpha.300}',
     },
