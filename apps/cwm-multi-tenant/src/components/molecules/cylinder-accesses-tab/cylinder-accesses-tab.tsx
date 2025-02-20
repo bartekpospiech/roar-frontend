@@ -1,8 +1,6 @@
 import { KeyDynamic, KeyNormal } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import {
-  Accordion,
-  AccordionItem,
   Box,
   ColumnDef,
   Drawer,
@@ -15,7 +13,14 @@ import {
   useControllableState,
   useDisclosure,
 } from '@roar/ui'
-import { Button, IconButton } from '@roar/ui-v2'
+import {
+  AccordionItem,
+  AccordionItemContent,
+  AccordionItemTrigger,
+  AccordionRoot,
+  Button,
+  IconButton,
+} from '@roar/ui-v2'
 import { useMemo } from 'react'
 
 import { KeyListFilters, NotFound, SearchForm } from '@/components'
@@ -104,46 +109,53 @@ export const CylinderAccessesTab = () => {
           </Box>
         </Tooltip>
       </Flex>
-      <Accordion allowToggle defaultIndex={[0]}>
-        <AccordionItem title={t('actual_accesses')}>
-          <Stack bg="white">
-            {Array.isArray(accessKeysDummy) && accessKeysDummy.length > 0 ? (
-              <>
-                <Text my={4}>{t('keys_open_cylinder')}</Text>
-                <Box w="75%">
-                  <SearchForm
-                    searchFormState={cylinderActualAccessesSearchFormState}
-                    tagsState={tagsCylinderActualAccessesState}
-                    options={[
-                      { label: 'Name', id: 'name', value: 'name' },
-                      { label: 'Marking', id: 'marking', value: 'marking' },
-                    ]}
-                    optionsFilter={[{ label: 'Type', id: 'type', value: 'type' }]}
-                    onFilterClick={onOpen}
-                    isDropdown
-                    isIcon
-                    isFilter
+      <AccordionRoot collapsible>
+        <AccordionItem>
+          <AccordionItemTrigger>
+            <Text fontWeight="bold" color="primary.default">
+              {t('actual_accesses')}
+            </Text>
+          </AccordionItemTrigger>
+          <AccordionItemContent>
+            <Stack bg="white">
+              {Array.isArray(accessKeysDummy) && accessKeysDummy.length > 0 ? (
+                <>
+                  <Text my={4}>{t('keys_open_cylinder')}</Text>
+                  <Box w="75%">
+                    <SearchForm
+                      searchFormState={cylinderActualAccessesSearchFormState}
+                      tagsState={tagsCylinderActualAccessesState}
+                      options={[
+                        { label: 'Name', id: 'name', value: 'name' },
+                        { label: 'Marking', id: 'marking', value: 'marking' },
+                      ]}
+                      optionsFilter={[{ label: 'Type', id: 'type', value: 'type' }]}
+                      onFilterClick={onOpen}
+                      isDropdown
+                      isIcon
+                      isFilter
+                    />
+                  </Box>
+                  <Table
+                    data={accessKeysDummy}
+                    columns={cylinderAccessesColumns}
+                    page={1}
+                    count={3}
+                    pageSize={10}
+                    limit="10"
+                    isCustomize={false}
                   />
-                </Box>
-                <Table
-                  data={accessKeysDummy}
-                  columns={cylinderAccessesColumns}
-                  page={1}
-                  count={3}
-                  pageSize={10}
-                  limit="10"
-                  isCustomize={false}
-                />
-                <Drawer header={t('filter')} isOpen={isOpen} onClose={onClose} id="key_filters">
-                  <KeyListFilters status={status} type={type} setStatus={setStatus} setType={setType} />
-                </Drawer>
-              </>
-            ) : (
-              <NotFound title={t('no_access_profiles')} />
-            )}
-          </Stack>
+                  <Drawer header={t('filter')} isOpen={isOpen} onClose={onClose} id="key_filters">
+                    <KeyListFilters status={status} type={type} setStatus={setStatus} setType={setType} />
+                  </Drawer>
+                </>
+              ) : (
+                <NotFound title={t('no_access_profiles')} />
+              )}
+            </Stack>
+          </AccordionItemContent>
         </AccordionItem>
-      </Accordion>
+      </AccordionRoot>
     </Stack>
   )
 }

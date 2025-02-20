@@ -1,5 +1,6 @@
-import { HStack, IconButton, Input, useNumberInput } from '@chakra-ui/react'
+import { IconButton, Input, useNumberInput } from '@chakra-ui/react'
 import { MinusIcon, PlusIcon } from '@roar/icons'
+import { Stack } from '@roar/ui-v2'
 
 type NumberInputProps = {
   step?: number
@@ -23,7 +24,7 @@ export const NumberInput = ({ step = 1, defaultValue = 0, min, max, precision }:
   const input = getInputProps()
 
   return (
-    <HStack w="auto" maxW={36}>
+    <Stack w="auto" maxW={36} align="center" direction="row">
       <IconButton {...dec} size="md" variant="outline" icon={<MinusIcon />} aria-label="Decrement" />
       <Input
         {...input}
@@ -34,6 +35,6 @@ export const NumberInput = ({ step = 1, defaultValue = 0, min, max, precision }:
         value={input.value > 999 ? '+999' : input.value}
       />
       <IconButton {...inc} size="md" variant="outline" icon={<PlusIcon />} aria-label="Increment" />
-    </HStack>
+    </Stack>
   )
 }

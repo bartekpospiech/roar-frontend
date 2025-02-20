@@ -1,5 +1,7 @@
 export * from './components/provider'
+export * from './components/accordion/accordion'
 export * from './components/tag/tag'
 export * from './components/button/button'
 export * from './components/button/close-button'
 export * from './components/button/icon-button'
+export * from './components/stack/stack'

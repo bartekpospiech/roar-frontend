@@ -3,7 +3,6 @@ import { theme as baseTheme, extendTheme, type ThemeConfig } from '@chakra-ui/re
 import { breakpoints } from './breakpoints'
 import { colors } from './colors'
 import {
-  Accordion,
   Alert,
   Checkbox,
   Divider,
@@ -48,7 +47,6 @@ export const theme = extendTheme({
   sizes,
   semanticTokens: semantic_tokens,
   components: {
-    Accordion,
     Alert,
     Checkbox,
     Divider,
