@@ -2,26 +2,14 @@ import { EditIcon, KeyDynamic, KeyNormal } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Box, Divider, Flex, Heading, Stack, Text } from '@roar/ui'
 import { Button, Tag } from '@roar/ui-v2'
+import { useParams } from 'react-router-dom'
 
-type KeyInformationTabProps = {
-  data: {
-    name: string
-    id: string
-    type: string
-    status: string
-    secondMarking: string
-    firmwareVersion: string
-    assignedTo: {
-      displayName: string
-    }
-    marking: string
-    currentLoalSize: number
-  }
-}
+import { useSingleKey } from '@/hooks'
 
-export const KeyInformationTab = ({ data }: KeyInformationTabProps): JSX.Element => {
-  const { t } = useTranslation()
-  const valueStatus = data.status
+export const KeyInformationTab = (): JSX.Element => {
+  const { uuid = '' } = useParams<{ uuid: string }>()
+  const { data, isPending } = useSingleKey({ uuid })
+  const { t } = useTranslation('keys')
 
   const variantMap: Record<string, 'subtle' | 'gray' | 'warning' | 'danger'> = {
     LOST: 'warning',
@@ -30,7 +18,7 @@ export const KeyInformationTab = ({ data }: KeyInformationTabProps): JSX.Element
     IN_STOCK: 'gray',
   }
 
-  const variant = variantMap[valueStatus] || 'gray'
+  const variant = variantMap[data?.status || 'IN_STOCK']
 
   const formatLabel = (label: string) => {
     const lowerCasedLabel = label.toLowerCase()
@@ -39,11 +27,15 @@ export const KeyInformationTab = ({ data }: KeyInformationTabProps): JSX.Element
     return words.join(' ')
   }
 
+  if (isPending) {
+    return <div>Loading...</div>
+  }
+
   return (
     <Stack direction="row" spacing={6} w="full" my={6} alignItems="stretch">
       <Flex direction="column" justifyContent="flex-start" alignItems="center">
         <Flex direction="initial" justifyContent="center" alignItems="center" p={4} mt="0px" zIndex={2}>
-          {data.type === 'DYNAMIC' ? <KeyDynamic {...iconStyle} /> : <KeyNormal {...iconStyle} />}
+          {data?.type === 'DYNAMIC' ? <KeyDynamic {...iconStyle} /> : <KeyNormal {...iconStyle} />}
         </Flex>
         <Flex
           direction="column"
@@ -58,15 +50,15 @@ export const KeyInformationTab = ({ data }: KeyInformationTabProps): JSX.Element
           zIndex={1}
         >
           <Heading fontSize="lg" mb={2}>
-            {data.name}
+            {data?.name}
           </Heading>
           <Text fontSize="lg" mb={4}>
-            {data.marking}
+            {data?.marking}
           </Text>
           <Tag mb={6} variant={variant} width="auto" alignSelf="center">
-            {formatLabel(valueStatus)}
+            {formatLabel(data?.status ?? '')}
           </Tag>
-          {valueStatus === 'HANDED_OUT' && (
+          {data?.status === 'HANDED_OUT' && (
             <Button size="md" mb={4}>
               {t('hand_in_key')}
             </Button>
@@ -89,36 +81,36 @@ export const KeyInformationTab = ({ data }: KeyInformationTabProps): JSX.Element
         <Stack direction="row" gap={6}>
           <Flex direction="column" flex="1">
             <Heading fontSize="sm" mb={2} fontWeight="bold">
-              Second marking
+              {t('second_marking')}
             </Heading>
             <Text fontSize="sm" mb={4}>
-              {data.secondMarking || 'No second marking'}
+              {data?.secondMarking || t('no_second_marking')}
             </Text>
             <Heading fontSize="sm" mb={2}>
               Type
             </Heading>
             <Text fontSize="sm" mb={4}>
-              {data.type}
+              {data?.type}
             </Text>
             <Heading fontSize="sm" mb={2}>
-              Firmware
+              {t('firmware')}
             </Heading>
             <Text fontSize="sm" mb={4}>
-              {data.firmwareVersion}
+              {data?.firmwareVersion}
             </Text>
           </Flex>
           <Flex direction="column" flex="1">
             <Heading fontSize="sm" mb={2}>
-              Assinged to
+              {t('assigned_to')}
             </Heading>
             <Text fontSize="sm" mb={4}>
-              {data.assignedTo ? data.assignedTo.displayName : ''}
+              {data?.assignedTo ? data.assignedTo.displayName : t('unassigned')}
             </Text>
             <Heading fontSize="sm" mb={2}>
-              Access list size
+              {t('current_local_size')}
             </Heading>
             <Text fontSize="sm" mb={4}>
-              {data.currentLoalSize?.toLocaleString() || 'No access list'}
+              {data?.currentLoalSize?.toLocaleString() || t('no_access_list')}
             </Text>
           </Flex>
         </Stack>

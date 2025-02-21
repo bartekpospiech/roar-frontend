@@ -1,4 +1,5 @@
 {
+  "assigned_to": "Assigned to",
   "broken": "Broken",
   "accesses": "Accesses",
   "audit_trail": "Audit trail",
@@ -36,6 +37,7 @@
     "visitor": "Visitor",
     "zip_code": "Zip code"
   },
+  "current_local_size": "Access size list",
   "customize": "Customize",
   "customize_table": "Customize table",
   "dynamic": "Dynamic",
@@ -50,6 +52,10 @@
   "electronic": "Electronic",
   "employee": "Employee",
   "employees": "Employees",
+  "empty_state": {
+    "description": "There were no keys found, please change your search criteria.",
+    "title": "No keys"
+  },
   "filter": "Filter",
   "firmware": "Firmware",
   "first_name": "First name",
@@ -86,6 +92,8 @@
   "last_name": "Last name",
   "location": "Location",
   "new_person": "New person",
+  "no_access_list": "No access size list",
+  "no_second_marking": "No second marking",
   "organisation": "Organisation",
   "other_information": "Other information",
   "person_and_key": "Person and key",
@@ -123,6 +131,8 @@
     "firstName": "First name",
     "lastName": "Last name"
   },
+  "second_marking": "Second marking",
+  "unassigned": "Unassigned",
   "visitor": "Visitor",
   "visitors": "Visitors"
 }

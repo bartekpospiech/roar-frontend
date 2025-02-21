@@ -141,7 +141,7 @@ export const TablePagination = (props: TablePaginationProps) => {
             <ListItem>
               <PaginationPageTrigger
                 asChild
-                value={props.pageSize ? (props.count / props.pageSize) * page : 0}
+                value={props.pageSize ? Math.round((props.count / props.pageSize) * page) : 0}
                 type="page"
               >
                 <IconButton
@@ -158,7 +158,8 @@ export const TablePagination = (props: TablePaginationProps) => {
           {pageSize && (
             <Flex alignItems="center" mr={6}>
               <Text color="blackAlpha.700">
-                {page === 1 ? 1 : pageSize * (page - 1) + 1} - {pageSize * page} of {count}
+                {page === 1 ? 1 : pageSize * (page - 1) + 1} - {pageSize * page > count ? count : pageSize * page} of{' '}
+                {count}
               </Text>
               <Text ml={1} color="blackAlpha.700">
                 Items

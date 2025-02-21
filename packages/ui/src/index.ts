@@ -56,6 +56,7 @@ export * from './components/providers'
 // hooks export
 export * from './hooks/chakra.hooks'
 export * from './hooks/stepper.hooks'
+export * from './hooks/table.hooks'
 
 // types export
 export * from './types/chakra.types'

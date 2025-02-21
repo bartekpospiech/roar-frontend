@@ -8,19 +8,23 @@ import {
   Container,
   Drawer,
   Heading,
+  Image,
   Table,
   Text,
   useControllableState,
   useDisclosure,
+  useTablePagination,
 } from '@roar/ui'
-import { IconButton, Tag } from '@roar/ui-v2'
+import { Tag } from '@roar/ui-v2'
 import { useMemo } from 'react'
+import { useSearchParams } from 'react-router-dom'
 
-import { KeyListFilters, SearchForm, useSearchForm } from '@/components'
+import { EmptyState, KeyListFilters, SearchForm, useSearchForm } from '@/components'
 import { useKeys } from '@/hooks'
 import { keysState, tagsKeysState } from '@/store'
 
 const KeyList = (): JSX.Element => {
+  const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
   const { t } = useTranslation('keys')
   const count = JSON.parse(sessionStorage.getItem('count') || '0')
   const { isOpen, onOpen, onClose } = useDisclosure()
@@ -31,16 +35,9 @@ const KeyList = (): JSX.Element => {
         accessorKey: 'type',
         id: 'Type',
         cell: ({ getValue }) => (
-          <IconButton
-            aria-label={getValue() as string}
-            bg="{colors.brand.100}"
-            size="sm"
-            variant="plain"
-            rounded="full"
-            position="static"
-            icon={getValue() === 'DYNAMIC' ? <KeyDynamic color="brand.800" /> : <KeyNormal color="brand.800" />}
-          />
+          <>{getValue() === 'DYNAMIC' ? <KeyDynamic color="brand.800" /> : <KeyNormal color="brand.800" />}</>
         ),
+        size: 12,
         enableSorting: false,
       },
       {
@@ -48,7 +45,17 @@ const KeyList = (): JSX.Element => {
         accessorKey: 'marking',
         id: 'Marking',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={48} fontWeight="bold" fontSize="sm">
+          <Text noOfLines={1} w={24} fontWeight="bold" fontSize="sm">
+            {getValue() as string}
+          </Text>
+        ),
+      },
+      {
+        header: t('second_marking'),
+        accessorKey: 'secondMarking',
+        id: 'second_marking',
+        cell: ({ getValue }) => (
+          <Text noOfLines={1} w={40} fontWeight="bold" fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -56,9 +63,9 @@ const KeyList = (): JSX.Element => {
       {
         header: t('name'),
         accessorKey: 'name',
-        id: 'Name',
+        id: 'name',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={60} fontSize="sm">
+          <Text noOfLines={1} w={48} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -66,7 +73,7 @@ const KeyList = (): JSX.Element => {
       {
         header: t('status'),
         accessorKey: 'status',
-        id: 'Status',
+        id: 'status',
         cell: ({ getValue }) => {
           const value = getValue() as string
           const variantMap: Record<string, 'subtle' | 'gray' | 'warning' | 'danger'> = {
@@ -91,6 +98,8 @@ const KeyList = (): JSX.Element => {
       },
       {
         header: t('key_holder'),
+        accessorKey: 'assignedTo',
+        id: 'assigned',
         accessorFn: row => (row.assignedTo ? `${row.assignedTo?.firstName} ${row.assignedTo?.lastName}` : ''),
         cell: ({ getValue }) => (
           <Text noOfLines={1} w={60} fontSize="sm">
@@ -114,29 +123,32 @@ const KeyList = (): JSX.Element => {
     [t]
   )
 
-  const [page, setPage] = useControllableState<number>({
-    defaultValue: 1,
+  const [searchParams] = useSearchParams()
+  const searchForm = useSearchForm({ searchFormState: keysState, tagsState: tagsKeysState })
+
+  const sortByFilter = searchParams.get('sort-by') || 'MARKING'
+  const sortOrderFilter = searchParams.get('sort-order') || 'DESC'
+  const typeFilter = searchParams.getAll('type')
+  const statusFilter = searchParams.getAll('status')
+
+  const searchValue = searchForm.tags ? searchForm.tags[0] : ''
+  const { data, isPending } = useKeys({
+    limit,
+    page,
+    sortByFilter,
+    sortOrderFilter,
+    typeFilter,
+    statusFilter,
+    searchValue,
   })
-  const [limit, setLimit] = useControllableState<number>({
-    defaultValue: 10,
-  })
+
   const [status, setStatus] = useControllableState<string[]>({
     defaultValue: [],
   })
+
   const [type, setType] = useControllableState<string[]>({
     defaultValue: [],
   })
-  const handleSetLimit = (limit: string | number) => {
-    if (typeof limit === 'string') {
-      setLimit(Number(limit))
-    } else {
-      setLimit(limit)
-    }
-  }
-  const searchForm = useSearchForm({ searchFormState: keysState, tagsState: tagsKeysState })
-
-  const searchValue = searchForm.tags ? searchForm.tags[0] : ''
-  const { data, isPending } = useKeys({ limit, page, status, type, searchValue })
 
   return (
     <>
@@ -164,20 +176,30 @@ const KeyList = (): JSX.Element => {
               isFilter
             />
           </Box>
-          <Table
-            data={data?.keys || []}
-            columns={keysColumns}
-            page={page}
-            count={Number(count)}
-            pageSize={limit}
-            limit={limit.toString()}
-            customizeHeader={t('customize_table')}
-            customizeString={t('customize')}
-            isLoading={isPending}
-            isNavigate={true}
-            setLimit={handleSetLimit}
-            onChange={e => setPage('page' in e ? e.page : page)}
-          />
+          <Box mt={4}>
+            {data?.keys.length === 0 ? (
+              <EmptyState
+                title={t('empty_state.title')}
+                description={t('empty_state.description')}
+                image={<Image src="/landlord/assets/no_results.svg" alt="Empty State" />}
+              />
+            ) : (
+              <Table
+                data={data?.keys || []}
+                columns={keysColumns}
+                page={page}
+                count={Number(count) || 56}
+                pageSize={limit}
+                limit={limit.toString()}
+                customizeHeader={t('customize_table')}
+                customizeString={t('customize')}
+                isLoading={isPending}
+                isNavigate={true}
+                setLimit={handleSetLimit}
+                onChange={e => handleSetPage('page' in e ? e.page : page)}
+              />
+            )}
+          </Box>
         </Box>
       </Container>
       <Drawer header={t('filter')} isOpen={isOpen} onClose={onClose} id="key_filters">

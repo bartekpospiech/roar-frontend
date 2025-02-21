@@ -11,7 +11,7 @@ type PinInputFormProps = {
 
 export const PinInputForm = ({ value, setValue }: PinInputFormProps): JSX.Element => {
   const { t } = useTranslation()
-  const handleSubmit = useLogin()
+  const { handleSubmit, loading } = useLogin()
 
   return (
     <Flex direction="column" gap={10}>
@@ -30,6 +30,7 @@ export const PinInputForm = ({ value, setValue }: PinInputFormProps): JSX.Elemen
         w="100%"
         type="submit"
         disabled={value.length !== 6}
+        loading={loading}
         onClick={() => handleSubmit(value)}
       >
         {t('continue')}
