@@ -30,6 +30,17 @@ export const loginStatus = async ({ interactionRequestId }: InteractionRequestId
     },
   })
 
+export const loginCancel = async ({ interactionRequestId }: InteractionRequestId): Promise<unknown> =>
+  await request<InteractionRequestId, unknown>({
+    method: Methods.post,
+    url: loginStatusUrl(),
+    data: { interactionRequestId },
+    withCredentials: true,
+    headers: {
+      'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
+    },
+  })
+
 export const refreshToken = async () => {
   await request<unknown, unknown>({
     method: Methods.post,

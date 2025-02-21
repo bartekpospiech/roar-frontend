@@ -1,9 +1,10 @@
 import { Table as ChakraTable, TableProps as ChakraTableProps, Skeleton, useDisclosure } from '@chakra-ui/react'
 import { CustomizeIcon } from '@roar/icons'
 import { Button } from '@roar/ui-v2'
-import { ColumnDef, getCoreRowModel, getSortedRowModel, SortingState, useReactTable } from '@tanstack/react-table'
-import { useState } from 'react'
+import { ColumnDef, getCoreRowModel, SortingState, useReactTable } from '@tanstack/react-table'
+import { useEffect, useState } from 'react'
 
+import { useTableSort } from '../../hooks/table.hooks'
 import { Box } from '../box/box'
 import { Drawer } from '../drawer/drawer'
 import { Flex } from '../flex/flex'
@@ -59,6 +60,7 @@ export const Table = ({
   const [sorting, setSorting] = useState<SortingState>([])
   const [density, setDensity] = useState('md')
   const [columnVisibility, setColumnVisibility] = useState({})
+  const { handleSearch } = useTableSort({ sorting })
 
   const { isOpen, onOpen, onClose } = useDisclosure()
 
@@ -75,10 +77,14 @@ export const Table = ({
     onRowSelectionChange: setRowSelection,
     onColumnVisibilityChange: setColumnVisibility,
     onSortingChange: setSorting,
-    getSortedRowModel: getSortedRowModel(),
     getCoreRowModel: getCoreRowModel(),
     debugTable: true,
+    manualSorting: true,
   })
+
+  useEffect(() => {
+    handleSearch()
+  }, [sorting])
 
   if (isLoading) {
     return (

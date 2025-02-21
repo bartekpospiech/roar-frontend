@@ -6,23 +6,30 @@ import { queryKeys } from './keys'
 export const useKeys = ({
   limit,
   page,
-  status,
-  type,
+  sortByFilter,
+  sortOrderFilter,
   searchValue,
+  typeFilter,
+  statusFilter,
 }: {
   limit: number
   page: number
-  status: string[]
-  type: string[]
   searchValue: string
+  sortByFilter: string
+  sortOrderFilter: string
+  typeFilter: string[]
+  statusFilter: string[]
 }) => {
   const { data, error, isError, isSuccess, isPending } = useQuery({
-    queryFn: () => fetchKeyList({ limit, page, status, type, searchValue }),
-    queryKey: [queryKeys.KEYS_LIST, [page, limit, status, type, searchValue]],
-    enabled: !!page && !!limit && !!status && !!type,
+    queryFn: () => fetchKeyList({ limit, page, sortByFilter, sortOrderFilter, typeFilter, statusFilter, searchValue }),
+    queryKey: [
+      queryKeys.KEYS_LIST,
+      [page, limit, sortByFilter, sortOrderFilter, typeFilter, statusFilter, searchValue],
+    ],
+    enabled: !!page && !!limit && !!sortByFilter && !!sortOrderFilter && !!typeFilter && !!statusFilter,
   })
 
-  return { data, error, status, isError, isSuccess, isPending }
+  return { data, error, isError, isSuccess, isPending }
 }
 
 export const useSingleKey = ({ uuid }: { uuid: string }) => {
