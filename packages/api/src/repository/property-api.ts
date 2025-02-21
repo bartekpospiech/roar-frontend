@@ -23,7 +23,7 @@ export const fetchPropertyList = async ({ limit, page }: PropertyListRequest): P
     },
   })
 
-export const fetchProperty = async ({ uuid }: { uuid: string }): Promise<unknown> =>
+export const fetchProperty = async ({ uuid }: { uuid: string }): Promise<PropertyDetails> =>
   await request<unknown, PropertyDetails>({
     method: Methods.get,
     url: propertyUrl({ uuid }),

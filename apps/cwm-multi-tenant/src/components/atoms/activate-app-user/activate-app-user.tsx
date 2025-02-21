@@ -3,7 +3,11 @@ import { Flex, Heading, Input, Modal, Text } from '@roar/ui'
 import { Button } from '@roar/ui-v2'
 import React, { useState } from 'react'
 
-export const ActivateAppUser = (): JSX.Element => {
+type ActivateAppUserProps = {
+  disabled: boolean
+}
+
+export const ActivateAppUser = ({ disabled }: ActivateAppUserProps): JSX.Element => {
   const { t } = useTranslation(['properties', 'translation'])
   const [isOpen, setIsOpen] = useState(false)
   const [email, setEmail] = useState('')
@@ -18,7 +22,7 @@ export const ActivateAppUser = (): JSX.Element => {
   const isEmailValid = email.includes('@') && email.includes('.')
   return (
     <>
-      <Button size="md" variant="outline" onClick={toggleModal}>
+      <Button size="md" variant="outline" onClick={toggleModal} fontWeight={400} disabled={disabled}>
         {t('property_details.add_app_user', { ns: 'properties' })}
       </Button>
       <Modal
