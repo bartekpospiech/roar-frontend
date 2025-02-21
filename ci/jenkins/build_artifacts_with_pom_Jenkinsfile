@@ -59,7 +59,7 @@ pipeline {
                                 passwordVariable: 'deployment_password')
                     ]) {
                         dockerUtils.withEcr(awsCredentialsId: AwsConstants.AWS_ACCOUNT_CREDENTIALS_ID, awsRegion: params.awsRegion, ecrUri: params.ecrUri) {
-                            docker.image(params.ecrUri + '/' + params.mvnDockerImage).inside {
+                            docker.image(params.ecrUri + '/' + params.mvnDockerImage).inside("--user=root") {
 
                                 sh label: "Before Push",
                                     script: "id"
@@ -72,6 +72,9 @@ pipeline {
                                 sh label: "Push to Nexus",
                                     script: "echo PUSH &&" +
                                             "mvn --batch-mode clean package deploy"
+
+                                sh label: "Set Permissions to jenkins-runner",
+                                    script: "chown 1001:1001 -R ."
                             }
                         }
                     }
