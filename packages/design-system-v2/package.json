@@ -5,7 +5,8 @@
   "private": false,
   "main": "src/index.ts",
   "scripts": {
-    "lint": "eslint . --max-warnings 0"
+    "lint": "eslint . --max-warnings 0",
+    "typegen": "pnpx @chakra-ui/cli typegen src/theme.ts"
   },
   "author": "",
   "license": "ISC",

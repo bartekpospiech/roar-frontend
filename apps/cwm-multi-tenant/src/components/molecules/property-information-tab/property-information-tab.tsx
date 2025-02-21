@@ -2,26 +2,25 @@ import { EditIcon, PropertyIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Box, Divider, Flex, Heading, Stack, Text } from '@roar/ui'
 import { Button, Tag } from '@roar/ui-v2'
+import { useParams } from 'react-router-dom'
 
 import { ActivateAppUser } from '@/components'
+import { useSingleProperty } from '@/hooks'
 
-type PropertyInformationTabProps = {
-  data: {
-    id: string
-    identifier: string
-    location: string
-    status: string
-    managedBy: string
-    address: {
-      street: string
-      zipCode: string
-      city: string
-    }
+export const PropertyInformationTab = (): JSX.Element => {
+  const { uuid } = useParams<{ uuid: string }>()
+
+  if (!uuid) {
+    return <div>Error: Property UUID is required</div>
   }
-}
 
-export const PropertyInformationTab = ({ data }: PropertyInformationTabProps): JSX.Element => {
   const { t } = useTranslation('properties')
+  const { data, isPending } = useSingleProperty({ uuid })
+
+  if (isPending || !data) {
+    return <div>Loading...</div>
+  }
+
   const valueStatus = data.status
 
   const variantMap: Record<string, 'subtle' | 'gray' | 'warning' | 'danger'> = {
@@ -71,16 +70,18 @@ export const PropertyInformationTab = ({ data }: PropertyInformationTabProps): J
           <Heading fontSize="lg" mb={2}>
             {data.identifier}
           </Heading>
+          <Text fontSize="lg">{data.address.street}</Text>
+          <Text fontSize="lg">{data.address.zipCode}</Text>
           <Text fontSize="lg" mb={4}>
-            {data.location}
+            {data.address.city}
           </Text>
           <Tag mb={6} variant={variant} width="auto" alignSelf="center">
             {formatLabel(valueStatus)}
           </Tag>
-          <Button size="md" mb={4}>
+          <Button size="md" mb={4} fontWeight={400}>
             {t('hand_out_key')}
           </Button>
-          <ActivateAppUser />
+          <ActivateAppUser disabled={data.activated} />
         </Flex>
       </Flex>
       <Box bgColor="white" py={9} px={7} w="full" borderRadius="lg" height="auto" flex="1">
@@ -99,34 +100,33 @@ export const PropertyInformationTab = ({ data }: PropertyInformationTabProps): J
               {t('property_details.location')}
             </Heading>
             <Text fontSize="md" mb={4}>
-              {data.address.city}
+              {data.location || 'No location'}
             </Text>
             <Heading fontSize="sm" mb={2}>
-              {t('property_details.street')}
+              {t('email')}
             </Heading>
             <Text fontSize="md" mb={4}>
-              {data.address.street}
+              {data.email || 'No email'}
             </Text>
+            {data.activated && (
+              <Box mb={4}>
+                <Button variant="outline" size="sm">
+                  {t('resend_email')}
+                </Button>
+              </Box>
+            )}
             <Heading fontSize="sm" mb={2}>
-              {t('property_details.zip_code')}
+              {t('managed_by')}
             </Heading>
-            <Text fontSize="md" mb={4}>
-              {data.address.zipCode}
+            <Text mb={4} textTransform="capitalize">
+              {data.managedBy.toLocaleLowerCase()}
             </Text>
           </Flex>
           <Flex direction="column" flex="1">
             <Heading fontSize="sm" mb={2}>
-              Managed by
-            </Heading>
-            <Text fontSize="lg" mb={4} textTransform="capitalize">
-              {data.managedBy.toLocaleLowerCase()}
-            </Text>
-            <Heading fontSize="sm" mb={2}>
               {t('property_details.other_information')}
             </Heading>
-            <Text fontSize="sm" mb={4}>
-              Very important notes
-            </Text>
+            <Text mb={4}>{data.otherInformation || 'No other information'}</Text>
           </Flex>
         </Stack>
       </Box>
