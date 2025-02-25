@@ -131,7 +131,6 @@ const PropertyList = (): JSX.Element => {
                 { label: 'Street', id: 'street', value: 'street' },
                 { label: 'Zip code', id: 'zipcode', value: 'zipcode' },
               ]}
-              optionsFilter={[{ label: 'Type', id: 'type', value: 'type' }]}
               onFilterClick={onOpen}
               isDropdown
               isIcon

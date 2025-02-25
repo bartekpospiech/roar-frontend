@@ -66,6 +66,7 @@ export const KeyListFilters = ({ status, type, setStatus, setType }: KeyListFilt
       <Flex direction="column" gap={4} mt={4}>
         {typeCheckboxes.map(checkbox => (
           <Checkbox
+            key={crypto.randomUUID()}
             {...getTypeCheckboxProps({ value: checkbox.value })}
             label={<Text color="blackAlpha.800">{t(checkbox.label.toLowerCase(), { ns: 'keys' })}</Text>}
           />
@@ -79,6 +80,7 @@ export const KeyListFilters = ({ status, type, setStatus, setType }: KeyListFilt
       <Flex direction="column" gap={4} mt={4}>
         {statusCheckboxes.map(checkbox => (
           <Checkbox
+            key={crypto.randomUUID()}
             {...getStatusCheckboxProps({ value: checkbox.value })}
             label={<Text color="blackAlpha.800">{t(checkbox.label.toLowerCase(), { ns: 'keys' })}</Text>}
           />

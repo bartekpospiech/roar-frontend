@@ -22,11 +22,6 @@ type SearchFormProps = {
   isIcon?: boolean
   isDropdown?: boolean
   isFilter?: boolean
-  optionsFilter?: {
-    label: string
-    id: string
-    value: string
-  }[]
   options?: {
     label: string
     id: string
@@ -60,6 +55,11 @@ export const SearchForm = ({
     handleClearAllTags,
   } = useSearchForm({ options, searchFormState, tagsState })
 
+  const handleInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+    e.stopPropagation()
+    setSearchValue(e.target.value)
+  }
+
   return (
     <Box>
       <Stack direction="row" mb={4} align="center" spacing={4}>
@@ -77,6 +77,9 @@ export const SearchForm = ({
                 options={options}
                 title={titleMenuList}
                 translationNamespace="keys"
+                isLazy
+                lazyBehavior="unmount"
+                closeOnSelect
               >
                 <Flex direction="row" justify="space-between" align="center" py={2}>
                   <Text color="brand.600">{selectedAttribute}</Text>
@@ -87,14 +90,14 @@ export const SearchForm = ({
           )}
           <Input
             bg="white"
-            borderRightRadius="50px"
+            borderRightRadius="full"
             borderWidth="1px"
             id="searchInput"
             placeholder="Search..."
             size={'md'}
             type="text"
             value={searchValue}
-            onChange={e => setSearchValue(e.target.value)}
+            onChange={handleInput}
           />
           <InputRightElement h={10} position="absolute" pointerEvents="all" pr={0} justifyContent={'center'}>
             {isIcon && searchValue === '' ? (

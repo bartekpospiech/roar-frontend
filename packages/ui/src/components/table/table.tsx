@@ -98,6 +98,8 @@ export const Table = ({
     )
   }
 
+  const paginationVisible = count > 10
+
   return (
     <>
       <Flex direction="column" gap={2}>
@@ -121,15 +123,17 @@ export const Table = ({
             <TableHeader getHeaderGroups={getHeaderGroups} />
             <TableBody isNavigate={isNavigate} getRowModel={getRowModel} />
           </ChakraTable>
-          <TablePagination
-            page={page}
-            pageSize={pageSize}
-            count={count}
-            onChange={onChange}
-            siblingCount={siblingCount}
-            limit={limit}
-            setLimit={setLimit}
-          />
+          {paginationVisible && (
+            <TablePagination
+              page={page}
+              pageSize={pageSize}
+              count={count}
+              onChange={onChange}
+              siblingCount={siblingCount}
+              limit={limit}
+              setLimit={setLimit}
+            />
+          )}
         </Box>
       </Flex>
       <Drawer header={customizeHeader} isOpen={isOpen} onClose={onClose} id="customize_table">
