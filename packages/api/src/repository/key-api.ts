@@ -1,21 +1,25 @@
 import { keyListUrl, keyUrl } from '../constants'
 
 import { request } from '../utils'
-import { KeyDetails, Methods, SearchKeysResponse } from '../types'
+import { DynamicKey, KeyDetails, Methods, SearchKeysResponse } from '../types'
 
 type KeyListRequest = {
   limit: number
   page: number
   sortByFilter: string
   sortOrderFilter: string
-  searchValue: string
   typeFilter: string[]
   statusFilter: string[]
+  nameFilter?: string
 }
 
-type KeyDetailsResponse = KeyDetails & {
-  firmwareVersion?: string
-  currentLoalSize?: number
+type KeyDetailsResponse = KeyDetails & DynamicKey
+
+type KeyListResponse = {
+  keys: KeyDetailsResponse[]
+  headers: {
+    'x-total-count': number
+  }
 }
 
 export const fetchKeyList = async ({
@@ -25,8 +29,9 @@ export const fetchKeyList = async ({
   statusFilter,
   sortByFilter,
   sortOrderFilter,
-}: KeyListRequest): Promise<SearchKeysResponse> =>
-  await request<unknown, SearchKeysResponse>({
+  nameFilter,
+}: KeyListRequest): Promise<KeyListResponse> =>
+  await request<unknown, KeyListResponse>({
     method: Methods.post,
     url: keyListUrl(),
     params: {
@@ -38,6 +43,7 @@ export const fetchKeyList = async ({
     data: {
       types: typeFilter,
       statuses: statusFilter,
+      name: nameFilter,
     },
     withCredentials: true,
     headers: {

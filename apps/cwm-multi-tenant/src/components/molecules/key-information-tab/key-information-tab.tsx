@@ -1,6 +1,6 @@
 import { EditIcon, KeyDynamic, KeyNormal } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Divider, Flex, Heading, Stack, Text } from '@roar/ui'
+import { Box, Divider, Flex, Heading, Spinner, Stack, Text } from '@roar/ui'
 import { Button, Tag } from '@roar/ui-v2'
 import { useParams } from 'react-router-dom'
 
@@ -28,7 +28,11 @@ export const KeyInformationTab = (): JSX.Element => {
   }
 
   if (isPending) {
-    return <div>Loading...</div>
+    return (
+      <Box mt={10} ml={10}>
+        <Spinner size="xs" />
+      </Box>
+    )
   }
 
   return (
@@ -60,11 +64,11 @@ export const KeyInformationTab = (): JSX.Element => {
           </Tag>
           {data?.status === 'HANDED_OUT' && (
             <Button size="md" mb={4}>
-              {t('hand_in_key')}
+              {t('hand_in_key_title')}
             </Button>
           )}
           <Button size="md" mb={4} variant="outline">
-            Report lost key
+            {t('report_key_lost')}
           </Button>
         </Flex>
       </Flex>
@@ -110,7 +114,7 @@ export const KeyInformationTab = (): JSX.Element => {
               {t('current_local_size')}
             </Heading>
             <Text fontSize="sm" mb={4}>
-              {data?.currentLoalSize?.toLocaleString() || t('no_access_list')}
+              {`${data?.currentLoalSize} / ${data?.maxLoalSize}`}
             </Text>
           </Flex>
         </Stack>

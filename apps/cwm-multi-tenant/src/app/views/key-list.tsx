@@ -1,5 +1,5 @@
 import { KeyResult } from '@roar/api'
-import { CogWheelIcon, KeyDynamic, KeyNormal, RefreshCircleIcon } from '@roar/icons'
+import { CheckIcon, KeyDynamic, KeyNormal, RefreshCircleIcon, XMarkIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import {
   Box,
@@ -19,14 +19,13 @@ import { Tag } from '@roar/ui-v2'
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
-import { EmptyState, KeyListFilters, SearchForm, useSearchForm } from '@/components'
+import { EmptyState, KeyListFilters, SearchForm } from '@/components'
 import { useKeys } from '@/hooks'
 import { keysState, tagsKeysState } from '@/store'
 
 const KeyList = (): JSX.Element => {
   const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
   const { t } = useTranslation('keys')
-  const count = JSON.parse(sessionStorage.getItem('count') || '0')
   const { isOpen, onOpen, onClose } = useDisclosure()
   const keysColumns = useMemo<ColumnDef<KeyResult>[]>(
     () => [
@@ -100,7 +99,12 @@ const KeyList = (): JSX.Element => {
         header: t('key_holder'),
         accessorKey: 'assignedTo',
         id: 'assigned',
-        accessorFn: row => (row.assignedTo ? `${row.assignedTo?.firstName} ${row.assignedTo?.lastName}` : ''),
+        accessorFn: row =>
+          row.assignedTo
+            ? row.assignedTo?.employee
+              ? `${row.assignedTo?.firstName} ${row.assignedTo?.lastName}`
+              : `${row.assignedTo?.identifier}`
+            : '',
         cell: ({ getValue }) => (
           <Text noOfLines={1} w={60} fontSize="sm">
             {getValue() as string}
@@ -110,12 +114,7 @@ const KeyList = (): JSX.Element => {
       {
         header: () => <RefreshCircleIcon fill="primary.light" color="transparent" />,
         accessorFn: row => row.pendingUpdate,
-        cell: ({ getValue }) =>
-          getValue() ? (
-            <CogWheelIcon fill="primary.light" color="primary.light" />
-          ) : (
-            <CogWheelIcon color="primary.light" />
-          ),
+        cell: ({ getValue }) => (getValue() ? <CheckIcon color="green.600" /> : <XMarkIcon color="error" />),
         id: 'Pending Update',
         enableSorting: false,
       },
@@ -124,22 +123,19 @@ const KeyList = (): JSX.Element => {
   )
 
   const [searchParams] = useSearchParams()
-  const searchForm = useSearchForm({ searchFormState: keysState, tagsState: tagsKeysState })
 
   const sortByFilter = searchParams.get('sort-by') || 'MARKING'
   const sortOrderFilter = searchParams.get('sort-order') || 'DESC'
   const typeFilter = searchParams.getAll('type')
   const statusFilter = searchParams.getAll('status')
 
-  const searchValue = searchForm.tags ? searchForm.tags[0] : ''
-  const { data, isPending } = useKeys({
+  const { data, count, isPending } = useKeys({
     limit,
     page,
     sortByFilter,
     sortOrderFilter,
     typeFilter,
     statusFilter,
-    searchValue,
   })
 
   const [status, setStatus] = useControllableState<string[]>({
@@ -165,11 +161,7 @@ const KeyList = (): JSX.Element => {
               options={[
                 { label: t('searchForm.name'), id: 'name', value: 'name' },
                 { label: t('searchForm.marking'), id: 'marking', value: 'marking' },
-                { label: t('searchForm.status'), id: 'status', value: 'status' },
-                { label: t('searchForm.firstName'), id: 'firstName', value: 'firstName' },
-                { label: t('searchForm.lastName'), id: 'lastName', value: 'lastName' },
               ]}
-              optionsFilter={[{ label: 'Type', id: 'type', value: 'type' }]}
               onFilterClick={onOpen}
               isDropdown
               isIcon
@@ -188,7 +180,7 @@ const KeyList = (): JSX.Element => {
                 data={data?.keys || []}
                 columns={keysColumns}
                 page={page}
-                count={Number(count) || 56}
+                count={count}
                 pageSize={limit}
                 limit={limit.toString()}
                 customizeHeader={t('customize_table')}

@@ -1,4 +1,4 @@
-import { Flex, Image, Show } from '@roar/ui'
+import { Box, Flex, Image, Show, Spinner } from '@roar/ui'
 import { useEffect } from 'react'
 import { Outlet } from 'react-router-dom'
 
@@ -15,7 +15,11 @@ export const AuthLayout = (): JSX.Element => {
   }, [data])
 
   if (isPending) {
-    return <div>Loading...</div>
+    return (
+      <Box mt={10} ml={10}>
+        <Spinner size="xs" />
+      </Box>
+    )
   }
 
   if (isError) {

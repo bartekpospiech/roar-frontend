@@ -2,7 +2,7 @@ import axios, { AxiosError, AxiosRequestConfig } from 'axios'
 import { AxiosRequestHeaders, Methods } from '../types'
 import { refreshToken } from '../repository'
 
-const getApiBaseUrl = window.RUNTIME_CONFIG?.BASE_API_URL || 'https://cwm-frontend2-gateway.cliqcwm.aa.st:8082/'
+const getApiBaseUrl = window.RUNTIME_CONFIG?.BASE_API_URL || 'https://cwm-frontend3-gateway.cliqcwm.aa.st:8082/'
 
 const axiosInstance = axios.create({
   baseURL: getApiBaseUrl,
@@ -89,5 +89,6 @@ export const request = async <RequestDataType, ResponseType>({
     'xsrf-token',
     response.headers['x-xsrf-token'] ? response.headers['x-xsrf-token'] : sessionStorage.getItem('xsrf-token')
   )
-  return response.data ?? response
+
+  return { ...response.data, headers: response.headers }
 }

@@ -1,4 +1,4 @@
-import { Providers, Spinner } from '@roar/ui'
+import { Box, Providers, Spinner } from '@roar/ui'
 import { Provider as ChakraV3Provider } from '@roar/ui-v2'
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
@@ -33,7 +33,13 @@ export const App = (): JSX.Element => {
                 <Route
                   path={AppRoute.AUTH.LOGIN}
                   element={
-                    <Suspense fallback={<Spinner size="xs" p={4} />}>
+                    <Suspense
+                      fallback={
+                        <Box mt={4} ml={4}>
+                          <Spinner size="xs" />
+                        </Box>
+                      }
+                    >
                       <Login />
                     </Suspense>
                   }
@@ -43,7 +49,13 @@ export const App = (): JSX.Element => {
                 <Route
                   path={AppRoute.DASHBOARD}
                   element={
-                    <Suspense fallback={<Spinner size="xs" p={4} />}>
+                    <Suspense
+                      fallback={
+                        <Box mt={4} ml={4}>
+                          <Spinner size="xs" />
+                        </Box>
+                      }
+                    >
                       <LandingPage />
                     </Suspense>
                   }
@@ -51,7 +63,13 @@ export const App = (): JSX.Element => {
                 <Route
                   path={AppRoute.SYSTEM_SETTINGS}
                   element={
-                    <Suspense fallback={<Spinner size="xs" p={4} />}>
+                    <Suspense
+                      fallback={
+                        <Box mt={4} ml={4}>
+                          <Spinner size="xs" />
+                        </Box>
+                      }
+                    >
                       <SystemSettings />
                     </Suspense>
                   }
@@ -67,7 +85,13 @@ export const App = (): JSX.Element => {
                 <Route
                   path={AppRoute.KEYS.KEY}
                   element={
-                    <Suspense fallback={<Spinner size="xs" p={4} />}>
+                    <Suspense
+                      fallback={
+                        <Box mt={4} ml={4}>
+                          <Spinner size="xs" />
+                        </Box>
+                      }
+                    >
                       <Key />
                     </Suspense>
                   }
@@ -75,7 +99,13 @@ export const App = (): JSX.Element => {
                 <Route
                   path={AppRoute.CYLINDERS.CYLINDER_LIST}
                   element={
-                    <Suspense fallback={<Spinner size="xs" p={4} />}>
+                    <Suspense
+                      fallback={
+                        <Box mt={4} ml={4}>
+                          <Spinner size="xs" />
+                        </Box>
+                      }
+                    >
                       <CylinderList />
                     </Suspense>
                   }
@@ -83,7 +113,13 @@ export const App = (): JSX.Element => {
                 <Route
                   path={AppRoute.CYLINDERS.CYLINDER}
                   element={
-                    <Suspense fallback={<Spinner size="xs" p={4} />}>
+                    <Suspense
+                      fallback={
+                        <Box mt={4} ml={4}>
+                          <Spinner size="xs" />
+                        </Box>
+                      }
+                    >
                       <Cylinder />
                     </Suspense>
                   }
@@ -99,7 +135,13 @@ export const App = (): JSX.Element => {
                 <Route
                   path={AppRoute.PROPERTIES.PROPERTY}
                   element={
-                    <Suspense fallback={<Spinner size="xs" p={4} />}>
+                    <Suspense
+                      fallback={
+                        <Box mt={4} ml={4}>
+                          <Spinner size="xs" />
+                        </Box>
+                      }
+                    >
                       <Property />
                     </Suspense>
                   }
