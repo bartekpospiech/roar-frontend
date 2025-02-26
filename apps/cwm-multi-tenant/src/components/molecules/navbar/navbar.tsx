@@ -3,9 +3,9 @@ import {
   BulbIcon,
   ClipboardIcon,
   CogWheelMenuIcon,
-  CylinderWhiteIcon,
   HomeIcon,
   KeyIcon,
+  LockIcon,
   PropertyIcon,
 } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
@@ -33,6 +33,12 @@ export const Navbar = (): JSX.Element => {
 
   const toggleNavbar = () => setIsCollapsed(prev => !prev)
 
+  const [openItemId, setOpenItemId] = useState<string | null>(null)
+
+  const handleToggleItem = (id: string) => {
+    setOpenItemId(prev => (prev === id ? null : id))
+  }
+
   return (
     <Flex as="section" minH="100vh">
       <Stack
@@ -45,6 +51,10 @@ export const Navbar = (): JSX.Element => {
         color="whiteAlpha.300"
         borderRightWidth="1px"
         justifyContent="space-between"
+        position="sticky"
+        top="0"
+        overflow="visible"
+        zIndex="10"
         data-testid={Views.NAVBAR}
       >
         <Box>
@@ -75,7 +85,16 @@ export const Navbar = (): JSX.Element => {
             </NavLink>
             {navbarSchema.map(({ name, id, icon, paths }) => {
               const Component = isCollapsed ? NavbarPopoverItem : NavbarItem
-              return <Component key={id} name={name} icon={icon} paths={paths} />
+              return (
+                <Component
+                  key={id}
+                  name={name}
+                  icon={icon}
+                  paths={paths}
+                  isOpen={openItemId === id}
+                  onToggle={() => handleToggleItem(id)}
+                />
+              )
             })}
             <Divider borderColor="blackAlpha.600" h="1px" w="100%" orientation="horizontal" my="1" />
             <NavLink to={AppRoute.DASHBOARD}>
@@ -123,7 +142,8 @@ export const Navbar = (): JSX.Element => {
             </NavLink>
             <NavLink to={AppRoute.CYLINDERS.CYLINDER_LIST}>
               <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
-                <CylinderWhiteIcon mr="4" ml={isCollapsed ? '-1' : '-2'} /> {!isCollapsed && t('cylinders')}
+                <LockIcon fill="white" color="transparent" mr="4" ml={isCollapsed ? '-1' : '-2'} />{' '}
+                {!isCollapsed && t('cylinders')}
               </Button>
             </NavLink>
             <NavLink to={AppRoute.SYSTEM_SETTINGS}>

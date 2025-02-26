@@ -2,7 +2,7 @@ import axios, { AxiosError, AxiosRequestConfig } from 'axios'
 import { AxiosRequestHeaders, Methods } from '../types'
 import { refreshToken } from '../repository'
 
-const getApiBaseUrl = window.RUNTIME_CONFIG?.BASE_API_URL || 'https://cwm-frontend3-gateway.cliqcwm.aa.st:8082/'
+const getApiBaseUrl = window.RUNTIME_CONFIG?.BASE_API_URL || 'https://cwm-frontend1-gateway.cliqcwm.aa.st:8082/'
 
 const axiosInstance = axios.create({
   baseURL: getApiBaseUrl,
@@ -63,26 +63,11 @@ export const request = async <RequestDataType, ResponseType>({
     method: method ?? Methods.get,
     url,
   }
-
-  if (params) {
-    requestConfig.params = params
-  }
-
-  if (data) {
-    requestConfig.data = data
-  }
-
-  if (headers) {
-    requestConfig.headers = headers
-  }
-
-  if (withCredentials) {
-    requestConfig.withCredentials = true
-  }
-
-  if (responseType) {
-    requestConfig.responseType = responseType
-  }
+  if (params) requestConfig.params = params
+  if (data) requestConfig.data = data
+  if (headers) requestConfig.headers = headers
+  if (withCredentials) requestConfig.withCredentials = true
+  if (responseType) requestConfig.responseType = responseType
 
   const response = await axiosInstance(requestConfig)
   sessionStorage.setItem(

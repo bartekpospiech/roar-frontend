@@ -151,7 +151,6 @@ export const KeyAccessesTab = () => {
                         { label: 'Name', id: 'name', value: 'name' },
                         { label: 'Marking', id: 'marking', value: 'marking' },
                       ]}
-                      optionsFilter={[{ label: 'Type', id: 'type', value: 'type' }]}
                       onFilterClick={onOpen}
                       isDropdown
                       isIcon

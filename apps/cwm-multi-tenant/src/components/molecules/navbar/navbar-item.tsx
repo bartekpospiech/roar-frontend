@@ -1,21 +1,13 @@
 import { ChevronDownIcon, ChevronUpIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Collapse, Flex, Icon, Stack, Text, useDisclosure } from '@roar/ui'
+import { Box, Collapse, Flex, Icon, Stack, Text } from '@roar/ui'
 import { Button } from '@roar/ui-v2'
-import { NavLink, useLocation } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
 
 import { buttonStyles } from './navbar-styles'
-import { NavbarComponentProps, Path } from './navbar.enum'
+import { NavbarComponentProps } from './navbar.enum'
 
-export const NavbarItem = ({ name, icon, paths }: NavbarComponentProps) => {
-  const { pathname } = useLocation()
-
-  const isPath = (item: Path | { subPaths: Path[] }): item is Path => 'path' in item
-  const currentPath = paths.find(item => isPath(item) && item.path === pathname)
-
-  const { isOpen, onToggle } = useDisclosure({
-    defaultIsOpen: !!currentPath,
-  })
+export const NavbarItem = ({ name, icon, paths, isOpen, onToggle }: NavbarComponentProps) => {
   const { t } = useTranslation('translation')
 
   return (

@@ -20,6 +20,8 @@ export type NavbarSchemaProps = {
   id: string
   icon: As
   paths: (Path | SubPath)[]
+  isOpen?: boolean
+  onToggle?: () => void
 }[]
 
 export type NavbarComponentProps = Omit<NavbarSchemaProps[number], 'id'>

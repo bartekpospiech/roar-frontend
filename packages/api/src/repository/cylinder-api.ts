@@ -6,22 +6,39 @@ import { CylinderDetails, Methods, SearchCylindersResponse } from '../types'
 type CylinderListRequest = {
   limit: number
   page: number
-  status: string[]
-  searchValue: string
+  sortByFilter: string
+  sortOrderFilter: string
+  statusFilter: string[]
+  nameFilter?: string
+}
+
+type CylinderResponse = {
+  cylinders: SearchCylindersResponse[]
+  headers: {
+    'x-total-count': number
+  }
 }
 
 export const fetchCylinderList = async ({
   limit,
   page,
-  status,
-  searchValue,
-}: CylinderListRequest): Promise<SearchCylindersResponse> =>
-  await request<unknown, SearchCylindersResponse>({
+  statusFilter,
+  sortByFilter,
+  sortOrderFilter,
+  nameFilter,
+}: CylinderListRequest): Promise<CylinderResponse> =>
+  await request<unknown, CylinderResponse>({
     method: Methods.post,
     url: cylinderListUrl(),
     params: {
       'page-size': limit,
       page: page,
+      'sort-by': sortByFilter,
+      'sort-order': sortOrderFilter,
+    },
+    data: {
+      statuses: statusFilter,
+      name: nameFilter,
     },
     withCredentials: true,
     headers: {
@@ -30,7 +47,7 @@ export const fetchCylinderList = async ({
   })
 
 export const fetchCylinder = async ({ uuid }: { uuid: string }): Promise<CylinderDetails> =>
-  await request<unknown, CylinderDetails>({
+  await request<string, CylinderDetails>({
     method: Methods.get,
     url: cylinderUrl({ uuid }),
     withCredentials: true,
