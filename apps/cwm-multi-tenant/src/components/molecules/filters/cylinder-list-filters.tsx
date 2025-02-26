@@ -3,14 +3,14 @@ import { Checkbox, Flex, Text, useCheckboxGroup } from '@roar/ui'
 import { Button } from '@roar/ui-v2'
 import { useEffect } from 'react'
 
+import { useTableFilters } from '@/hooks'
+
 type CylinderListFiltersProps = {
-  type?: string[]
   status?: string[]
   setStatus: (value: string[]) => void
-  setType: (value: string[]) => void
 }
 
-export const CylinderListFilters = ({ status = [], type = [], setStatus, setType }: CylinderListFiltersProps) => {
+export const CylinderListFilters = ({ status = [], setStatus }: CylinderListFiltersProps) => {
   const { t } = useTranslation(['cylinders', 'translation'])
   const { setValue: setValueStatus, getCheckboxProps: getStatusCheckboxProps } = useCheckboxGroup({
     defaultValue: status,
@@ -19,45 +19,27 @@ export const CylinderListFilters = ({ status = [], type = [], setStatus, setType
     },
   })
 
-  const { setValue: setValueType, getCheckboxProps: getTypeCheckboxProps } = useCheckboxGroup({
-    defaultValue: type,
-    onChange: value => {
-      setType(value as string[])
-    },
-  })
-
   useEffect(() => {
     setValueStatus(status)
-    setValueType(type)
-  }, [status, setValueStatus, setValueType, type])
+  }, [status, setValueStatus])
 
   const handleClearFilters = () => {
     setStatus([])
-    setType([])
   }
+
+  const { handleSearch } = useTableFilters({ status })
+
+  useEffect(() => {
+    handleSearch()
+  }, [status])
 
   return (
     <Flex direction="column" h="full">
-      <Text fontSize="md" mb={2}>
-        {t('cylinder_type', { ns: 'cylinders' })}
-      </Text>
-      <hr />
-      <Flex direction="column" gap={4} mt={4}>
-        <Checkbox
-          {...getTypeCheckboxProps({ value: 'ELECTRONIC' })}
-          label={<Text color="blackAlpha.800">{t('Electronic', { ns: 'cylinders' })}</Text>}
-        />
-        <Checkbox
-          {...getTypeCheckboxProps({ value: 'MECHANICAL' })}
-          label={<Text color="blackAlpha.800">{t('Mechanical', { ns: 'cylinders' })}</Text>}
-        />
-      </Flex>
-
-      <Text fontSize="md" mb={2} mt={8}>
+      <Text fontSize="md" my={2}>
         {t('status', { ns: 'cylinders' })}
       </Text>
       <hr />
-      <Flex direction="column" gap={4} mt={4}>
+      <Flex direction="column" gap={6} mt={4}>
         <Checkbox
           {...getStatusCheckboxProps({ value: 'INSTALLED' })}
           label={<Text color="blackAlpha.800">{t('installed', { ns: 'cylinders' })}</Text>}

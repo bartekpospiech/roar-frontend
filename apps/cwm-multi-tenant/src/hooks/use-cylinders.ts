@@ -1,26 +1,35 @@
 import { fetchCylinder, fetchCylinderList } from '@roar/api'
 import { useQuery } from '@tanstack/react-query'
 
+import { useSearchForm } from '@/components'
+import { cylindersState, tagsCylindersState } from '@/store'
+
 import { queryKeys } from './keys.js'
 
 export const useCylinders = ({
   limit,
   page,
-  status,
-  searchValue,
+  sortByFilter,
+  sortOrderFilter,
+  statusFilter,
 }: {
   limit: number
   page: number
-  status: string[]
-  searchValue: string
+  sortByFilter: string
+  sortOrderFilter: string
+  statusFilter: string[]
 }) => {
+  const { tags } = useSearchForm({ searchFormState: cylindersState, tagsState: tagsCylindersState })
+
   const { data, error, isError, isSuccess, isPending } = useQuery({
-    queryFn: () => fetchCylinderList({ limit, page, status, searchValue }),
-    queryKey: [queryKeys.CYLINDERS_LIST, [page, limit, status, searchValue]],
-    enabled: !!page && !!limit && !!status,
+    queryFn: () => fetchCylinderList({ limit, page, sortByFilter, sortOrderFilter, statusFilter, nameFilter: tags[0] }),
+    queryKey: [queryKeys.CYLINDERS_LIST, [page, limit, sortByFilter, sortOrderFilter, statusFilter, tags[0]]],
+    enabled: !!page && !!limit && !!statusFilter && !!sortByFilter && !!sortOrderFilter,
   })
 
-  return { data, error, status, isError, isSuccess, isPending }
+  const count = data?.headers['x-total-count'] ?? 0
+
+  return { data, error, isError, isSuccess, isPending, count }
 }
 
 export const useSingleCylinder = ({ uuid }: { uuid: string }) => {

@@ -20,16 +20,19 @@ import {
   Container,
   Drawer,
   Heading,
+  Image,
   Table,
   Text,
   Tooltip,
   useControllableState,
   useDisclosure,
+  useTablePagination,
 } from '@roar/ui'
-import { IconButton, Tag } from '@roar/ui-v2'
+import { Tag } from '@roar/ui-v2'
 import { useMemo } from 'react'
+import { useSearchParams } from 'react-router-dom'
 
-import { CylinderListFilters, SearchForm, useSearchForm } from '@/components'
+import { CylinderListFilters, EmptyState, SearchForm } from '@/components'
 import { useCylinders } from '@/hooks'
 import { cylindersState, tagsCylindersState } from '@/store'
 
@@ -48,7 +51,7 @@ export const JobStatusIconMap: Record<string, JSX.Element | null> = {
 
 const CylinderList = (): JSX.Element => {
   const { t } = useTranslation('cylinders')
-  const count = JSON.parse(sessionStorage.getItem('count') || '0')
+  const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
   const { isOpen, onOpen, onClose } = useDisclosure()
   const keysColumns = useMemo<ColumnDef<CylinderResult>[]>(
     () => [
@@ -58,7 +61,7 @@ const CylinderList = (): JSX.Element => {
           const { doubleCylinder, typeSideA, typeSideB } = row
           return { doubleCylinder, typeSideA, typeSideB }
         },
-        id: 'Type',
+        id: 'type',
         cell: ({ getValue }) => {
           const { doubleCylinder, typeSideA, typeSideB } = getValue() as CylinderResult
 
@@ -77,23 +80,24 @@ const CylinderList = (): JSX.Element => {
             icon = <CylinderMIcon color="transparent" />
           }
           return (
-            <IconButton
+            <Box
               aria-label={doubleCylinder ? t('double_cylinder') : t('single_cylinder')}
-              bg="{colors.brand.100}"
-              size="sm"
-              rounded="full"
-              variant="plain"
-              position="static"
-              icon={icon}
-            />
+              p={1}
+              display="flex"
+              alignItems="center"
+              justifyContent="start"
+            >
+              {icon}
+            </Box>
           )
         },
+        size: 12,
         enableSorting: false,
       },
       {
         header: t('marking'),
         accessorKey: 'marking',
-        id: 'Marking',
+        id: 'marking',
         cell: ({ getValue }) => (
           <Text noOfLines={1} maxW={48} fontSize="sm">
             {getValue() as string}
@@ -103,7 +107,7 @@ const CylinderList = (): JSX.Element => {
       {
         header: t('name'),
         accessorKey: 'name',
-        id: 'Name',
+        id: 'name',
         cell: ({ getValue }) => (
           <Text noOfLines={1} maxW={60} fontSize="sm">
             {getValue() as string}
@@ -113,7 +117,7 @@ const CylinderList = (): JSX.Element => {
       {
         header: t('location'),
         accessorKey: 'location',
-        id: 'Location',
+        id: 'location',
         cell: ({ getValue }) => (
           <Text noOfLines={1} maxW={60} fontSize="sm">
             {getValue() as string}
@@ -123,7 +127,7 @@ const CylinderList = (): JSX.Element => {
       {
         header: t('group'),
         accessorKey: 'group',
-        id: 'Group',
+        id: 'group',
         cell: ({ getValue }) => (
           <Text noOfLines={1} w={36} fontSize="sm">
             {getValue() as string}
@@ -133,7 +137,7 @@ const CylinderList = (): JSX.Element => {
       {
         header: t('status'),
         accessorKey: 'status',
-        id: 'Status',
+        id: 'status',
         cell: ({ getValue }) => {
           const value = getValue() as string
           const variantMap: Record<string, 'subtle' | 'gray' | 'warning' | 'danger'> = {
@@ -179,36 +183,30 @@ const CylinderList = (): JSX.Element => {
             </Tooltip>
           )
         },
-        id: 'Pending Update',
+        id: 'pending_update',
         enableSorting: false,
       },
     ],
     [t]
   )
 
-  const [page, setPage] = useControllableState<number>({
-    defaultValue: 1,
+  const [searchParams] = useSearchParams()
+
+  const sortByFilter = searchParams.get('sort-by') || 'NAME'
+  const sortOrderFilter = searchParams.get('sort-order') || 'ASC'
+  const statusFilter = searchParams.getAll('status')
+
+  const { data, count, isPending } = useCylinders({
+    limit,
+    page,
+    sortByFilter,
+    sortOrderFilter,
+    statusFilter,
   })
-  const [limit, setLimit] = useControllableState<number>({
-    defaultValue: 10,
-  })
+
   const [status, setStatus] = useControllableState<string[]>({
     defaultValue: [],
   })
-  const [type, setType] = useControllableState<string[]>({
-    defaultValue: [],
-  })
-  const handleSetLimit = (limit: string | number) => {
-    if (typeof limit === 'string') {
-      setLimit(Number(limit))
-    } else {
-      setLimit(limit)
-    }
-  }
-  const searchForm = useSearchForm({ searchFormState: cylindersState, tagsState: tagsCylindersState })
-
-  const searchValue = searchForm.tags ? searchForm.tags[0] : ''
-  const { data, isPending } = useCylinders({ limit, page, status, searchValue })
 
   return (
     <>
@@ -225,33 +223,43 @@ const CylinderList = (): JSX.Element => {
               options={[
                 { label: t('searchForm.name'), id: 'name', value: 'name' },
                 { label: t('searchForm.marking'), id: 'marking', value: 'marking' },
-                { label: t('searchForm.status'), id: 'status', value: 'status' },
+                { label: t('searchForm.location'), id: 'location', value: 'location' },
+                { label: t('searchForm.group'), id: 'group', value: 'group' },
               ]}
-              optionsFilter={[{ label: 'Type', id: 'type', value: 'type' }]}
               onFilterClick={onOpen}
               isDropdown
               isIcon
               isFilter
             />
           </Box>
-          <Table
-            data={data?.cylinders || []}
-            columns={keysColumns}
-            page={page}
-            count={Number(count)}
-            pageSize={limit}
-            limit={limit.toString()}
-            customizeHeader={t('customize_table')}
-            customizeString={t('customize')}
-            isLoading={isPending}
-            isNavigate={true}
-            setLimit={handleSetLimit}
-            onChange={e => setPage('page' in e ? e.page : page)}
-          />
+          <Box>
+            {data?.cylinders.length === 0 ? (
+              <EmptyState
+                title={t('empty_state.title')}
+                description={t('empty_state.description')}
+                image={<Image src="/landlord/assets/no_results.svg" alt="Empty State" />}
+              />
+            ) : (
+              <Table
+                data={data?.cylinders || []}
+                columns={keysColumns}
+                page={page}
+                count={count}
+                pageSize={limit}
+                limit={limit.toString()}
+                customizeHeader={t('customize_table')}
+                customizeString={t('customize')}
+                isLoading={isPending}
+                isNavigate={true}
+                setLimit={handleSetLimit}
+                onChange={e => handleSetPage('page' in e ? e.page : page)}
+              />
+            )}
+          </Box>
         </Box>
       </Container>
       <Drawer header={t('filter')} isOpen={isOpen} onClose={onClose} id="cylinder_filters">
-        <CylinderListFilters status={status} type={type} setStatus={setStatus} setType={setType} />
+        <CylinderListFilters status={status} setStatus={setStatus} />
       </Drawer>
     </>
   )
