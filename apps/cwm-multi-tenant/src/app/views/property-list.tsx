@@ -13,6 +13,7 @@ import {
   useDisclosure,
 } from '@roar/ui'
 import { Tag } from '@roar/ui-v2'
+import { formatLabel, variantMap } from '@roar/utils'
 import { useMemo } from 'react'
 
 import { PropertyListFilters, SearchForm } from '@/components'
@@ -28,7 +29,7 @@ const PropertyList = (): JSX.Element => {
       {
         header: t('identifier'),
         accessorKey: 'identifier',
-        id: 'Identifier',
+        id: 'identifier',
         cell: ({ getValue }) => (
           <Text noOfLines={1} maxW={48} fontSize="sm">
             {getValue() as string}
@@ -38,7 +39,7 @@ const PropertyList = (): JSX.Element => {
       {
         header: t('property_details.location'),
         accessorKey: 'location',
-        id: 'Location',
+        id: 'location',
         cell: ({ getValue }) => (
           <Text noOfLines={1} maxW={60} fontSize="sm">
             {getValue() as string}
@@ -48,7 +49,7 @@ const PropertyList = (): JSX.Element => {
       {
         header: t('property_details.street'),
         accessorKey: 'address.street',
-        id: 'Street',
+        id: 'street',
         cell: ({ getValue }) => (
           <Text noOfLines={1} maxW={60} fontSize="sm">
             {getValue() as string}
@@ -58,7 +59,7 @@ const PropertyList = (): JSX.Element => {
       {
         header: t('property_details.zip_code'),
         accessorKey: 'address.zipCode',
-        id: 'Zip Code',
+        id: 'zip code',
         cell: ({ getValue }) => (
           <Text noOfLines={1} maxW={48} fontSize="sm">
             {getValue() as string}
@@ -68,24 +69,11 @@ const PropertyList = (): JSX.Element => {
       {
         header: t('status'),
         accessorKey: 'status',
-        id: 'Status',
+        id: 'status',
         cell: ({ getValue }) => {
           const value = getValue() as string
-          const variantMap: Record<string, 'subtle' | 'gray' | 'warning' | 'danger'> = {
-            LOST: 'warning',
-            BROKEN: 'danger',
-            HANDED_OUT: 'subtle',
-            IN_STOCK: 'gray',
-          }
-          const variant = variantMap[value] || 'gray'
-          const formatLabel = (label: string) => {
-            const lowerCasedLabel = label.toLowerCase()
-            const words = lowerCasedLabel.split('_')
-            words[0] = words[0].charAt(0).toUpperCase() + words[0].slice(1)
-            return words.join(' ')
-          }
           return (
-            <Tag size="sm" fontWeight="bold" variant={variant}>
+            <Tag size="sm" fontWeight="bold" variant={variantMap[value] || 'gray'} w="max-content">
               {formatLabel(value)}
             </Tag>
           )

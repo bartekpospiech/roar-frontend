@@ -2,6 +2,7 @@ import { EditIcon, KeyDynamic, KeyNormal } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Box, Divider, Flex, Heading, Spinner, Stack, Text } from '@roar/ui'
 import { Button, Tag } from '@roar/ui-v2'
+import { formatLabel, variantMap } from '@roar/utils'
 import { useParams } from 'react-router-dom'
 
 import { useSingleKey } from '@/hooks'
@@ -11,21 +12,7 @@ export const KeyInformationTab = (): JSX.Element => {
   const { data, isPending } = useSingleKey({ uuid })
   const { t } = useTranslation('keys')
 
-  const variantMap: Record<string, 'subtle' | 'gray' | 'warning' | 'danger'> = {
-    LOST: 'warning',
-    BROKEN: 'danger',
-    HANDED_OUT: 'subtle',
-    IN_STOCK: 'gray',
-  }
-
   const variant = variantMap[data?.status || 'IN_STOCK']
-
-  const formatLabel = (label: string) => {
-    const lowerCasedLabel = label.toLowerCase()
-    const words = lowerCasedLabel.split('_')
-    words[0] = words[0].charAt(0).toUpperCase() + words[0].slice(1)
-    return words.join(' ')
-  }
 
   if (isPending) {
     return (
@@ -68,7 +55,7 @@ export const KeyInformationTab = (): JSX.Element => {
             </Button>
           )}
           <Button size="md" mb={4} variant="outline">
-            {t('report_key_lost')}
+            {data?.status === 'LOST' ? t('report_key_found') : t('report_key_lost')}
           </Button>
         </Flex>
       </Flex>

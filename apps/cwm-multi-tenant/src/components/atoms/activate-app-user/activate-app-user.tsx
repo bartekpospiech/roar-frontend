@@ -1,13 +1,17 @@
 import { useTranslation } from '@roar/locales'
-import { Flex, Heading, Input, Modal, Text } from '@roar/ui'
+import { Flex, Heading, Input, Modal, Text, Tooltip } from '@roar/ui'
 import { Button } from '@roar/ui-v2'
 import React, { useState } from 'react'
 
 type ActivateAppUserProps = {
   disabled: boolean
+  propertyEmail: string
 }
 
-export const ActivateAppUser = ({ disabled }: ActivateAppUserProps): JSX.Element => {
+export const ActivateAppUser = ({
+  disabled,
+  propertyEmail = 'bartosz.pospiech@assaabloy.com',
+}: ActivateAppUserProps): JSX.Element => {
   const { t } = useTranslation(['properties', 'translation'])
   const [isOpen, setIsOpen] = useState(false)
   const [email, setEmail] = useState('')
@@ -22,9 +26,11 @@ export const ActivateAppUser = ({ disabled }: ActivateAppUserProps): JSX.Element
   const isEmailValid = email.includes('@') && email.includes('.')
   return (
     <>
-      <Button size="md" variant="outline" onClick={toggleModal} fontWeight={400} disabled={disabled}>
-        {t('property_details.add_app_user', { ns: 'properties' })}
-      </Button>
+      <Tooltip label={t('property_details.add_app_user_error', { ns: 'properties' })} placement="bottom">
+        <Button size="md" variant="outline" onClick={toggleModal} fontWeight={400} disabled={disabled}>
+          {t('property_details.add_app_user', { ns: 'properties' })}
+        </Button>
+      </Tooltip>
       <Modal
         onClose={() => setIsOpen(false)}
         isOpen={isOpen}
@@ -41,10 +47,10 @@ export const ActivateAppUser = ({ disabled }: ActivateAppUserProps): JSX.Element
           </Heading>
           <Text mb={5}>{t('property_details.activate_app_user_info', { ns: 'properties' })}</Text>
           <Input
+            defaultValue={propertyEmail}
             type="email"
             label={t('email', { ns: 'translation' })}
             placeholder="User Input"
-            value={email}
             onChange={handleEmailChange}
             id="email_app_user"
           />

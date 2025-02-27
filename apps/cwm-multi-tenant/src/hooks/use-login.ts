@@ -28,6 +28,7 @@ export const useLogin = () => {
                       isClosable: true,
                     })
                     clearInterval(loginStatusLoop)
+                    setLoading(false)
                   }
                   if (data && data.state === 'AUTHENTICATED') {
                     navigate('/dashboard')
