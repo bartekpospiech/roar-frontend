@@ -98,8 +98,9 @@
   "other_information": "Other information",
   "person_and_key": "Person and key",
   "personal_information": "Personal information",
-  "report_key_lost": "Report key lost",
   "quartz": "Quartz",
+  "report_key_found": "Report key found",
+  "report_key_lost": "Report key lost",
   "searchForm": {
     "firstName": "First name",
     "lastName": "Last name",

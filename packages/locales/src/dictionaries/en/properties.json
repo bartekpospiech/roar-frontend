@@ -3,6 +3,7 @@
   "property_details": {
     "activate": "Activate",
     "activate_app_user": "Activate app user",
+    "add_app_user_error": "App already has been activated or email is invalid/missing",
     "activate_app_user_info": "An activation email will be sent with instructions for the tenant to start using the app. The app account can be deactivated if the tenant gives you administration rights.",
     "add_app_user": "Add app user",
     "adress": "Adress",

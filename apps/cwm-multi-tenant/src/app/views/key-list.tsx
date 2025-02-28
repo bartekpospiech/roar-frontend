@@ -16,6 +16,7 @@ import {
   useTablePagination,
 } from '@roar/ui'
 import { Tag } from '@roar/ui-v2'
+import { formatLabel, variantMap } from '@roar/utils'
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
@@ -36,7 +37,7 @@ const KeyList = (): JSX.Element => {
         cell: ({ getValue }) => (
           <>{getValue() === 'DYNAMIC' ? <KeyDynamic color="brand.800" /> : <KeyNormal color="brand.800" />}</>
         ),
-        size: 12,
+        size: 6,
         enableSorting: false,
       },
       {
@@ -44,7 +45,7 @@ const KeyList = (): JSX.Element => {
         accessorKey: 'marking',
         id: 'Marking',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={24} fontWeight="bold" fontSize="sm">
+          <Text noOfLines={1} w={32} fontWeight="bold" fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -54,7 +55,7 @@ const KeyList = (): JSX.Element => {
         accessorKey: 'secondMarking',
         id: 'second_marking',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={40} fontWeight="bold" fontSize="sm">
+          <Text noOfLines={1} w={40} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -75,21 +76,8 @@ const KeyList = (): JSX.Element => {
         id: 'status',
         cell: ({ getValue }) => {
           const value = getValue() as string
-          const variantMap: Record<string, 'subtle' | 'gray' | 'warning' | 'danger'> = {
-            LOST: 'warning',
-            BROKEN: 'danger',
-            HANDED_OUT: 'subtle',
-            IN_STOCK: 'gray',
-          }
-          const variant = variantMap[value] || 'gray'
-          const formatLabel = (label: string) => {
-            const lowerCasedLabel = label.toLowerCase()
-            const words = lowerCasedLabel.split('_')
-            words[0] = words[0].charAt(0).toUpperCase() + words[0].slice(1)
-            return words.join(' ')
-          }
           return (
-            <Tag size="sm" fontWeight="bold" variant={variant}>
+            <Tag size="sm" fontWeight="bold" variant={variantMap[value] || 'gray'} w="max-content">
               {formatLabel(value)}
             </Tag>
           )
@@ -106,7 +94,7 @@ const KeyList = (): JSX.Element => {
               : `${row.assignedTo?.identifier}`
             : '',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={60} fontSize="sm">
+          <Text noOfLines={1} w={48} fontSize="sm">
             {getValue() as string}
           </Text>
         ),

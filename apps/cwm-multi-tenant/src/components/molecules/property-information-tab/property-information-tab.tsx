@@ -2,6 +2,7 @@ import { EditIcon, PropertyIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Box, Divider, Flex, Heading, Stack, Text } from '@roar/ui'
 import { Button, Tag } from '@roar/ui-v2'
+import { formatLabel, variantMap } from '@roar/utils'
 import { useParams } from 'react-router-dom'
 
 import { ActivateAppUser } from '@/components'
@@ -22,22 +23,8 @@ export const PropertyInformationTab = (): JSX.Element => {
   }
 
   const valueStatus = data.status
-
-  const variantMap: Record<string, 'subtle' | 'gray' | 'warning' | 'danger'> = {
-    LOST: 'warning',
-    BROKEN: 'danger',
-    HANDED_OUT: 'subtle',
-    IN_STOCK: 'gray',
-  }
-
   const variant = variantMap[valueStatus] || 'gray'
 
-  const formatLabel = (label: string) => {
-    const lowerCasedLabel = label.toLowerCase()
-    const words = lowerCasedLabel.split('_')
-    words[0] = words[0].charAt(0).toUpperCase() + words[0].slice(1)
-    return words.join(' ')
-  }
   return (
     <Stack direction="row" spacing={6} w="full" my={6} alignItems="stretch">
       <Flex direction="column" justifyContent="flex-start" alignItems="center">
@@ -81,7 +68,7 @@ export const PropertyInformationTab = (): JSX.Element => {
           <Button size="md" mb={4} fontWeight={400}>
             {t('hand_out_key')}
           </Button>
-          <ActivateAppUser disabled={data.activated} />
+          <ActivateAppUser disabled={data.activated || Boolean(!data.email)} propertyEmail={data.email} />
         </Flex>
       </Flex>
       <Box bgColor="white" py={9} px={7} w="full" borderRadius="lg" height="auto" flex="1">

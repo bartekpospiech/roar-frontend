@@ -1,4 +1,3 @@
-import { CylinderDetails } from '@roar/api'
 import {
   CylinderDoubleABIcon,
   CylinderDoubleAIcon,
@@ -10,15 +9,29 @@ import {
   EditIcon,
 } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Divider, Flex, Heading, Stack, Text } from '@roar/ui'
+import { Box, Divider, Flex, Heading, Spinner, Stack, Text } from '@roar/ui'
 import { Button, Tag } from '@roar/ui-v2'
+import { formatLabel, variantMap } from '@roar/utils'
+import { useParams } from 'react-router-dom'
 
-type CylinderInformationTabProps = {
-  data: CylinderDetails
-}
+import { useSingleCylinder } from '@/hooks'
 
-export const CylinderInformationTab = ({ data }: CylinderInformationTabProps): JSX.Element => {
+export const CylinderInformationTab = (): JSX.Element => {
+  const { uuid } = useParams<{ uuid: string }>()
   const { t } = useTranslation(['cylinders', 'translation'])
+  if (!uuid) {
+    return <div>Error: Cylinder UUID is required</div>
+  }
+  const { data, isPending } = useSingleCylinder({ uuid })
+
+  if (isPending || !data) {
+    return (
+      <Box mt={10} ml={10}>
+        <Spinner size="xs" />
+      </Box>
+    )
+  }
+
   let icon
   if (data?.plugB) {
     if (data.plugA.type === 'ELECTRONIC' && data.plugB.type === 'ELECTRONIC') {
@@ -34,20 +47,8 @@ export const CylinderInformationTab = ({ data }: CylinderInformationTabProps): J
     icon = <CylinderMIcon color="transparent" w={16} h={16} />
   }
   const valueStatus = data.status
-  const variantMap: Record<string, 'subtle' | 'gray' | 'danger'> = {
-    BROKEN: 'danger',
-    INSTALLED: 'subtle',
-    IN_STOCK: 'gray',
-  }
-
   const variant = variantMap[valueStatus]
 
-  const formatLabel = (label: string) => {
-    const lowerCasedLabel = label.toLowerCase()
-    const words = lowerCasedLabel.split('_')
-    words[0] = words[0].charAt(0).toUpperCase() + words[0].slice(1)
-    return words.join(' ')
-  }
   return (
     <Stack direction="row" spacing={6} w="full" my={6} alignItems="stretch">
       <Flex direction="column" justifyContent="flex-start" alignItems="center">
@@ -110,19 +111,13 @@ export const CylinderInformationTab = ({ data }: CylinderInformationTabProps): J
                 {t('cylinder_model')}
               </Heading>
               <Text fontSize="sm" mb={4}>
-                {data.cylinderModel}
+                {data.cylinderModel || 'Cylinder model not specified'}
               </Text>
               <Heading fontSize="sm" mb={2}>
                 {t('length')}
               </Heading>
               <Text fontSize="sm" mb={4}>
-                {(data.lengthSideA ?? 0) + (data.lengthSideB ?? 0)}
-              </Text>
-              <Heading fontSize="sm" mb={2}>
-                {t('base_time_zone')}
-              </Heading>
-              <Text fontSize="sm" mb={4}>
-                Europe/Warsaw
+                {data.lengthSideA && data.lengthSideB ? data.lengthSideA + data.lengthSideB : 'Length not specified'}
               </Text>
             </Flex>
             <Flex direction="column" flex="1">
@@ -147,6 +142,12 @@ export const CylinderInformationTab = ({ data }: CylinderInformationTabProps): J
                     ? data.plugA.firmware
                     : t('uknown', { ns: 'translation' })}
                 </Text>
+                <Heading fontSize="sm" mb={2}>
+                  {t('base_time_zone')}
+                </Heading>
+                <Text fontSize="sm" mb={4}>
+                  Europe/Warsaw
+                </Text>
               </Box>
               <Heading fontSize="md" mb={2} p={3} bg="blackAlpha.200">
                 {t('cylinder_side_b')}
@@ -166,6 +167,12 @@ export const CylinderInformationTab = ({ data }: CylinderInformationTabProps): J
                 </Heading>
                 <Text fontSize="sm" mb={4}>
                   {'firmware' in data.plugB && data.plugB.firmware !== null ? data.plugB.firmware : t('uknown')}
+                </Text>
+                <Heading fontSize="sm" mb={2}>
+                  {t('base_time_zone')}
+                </Heading>
+                <Text fontSize="sm" mb={4}>
+                  Europe/Warsaw
                 </Text>
               </Box>
             </Flex>
@@ -209,19 +216,13 @@ export const CylinderInformationTab = ({ data }: CylinderInformationTabProps): J
                 {t('cylinder_model')}
               </Heading>
               <Text fontSize="sm" mb={4}>
-                {data.cylinderModel}
+                {data.cylinderModel || 'Cylinder model not specified'}
               </Text>
               <Heading fontSize="sm" mb={2}>
                 {t('length')}
               </Heading>
               <Text fontSize="sm" mb={4}>
-                {data.lengthSideA}
-              </Text>
-              <Heading fontSize="sm" mb={2}>
-                {t('base_time_zone')}
-              </Heading>
-              <Text fontSize="sm" mb={4}>
-                Europe/Warsaw
+                {data.lengthSideA || 'Length not specified'}
               </Text>
             </Flex>
           </Stack>
