@@ -1,6 +1,6 @@
 import { EditIcon, PropertyIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Divider, Flex, Heading, Stack, Text } from '@roar/ui'
+import { Box, Divider, Flex, Heading, Spinner, Stack, Text } from '@roar/ui'
 import { Button, Tag } from '@roar/ui-v2'
 import { formatLabel, variantMap } from '@roar/utils'
 import { useParams } from 'react-router-dom'
@@ -19,7 +19,11 @@ export const PropertyInformationTab = (): JSX.Element => {
   const { data, isPending } = useSingleProperty({ uuid })
 
   if (isPending || !data) {
-    return <div>Loading...</div>
+    return (
+      <Box mt={10} ml={10}>
+        <Spinner size="xs" />
+      </Box>
+    )
   }
 
   const valueStatus = data.status

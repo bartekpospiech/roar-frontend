@@ -14,7 +14,7 @@ export const ActivateAppUser = ({
 }: ActivateAppUserProps): JSX.Element => {
   const { t } = useTranslation(['properties', 'translation'])
   const [isOpen, setIsOpen] = useState(false)
-  const [email, setEmail] = useState('')
+  const [, setEmail] = useState('')
   const toggleModal = () => {
     setIsOpen(!isOpen)
   }
@@ -23,10 +23,13 @@ export const ActivateAppUser = ({
     setEmail(event.target.value)
   }
 
-  const isEmailValid = email.includes('@') && email.includes('.')
   return (
     <>
-      <Tooltip label={t('property_details.add_app_user_error', { ns: 'properties' })} placement="bottom">
+      <Tooltip
+        label={t('property_details.add_app_user_error', { ns: 'properties' })}
+        placement="bottom"
+        isDisabled={!disabled}
+      >
         <Button size="md" variant="outline" onClick={toggleModal} fontWeight={400} disabled={disabled}>
           {t('property_details.add_app_user', { ns: 'properties' })}
         </Button>
@@ -39,7 +42,7 @@ export const ActivateAppUser = ({
         onSaveHandle={() => setIsOpen(false)}
         cancel={t('cancel', { ns: 'translation' })}
         save={t('property_details.activate', { ns: 'properties' })}
-        saveDisabled={!isEmailValid}
+        saveDisabled={false}
       >
         <Flex direction="column">
           <Heading size="md" mb={4} color="primary.default">
@@ -53,6 +56,7 @@ export const ActivateAppUser = ({
             placeholder="User Input"
             onChange={handleEmailChange}
             id="email_app_user"
+            isReadOnly
           />
         </Flex>
       </Modal>
