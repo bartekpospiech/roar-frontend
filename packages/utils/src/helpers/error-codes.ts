@@ -12,6 +12,11 @@ export const errorCodes = (code?: string) => {
         title: i18n.t('error_codes.pin_blocked'),
         description: i18n.t('error_codes.pin_blocked_description'),
       }
+    case 'CWM.500':
+      return {
+        title: i18n.t('error_codes.server_error'),
+        description: i18n.t('error_codes.server_error_description'),
+      }
     default:
       return {
         title: 'Error',
