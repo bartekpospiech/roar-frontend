@@ -28,6 +28,9 @@ export const loginStatus = async ({ interactionRequestId }: InteractionRequestId
     headers: {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
     },
+  }).catch(error => {
+    sessionStorage.clear()
+    return Promise.reject(new Error(error))
   })
 
 export const loginCancel = async ({ interactionRequestId }: InteractionRequestId): Promise<unknown> =>

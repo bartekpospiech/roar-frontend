@@ -1,11 +1,12 @@
 import { loginInit, loginStatus } from '@roar/api'
-import { useToast } from '@roar/ui'
+import { useControllableState, useToast } from '@roar/ui'
 import { errorCodes } from '@roar/utils'
-import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 export const useLogin = () => {
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useControllableState({
+    defaultValue: false,
+  })
   const navigate = useNavigate()
   const toast = useToast()
 
@@ -31,13 +32,24 @@ export const useLogin = () => {
                     setLoading(false)
                   }
                   if (data && data.state === 'AUTHENTICATED') {
-                    navigate('/dashboard')
                     clearInterval(loginStatusLoop)
                     setLoading(false)
+                    navigate('/dashboard')
                   }
                 })
                 .catch(() => {
+                  clearInterval(loginStatusLoop)
                   setLoading(false)
+                  toast({
+                    title: errorCodes('CWM.500').title,
+                    description: errorCodes('CWM.500').description,
+                    status: 'error',
+                    duration: 3500,
+                    isClosable: true,
+                    onCloseComplete: () => {
+                      navigate(0)
+                    },
+                  })
                 }),
             3000
           )
