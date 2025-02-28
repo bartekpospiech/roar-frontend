@@ -6,16 +6,39 @@ import { Methods, PropertyDetails, SearchPropertyResponse } from '../types'
 type PropertyListRequest = {
   limit: number
   page: number
-  status: string[]
+  sortByFilter: string
+  sortOrderFilter: string
+  statusFilter: string[]
+  nameFilter?: string
 }
 
-export const fetchPropertyList = async ({ limit, page }: PropertyListRequest): Promise<unknown> =>
-  await request<unknown, SearchPropertyResponse>({
+type PropertyListResponse = {
+  properties: SearchPropertyResponse[]
+  headers: {
+    'x-total-count': number
+  }
+}
+
+export const fetchPropertyList = async ({
+  limit,
+  page,
+  statusFilter,
+  sortByFilter,
+  sortOrderFilter,
+  nameFilter,
+}: PropertyListRequest): Promise<PropertyListResponse> =>
+  await request<unknown, PropertyListResponse>({
     method: Methods.post,
     url: propertyListUrl(),
     params: {
       'page-size': limit,
       page: page,
+      'sort-by': sortByFilter,
+      'sort-order': sortOrderFilter,
+    },
+    data: {
+      status: statusFilter,
+      name: nameFilter,
     },
     withCredentials: true,
     headers: {

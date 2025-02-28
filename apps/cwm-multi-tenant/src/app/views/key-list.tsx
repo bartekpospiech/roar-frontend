@@ -33,7 +33,7 @@ const KeyList = (): JSX.Element => {
       {
         header: t('type'),
         accessorKey: 'type',
-        id: 'Type',
+        id: 'type',
         cell: ({ getValue }) => (
           <>{getValue() === 'DYNAMIC' ? <KeyDynamic color="brand.800" /> : <KeyNormal color="brand.800" />}</>
         ),
@@ -43,7 +43,7 @@ const KeyList = (): JSX.Element => {
       {
         header: t('marking'),
         accessorKey: 'marking',
-        id: 'Marking',
+        id: 'marking',
         cell: ({ getValue }) => (
           <Text noOfLines={1} w={32} fontWeight="bold" fontSize="sm">
             {getValue() as string}

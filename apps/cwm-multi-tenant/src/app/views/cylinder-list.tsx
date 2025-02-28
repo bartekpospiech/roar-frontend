@@ -29,6 +29,7 @@ import {
   useTablePagination,
 } from '@roar/ui'
 import { Tag } from '@roar/ui-v2'
+import { formatLabel, variantMap } from '@roar/utils'
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
@@ -140,21 +141,8 @@ const CylinderList = (): JSX.Element => {
         id: 'status',
         cell: ({ getValue }) => {
           const value = getValue() as string
-          const variantMap: Record<string, 'subtle' | 'gray' | 'warning' | 'danger'> = {
-            LOST: 'warning',
-            BROKEN: 'danger',
-            INSTALLED: 'subtle',
-            IN_STOCK: 'gray',
-          }
-          const variant = variantMap[value] || 'gray'
-          const formatLabel = (label: string) => {
-            const lowerCasedLabel = label.toLowerCase()
-            const words = lowerCasedLabel.split('_')
-            words[0] = words[0].charAt(0).toUpperCase() + words[0].slice(1)
-            return words.join(' ')
-          }
           return (
-            <Tag size="sm" fontWeight="bold" variant={variant}>
+            <Tag size="sm" fontWeight="bold" variant={variantMap[value] || 'gray'}>
               {formatLabel(value)}
             </Tag>
           )
@@ -193,7 +181,7 @@ const CylinderList = (): JSX.Element => {
   const [searchParams] = useSearchParams()
 
   const sortByFilter = searchParams.get('sort-by') || 'NAME'
-  const sortOrderFilter = searchParams.get('sort-order') || 'ASC'
+  const sortOrderFilter = searchParams.get('sort-order') || 'DESC'
   const statusFilter = searchParams.getAll('status')
 
   const { data, count, isPending } = useCylinders({

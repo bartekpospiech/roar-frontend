@@ -11,10 +11,12 @@ import {
   Text,
   useControllableState,
   useDisclosure,
+  useTablePagination,
 } from '@roar/ui'
 import { Tag } from '@roar/ui-v2'
 import { formatLabel, variantMap } from '@roar/utils'
 import { useMemo } from 'react'
+import { useSearchParams } from 'react-router-dom'
 
 import { PropertyListFilters, SearchForm } from '@/components'
 import { useProperty } from '@/hooks'
@@ -23,8 +25,8 @@ import { propertiesState, tagsPropertiesState } from '@/store'
 const PropertyList = (): JSX.Element => {
   const { t } = useTranslation('properties')
   const { isOpen, onOpen, onClose } = useDisclosure()
-  const count = JSON.parse(sessionStorage.getItem('count') || '0')
-  const keysColumns = useMemo<ColumnDef<PropertyResult>[]>(
+  const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
+  const propertyColumns = useMemo<ColumnDef<PropertyResult>[]>(
     () => [
       {
         header: t('identifier'),
@@ -59,7 +61,7 @@ const PropertyList = (): JSX.Element => {
       {
         header: t('property_details.zip_code'),
         accessorKey: 'address.zipCode',
-        id: 'zip code',
+        id: 'zip_code',
         cell: ({ getValue }) => (
           <Text noOfLines={1} maxW={48} fontSize="sm">
             {getValue() as string}
@@ -78,29 +80,29 @@ const PropertyList = (): JSX.Element => {
             </Tag>
           )
         },
+        enableSorting: false,
       },
     ],
     [t]
   )
 
-  const [page, setPage] = useControllableState({
-    defaultValue: 1,
+  const [searchParams] = useSearchParams()
+
+  const sortByFilter = searchParams.get('sort-by') || 'IDENTIFIER'
+  const sortOrderFilter = searchParams.get('sort-order') || 'DESC'
+  const statusFilter = searchParams.getAll('status')
+
+  const { data, isPending, count } = useProperty({
+    limit,
+    page,
+    sortByFilter,
+    sortOrderFilter,
+    statusFilter,
   })
-  const [limit, setLimit] = useControllableState({
-    defaultValue: 10,
-  })
+
   const [status, setStatus] = useControllableState<string[]>({
     defaultValue: [],
   })
-
-  const { data, isPending } = useProperty({ limit, page, status })
-  const handleSetLimit = (limit: string | number) => {
-    if (typeof limit === 'string') {
-      setLimit(Number(limit))
-    } else {
-      setLimit(limit)
-    }
-  }
 
   return (
     <>
@@ -116,7 +118,6 @@ const PropertyList = (): JSX.Element => {
               tagsState={tagsPropertiesState}
               options={[
                 { label: 'Location', id: 'location', value: 'location' },
-                { label: 'Street', id: 'street', value: 'street' },
                 { label: 'Zip code', id: 'zipcode', value: 'zipcode' },
               ]}
               onFilterClick={onOpen}
@@ -126,16 +127,16 @@ const PropertyList = (): JSX.Element => {
             />
           </Box>
           <Table
-            data={data as PropertyResult[]}
-            columns={keysColumns}
+            data={data?.properties || []}
+            columns={propertyColumns}
             page={page}
-            count={Number(count)}
+            count={count}
             pageSize={limit}
             limit={limit.toString()}
             isLoading={isPending}
             setLimit={handleSetLimit}
             isNavigate={true}
-            onChange={e => setPage('page' in e ? e.page : page)}
+            onChange={e => handleSetPage('page' in e ? e.page : page)}
           />
         </Box>
       </Container>

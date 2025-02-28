@@ -50,7 +50,8 @@ export const refreshToken = async () => {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
     },
   }).catch(error => {
-    logout()
+    sessionStorage.clear()
+    window.location.pathname = '/landlord/'
     return Promise.reject(error)
   })
 }
@@ -63,7 +64,4 @@ export const logout = async (): Promise<unknown> =>
     headers: {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
     },
-  }).then(() => {
-    sessionStorage.clear()
-    window.location.pathname = '/landlord/'
   })

@@ -3,25 +3,41 @@ import { Checkbox, Flex, Text, useCheckboxGroup } from '@roar/ui'
 import { Button } from '@roar/ui-v2'
 import { useEffect } from 'react'
 
+import { useTableFilters } from '@/hooks'
+
 type PropertyListFiltersProps = {
   status?: string[]
   setStatus: (value: string[]) => void
 }
+
+const statusCheckboxes = [
+  { value: 'IN_STOCK', label: 'in_stock' },
+  { value: 'HANDED_OUT', label: 'handed_out' },
+]
+
 export const PropertyListFilters = ({ status = [], setStatus }: PropertyListFiltersProps) => {
   const { t } = useTranslation(['properties', 'translation'])
-  const { setValue, getCheckboxProps } = useCheckboxGroup({
+
+  const { setValue: setValueStatus, getCheckboxProps: getStatusCheckboxProps } = useCheckboxGroup({
     defaultValue: status,
     onChange: value => {
       setStatus(value as string[])
     },
   })
+
   useEffect(() => {
-    setValue(status)
-  }, [status, setValue])
+    setValueStatus(status)
+  }, [status, setValueStatus])
 
   const handleClearFilters = () => {
     setStatus([])
   }
+
+  const { handleSearch } = useTableFilters({ status })
+
+  useEffect(() => {
+    handleSearch()
+  }, [status])
 
   return (
     <Flex direction="column" h="full">
@@ -30,22 +46,13 @@ export const PropertyListFilters = ({ status = [], setStatus }: PropertyListFilt
       </Text>
       <hr />
       <Flex direction="column" gap={4} mt={4}>
-        <Checkbox
-          {...getCheckboxProps({ value: 'IN_STOCK' })}
-          label={<Text color="blackAlpha.800">{t('in_stock', { ns: 'properties' })}</Text>}
-        />
-        <Checkbox
-          {...getCheckboxProps({ value: 'LOST' })}
-          label={<Text color="blackAlpha.800">{t('lost', { ns: 'properties' })}</Text>}
-        />
-        <Checkbox
-          {...getCheckboxProps({ value: 'BROKEN' })}
-          label={<Text color="blackAlpha.800">{t('broken', { ns: 'properties' })}</Text>}
-        />
-        <Checkbox
-          {...getCheckboxProps({ value: 'HANDED_OUT' })}
-          label={<Text color="blackAlpha.800">{t('handed_out', { ns: 'properties' })}</Text>}
-        />
+        {statusCheckboxes.map(checkbox => (
+          <Checkbox
+            key={crypto.randomUUID()}
+            {...getStatusCheckboxProps({ value: checkbox.value })}
+            label={<Text color="blackAlpha.800">{t(checkbox.label.toLowerCase(), { ns: 'keys' })}</Text>}
+          />
+        ))}
       </Flex>
       <Button alignSelf="flex-end" size="md" variant="outline" mt="auto" onClick={handleClearFilters}>
         {t('clear_filters', { ns: 'translation' })}
