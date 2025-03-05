@@ -1,5 +1,7 @@
-import { fetchProperty, fetchPropertyList } from '@roar/api'
-import { useQuery } from '@tanstack/react-query'
+import { fetchProperty, fetchPropertyList, resendEmail } from '@roar/api'
+import { useTranslation } from '@roar/locales'
+import { useToast } from '@roar/ui'
+import { useMutation, useQuery } from '@tanstack/react-query'
 
 import { useSearchForm } from '@/components'
 import { propertiesState, tagsPropertiesState } from '@/store'
@@ -38,4 +40,32 @@ export const useSingleProperty = ({ uuid }: { uuid: string }) => {
   })
 
   return { data, error, status, isError, isSuccess, isPending }
+}
+
+export const useResendEmail = ({ uuid }: { uuid: string }) => {
+  const { t } = useTranslation(['properties', 'translation'])
+  const toast = useToast()
+  const { mutate, isPending } = useMutation({
+    mutationFn: () => resendEmail({ uuid }),
+    onError: () =>
+      toast({
+        title: t('error', { ns: 'translation' }),
+        description: t('resend_email_error', { ns: 'properties' }),
+        status: 'error',
+        duration: 5000,
+        isClosable: true,
+      }),
+    onSuccess: () =>
+      toast({
+        title: t('success', { ns: 'translation' }),
+        description: t('resend_email_success', { ns: 'properties' }),
+        status: 'success',
+        duration: 5000,
+        isClosable: true,
+      }),
+  })
+
+  const handleResendEmail = () => mutate()
+
+  return { handleResendEmail, isPending }
 }

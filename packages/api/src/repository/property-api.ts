@@ -1,4 +1,4 @@
-import { propertyListUrl, propertyUrl } from '../constants'
+import { propertyListUrl, propertyUrl, resendEmailUrl } from '../constants'
 
 import { request } from '../utils'
 import { Methods, PropertyDetails, SearchPropertyResponse } from '../types'
@@ -54,4 +54,15 @@ export const fetchProperty = async ({ uuid }: { uuid: string }): Promise<Propert
     headers: {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
     },
+  })
+
+export const resendEmail = async ({ uuid }: { uuid: string }): Promise<unknown> =>
+  await request<unknown, unknown>({
+    method: Methods.post,
+    url: resendEmailUrl({ uuid }),
+    withCredentials: true,
+    headers: {
+      'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
+    },
+    data: {},
   })

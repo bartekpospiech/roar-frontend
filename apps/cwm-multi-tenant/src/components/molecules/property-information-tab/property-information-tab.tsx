@@ -6,7 +6,7 @@ import { formatLabel, variantMap } from '@roar/utils'
 import { useParams } from 'react-router-dom'
 
 import { ActivateAppUser } from '@/components'
-import { useSingleProperty } from '@/hooks'
+import { useResendEmail, useSingleProperty } from '@/hooks'
 
 export const PropertyInformationTab = (): JSX.Element => {
   const { uuid } = useParams<{ uuid: string }>()
@@ -17,6 +17,7 @@ export const PropertyInformationTab = (): JSX.Element => {
 
   const { t } = useTranslation('properties')
   const { data, isPending } = useSingleProperty({ uuid })
+  const { handleResendEmail, isPending: isResendEmailPending } = useResendEmail({ uuid })
 
   if (isPending || !data) {
     return (
@@ -101,7 +102,13 @@ export const PropertyInformationTab = (): JSX.Element => {
             </Text>
             {data.activated && (
               <Box mb={4}>
-                <Button variant="outline" size="sm">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleResendEmail}
+                  loading={isResendEmailPending}
+                  loadingText={t('resend_email_loading_text')}
+                >
                   {t('resend_email')}
                 </Button>
               </Box>
