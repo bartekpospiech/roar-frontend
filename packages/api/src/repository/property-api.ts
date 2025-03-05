@@ -9,7 +9,6 @@ type PropertyListRequest = {
   sortByFilter: string
   sortOrderFilter: string
   statusFilter: string[]
-  nameFilter?: string
 }
 
 type PropertyListResponse = {
@@ -25,7 +24,6 @@ export const fetchPropertyList = async ({
   statusFilter,
   sortByFilter,
   sortOrderFilter,
-  nameFilter,
 }: PropertyListRequest): Promise<PropertyListResponse> =>
   await request<unknown, PropertyListResponse>({
     method: Methods.post,
@@ -38,7 +36,6 @@ export const fetchPropertyList = async ({
     },
     data: {
       status: statusFilter,
-      name: nameFilter,
     },
     withCredentials: true,
     headers: {

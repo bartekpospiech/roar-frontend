@@ -4,6 +4,7 @@ import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 
 import { AuthLayout, Layout } from '@/components'
+import { basePath } from '@/constants'
 
 import ReactQueryProvider from '../react-query-provider'
 
@@ -20,138 +21,134 @@ const PropertyList = lazy(() => import('../views/property-list'))
 const SystemSettings = lazy(() => import('../views/system-settings'))
 const NotFoundPage = lazy(() => import('../views/404-page/404-page'))
 
-export const App = (): JSX.Element => {
-  const basePath = window.RUNTIME_CONFIG?.BASE_APP_CONTEXT_PATH || '/landlord/'
-
-  return (
-    <ChakraV3Provider>
-      <Providers>
-        <BrowserRouter basename={basePath}>
-          <ReactQueryProvider>
-            <Routes>
-              <Route path="/" element={<AuthLayout />}>
-                <Route
-                  path={AppRoute.AUTH.LOGIN}
-                  element={
-                    <Suspense
-                      fallback={
-                        <Box mt={4} ml={4}>
-                          <Spinner size="xs" />
-                        </Box>
-                      }
-                    >
-                      <Login />
-                    </Suspense>
-                  }
-                />
-              </Route>
-              <Route element={<Layout />}>
-                <Route
-                  path={AppRoute.DASHBOARD}
-                  element={
-                    <Suspense
-                      fallback={
-                        <Box mt={4} ml={4}>
-                          <Spinner size="xs" />
-                        </Box>
-                      }
-                    >
-                      <LandingPage />
-                    </Suspense>
-                  }
-                />
-                <Route
-                  path={AppRoute.SYSTEM_SETTINGS}
-                  element={
-                    <Suspense
-                      fallback={
-                        <Box mt={4} ml={4}>
-                          <Spinner size="xs" />
-                        </Box>
-                      }
-                    >
-                      <SystemSettings />
-                    </Suspense>
-                  }
-                />
-                <Route
-                  path={AppRoute.KEYS.KEY_LIST}
-                  element={
-                    <Suspense fallback={<Spinner size="xs" p={4} />}>
-                      <KeyList />
-                    </Suspense>
-                  }
-                />
-                <Route
-                  path={AppRoute.KEYS.KEY}
-                  element={
-                    <Suspense
-                      fallback={
-                        <Box mt={4} ml={4}>
-                          <Spinner size="xs" />
-                        </Box>
-                      }
-                    >
-                      <Key />
-                    </Suspense>
-                  }
-                />
-                <Route
-                  path={AppRoute.CYLINDERS.CYLINDER_LIST}
-                  element={
-                    <Suspense
-                      fallback={
-                        <Box mt={4} ml={4}>
-                          <Spinner size="xs" />
-                        </Box>
-                      }
-                    >
-                      <CylinderList />
-                    </Suspense>
-                  }
-                />
-                <Route
-                  path={AppRoute.CYLINDERS.CYLINDER}
-                  element={
-                    <Suspense
-                      fallback={
-                        <Box mt={4} ml={4}>
-                          <Spinner size="xs" />
-                        </Box>
-                      }
-                    >
-                      <Cylinder />
-                    </Suspense>
-                  }
-                />
-                <Route
-                  path={AppRoute.PROPERTIES.PROPERTY_LIST}
-                  element={
-                    <Suspense fallback={<Spinner size="xs" p={4} />}>
-                      <PropertyList />
-                    </Suspense>
-                  }
-                />
-                <Route
-                  path={AppRoute.PROPERTIES.PROPERTY}
-                  element={
-                    <Suspense
-                      fallback={
-                        <Box mt={4} ml={4}>
-                          <Spinner size="xs" />
-                        </Box>
-                      }
-                    >
-                      <Property />
-                    </Suspense>
-                  }
-                />
-              </Route>
-              <Route path="*" element={<NotFoundPage />} />
-            </Routes>
-          </ReactQueryProvider>
-        </BrowserRouter>
-      </Providers>
-    </ChakraV3Provider>
-  )
-}
+export const App = (): JSX.Element => (
+  <ChakraV3Provider>
+    <Providers>
+      <BrowserRouter basename={basePath}>
+        <ReactQueryProvider>
+          <Routes>
+            <Route path="/" element={<AuthLayout />}>
+              <Route
+                path={AppRoute.AUTH.LOGIN}
+                element={
+                  <Suspense
+                    fallback={
+                      <Box mt={4} ml={4}>
+                        <Spinner size="xs" />
+                      </Box>
+                    }
+                  >
+                    <Login />
+                  </Suspense>
+                }
+              />
+            </Route>
+            <Route element={<Layout />}>
+              <Route
+                path={AppRoute.DASHBOARD}
+                element={
+                  <Suspense
+                    fallback={
+                      <Box mt={4} ml={4}>
+                        <Spinner size="xs" />
+                      </Box>
+                    }
+                  >
+                    <LandingPage />
+                  </Suspense>
+                }
+              />
+              <Route
+                path={AppRoute.SYSTEM_SETTINGS}
+                element={
+                  <Suspense
+                    fallback={
+                      <Box mt={4} ml={4}>
+                        <Spinner size="xs" />
+                      </Box>
+                    }
+                  >
+                    <SystemSettings />
+                  </Suspense>
+                }
+              />
+              <Route
+                path={AppRoute.KEYS.KEY_LIST}
+                element={
+                  <Suspense fallback={<Spinner size="xs" p={4} />}>
+                    <KeyList />
+                  </Suspense>
+                }
+              />
+              <Route
+                path={AppRoute.KEYS.KEY}
+                element={
+                  <Suspense
+                    fallback={
+                      <Box mt={4} ml={4}>
+                        <Spinner size="xs" />
+                      </Box>
+                    }
+                  >
+                    <Key />
+                  </Suspense>
+                }
+              />
+              <Route
+                path={AppRoute.CYLINDERS.CYLINDER_LIST}
+                element={
+                  <Suspense
+                    fallback={
+                      <Box mt={4} ml={4}>
+                        <Spinner size="xs" />
+                      </Box>
+                    }
+                  >
+                    <CylinderList />
+                  </Suspense>
+                }
+              />
+              <Route
+                path={AppRoute.CYLINDERS.CYLINDER}
+                element={
+                  <Suspense
+                    fallback={
+                      <Box mt={4} ml={4}>
+                        <Spinner size="xs" />
+                      </Box>
+                    }
+                  >
+                    <Cylinder />
+                  </Suspense>
+                }
+              />
+              <Route
+                path={AppRoute.PROPERTIES.PROPERTY_LIST}
+                element={
+                  <Suspense fallback={<Spinner size="xs" p={4} />}>
+                    <PropertyList />
+                  </Suspense>
+                }
+              />
+              <Route
+                path={AppRoute.PROPERTIES.PROPERTY}
+                element={
+                  <Suspense
+                    fallback={
+                      <Box mt={4} ml={4}>
+                        <Spinner size="xs" />
+                      </Box>
+                    }
+                  >
+                    <Property />
+                  </Suspense>
+                }
+              />
+            </Route>
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </ReactQueryProvider>
+      </BrowserRouter>
+    </Providers>
+  </ChakraV3Provider>
+)

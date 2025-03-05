@@ -1,5 +1,7 @@
 import { useTranslation } from '@roar/locales'
-import { Center, Heading, Stack, Text } from '@roar/ui'
+import { Center, Heading, Image, Stack, Text } from '@roar/ui'
+
+import { basePath } from '@/constants'
 
 type NotFoundProps = {
   title?: string
@@ -11,7 +13,7 @@ export const NotFound = ({ title = 'not_found', description }: NotFoundProps): J
   return (
     <Center>
       <Stack>
-        <img src="/landlord/not_found.png" />
+        <Image src={`/${basePath}/not_found.png`} alt={t('not_found')} />
         <Heading size="md" textAlign="center">
           {t(title)}
         </Heading>

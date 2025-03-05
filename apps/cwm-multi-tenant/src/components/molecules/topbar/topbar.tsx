@@ -1,17 +1,20 @@
 import { LogoutIcon, UserIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Divider, Flex, LanguagePicker, Popover, Stack, Text } from '@roar/ui'
+import { Box, Divider, Flex, LanguagePicker, Popover, Spinner, Stack, Text } from '@roar/ui'
 import { Button, IconButton } from '@roar/ui-v2'
 import { useState } from 'react'
 
 import { KeyBox } from '@/components'
+import { useLogout } from '@/hooks'
 
 import { optionsLang } from './topbar.schema'
 
 export const Topbar = (): JSX.Element => {
-  const { i18n, t } = useTranslation()
+  const { i18n, t } = useTranslation('translation')
   const selectedLanguage = localStorage.getItem('i18nextLng')
   const [selectedOption, setSelectedOption] = useState(selectedLanguage || 'en')
+
+  const { handleLogout, isLoggingOut } = useLogout()
 
   const handleChange = (value: string | string[]) => {
     i18n.changeLanguage(value as string)
@@ -77,10 +80,26 @@ export const Topbar = (): JSX.Element => {
             name@assaabloy.com
           </Text>
           <Divider borderBottom="1px solid" borderColor="blackAlpha.300" my={4} />
-          <Text>Account settings</Text>
+          <Text>{t('account_settings')}</Text>
           <Divider borderBottom="1px solid" borderColor="blackAlpha.300" my={4} />
-          <Button variant="ghost" size="md" color="{colors.brand.600}" fontWeight="normal" fontSize="sm">
-            <LogoutIcon color="{colors.primary.light}" /> {t('log_out')}
+          <Button
+            variant="ghost"
+            size="md"
+            color="{colors.brand.600}"
+            fontWeight="normal"
+            fontSize="sm"
+            onClick={() => handleLogout()}
+          >
+            {isLoggingOut ? (
+              <>
+                <Spinner size="xs" color="primary.light" />
+                {t('logging_out')}
+              </>
+            ) : (
+              <>
+                <LogoutIcon color="{colors.primary.light}" /> {t('log_out')}
+              </>
+            )}
           </Button>
         </Popover>
       </Flex>

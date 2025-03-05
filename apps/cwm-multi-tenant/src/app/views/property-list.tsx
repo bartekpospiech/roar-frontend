@@ -7,6 +7,7 @@ import {
   Container,
   Drawer,
   Heading,
+  Image,
   Table,
   Text,
   useControllableState,
@@ -18,7 +19,8 @@ import { formatLabel, variantMap } from '@roar/utils'
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
-import { PropertyListFilters, SearchForm } from '@/components'
+import { EmptyState, PropertyListFilters, SearchForm } from '@/components'
+import { basePath } from '@/constants'
 import { useProperty } from '@/hooks'
 import { propertiesState, tagsPropertiesState } from '@/store'
 
@@ -117,8 +119,11 @@ const PropertyList = (): JSX.Element => {
               searchFormState={propertiesState}
               tagsState={tagsPropertiesState}
               options={[
-                { label: 'Location', id: 'location', value: 'location' },
-                { label: 'Zip code', id: 'zipcode', value: 'zipcode' },
+                { label: t('searchForm.identifier'), id: 'identifier', value: 'identifier' },
+                { label: t('searchForm.city'), id: 'city', value: 'city' },
+                { label: t('searchForm.location'), id: 'location', value: 'location' },
+                { label: t('searchForm.street'), id: 'street', value: 'street' },
+                { label: t('searchForm.zip_code'), id: 'zipcode', value: 'zipcode' },
               ]}
               onFilterClick={onOpen}
               isDropdown
@@ -126,18 +131,28 @@ const PropertyList = (): JSX.Element => {
               isFilter
             />
           </Box>
-          <Table
-            data={data?.properties || []}
-            columns={propertyColumns}
-            page={page}
-            count={count}
-            pageSize={limit}
-            limit={limit.toString()}
-            isLoading={isPending}
-            setLimit={handleSetLimit}
-            isNavigate={true}
-            onChange={e => handleSetPage('page' in e ? e.page : page)}
-          />
+          <Box>
+            {data?.properties.length === 0 ? (
+              <EmptyState
+                title={t('empty_state.title')}
+                description={t('empty_state.description')}
+                image={<Image src={`/${basePath}/assets/no_results.svg`} alt="Empty State" />}
+              />
+            ) : (
+              <Table
+                data={data?.properties || []}
+                columns={propertyColumns}
+                page={page}
+                count={count}
+                pageSize={limit}
+                limit={limit.toString()}
+                isLoading={isPending}
+                setLimit={handleSetLimit}
+                isNavigate={true}
+                onChange={e => handleSetPage('page' in e ? e.page : page)}
+              />
+            )}
+          </Box>
         </Box>
       </Container>
       <Drawer header={t('filter')} isOpen={isOpen} onClose={onClose} id="key_filters">

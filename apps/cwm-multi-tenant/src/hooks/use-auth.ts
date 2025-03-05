@@ -1,7 +1,9 @@
-import { loginInit, loginStatus } from '@roar/api'
+import { loginInit, loginStatus, logout } from '@roar/api'
 import { useControllableState, useToast } from '@roar/ui'
 import { errorCodes } from '@roar/utils'
 import { useNavigate } from 'react-router-dom'
+
+import { basePath } from '@/constants'
 
 export const useLogin = () => {
   const [loading, setLoading] = useControllableState({
@@ -61,4 +63,32 @@ export const useLogin = () => {
   }
 
   return { handleSubmit, loading }
+}
+
+export const useLogout = () => {
+  const [isLoggingOut, setIsLoggingOut] = useControllableState({
+    defaultValue: false,
+  })
+  const toast = useToast()
+
+  const handleLogout = async () => {
+    setIsLoggingOut(true)
+    try {
+      await logout()
+      sessionStorage.clear()
+      window.location.pathname = `/${basePath}/`
+    } catch (error) {
+      console.error('Logout failed:', error)
+      toast({
+        title: errorCodes('CWM.500').title,
+        description: errorCodes('CWM.500').description,
+        status: 'error',
+        duration: 3500,
+        isClosable: true,
+      })
+    } finally {
+      setIsLoggingOut(false)
+    }
+  }
+  return { handleLogout, isLoggingOut }
 }

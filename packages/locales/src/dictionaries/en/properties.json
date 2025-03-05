@@ -3,6 +3,10 @@
   "cylinders": "Cylinders",
   "edit": "Edit",
   "email": "Email",
+  "empty_state": {
+    "description": "There were no properties found, please change your search criteria.",
+    "title": "No results found"
+  },
   "filter": "Filter",
   "hand_out_key": "Hand out key",
   "handed_out": "Handed out",
@@ -37,12 +41,12 @@
   "resend_email_error": "There was an error sending email.",
   "resend_email_loading_text": "Sending...",
   "resend_email_success": "Email has been sent.",
+  "status": "Status",
   "searchForm": {
-    "firstName": "First name",
-    "lastName": "Last name",
-    "marking": "Marking",
-    "name": "Name",
-    "status": "Status"
-  },
-  "status": "Status"
+    "city": "City",
+    "identifier": "Identifier",
+    "location": "Location",
+    "street": "Street",
+    "zip_code": "Zip code"
+  }
 }

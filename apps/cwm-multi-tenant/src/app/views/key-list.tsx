@@ -21,6 +21,7 @@ import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
 import { EmptyState, KeyListFilters, SearchForm } from '@/components'
+import { basePath } from '@/constants'
 import { useKeys } from '@/hooks'
 import { keysState, tagsKeysState } from '@/store'
 
@@ -161,7 +162,7 @@ const KeyList = (): JSX.Element => {
               <EmptyState
                 title={t('empty_state.title')}
                 description={t('empty_state.description')}
-                image={<Image src="/landlord/assets/no_results.svg" alt="Empty State" />}
+                image={<Image src={`/${basePath}/assets/no_results.svg`} alt="Empty State" />}
               />
             ) : (
               <Table

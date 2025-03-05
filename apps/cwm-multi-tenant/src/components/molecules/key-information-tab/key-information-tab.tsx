@@ -10,7 +10,7 @@ import { useSingleKey } from '@/hooks'
 export const KeyInformationTab = (): JSX.Element => {
   const { uuid = '' } = useParams<{ uuid: string }>()
   const { data, isPending } = useSingleKey({ uuid })
-  const { t } = useTranslation('keys')
+  const { t } = useTranslation(['keys', 'translation'])
 
   const variant = variantMap[data?.status || 'IN_STOCK']
 
@@ -65,7 +65,7 @@ export const KeyInformationTab = (): JSX.Element => {
             {t('information')}
           </Heading>
           <Button variant="outline" size="sm" px={5}>
-            <EditIcon color="transparent" /> {t('edit')}
+            <EditIcon color="transparent" /> {t('edit', { ns: 'translation' })}
           </Button>
         </Flex>
         <Divider orientation="horizontal" borderColor="blackAlpha.300" mb={6} />

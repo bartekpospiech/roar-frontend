@@ -1,6 +1,8 @@
 import { useTranslation } from '@roar/locales'
-import { Box, Divider, Flex, Text } from '@roar/ui'
+import { Box, Divider, Flex, Image, Text } from '@roar/ui'
 import { Link } from '@roar/ui'
+
+import { basePath } from '@/constants'
 
 import { footerLinksSchema } from './footer.schema'
 
@@ -27,7 +29,7 @@ export const Footer = (): JSX.Element => {
           ))}
         </Flex>
         <Box ml="auto" mr={6}>
-          <img src="/landlord/logo_icon.png" alt="Assa Abloy IKON" />
+          <Image src={`/${basePath}/logo_icon.png`} alt="Assa Abloy IKON" />
         </Box>
       </Flex>
     </Box>

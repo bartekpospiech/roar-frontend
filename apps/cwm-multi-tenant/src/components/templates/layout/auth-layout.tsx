@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import { Outlet } from 'react-router-dom'
 
 import { AuthorizationFooter, AuthorizationHeader } from '@/components'
+import { basePath } from '@/constants'
 import { useSystemInfo } from '@/hooks'
 
 export const AuthLayout = (): JSX.Element => {
@@ -35,7 +36,7 @@ export const AuthLayout = (): JSX.Element => {
             <Outlet />
           </Flex>
           <Flex justifyContent="center" alignItems="center" flex="1" px={{ base: 6, '2xl': 0 }}>
-            <Image src="/landlord/assets/login.svg" alt="CLIQ Products" maxW="527" maxH="595px" w="full" />
+            <Image src={`/${basePath}/assets/login.svg`} alt="CLIQ Products" maxW="527" maxH="595px" w="full" />
           </Flex>
         </Flex>
         <AuthorizationFooter />
