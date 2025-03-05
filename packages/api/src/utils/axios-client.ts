@@ -2,7 +2,7 @@ import axios, { AxiosError, AxiosRequestConfig } from 'axios'
 import { AxiosRequestHeaders, Methods } from '../types'
 import { refreshToken } from '../repository'
 
-const getApiBaseUrl = window.RUNTIME_CONFIG?.BASE_API_URL || 'https://cwm-frontend3-gateway.cliqcwm.aa.st:8082/'
+const getApiBaseUrl = window.RUNTIME_CONFIG?.BASE_API_URL
 
 const axiosInstance = axios.create({
   baseURL: getApiBaseUrl,

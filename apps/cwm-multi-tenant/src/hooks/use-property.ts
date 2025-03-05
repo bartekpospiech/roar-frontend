@@ -23,7 +23,7 @@ export const useProperty = ({
 }) => {
   const { tags } = useSearchForm({ searchFormState: propertiesState, tagsState: tagsPropertiesState })
   const { data, error, isError, isSuccess, isPending } = useQuery({
-    queryFn: () => fetchPropertyList({ limit, page, sortByFilter, sortOrderFilter, statusFilter, nameFilter: tags[0] }),
+    queryFn: () => fetchPropertyList({ limit, page, sortByFilter, sortOrderFilter, statusFilter }),
     queryKey: [queryKeys.PROPERTY_LIST, [page, limit, sortByFilter, sortOrderFilter, statusFilter, tags[0]]],
     enabled: !!page && !!limit && !!sortByFilter && !!sortOrderFilter && !!statusFilter,
   })

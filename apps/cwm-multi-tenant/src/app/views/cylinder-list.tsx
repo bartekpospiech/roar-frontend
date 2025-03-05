@@ -34,6 +34,7 @@ import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
 import { CylinderListFilters, EmptyState, SearchForm } from '@/components'
+import { basePath } from '@/constants'
 import { useCylinders } from '@/hooks'
 import { cylindersState, tagsCylindersState } from '@/store'
 
@@ -225,7 +226,7 @@ const CylinderList = (): JSX.Element => {
               <EmptyState
                 title={t('empty_state.title')}
                 description={t('empty_state.description')}
-                image={<Image src="/landlord/assets/no_results.svg" alt="Empty State" />}
+                image={<Image src={`/${basePath}/assets/no_results.svg`} alt="Empty State" />}
               />
             ) : (
               <Table

@@ -50,9 +50,11 @@ yarn-error.log*
 /playwright-report/
 /playwright/.cache/
 /storybook-static/
+/landlord/
 
 # artifact
 cwm-multi-tenant*.tar.gz
 cwm-standard*.tar.gz
 cwm-multi-tenant*.zip
 cwm-standard*.zip
+config*.js

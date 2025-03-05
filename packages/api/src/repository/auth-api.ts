@@ -8,6 +8,8 @@ type LoginInitRequest = {
   pin: string
 }
 
+const basePath = window.RUNTIME_CONFIG?.BASE_APP_CONTEXT_PATH
+
 export const loginInit = async ({ pin }: LoginInitRequest): Promise<InteractionRequestId> =>
   await request<LoginInitRequest, InteractionRequestId>({
     method: Methods.post,
@@ -54,12 +56,12 @@ export const refreshToken = async () => {
     },
   }).catch(error => {
     sessionStorage.clear()
-    window.location.pathname = '/landlord/'
+    window.location.pathname = `/${basePath}/`
     return Promise.reject(error)
   })
 }
 
-export const logout = async (): Promise<unknown> =>
+export const logout = async (): Promise<void> => {
   await request<unknown, unknown>({
     method: Methods.post,
     url: logoutUrl(),
@@ -67,4 +69,8 @@ export const logout = async (): Promise<unknown> =>
     headers: {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
     },
+    data: {},
+  }).catch(error => {
+    return Promise.reject(error)
   })
+}
