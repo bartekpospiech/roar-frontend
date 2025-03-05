@@ -28,6 +28,8 @@ export const propertyListUrl = () =>
   `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/property/search`
 export const propertyUrl = ({ uuid }: { uuid: string }) =>
   `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/property/${uuid}`
+export const resendEmailUrl = ({ uuid }: { uuid: string }) =>
+  `/administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/property/${uuid}/tenant/${uuid}/send-account-activation-email`
 
 //cylinder api urls
 export const cylinderListUrl = () =>

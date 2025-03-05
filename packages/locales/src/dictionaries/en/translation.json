@@ -29,6 +29,7 @@
   "delete_person": "Delete person",
   "edit": "Edit",
   "email": "Email",
+  "error": "Error",
   "error_codes": {
     "incorrect_pin": "Incorrect PIN",
     "incorrect_pin_description": "Incorrect PIN. Note that the c-key will be locked after 5 incorrect attempts.",
@@ -92,6 +93,7 @@
   "settings": "Settings",
   "shortcuts": "Shortcuts",
   "submit": "Submit",
+  "success": "Success",
   "system": "System",
   "system_management": "System management",
   "system_settings": "System settings",
