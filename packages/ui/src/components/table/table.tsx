@@ -23,6 +23,7 @@ type TableProps = {
     label: string
     value: string
   }[]
+  defaultSortBy: string
   isMultiRowSelection?: boolean
   siblingCount?: number
   page: number
@@ -39,6 +40,7 @@ type TableProps = {
 } & ChakraTableProps
 
 export const Table = ({
+  defaultSortBy = 'name',
   data,
   columns,
   page,
@@ -57,7 +59,7 @@ export const Table = ({
   ...ChakraTableProps
 }: TableProps) => {
   const [rowSelection, setRowSelection] = useState({})
-  const [sorting, setSorting] = useState<SortingState>([])
+  const [sorting, setSorting] = useState<SortingState>([{ id: defaultSortBy, desc: true }])
   const [density, setDensity] = useState('md')
   const [columnVisibility, setColumnVisibility] = useState({})
   const { handleSearch } = useTableSort({ sorting })

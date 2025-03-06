@@ -54,7 +54,7 @@ export const TableCustomize = ({ tableColumns, density, setDensity }: TableCusto
                 size="lg"
                 color={column.getIsVisible() ? 'brand.400' : 'blackAlpha.400'}
               />
-              <Text>{column.id}</Text>
+              <Text>{column.columnDef.header}</Text>
             </Flex>
           </Flex>
         ))}
