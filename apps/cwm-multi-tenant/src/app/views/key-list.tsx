@@ -46,7 +46,7 @@ const KeyList = (): JSX.Element => {
         accessorKey: 'marking',
         id: 'marking',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={32} fontWeight="bold" fontSize="sm">
+          <Text noOfLines={1} w={32} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -55,6 +55,7 @@ const KeyList = (): JSX.Element => {
         header: t('second_marking'),
         accessorKey: 'secondMarking',
         id: 'second_marking',
+        isVisible: false,
         cell: ({ getValue }) => (
           <Text noOfLines={1} w={40} fontSize="sm">
             {getValue() as string}
@@ -167,6 +168,7 @@ const KeyList = (): JSX.Element => {
             ) : (
               <Table
                 data={data?.keys || []}
+                defaultSortBy="marking"
                 columns={keysColumns}
                 page={page}
                 count={count}

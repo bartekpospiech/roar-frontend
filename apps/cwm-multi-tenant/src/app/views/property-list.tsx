@@ -141,6 +141,7 @@ const PropertyList = (): JSX.Element => {
             ) : (
               <Table
                 data={data?.properties || []}
+                defaultSortBy="identifier"
                 columns={propertyColumns}
                 page={page}
                 count={count}

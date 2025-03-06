@@ -231,6 +231,7 @@ const CylinderList = (): JSX.Element => {
             ) : (
               <Table
                 data={data?.cylinders || []}
+                defaultSortBy="name"
                 columns={keysColumns}
                 page={page}
                 count={count}
