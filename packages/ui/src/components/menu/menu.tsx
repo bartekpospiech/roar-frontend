@@ -20,6 +20,7 @@ type MenuProps = {
     value: string
     icon?: As
     testId?: string
+    isDisabled?: boolean
   }[]
   title?: string
   autoSelect?: boolean
@@ -55,8 +56,14 @@ export const Menu = ({
     </MenuButton>
     <MenuList>
       <MenuOptionGroup title={title} type={type} onChange={onChange} value={value}>
-        {options?.map(({ id, value, label, icon, testId }) => (
-          <MenuItemOption key={id} value={value} icon={icon ? null : <CheckIcon w={4} h={4} />} data-testid={testId}>
+        {options?.map(({ id, value, label, icon, testId, isDisabled }) => (
+          <MenuItemOption
+            key={id}
+            value={value}
+            isDisabled={isDisabled}
+            icon={icon ? null : <CheckIcon w={4} h={4} />}
+            data-testid={testId}
+          >
             {icon ? <Icon icon={icon} mr={iconMr} /> : null}
             {label}
           </MenuItemOption>

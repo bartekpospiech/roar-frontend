@@ -1,8 +1,9 @@
 import { fetchKey, fetchKeyList } from '@roar/api'
+import { transformArrayToObject } from '@roar/utils'
 import { useQuery } from '@tanstack/react-query'
+import { useRecoilValue } from 'recoil'
 
-import { useSearchForm } from '@/components'
-import { keysState, tagsKeysState } from '@/store'
+import { searchFormState } from '@/store'
 
 import { queryKeys } from './keys'
 
@@ -21,7 +22,7 @@ export const useKeys = ({
   typeFilter: string[]
   statusFilter: string[]
 }) => {
-  const { tags } = useSearchForm({ searchFormState: keysState, tagsState: tagsKeysState })
+  const searchForm = useRecoilValue(searchFormState)
 
   const { data, error, isError, isSuccess, isPending } = useQuery({
     queryFn: () =>
@@ -32,9 +33,9 @@ export const useKeys = ({
         sortOrderFilter,
         typeFilter,
         statusFilter,
-        nameFilter: tags[0],
+        searchForm: transformArrayToObject(searchForm),
       }),
-    queryKey: [queryKeys.KEYS_LIST, [page, limit, sortByFilter, sortOrderFilter, typeFilter, statusFilter, tags[0]]],
+    queryKey: [queryKeys.KEYS_LIST, [page, limit, sortByFilter, sortOrderFilter, typeFilter, statusFilter, searchForm]],
     enabled: !!page && !!limit && !!sortByFilter && !!sortOrderFilter && !!typeFilter && !!statusFilter,
   })
 

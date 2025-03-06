@@ -16,16 +16,18 @@ import {
   useTablePagination,
 } from '@roar/ui'
 import { Tag } from '@roar/ui-v2'
-import { formatLabel, variantMap } from '@roar/utils'
+import { formatLabel, keySearchOptions, variantMap } from '@roar/utils'
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { useRecoilValue } from 'recoil'
 
 import { EmptyState, KeyListFilters, SearchForm } from '@/components'
 import { basePath } from '@/constants'
 import { useKeys } from '@/hooks'
-import { keysState, tagsKeysState } from '@/store'
+import { searchFormState } from '@/store'
 
 const KeyList = (): JSX.Element => {
+  const searchForm = useRecoilValue(searchFormState)
   const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
   const { t } = useTranslation('keys')
   const { isOpen, onOpen, onClose } = useDisclosure()
@@ -136,6 +138,13 @@ const KeyList = (): JSX.Element => {
     defaultValue: [],
   })
 
+  const searchFormOptions = {
+    options: keySearchOptions(t).map(option => ({
+      ...option,
+      isDisabled: searchForm.some(tag => tag.includes(option.value)),
+    })),
+  }
+
   return (
     <>
       <Container p={4} spacing={0}>
@@ -145,18 +154,7 @@ const KeyList = (): JSX.Element => {
         </Heading>
         <Box bg="white" p={4} borderRadius={'sm'}>
           <Box w="75%">
-            <SearchForm
-              searchFormState={keysState}
-              tagsState={tagsKeysState}
-              options={[
-                { label: t('searchForm.name'), id: 'name', value: 'name' },
-                { label: t('searchForm.marking'), id: 'marking', value: 'marking' },
-              ]}
-              onFilterClick={onOpen}
-              isDropdown
-              isIcon
-              isFilter
-            />
+            <SearchForm options={searchFormOptions.options} onFilterClick={onOpen} isDropdown isIcon isFilter />
           </Box>
           <Box mt={4}>
             {data?.keys.length === 0 ? (

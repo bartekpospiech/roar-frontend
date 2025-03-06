@@ -29,14 +29,15 @@ import {
   useTablePagination,
 } from '@roar/ui'
 import { Tag } from '@roar/ui-v2'
-import { formatLabel, variantMap } from '@roar/utils'
+import { cylinderSearchOptions, formatLabel, variantMap } from '@roar/utils'
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { useRecoilValue } from 'recoil'
 
 import { CylinderListFilters, EmptyState, SearchForm } from '@/components'
 import { basePath } from '@/constants'
 import { useCylinders } from '@/hooks'
-import { cylindersState, tagsCylindersState } from '@/store'
+import { searchFormState } from '@/store'
 
 export const JobStatusIconMap: Record<string, JSX.Element | null> = {
   CREATED: <CogWheelIcon fill="primary.light" color="transparent" />,
@@ -52,6 +53,7 @@ export const JobStatusIconMap: Record<string, JSX.Element | null> = {
 }
 
 const CylinderList = (): JSX.Element => {
+  const searchForm = useRecoilValue(searchFormState)
   const { t } = useTranslation('cylinders')
   const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
   const { isOpen, onOpen, onClose } = useDisclosure()
@@ -197,6 +199,13 @@ const CylinderList = (): JSX.Element => {
     defaultValue: [],
   })
 
+  const searchFormOptions = {
+    options: cylinderSearchOptions(t).map(option => ({
+      ...option,
+      isDisabled: searchForm.some(tag => tag.includes(option.value)),
+    })),
+  }
+
   return (
     <>
       <Container p={4} spacing={0}>
@@ -206,20 +215,7 @@ const CylinderList = (): JSX.Element => {
         </Heading>
         <Box bg="white" p={4} borderRadius={'sm'}>
           <Box w="75%">
-            <SearchForm
-              searchFormState={cylindersState}
-              tagsState={tagsCylindersState}
-              options={[
-                { label: t('searchForm.name'), id: 'name', value: 'name' },
-                { label: t('searchForm.marking'), id: 'marking', value: 'marking' },
-                { label: t('searchForm.location'), id: 'location', value: 'location' },
-                { label: t('searchForm.group'), id: 'group', value: 'group' },
-              ]}
-              onFilterClick={onOpen}
-              isDropdown
-              isIcon
-              isFilter
-            />
+            <SearchForm options={searchFormOptions.options} onFilterClick={onOpen} isDropdown isIcon isFilter />
           </Box>
           <Box>
             {data?.cylinders.length === 0 ? (

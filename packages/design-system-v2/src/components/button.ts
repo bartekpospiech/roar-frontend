@@ -3,6 +3,7 @@ import { defineRecipe } from '@chakra-ui-v3/react'
 export const buttonRecipe = defineRecipe({
   base: {
     borderRadius: '4px',
+    zIndex: 0,
   },
   variants: {
     size: {
