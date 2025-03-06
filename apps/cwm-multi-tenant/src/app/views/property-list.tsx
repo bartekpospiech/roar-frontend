@@ -15,16 +15,18 @@ import {
   useTablePagination,
 } from '@roar/ui'
 import { Tag } from '@roar/ui-v2'
-import { formatLabel, variantMap } from '@roar/utils'
+import { formatLabel, propertySearchOptions, variantMap } from '@roar/utils'
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { useRecoilValue } from 'recoil'
 
 import { EmptyState, PropertyListFilters, SearchForm } from '@/components'
 import { basePath } from '@/constants'
 import { useProperty } from '@/hooks'
-import { propertiesState, tagsPropertiesState } from '@/store'
+import { searchFormState } from '@/store'
 
 const PropertyList = (): JSX.Element => {
+  const searchForm = useRecoilValue(searchFormState)
   const { t } = useTranslation('properties')
   const { isOpen, onOpen, onClose } = useDisclosure()
   const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
@@ -106,6 +108,13 @@ const PropertyList = (): JSX.Element => {
     defaultValue: [],
   })
 
+  const searchFormOptions = {
+    options: propertySearchOptions(t).map(option => ({
+      ...option,
+      isDisabled: searchForm.some(tag => tag.includes(option.value)),
+    })),
+  }
+
   return (
     <>
       <Container p={4} spacing={0}>
@@ -115,21 +124,7 @@ const PropertyList = (): JSX.Element => {
         </Heading>
         <Box bg="white" p={4} borderRadius={'sm'}>
           <Box w="75%">
-            <SearchForm
-              searchFormState={propertiesState}
-              tagsState={tagsPropertiesState}
-              options={[
-                { label: t('searchForm.identifier'), id: 'identifier', value: 'identifier' },
-                { label: t('searchForm.city'), id: 'city', value: 'city' },
-                { label: t('searchForm.location'), id: 'location', value: 'location' },
-                { label: t('searchForm.street'), id: 'street', value: 'street' },
-                { label: t('searchForm.zip_code'), id: 'zipcode', value: 'zipcode' },
-              ]}
-              onFilterClick={onOpen}
-              isDropdown
-              isIcon
-              isFilter
-            />
+            <SearchForm options={searchFormOptions.options} onFilterClick={onOpen} isDropdown isIcon isFilter />
           </Box>
           <Box>
             {data?.properties.length === 0 ? (

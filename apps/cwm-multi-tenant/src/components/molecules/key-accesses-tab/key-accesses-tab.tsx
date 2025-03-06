@@ -24,7 +24,6 @@ import {
 import { useMemo } from 'react'
 
 import { KeyListFilters, NotFound, SearchForm } from '@/components'
-import { cylinderActualAccessesSearchFormState, tagsCylinderActualAccessesState } from '@/store'
 
 import { accessKeysDummy } from './key-access-keys-dummy.js'
 
@@ -145,8 +144,6 @@ export const KeyAccessesTab = () => {
                   <Text my={4}>{t('Cylinders that this key can open')}</Text>
                   <Box w="75%">
                     <SearchForm
-                      searchFormState={cylinderActualAccessesSearchFormState}
-                      tagsState={tagsCylinderActualAccessesState}
                       options={[
                         { label: 'Name', id: 'name', value: 'name' },
                         { label: 'Marking', id: 'marking', value: 'marking' },

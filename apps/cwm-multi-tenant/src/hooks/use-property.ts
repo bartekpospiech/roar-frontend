@@ -1,10 +1,11 @@
 import { fetchProperty, fetchPropertyList, resendEmail } from '@roar/api'
 import { useTranslation } from '@roar/locales'
 import { useToast } from '@roar/ui'
+import { transformArrayToObject } from '@roar/utils'
 import { useMutation, useQuery } from '@tanstack/react-query'
+import { useRecoilValue } from 'recoil'
 
-import { useSearchForm } from '@/components'
-import { propertiesState, tagsPropertiesState } from '@/store'
+import { searchFormState } from '@/store'
 
 import { queryKeys } from './keys'
 
@@ -21,10 +22,19 @@ export const useProperty = ({
   sortOrderFilter: string
   statusFilter: string[]
 }) => {
-  const { tags } = useSearchForm({ searchFormState: propertiesState, tagsState: tagsPropertiesState })
+  const searchForm = useRecoilValue(searchFormState)
+
   const { data, error, isError, isSuccess, isPending } = useQuery({
-    queryFn: () => fetchPropertyList({ limit, page, sortByFilter, sortOrderFilter, statusFilter }),
-    queryKey: [queryKeys.PROPERTY_LIST, [page, limit, sortByFilter, sortOrderFilter, statusFilter, tags[0]]],
+    queryFn: () =>
+      fetchPropertyList({
+        limit,
+        page,
+        sortByFilter,
+        sortOrderFilter,
+        statusFilter,
+        searchForm: transformArrayToObject(searchForm),
+      }),
+    queryKey: [queryKeys.PROPERTY_LIST, [page, limit, sortByFilter, sortOrderFilter, statusFilter, searchForm]],
     enabled: !!page && !!limit && !!sortByFilter && !!sortOrderFilter && !!statusFilter,
   })
 

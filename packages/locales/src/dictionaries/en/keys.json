@@ -103,6 +103,7 @@
   "report_key_lost": "Report key lost",
   "searchForm": {
     "firstName": "First name",
+    "key_holder": "Key Holder",
     "lastName": "Last name",
     "marking": "Marking",
     "name": "Name",

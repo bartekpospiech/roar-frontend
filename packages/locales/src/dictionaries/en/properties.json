@@ -47,6 +47,6 @@
     "identifier": "Identifier",
     "location": "Location",
     "street": "Street",
-    "zip_code": "Zip code"
+    "zip_code": "Zip Code"
   }
 }

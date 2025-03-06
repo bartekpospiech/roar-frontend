@@ -3,6 +3,6 @@
   "compilerOptions": {
     "outDir": "dist"
   },
-  "include": ["."],
+  "include": [".", "../../apps/cwm-multi-tenant/src/components/atoms/search-form"],
   "exclude": ["node_modules", "dist", "build"]
 }

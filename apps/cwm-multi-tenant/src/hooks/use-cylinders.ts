@@ -1,8 +1,9 @@
 import { fetchCylinder, fetchCylinderList } from '@roar/api'
+import { transformArrayToObject } from '@roar/utils'
 import { useQuery } from '@tanstack/react-query'
+import { useRecoilValue } from 'recoil'
 
-import { useSearchForm } from '@/components'
-import { cylindersState, tagsCylindersState } from '@/store'
+import { searchFormState } from '@/store'
 
 import { queryKeys } from './keys.js'
 
@@ -19,11 +20,19 @@ export const useCylinders = ({
   sortOrderFilter: string
   statusFilter: string[]
 }) => {
-  const { tags } = useSearchForm({ searchFormState: cylindersState, tagsState: tagsCylindersState })
+  const searchForm = useRecoilValue(searchFormState)
 
   const { data, error, isError, isSuccess, isPending } = useQuery({
-    queryFn: () => fetchCylinderList({ limit, page, sortByFilter, sortOrderFilter, statusFilter, nameFilter: tags[0] }),
-    queryKey: [queryKeys.CYLINDERS_LIST, [page, limit, sortByFilter, sortOrderFilter, statusFilter, tags[0]]],
+    queryFn: () =>
+      fetchCylinderList({
+        limit,
+        page,
+        sortByFilter,
+        sortOrderFilter,
+        statusFilter,
+        searchForm: transformArrayToObject(searchForm),
+      }),
+    queryKey: [queryKeys.CYLINDERS_LIST, [page, limit, sortByFilter, sortOrderFilter, statusFilter, searchForm]],
     enabled: !!page && !!limit && !!statusFilter && !!sortByFilter && !!sortOrderFilter,
   })
 

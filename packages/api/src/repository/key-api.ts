@@ -10,7 +10,7 @@ type KeyListRequest = {
   sortOrderFilter: string
   typeFilter: string[]
   statusFilter: string[]
-  nameFilter?: string
+  searchForm?: Record<string, string>
 }
 
 type KeyDetailsResponse = KeyDetails & DynamicKey
@@ -29,7 +29,7 @@ export const fetchKeyList = async ({
   statusFilter,
   sortByFilter,
   sortOrderFilter,
-  nameFilter,
+  searchForm,
 }: KeyListRequest): Promise<KeyListResponse> =>
   await request<unknown, KeyListResponse>({
     method: Methods.post,
@@ -43,7 +43,7 @@ export const fetchKeyList = async ({
     data: {
       types: typeFilter,
       statuses: statusFilter,
-      name: nameFilter,
+      ...searchForm,
     },
     withCredentials: true,
     headers: {

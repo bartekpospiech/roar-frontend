@@ -14,9 +14,10 @@ import {
   WrapItem,
 } from '@roar/ui'
 import { Button, CloseButton, Tag } from '@roar/ui-v2'
-import { RecoilState } from 'recoil'
+import { selectedAttributeLabel } from '@roar/utils'
+import { useMemo } from 'react'
 
-import { useSearchForm } from './search-form.hook'
+import { useSearchForm } from './search-form.hook.js'
 
 type SearchFormProps = {
   isIcon?: boolean
@@ -26,9 +27,8 @@ type SearchFormProps = {
     label: string
     id: string
     value: string
+    isDisabled?: boolean
   }[]
-  searchFormState: RecoilState<string>
-  tagsState: RecoilState<string[]>
   titleMenuList?: string
   onFilterClick?: () => void
 }
@@ -38,8 +38,6 @@ export const SearchForm = ({
   options = [],
   isFilter = false,
   isDropdown,
-  searchFormState,
-  tagsState,
   titleMenuList,
   onFilterClick,
 }: SearchFormProps) => {
@@ -47,22 +45,20 @@ export const SearchForm = ({
   const {
     searchValue,
     setSearchValue,
-    tags,
+    searchForm,
     selectedAttribute,
     handleSearch,
+    handleSearchValue,
     handleAttributeChange,
     handleClearTag,
     handleClearAllTags,
-  } = useSearchForm({ options, searchFormState, tagsState })
+  } = useSearchForm({ options })
 
-  const handleInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    e.stopPropagation()
-    setSearchValue(e.target.value)
-  }
+  const searchFormDisabled = useMemo(() => options.find(option => option.isDisabled === false), [options])
 
   return (
     <Box>
-      <Stack direction="row" mb={4} align="center" spacing={4}>
+      <Stack direction="row" mb={4} align="center" spacing={4} position="relative" zIndex={9}>
         <InputGroup>
           {isDropdown && (
             <InputLeftAddon
@@ -71,18 +67,22 @@ export const SearchForm = ({
               borderWidth="1px"
               height="40px"
               justifyContent={'center'}
+              zIndex={9}
             >
               <Menu
                 onChange={handleAttributeChange}
                 options={options}
                 title={titleMenuList}
                 translationNamespace="keys"
+                value={selectedAttribute}
                 isLazy
                 lazyBehavior="unmount"
                 closeOnSelect
               >
                 <Flex direction="row" justify="space-between" align="center" py={2}>
-                  <Text color="brand.600">{selectedAttribute}</Text>
+                  <Text color="brand.600" textTransform="capitalize" fontSize="md">
+                    {selectedAttributeLabel(selectedAttribute)}
+                  </Text>
                   <ArrowDownIcon ml={2} mt={1} p={0.5} color="primary.light" />
                 </Flex>
               </Menu>
@@ -97,7 +97,7 @@ export const SearchForm = ({
             size={'md'}
             type="text"
             value={searchValue}
-            onChange={handleInput}
+            onChange={handleSearchValue}
           />
           <InputRightElement h={10} position="absolute" pointerEvents="all" pr={0} justifyContent={'center'}>
             {isIcon && searchValue === '' ? (
@@ -107,7 +107,15 @@ export const SearchForm = ({
             )}
           </InputRightElement>
         </InputGroup>
-        <Button type="submit" fontWeight="normal" ml={3} onClick={handleSearch} h={10} px={10}>
+        <Button
+          type="submit"
+          fontWeight="normal"
+          ml={3}
+          onClick={handleSearch}
+          h={10}
+          px={10}
+          disabled={!searchFormDisabled}
+        >
           {t('search')}
         </Button>
         {isFilter && (
@@ -127,18 +135,18 @@ export const SearchForm = ({
         )}
       </Stack>
 
-      <Wrap mt={6} spacing={2} align="center">
-        {tags.length > 0 && <Text>{t('searches')}: </Text>}
-        {tags.map(tag => (
+      <Wrap mt={6} spacing={2} align="center" position="relative" zIndex={1}>
+        {searchForm.length > 0 && <Text>{t('searches')}: </Text>}
+        {searchForm.map(tag => (
           <WrapItem key={tag}>
             <Tag closable onClose={() => handleClearTag(tag)}>
               {tag}
             </Tag>
           </WrapItem>
         ))}
-        {tags.length > 0 && (
-          <Button onClick={handleClearAllTags} variant="link" position="static">
-            {t('clear_all')}
+        {searchForm.length > 0 && (
+          <Button onClick={handleClearAllTags} variant="link">
+            <Text>{t('clear_all')}</Text>
           </Button>
         )}
       </Wrap>

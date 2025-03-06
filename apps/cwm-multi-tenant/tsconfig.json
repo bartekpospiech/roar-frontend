@@ -9,6 +9,6 @@
     }
   },
   "references": [{ "path": "./tsconfig.node.json" }],
-  "include": [".eslintrc.cjs", "**/*.ts", "**/*.tsx", "src"],
+  "include": [".eslintrc.cjs", "**/*.ts", "**/*.tsx", "src", "src/components/atoms/search-form"],
   "exclude": ["node_modules", "dist", "build"]
 }

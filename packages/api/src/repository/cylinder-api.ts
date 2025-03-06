@@ -9,7 +9,7 @@ type CylinderListRequest = {
   sortByFilter: string
   sortOrderFilter: string
   statusFilter: string[]
-  nameFilter?: string
+  searchForm?: Record<string, string>
 }
 
 type CylinderResponse = {
@@ -25,7 +25,7 @@ export const fetchCylinderList = async ({
   statusFilter,
   sortByFilter,
   sortOrderFilter,
-  nameFilter,
+  searchForm,
 }: CylinderListRequest): Promise<CylinderResponse> =>
   await request<unknown, CylinderResponse>({
     method: Methods.post,
@@ -38,7 +38,7 @@ export const fetchCylinderList = async ({
     },
     data: {
       statuses: statusFilter,
-      name: nameFilter,
+      ...searchForm,
     },
     withCredentials: true,
     headers: {
