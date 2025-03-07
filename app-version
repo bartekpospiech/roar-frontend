@@ -1,0 +1,2 @@
+#!/bin/bash
+echo "$(grep -oPm1 '(?<=<version>).*?(?=</version>)' pom.xml) build $(git -c "safe.directory=$(pwd)" rev-parse --short HEAD)"

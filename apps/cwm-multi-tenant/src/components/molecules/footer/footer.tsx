@@ -6,6 +6,8 @@ import { basePath } from '@/constants'
 
 import { footerLinksSchema } from './footer.schema'
 
+const APP_VERSION = import.meta.env.VITE_APP_VERSION || 'Unknown Version';
+
 export const Footer = (): JSX.Element => {
   const { t } = useTranslation()
   return (
@@ -16,7 +18,7 @@ export const Footer = (): JSX.Element => {
         </Text>
         <Divider orientation="vertical" mx={4} h={4} bgColor="blackAlpha.700" w="1px" />
         <Text color="blackAlpha.700" fontSize="xs">
-          25.1 build 784212
+          {APP_VERSION}
         </Text>
         <Divider orientation="vertical" mx={4} h={4} bgColor="blackAlpha.700" w="1px" />
         <Flex gap={4}>

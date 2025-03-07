@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "api": "json-server --id uuid --watch api/db.json --port 4000",
-    "build": "turbo build",
+    "build": "VITE_APP_VERSION=$(./app-version) turbo build",
     "dev": "turbo dev",
     "lint": "turbo lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\" --cache --cache-location node_modules/.cache/.prettier-cache --cache-strategy metadata",
