@@ -1,7 +1,24 @@
 {
+  "administrator_of_system": "Administrator of system",
   "broken": "Broken",
+  "cancel": "Cancel",
   "cylinders": "Cylinders",
   "edit": "Edit",
+  "editPropertyForm": {
+    "error_409_description": "Provided email address belongs to another Mobile Manager user. If property has created Mobile Manager account then its email address must be unique.",
+    "error_412_description": "The resource you are trying to edit has been modified by another user.",
+    "error_422_description": "Attempt to change the email of an already activated tenant or attempt to remove the email of a property with an already created user account.",
+    "generic_error_description": "An error occurred. Please try again.",
+    "generic_error_title": "Error",
+    "invalid_email_error": "Invalid email",
+    "max_string_error": "Length cannot exceed 100 characters",
+    "modal_description": "Changes made will not be saved.",
+    "modal_keep_editing": "Keep editing",
+    "modal_leave_page": "Leave page",
+    "modal_title": "Leave this page?",
+    "success_description": "Property details have been saved",
+    "success_title": "Success"
+  },
   "email": "Email",
   "empty_state": {
     "description": "There were no properties found, please change your search criteria.",
@@ -15,16 +32,19 @@
   "keys": "Keys",
   "lost": "Lost",
   "managed_by": "Managed by",
+  "no_saved_changes": "No changes to be saved",
   "properties": "Properties",
   "property_details": {
     "activate": "Activate",
     "activate_app_user": "Activate app user",
-    "add_app_user_error": "App already has been activated or email is invalid/missing",
     "activate_app_user_info": "An activation email will be sent with instructions for the tenant to start using the app. The app account can be deactivated if the tenant gives you administration rights.",
     "add_app_user": "Add app user",
+    "add_app_user_error": "App already has been activated or email is invalid/missing",
     "adress": "Adress",
+    "city": "City",
     "events": "Events",
     "handed_out": "Handed out",
+    "identifier": "Identifier",
     "information": "Information",
     "location": "Location",
     "no_cylinders": "No viewable cylinders",
@@ -41,12 +61,13 @@
   "resend_email_error": "There was an error sending email.",
   "resend_email_loading_text": "Sending...",
   "resend_email_success": "Email has been sent.",
-  "status": "Status",
+  "save": "Save",
   "searchForm": {
     "city": "City",
     "identifier": "Identifier",
     "location": "Location",
     "street": "Street",
     "zip_code": "Zip Code"
-  }
+  },
+  "status": "Status"
 }

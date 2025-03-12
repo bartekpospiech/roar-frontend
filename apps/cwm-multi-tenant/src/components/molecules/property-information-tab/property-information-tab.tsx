@@ -8,14 +8,18 @@ import { useParams } from 'react-router-dom'
 import { ActivateAppUser } from '@/components'
 import { useResendEmail, useSingleProperty } from '@/hooks'
 
-export const PropertyInformationTab = (): JSX.Element => {
+type PropertyInformationTabProps = {
+  onEditEnter: () => void
+}
+
+export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInformationTabProps): JSX.Element => {
   const { uuid } = useParams<{ uuid: string }>()
+  const { t } = useTranslation('properties')
 
   if (!uuid) {
-    return <div>Error: Property UUID is required</div>
+    return <div>{t('missing_uuid_error', { ns: 'translation' })}</div>
   }
 
-  const { t } = useTranslation('properties')
   const { data, isPending } = useSingleProperty({ uuid })
   const { handleResendEmail, isPending: isResendEmailPending } = useResendEmail({ uuid })
 
@@ -81,12 +85,12 @@ export const PropertyInformationTab = (): JSX.Element => {
           <Heading color="brand.600" fontSize="md">
             {t('information')}
           </Heading>
-          <Button variant="outline" size="sm" px={5}>
+          <Button variant="outline" size="sm" px={5} onClick={onEditClick}>
             <EditIcon color="transparent" /> {t('edit')}
           </Button>
         </Flex>
         <Divider orientation="horizontal" borderColor="blackAlpha.300" mb={6} />
-        <Stack direction="row" gap={6}>
+        <Stack direction="row" gap={10}>
           <Flex direction="column" flex="1">
             <Heading fontSize="sm" mb={2}>
               {t('property_details.location')}
@@ -114,7 +118,7 @@ export const PropertyInformationTab = (): JSX.Element => {
               </Box>
             )}
             <Heading fontSize="sm" mb={2}>
-              {t('managed_by')}
+              {t('administrator_of_system')}
             </Heading>
             <Text mb={4} textTransform="capitalize">
               {data.managedBy.toLocaleLowerCase()}
