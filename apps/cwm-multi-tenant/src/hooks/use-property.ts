@@ -1,6 +1,7 @@
-import { fetchProperty, fetchPropertyList, resendEmail } from '@roar/api'
+import { editProperty, fetchProperty, fetchPropertyList, PropertyDetailsUpdateRequest, resendEmail } from '@roar/api'
 import { useTranslation } from '@roar/locales'
 import { useToast } from '@roar/ui'
+import { getEditPropertyError } from '@roar/utils'
 import { transformArrayToObject } from '@roar/utils'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useRecoilValue } from 'recoil'
@@ -44,12 +45,62 @@ export const useProperty = ({
 }
 
 export const useSingleProperty = ({ uuid }: { uuid: string }) => {
-  const { data, error, status, isError, isSuccess, isPending } = useQuery({
+  const { data, error, status, isError, isSuccess, isPending, refetch } = useQuery({
     queryFn: () => fetchProperty({ uuid }),
     queryKey: [queryKeys.PROPERTY, uuid],
   })
 
-  return { data, error, status, isError, isSuccess, isPending }
+  const etag = data?.headers.etag
+
+  return { data, error, status, isError, isSuccess, isPending, etag, refetch }
+}
+
+export const useEditProperty = ({
+  uuid,
+  ifMatch,
+  onSuccess,
+  onRevalidate,
+}: {
+  uuid: string
+  ifMatch: string
+  onSuccess: () => void
+  onRevalidate: () => void
+}) => {
+  const { t } = useTranslation('properties')
+  const toast = useToast()
+  const { mutate, isPending } = useMutation({
+    mutationFn: (data: PropertyDetailsUpdateRequest) => editProperty({ uuid, ifMatch, data }),
+    onSuccess: () => {
+      toast({
+        title: t('editPropertyForm.success_title'),
+        description: t('editPropertyForm.success_description'),
+        status: 'success',
+        duration: 5000,
+        isClosable: true,
+      })
+
+      onSuccess()
+    },
+    onError: (error: { status: number }) => {
+      const { title, description } = getEditPropertyError(error.status)
+
+      toast({
+        title,
+        description,
+        status: 'error',
+        duration: 5000,
+        isClosable: true,
+      })
+
+      if (error.status === 412) {
+        onRevalidate()
+      }
+    },
+  })
+
+  const handleEditProperty = (data: PropertyDetailsUpdateRequest) => mutate(data)
+
+  return { handleEditProperty, isPending }
 }
 
 export const useResendEmail = ({ uuid }: { uuid: string }) => {

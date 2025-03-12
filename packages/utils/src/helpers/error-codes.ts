@@ -24,3 +24,28 @@ export const errorCodes = (code?: string) => {
       }
   }
 }
+
+export const getEditPropertyError = (code: number) => {
+  switch (code) {
+    case 409:
+      return {
+        title: i18n.t('editPropertyForm.generic_error_title', { ns: 'properties' }),
+        description: i18n.t('editPropertyForm.error_409_description', { ns: 'properties' }),
+      }
+    case 412:
+      return {
+        title: i18n.t('editPropertyForm.generic_error_title', { ns: 'properties' }),
+        description: i18n.t('editPropertyForm.error_412_description', { ns: 'properties' }),
+      }
+    case 422:
+      return {
+        title: i18n.t('editPropertyForm.generic_error_title', { ns: 'properties' }),
+        description: i18n.t('editPropertyForm.error_422_description', { ns: 'properties' }),
+      }
+    default:
+      return {
+        title: i18n.t('editPropertyForm.generic_error_title', { ns: 'properties' }),
+        description: i18n.t('editPropertyForm.generic_error_description', { ns: 'properties' }),
+      }
+  }
+}

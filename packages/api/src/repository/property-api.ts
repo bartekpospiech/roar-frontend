@@ -1,7 +1,8 @@
+import { editPropertyUrl } from '../constants'
 import { propertyListUrl, propertyUrl, resendEmailUrl } from '../constants'
 
 import { request } from '../utils'
-import { Methods, PropertyDetails, SearchPropertyResponse } from '../types'
+import { Methods, PropertyDetails, PropertyDetailsUpdateRequest, SearchPropertyResponse } from '../types'
 
 type PropertyListRequest = {
   limit: number
@@ -16,6 +17,12 @@ type PropertyListResponse = {
   properties: SearchPropertyResponse[]
   headers: {
     'x-total-count': number
+  }
+}
+
+type PropertyDetailsResponse = PropertyDetails & {
+  headers: {
+    etag: string
   }
 }
 
@@ -46,13 +53,33 @@ export const fetchPropertyList = async ({
     },
   })
 
-export const fetchProperty = async ({ uuid }: { uuid: string }): Promise<PropertyDetails> =>
-  await request<unknown, PropertyDetails>({
+export const fetchProperty = async ({ uuid }: { uuid: string }): Promise<PropertyDetailsResponse> =>
+  await request<unknown, PropertyDetailsResponse>({
     method: Methods.get,
     url: propertyUrl({ uuid }),
     withCredentials: true,
     headers: {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
+    },
+  })
+
+export const editProperty = async ({
+  uuid,
+  data,
+  ifMatch,
+}: {
+  uuid: string
+  data: PropertyDetailsUpdateRequest
+  ifMatch: string
+}) =>
+  await request<PropertyDetailsUpdateRequest, unknown>({
+    method: Methods.patch,
+    url: editPropertyUrl({ uuid }),
+    withCredentials: true,
+    data,
+    headers: {
+      'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
+      'If-Match': ifMatch,
     },
   })
 

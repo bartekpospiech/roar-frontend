@@ -85,6 +85,7 @@
   "log_in": "Log in",
   "log_out": "Log Out",
   "logging_out": "Logging out ...",
+  "missing_uuid_error": "Error: Property UUID is required",
   "my_shortcuts": "My Shortcuts",
   "not_found": "Not found",
   "properties": "Properties",

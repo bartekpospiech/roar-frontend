@@ -30,7 +30,7 @@ export const ActivateAppUser = ({
         placement="bottom"
         isDisabled={!disabled}
       >
-        <Button size="md" variant="outline" onClick={toggleModal} fontWeight={400} disabled={disabled}>
+        <Button w="full" size="md" variant="outline" onClick={toggleModal} fontWeight={400} disabled={disabled}>
           {t('property_details.add_app_user', { ns: 'properties' })}
         </Button>
       </Tooltip>
