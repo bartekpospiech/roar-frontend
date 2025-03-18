@@ -11,7 +11,7 @@ pipeline {
     agent { label 'linux_docker' }
 
     parameters {
-        string name: "ARTIFACT_VERSION", defaultValue: '12.0-SNAPSHOT', description: 'Version of artifact - SNAPSHOTS goes into dedicated NEXUS_URL - e.g. 12.0 / 12.0-SNAPSHOT'
+        string name: "ARTIFACT_VERSION", defaultValue: '2025.1-SNAPSHOT', description: 'Version of artifact - SNAPSHOTS goes into dedicated NEXUS_URL - e.g. 12.0 / 12.0-SNAPSHOT'
         choice name: "NEXUS_URL", choices: ['https://artifacts.assaabloy.net/nexus/repository/cliq-web-manager.snapshots', 'https://artifacts.assaabloy.net/nexus/repository/cliq-web-manager'], description: 'Nexus URL - Depends of Artifact VERSION'
         string name: "NEXUS_GID", defaultValue: 'com.assaabloy.shared.cliq.landlord-ui', description: 'Nexus Group ID'
         string name: "ecrUri", defaultValue: AwsConstants.ECR_URI, description: 'URI of ECR where docker image has to be pushed'
