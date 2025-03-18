@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.assaabloy.shared.cliq.landlord-ui</groupId>
     <artifactId>landlord-ui-parent</artifactId>
-    <version>12.0-SNAPSHOT</version>
+    <version>2025.1-SNAPSHOT</version>
     <packaging>pom</packaging>
 
     <modules>
