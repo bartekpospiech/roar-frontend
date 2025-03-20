@@ -17,7 +17,7 @@ export const PropertyInformationEditTab = ({ onEditExit }: PropertyInformationEd
     return <div>{t('missing_uuid_error')}</div>
   }
 
-  const { data, isPending, etag, refetch } = useSingleProperty({ uuid })
+  const { data, isPending, etag, refetch } = useSingleProperty({ uuid, refetchOnWindowFocus: false })
 
   if (isPending || !data || !etag) {
     return (

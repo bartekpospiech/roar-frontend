@@ -44,10 +44,17 @@ export const useProperty = ({
   return { data, error, status, isError, isSuccess, isPending, count }
 }
 
-export const useSingleProperty = ({ uuid }: { uuid: string }) => {
+export const useSingleProperty = ({
+  uuid,
+  refetchOnWindowFocus = true,
+}: {
+  uuid: string
+  refetchOnWindowFocus?: boolean
+}) => {
   const { data, error, status, isError, isSuccess, isPending, refetch } = useQuery({
     queryFn: () => fetchProperty({ uuid }),
     queryKey: [queryKeys.PROPERTY, uuid],
+    refetchOnWindowFocus,
   })
 
   const etag = data?.headers.etag

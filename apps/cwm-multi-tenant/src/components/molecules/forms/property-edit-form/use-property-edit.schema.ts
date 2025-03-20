@@ -5,7 +5,14 @@ export const usePropertyInformationSchema = () => {
   const { t } = useTranslation('properties')
 
   const propertyInformationSchema = z.object({
-    email: z.union([z.literal(''), z.string().email(t('editPropertyForm.invalid_email_error')).max(100).optional()]),
+    email: z.union([
+      z.literal(''),
+      z
+        .string()
+        .email(t('editPropertyForm.invalid_email_error'))
+        .max(100, t('editPropertyForm.max_string_error'))
+        .optional(),
+    ]),
     location: z.string().max(100, t('editPropertyForm.max_string_error')).optional(),
     otherInformation: z.string().max(100, t('editPropertyForm.max_string_error')).optional(),
     rooms: z.string().max(100, t('editPropertyForm.max_string_error')).optional(),

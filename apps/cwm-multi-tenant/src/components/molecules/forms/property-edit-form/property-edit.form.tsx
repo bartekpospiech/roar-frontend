@@ -35,7 +35,7 @@ export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: Prop
     reset,
     register,
     handleSubmit,
-    formState: { errors, touchedFields, isDirty },
+    formState: { errors, touchedFields, isDirty, dirtyFields },
   } = useForm<PropertyDetailsUpdateRequest>({
     defaultValues,
     resolver: zodResolver(propertyInformationSchema),
@@ -47,11 +47,34 @@ export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: Prop
 
   const handleCancelClick = () => (isDirty ? setIsModalOpen(true) : onEditExit())
 
+  const getDirtyValues = (data: PropertyDetailsUpdateRequest) => {
+    let address
+
+    if (dirtyFields.address) {
+      address = {
+        city: dirtyFields.address.city ? data.address?.city : undefined,
+        street: dirtyFields.address.street ? data.address?.street : undefined,
+        zipCode: dirtyFields.address.zipCode ? data.address?.zipCode : undefined,
+      }
+    }
+
+    const email = dirtyFields.email ? data.email : undefined
+    const location = dirtyFields.location ? data.location : undefined
+    const otherInformation = dirtyFields.otherInformation ? data.otherInformation : undefined
+
+    return {
+      address,
+      email,
+      location,
+      otherInformation,
+    }
+  }
+
   const valueStatus = data.status
   const variant = variantMap[valueStatus] || 'gray'
 
   return (
-    <Form onSubmit={handleSubmit(onSubmit)}>
+    <Form onSubmit={handleSubmit(data => onSubmit(getDirtyValues(data)))}>
       <Stack direction="row" spacing={6} w="full" my={6} alignItems="stretch">
         <Flex direction="column" justifyContent="flex-start" alignItems="center">
           <Flex
@@ -136,14 +159,7 @@ export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: Prop
               {t('cancel')}
             </Button>
             <Tooltip label={t('no_saved_changes')} placement="bottom" isDisabled={isDirty}>
-              <Button
-                variant="solid"
-                size="sm"
-                px={5}
-                onClick={handleSubmit(onSubmit)}
-                loading={isPending}
-                disabled={!isDirty}
-              >
+              <Button variant="solid" size="sm" px={5} type="submit" loading={isPending} disabled={!isDirty}>
                 {t('save')}
               </Button>
             </Tooltip>
