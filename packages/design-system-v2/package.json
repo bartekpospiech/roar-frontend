@@ -6,7 +6,7 @@
   "main": "src/index.ts",
   "scripts": {
     "lint": "eslint . --max-warnings 0",
-    "typegen": "pnpx @chakra-ui/cli typegen src/theme.ts"
+    "typegen": "chakra typegen src/theme.ts"
   },
   "author": "",
   "license": "ISC",
@@ -15,6 +15,7 @@
     "@fontsource/noto-sans": "^5.1.1"
   },
   "devDependencies": {
+    "@chakra-ui/cli": "^3.13.0",
     "@roar/eslint-config": "workspace:*",
     "@roar/typescript-config": "workspace:*",
     "@roar/utils": "workspace:*",

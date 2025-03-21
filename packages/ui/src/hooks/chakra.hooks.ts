@@ -10,5 +10,4 @@ export {
   useMediaQuery,
   useMergeRefs,
   useRadioGroup,
-  useToast,
 } from '@chakra-ui/react'
