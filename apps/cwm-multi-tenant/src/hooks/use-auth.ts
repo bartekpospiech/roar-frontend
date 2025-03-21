@@ -1,5 +1,6 @@
 import { loginInit, loginStatus, logout } from '@roar/api'
-import { useControllableState, useToast } from '@roar/ui'
+import { useControllableState } from '@roar/ui'
+import { toaster } from '@roar/ui-v2'
 import { errorCodes } from '@roar/utils'
 import { useNavigate } from 'react-router-dom'
 
@@ -10,7 +11,6 @@ export const useLogin = () => {
     defaultValue: false,
   })
   const navigate = useNavigate()
-  const toast = useToast()
 
   const handleSubmit = async (value: string) => {
     setLoading(true)
@@ -23,12 +23,13 @@ export const useLogin = () => {
                 .then(data => {
                   setLoading(true)
                   if (data && data.state === 'ERROR') {
-                    toast({
-                      title: errorCodes(data.error?.code).title,
+                    toaster.create({
                       description: errorCodes(data.error?.code).description,
-                      status: 'error',
+                      type: 'error',
                       duration: 5000,
-                      isClosable: true,
+                      meta: {
+                        closable: true,
+                      },
                     })
                     clearInterval(loginStatusLoop)
                     setLoading(false)
@@ -42,14 +43,15 @@ export const useLogin = () => {
                 .catch(() => {
                   clearInterval(loginStatusLoop)
                   setLoading(false)
-                  toast({
-                    title: errorCodes('CWM.500').title,
+                  toaster.create({
                     description: errorCodes('CWM.500').description,
-                    status: 'error',
+                    type: 'error',
                     duration: 3500,
-                    isClosable: true,
-                    onCloseComplete: () => {
-                      navigate(0)
+                    meta: {
+                      closable: true,
+                    },
+                    onStatusChange: ({ status }: { status: string }) => {
+                      status === 'unmounted' && navigate(0)
                     },
                   })
                 }),
@@ -69,7 +71,6 @@ export const useLogout = () => {
   const [isLoggingOut, setIsLoggingOut] = useControllableState({
     defaultValue: false,
   })
-  const toast = useToast()
 
   const handleLogout = async () => {
     setIsLoggingOut(true)
@@ -79,12 +80,13 @@ export const useLogout = () => {
       window.location.pathname = `/${basePath}/`
     } catch (error) {
       console.error('Logout failed:', error)
-      toast({
-        title: errorCodes('CWM.500').title,
+      toaster.create({
         description: errorCodes('CWM.500').description,
-        status: 'error',
+        type: 'error',
         duration: 3500,
-        isClosable: true,
+        meta: {
+          closable: true,
+        },
       })
     } finally {
       setIsLoggingOut(false)

@@ -33,12 +33,10 @@
   "email": "Email",
   "error": "Error",
   "error_codes": {
-    "incorrect_pin": "Incorrect PIN",
     "incorrect_pin_description": "Incorrect PIN. Note that the c-key will be locked after 5 incorrect attempts.",
-    "pin_blocked": "PIN blocked",
     "pin_blocked_description": "The PIN has been disabled. Use the PUK code to unlock the key (Settings -> C-key settings).",
-    "server_error": "Server error",
-    "server_error_description": "An error occurred while processing your request. Please try login again."
+    "server_error_description": "An error occurred while processing your request. Please try login again.",
+    "generic_error_description": "An error occurred. Please try again."
   },
   "filter": "Filter",
   "firmware": "Firmware",

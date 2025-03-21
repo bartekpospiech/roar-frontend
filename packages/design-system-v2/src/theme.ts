@@ -21,6 +21,7 @@ import {
   tabsRecipe,
   tagRecipe,
   tooltipRecipe,
+  toastRecipe,
 } from './components'
 import { semanticTokens } from './semantic-tokens'
 import { sizes } from './sizes'
@@ -57,6 +58,7 @@ const config = defineConfig({
       tabs: tabsRecipe,
       tag: tagRecipe,
       tooltip: tooltipRecipe,
+      toast: toastRecipe,
     },
   },
 })

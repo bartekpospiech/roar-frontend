@@ -1,6 +1,6 @@
 import { editProperty, fetchProperty, fetchPropertyList, PropertyDetailsUpdateRequest, resendEmail } from '@roar/api'
 import { useTranslation } from '@roar/locales'
-import { useToast } from '@roar/ui'
+import { toaster } from '@roar/ui-v2'
 import { getEditPropertyError } from '@roar/utils'
 import { transformArrayToObject } from '@roar/utils'
 import { useMutation, useQuery } from '@tanstack/react-query'
@@ -74,29 +74,30 @@ export const useEditProperty = ({
   onRevalidate: () => void
 }) => {
   const { t } = useTranslation('properties')
-  const toast = useToast()
   const { mutate, isPending } = useMutation({
     mutationFn: (data: PropertyDetailsUpdateRequest) => editProperty({ uuid, ifMatch, data }),
     onSuccess: () => {
-      toast({
-        title: t('editPropertyForm.success_title'),
+      toaster.create({
         description: t('editPropertyForm.success_description'),
-        status: 'success',
+        type: 'success',
         duration: 5000,
-        isClosable: true,
+        meta: {
+          closable: true,
+        },
       })
 
       onSuccess()
     },
     onError: (error: { status: number }) => {
-      const { title, description } = getEditPropertyError(error.status)
+      const { description } = getEditPropertyError(error.status)
 
-      toast({
-        title,
+      toaster.create({
         description,
-        status: 'error',
+        type: 'error',
         duration: 5000,
-        isClosable: true,
+        meta: {
+          closable: true,
+        },
       })
 
       if (error.status === 412) {
@@ -112,25 +113,28 @@ export const useEditProperty = ({
 
 export const useResendEmail = ({ uuid }: { uuid: string }) => {
   const { t } = useTranslation(['properties', 'translation'])
-  const toast = useToast()
   const { mutate, isPending } = useMutation({
     mutationFn: () => resendEmail({ uuid }),
-    onError: () =>
-      toast({
-        title: t('error', { ns: 'translation' }),
+    onError: () => {
+      toaster.create({
         description: t('resend_email_error', { ns: 'properties' }),
-        status: 'error',
+        type: 'error',
         duration: 5000,
-        isClosable: true,
-      }),
-    onSuccess: () =>
-      toast({
-        title: t('success', { ns: 'translation' }),
+        meta: {
+          closable: true,
+        },
+      })
+    },
+    onSuccess: () => {
+      toaster.create({
         description: t('resend_email_success', { ns: 'properties' }),
-        status: 'success',
+        type: 'success',
         duration: 5000,
-        isClosable: true,
-      }),
+        meta: {
+          closable: true,
+        },
+      })
+    },
   })
 
   const handleResendEmail = () => mutate()
