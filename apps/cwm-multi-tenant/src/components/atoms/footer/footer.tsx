@@ -1,7 +1,7 @@
 import { LogoIcon } from '@roar/icons'
 import { Divider, Flex, Text } from '@roar/ui'
 
-const APP_VERSION = import.meta.env.VITE_APP_VERSION || 'Unknown Version';
+const APP_VERSION = import.meta.env.VITE_APP_VERSION || 'Unknown Version'
 
 export const AuthorizationFooter = (): JSX.Element => (
   <Flex

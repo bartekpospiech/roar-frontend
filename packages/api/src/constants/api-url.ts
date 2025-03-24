@@ -19,6 +19,8 @@ export const refreshTokenUrl = () =>
   `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/c-key/${cKeyMarking()}/access-token/refresh`
 
 //key api urls
+export const editKeyUrl = ({ uuid }: { uuid: string }) =>
+  `/administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/key/${uuid}`
 export const keyListUrl = () => `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/key/search`
 export const keyUrl = ({ uuid }: { uuid: string }) =>
   `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/key/${uuid}`

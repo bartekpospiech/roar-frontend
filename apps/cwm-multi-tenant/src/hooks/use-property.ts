@@ -76,11 +76,11 @@ export const useEditProperty = ({
   const { t } = useTranslation('properties')
   const { mutate, isPending } = useMutation({
     mutationFn: (data: PropertyDetailsUpdateRequest) => editProperty({ uuid, ifMatch, data }),
+    retry: 2,
     onSuccess: () => {
       toaster.create({
         description: t('editPropertyForm.success_description'),
         type: 'success',
-        duration: 5000,
         meta: {
           closable: true,
         },
@@ -94,7 +94,6 @@ export const useEditProperty = ({
       toaster.create({
         description,
         type: 'error',
-        duration: 5000,
         meta: {
           closable: true,
         },

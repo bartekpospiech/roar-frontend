@@ -3,11 +3,13 @@ import { PropertyDetailsUpdateRequest } from '@roar/api'
 import { PropertyDetails } from '@roar/api'
 import { PropertyIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Divider, Flex, Form, Heading, Input, Modal, Stack, Text, Tooltip } from '@roar/ui'
+import { Box, Divider, Flex, Form, Heading, Input, Stack, Text, Tooltip } from '@roar/ui'
 import { Button, Tag } from '@roar/ui-v2'
 import { formatLabel, variantMap } from '@roar/utils'
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
+
+import { ConfirmationModal } from '@/components'
 
 import { PropertyEditFields, PropertyEditLabels } from './property-edit.enum'
 import { usePropertyInformationSchema } from './use-property-edit.schema'
@@ -22,7 +24,6 @@ type PropertyEditFormProps = {
 export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: PropertyEditFormProps): JSX.Element => {
   const { t } = useTranslation('properties')
   const { propertyInformationSchema } = usePropertyInformationSchema()
-  const [isModalOpen, setIsModalOpen] = useState(false)
 
   const defaultValues = {
     address: data.address,
@@ -44,8 +45,6 @@ export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: Prop
   useEffect(() => {
     reset(defaultValues)
   }, [data])
-
-  const handleCancelClick = () => (isDirty ? setIsModalOpen(true) : onEditExit())
 
   const getDirtyValues = (data: PropertyDetailsUpdateRequest) => {
     let address
@@ -72,6 +71,10 @@ export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: Prop
 
   const valueStatus = data.status
   const variant = variantMap[valueStatus] || 'gray'
+
+  const handleLeavePage = () => {
+    onEditExit(), reset(defaultValues)
+  }
 
   return (
     <Form onSubmit={handleSubmit(data => onSubmit(getDirtyValues(data)))}>
@@ -151,18 +154,18 @@ export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: Prop
           </Flex>
         </Flex>
         <Box bgColor="white" py={9} px={7} w="full" borderRadius="lg" height="auto" flex="1">
-          <Flex alignItems="center" mb={6}>
+          <Flex alignItems="center" justifyContent="space-between" mb={6}>
             <Heading color="brand.600" fontSize="md">
               {t('information')}
             </Heading>
-            <Button variant="outline" size="sm" ml="auto" mr={2} px={5} onClick={handleCancelClick}>
-              {t('cancel')}
-            </Button>
-            <Tooltip label={t('no_saved_changes')} placement="bottom" isDisabled={isDirty}>
-              <Button variant="solid" size="sm" px={5} type="submit" loading={isPending} disabled={!isDirty}>
-                {t('save')}
-              </Button>
-            </Tooltip>
+            <Flex gap={2}>
+              <ConfirmationModal onSaveHandle={handleLeavePage} exitEditMode={() => onEditExit()} isDirty={isDirty} />
+              <Tooltip label={t('no_saved_changes')} placement="bottom" isDisabled={isDirty}>
+                <Button variant="solid" type="submit" size="sm" px={5} loading={isPending} disabled={!isDirty}>
+                  {t('save')}
+                </Button>
+              </Tooltip>
+            </Flex>
           </Flex>
           <Divider orientation="horizontal" borderColor="blackAlpha.300" mb={6} />
           <Stack direction="row" gap={10}>
@@ -213,23 +216,6 @@ export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: Prop
           </Stack>
         </Box>
       </Stack>
-      <Modal
-        onClose={() => setIsModalOpen(false)}
-        isOpen={isModalOpen}
-        isCentered
-        size="xl"
-        onSaveHandle={onEditExit}
-        cancel={t('editPropertyForm.modal_keep_editing')}
-        save={t('editPropertyForm.modal_leave_page')}
-        saveDisabled={false}
-      >
-        <Flex direction="column">
-          <Heading size="md" mb={4} color="primary.default">
-            {t('editPropertyForm.modal_title')}
-          </Heading>
-          <Text mb={5}>{t('editPropertyForm.modal_description')}</Text>
-        </Flex>
-      </Modal>
     </Form>
   )
 }

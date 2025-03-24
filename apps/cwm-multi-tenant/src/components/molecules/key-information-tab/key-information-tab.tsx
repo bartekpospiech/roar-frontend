@@ -1,18 +1,63 @@
+import { zodResolver } from '@hookform/resolvers/zod'
+import { KeyUpdate } from '@roar/api'
 import { EditIcon, KeyDynamic, KeyNormal } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Divider, Flex, Heading, Spinner, Stack, Text } from '@roar/ui'
+import { Box, Divider, Flex, Heading, Spinner, Stack, Text, Tooltip, useControllableState } from '@roar/ui'
 import { Button, Tag } from '@roar/ui-v2'
 import { formatLabel, variantMap } from '@roar/utils'
+import { useEffect } from 'react'
+import { useForm } from 'react-hook-form'
 import { useParams } from 'react-router-dom'
 
-import { useSingleKey } from '@/hooks'
+import { ConfirmationModal, KeyEditForm, useKeyEditSchema } from '@/components'
+import { useEditKey, useSingleKey } from '@/hooks'
+
+import { iconStyle } from './key-information-tab.styles'
 
 export const KeyInformationTab = (): JSX.Element => {
   const { uuid = '' } = useParams<{ uuid: string }>()
-  const { data, isPending } = useSingleKey({ uuid })
+  const { data, isPending, etag, refetch } = useSingleKey({ uuid })
   const { t } = useTranslation(['keys', 'translation'])
+  const { keyEditSchema } = useKeyEditSchema()
+  const [keyEditMode, setKeyEditMode] = useControllableState({
+    defaultValue: false,
+  })
+
+  const defaultValues = {
+    name: data?.name ?? '',
+  }
+
+  const {
+    reset,
+    register,
+    handleSubmit,
+    formState: { errors, touchedFields, isDirty },
+  } = useForm<KeyUpdate>({
+    defaultValues,
+    resolver: zodResolver(keyEditSchema),
+  })
+
+  const onSuccessfulEdit = () => {
+    setKeyEditMode(false)
+    refetch()
+  }
+
+  const { handleEditKey, isPending: editKeyPending } = useEditKey({
+    uuid,
+    ifMatch: etag ?? '',
+    onSuccess: onSuccessfulEdit,
+    onRevalidate: refetch,
+  })
+
+  useEffect(() => {
+    reset(defaultValues)
+  }, [data])
 
   const variant = variantMap[data?.status || 'IN_STOCK']
+
+  const handleLeavePage = () => {
+    setKeyEditMode(false), reset(defaultValues)
+  }
 
   if (isPending) {
     return (
@@ -40,9 +85,13 @@ export const KeyInformationTab = (): JSX.Element => {
           mt="-2.5rem"
           zIndex={1}
         >
-          <Heading fontSize="lg" mb={2}>
-            {data?.name}
-          </Heading>
+          {keyEditMode ? (
+            <KeyEditForm register={register} errors={errors} touchedFields={touchedFields} />
+          ) : (
+            <Heading fontSize="lg" mb={2}>
+              {data?.name}
+            </Heading>
+          )}
           <Text fontSize="lg" mb={4}>
             {data?.marking}
           </Text>
@@ -64,9 +113,31 @@ export const KeyInformationTab = (): JSX.Element => {
           <Heading color="brand.600" fontSize="sm">
             {t('information')}
           </Heading>
-          <Button variant="outline" size="sm" px={5}>
-            <EditIcon color="transparent" /> {t('edit', { ns: 'translation' })}
-          </Button>
+          {keyEditMode ? (
+            <Flex gap={2}>
+              <ConfirmationModal
+                onSaveHandle={handleLeavePage}
+                exitEditMode={() => setKeyEditMode(false)}
+                isDirty={isDirty}
+              />
+              <Tooltip label={t('no_saved_changes')} placement="bottom" isDisabled={isDirty}>
+                <Button
+                  variant="solid"
+                  size="sm"
+                  px={5}
+                  onClick={handleSubmit(data => handleEditKey(data))}
+                  disabled={!isDirty}
+                  loading={editKeyPending}
+                >
+                  {t('save', { ns: 'translation' })}
+                </Button>
+              </Tooltip>
+            </Flex>
+          ) : (
+            <Button variant="outline" size="sm" px={5} onClick={() => setKeyEditMode(true)}>
+              <EditIcon color="transparent" /> {t('edit', { ns: 'translation' })}
+            </Button>
+          )}
         </Flex>
         <Divider orientation="horizontal" borderColor="blackAlpha.300" mb={6} />
         <Stack direction="row" gap={6}>
@@ -75,10 +146,10 @@ export const KeyInformationTab = (): JSX.Element => {
               {t('second_marking')}
             </Heading>
             <Text fontSize="sm" mb={4}>
-              {data?.secondMarking || t('no_second_marking')}
+              {data?.secondMarking ?? t('no_second_marking')}
             </Text>
             <Heading fontSize="sm" mb={2}>
-              Type
+              {t('type')}
             </Heading>
             <Text fontSize="sm" mb={4}>
               {data?.type}
@@ -108,12 +179,4 @@ export const KeyInformationTab = (): JSX.Element => {
       </Box>
     </Stack>
   )
-}
-
-const iconStyle = {
-  color: 'primary.light',
-  borderRadius: 'full',
-  w: '14',
-  h: '14',
-  fill: 'primary.light',
 }

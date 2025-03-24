@@ -22,6 +22,7 @@ export * from './system-tab/system-tab'
 export * from './topbar/topbar'
 
 // forms
+export * from './forms/key-edit-form/key-edit.form'
 export * from './forms/data-change-notifications.form'
 export * from './forms/remote-update-notifications.form'
 export * from './forms/wallpd-offline-notifications.form'
@@ -33,3 +34,6 @@ export * from './forms/property-edit-form/property-edit.form'
 export * from './filters/key-list-filters'
 export * from './filters/cylinder-list-filters'
 export * from './filters/property-list-filters'
+
+//hooks
+export * from './forms/key-edit-form/use-key-edit.schema'

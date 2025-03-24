@@ -13,7 +13,7 @@ import {
 import { Button } from '@roar/ui-v2'
 import { ReactNode } from 'react'
 
-import { Stack } from '../stack/stack'
+import { Flex } from '../flex/flex'
 
 type ModalProps = {
   save: string
@@ -66,14 +66,14 @@ export const Modal = ({
         <ModalBody>{children}</ModalBody>
         {!loading && (
           <ModalFooter mt={2}>
-            <Stack direction="row" spacing={6}>
+            <Flex gap={4}>
               <Button variant="outline" onClick={onClose} size="md">
                 {cancel}
               </Button>
               <Button variant="solid" onClick={onSaveHandle} size="md" disabled={saveDisabled}>
                 {save}
               </Button>
-            </Stack>
+            </Flex>
           </ModalFooter>
         )}
       </ModalContent>

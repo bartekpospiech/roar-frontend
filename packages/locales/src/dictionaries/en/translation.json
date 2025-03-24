@@ -20,6 +20,8 @@
   "clear_filters": "Clear filters",
   "close": "Close",
   "configure": "Configure",
+  "confirmation_modal_description": "Changes made will not be saved.",
+  "confirmation_modal_title": "Leave this page?",
   "continue": "Continue",
   "csv_delimiter": "CSV delimiter",
   "cylinder_model": "Cylinder model",
@@ -33,10 +35,12 @@
   "email": "Email",
   "error": "Error",
   "error_codes": {
+    "incorrect_pin": "Incorrect PIN",
     "incorrect_pin_description": "Incorrect PIN. Note that the c-key will be locked after 5 incorrect attempts.",
+    "pin_blocked": "PIN blocked",
     "pin_blocked_description": "The PIN has been disabled. Use the PUK code to unlock the key (Settings -> C-key settings).",
-    "server_error_description": "An error occurred while processing your request. Please try login again.",
-    "generic_error_description": "An error occurred. Please try again."
+    "server_error": "Server error",
+    "server_error_description": "An error occurred while processing your request. Please try login again."
   },
   "filter": "Filter",
   "firmware": "Firmware",
@@ -84,6 +88,7 @@
   "log_out": "Log Out",
   "logging_out": "Logging out ...",
   "missing_uuid_error": "Error: Property UUID is required",
+  "modal_leave_page": "Leave page",
   "my_shortcuts": "My Shortcuts",
   "not_found": "Not found",
   "properties": "Properties",
