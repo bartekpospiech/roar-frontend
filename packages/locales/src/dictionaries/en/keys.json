@@ -48,6 +48,7 @@
   "dynamic": "Dynamic",
   "edit_key_form": {
     "cancel": "Cancel",
+    "edit_key_blocked": "When property is managed by Tenant, the key cannot be edited",
     "error_404_description": "The resource you are trying to edit has been modified by another user. Please perform a GET request to retrieve the latest resource state and try again.",
     "error_412_description": "The resource you are trying to edit has been modified by another user.",
     "error_428_description": "Precondition Required. The server requires a precondition to be satisfied before allowing the request. The precondition is defined in the request header fields.",
