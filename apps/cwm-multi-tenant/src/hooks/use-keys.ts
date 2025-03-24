@@ -1,6 +1,8 @@
-import { fetchKey, fetchKeyList } from '@roar/api'
-import { transformArrayToObject } from '@roar/utils'
-import { useQuery } from '@tanstack/react-query'
+import { editKey, fetchKey, fetchKeyList, KeyUpdate } from '@roar/api'
+import { useTranslation } from '@roar/locales'
+import { toaster } from '@roar/ui-v2'
+import { getEditKeyError, transformArrayToObject } from '@roar/utils'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { useRecoilValue } from 'recoil'
 
 import { searchFormState } from '@/store'
@@ -45,10 +47,61 @@ export const useKeys = ({
 }
 
 export const useSingleKey = ({ uuid }: { uuid: string }) => {
-  const { data, error, status, isError, isSuccess, isPending } = useQuery({
+  const { data, error, status, isError, isSuccess, isPending, refetch } = useQuery({
     queryFn: () => fetchKey({ uuid }),
     queryKey: [queryKeys.KEY, uuid],
+    refetchOnWindowFocus: false,
   })
 
-  return { data, error, status, isError, isSuccess, isPending }
+  const etag = data?.headers.etag
+
+  return { data, error, etag, status, isError, isSuccess, isPending, refetch }
+}
+
+export const useEditKey = ({
+  uuid,
+  ifMatch,
+  onSuccess,
+  onRevalidate,
+}: {
+  uuid: string
+  ifMatch: string
+  onSuccess: () => void
+  onRevalidate: () => void
+}) => {
+  const { t } = useTranslation(['keys', 'translation'])
+  const { mutate, isPending } = useMutation({
+    mutationFn: (data: KeyUpdate) => editKey({ uuid, ifMatch, data }),
+    retry: 2,
+    onSuccess: () => {
+      toaster.create({
+        description: t('edit_key_form.success_description'),
+        type: 'success',
+        meta: {
+          closable: true,
+        },
+      })
+
+      onSuccess()
+    },
+    onError: (error: { status: number }) => {
+      const { description } = getEditKeyError(error.status)
+
+      toaster.create({
+        description,
+        type: 'error',
+        meta: {
+          closable: true,
+        },
+      })
+
+      if (error.status === 412) {
+        onRevalidate()
+      }
+    },
+  })
+
+  const handleEditKey = (data: KeyUpdate) => mutate(data)
+
+  return { handleEditKey, isPending }
 }

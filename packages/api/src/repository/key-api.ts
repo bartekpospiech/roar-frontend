@@ -1,7 +1,7 @@
 import { keyListUrl, keyUrl } from '../constants'
 
 import { request } from '../utils'
-import { DynamicKey, KeyDetails, Methods } from '../types'
+import { DynamicKey, KeyDetails, KeyUpdate, Methods } from '../types'
 
 type KeyListRequest = {
   limit: number
@@ -13,7 +13,12 @@ type KeyListRequest = {
   searchForm?: Record<string, string>
 }
 
-type KeyDetailsResponse = KeyDetails & DynamicKey
+type KeyDetailsResponse = KeyDetails &
+  DynamicKey & {
+    headers: {
+      etag: string
+    }
+  }
 
 type KeyListResponse = {
   keys: KeyDetailsResponse[]
@@ -58,5 +63,25 @@ export const fetchKey = async ({ uuid }: { uuid: string }): Promise<KeyDetailsRe
     withCredentials: true,
     headers: {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
+    },
+  })
+
+export const editKey = async ({
+  uuid,
+  ifMatch,
+  data,
+}: {
+  uuid: string
+  ifMatch: string
+  data: KeyUpdate
+}): Promise<void> =>
+  await request<KeyUpdate, void>({
+    method: Methods.patch,
+    url: keyUrl({ uuid }),
+    data,
+    withCredentials: true,
+    headers: {
+      'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
+      'If-Match': ifMatch,
     },
   })

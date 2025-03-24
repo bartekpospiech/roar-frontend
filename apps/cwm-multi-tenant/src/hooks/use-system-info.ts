@@ -11,8 +11,8 @@ export const useSystemInfo = () => {
 
   if (data) {
     sessionStorage.setItem('aaCompanyCode', data.aaCompanyCode.toString())
-    sessionStorage.setItem('mksName', data.mksName)
-    sessionStorage.setItem('cKeyMarking', data.cKeyMarking)
+    sessionStorage.setItem('mksName', data.mksName.toString())
+    sessionStorage.setItem('cKeyMarking', data.cKeyMarking.toString())
   }
 
   return { data, error, status, isError, isSuccess, isPending }

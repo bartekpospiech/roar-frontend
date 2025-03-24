@@ -4,7 +4,7 @@
   "scripts": {
     "api": "json-server --id uuid --watch api/db.json --port 4000",
     "build": "VITE_APP_VERSION=$(./app-version) turbo build",
-    "dev": "turbo dev",
+    "dev": "VITE_APP_VERSION=$(./app-version) turbo dev",
     "lint": "turbo lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\" --cache --cache-location node_modules/.cache/.prettier-cache --cache-strategy metadata",
     "test": "turbo test",

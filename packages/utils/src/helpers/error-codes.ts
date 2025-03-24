@@ -41,3 +41,24 @@ export const getEditPropertyError = (code: number) => {
       }
   }
 }
+
+export const getEditKeyError = (code: number) => {
+  switch (code) {
+    case 404:
+      return {
+        description: i18n.t('edit_key_form.error_404_description', { ns: 'keys' }),
+      }
+    case 412:
+      return {
+        description: i18n.t('edit_key_form.error_412_description', { ns: 'keys' }),
+      }
+    case 428:
+      return {
+        description: i18n.t('edit_key_form.error_428_description', { ns: 'keys' }),
+      }
+    default:
+      return {
+        description: i18n.t('edit_key_form.generic_error_description', { ns: 'keys' }),
+      }
+  }
+}

@@ -6,7 +6,7 @@ import { basePath } from '@/constants'
 
 import { footerLinksSchema } from './footer.schema'
 
-const APP_VERSION = import.meta.env.VITE_APP_VERSION || 'Unknown Version';
+const APP_VERSION = import.meta.env.VITE_APP_VERSION || 'Unknown Version'
 
 export const Footer = (): JSX.Element => {
   const { t } = useTranslation()

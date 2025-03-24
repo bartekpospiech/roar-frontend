@@ -9,18 +9,19 @@ export const usePropertyInformationSchema = () => {
       z.literal(''),
       z
         .string()
+        .trim()
         .email(t('editPropertyForm.invalid_email_error'))
         .max(100, t('editPropertyForm.max_string_error'))
         .optional(),
     ]),
-    location: z.string().max(100, t('editPropertyForm.max_string_error')).optional(),
-    otherInformation: z.string().max(100, t('editPropertyForm.max_string_error')).optional(),
-    rooms: z.string().max(100, t('editPropertyForm.max_string_error')).optional(),
+    location: z.string().trim().max(100, t('editPropertyForm.max_string_error')).optional(),
+    otherInformation: z.string().trim().max(100, t('editPropertyForm.max_string_error')).optional(),
+    rooms: z.string().trim().max(100, t('editPropertyForm.max_string_error')).optional(),
     address: z
       .object({
-        street: z.string().max(100, t('editPropertyForm.max_string_error')).optional(),
-        zipCode: z.string().max(100, t('editPropertyForm.max_string_error')).optional(),
-        city: z.string().max(100, t('editPropertyForm.max_string_error')).optional(),
+        street: z.string().trim().max(100, t('editPropertyForm.max_string_error')).optional(),
+        zipCode: z.string().trim().max(100, t('editPropertyForm.max_string_error')).optional(),
+        city: z.string().trim().max(100, t('editPropertyForm.max_string_error')).optional(),
       })
       .optional(),
   })
