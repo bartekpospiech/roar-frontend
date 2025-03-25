@@ -1,7 +1,7 @@
 import { loginInit, loginStatus, logout } from '@roar/api'
 import { useControllableState } from '@roar/ui'
 import { toaster } from '@roar/ui-v2'
-import { errorCodes } from '@roar/utils'
+import { cookieService, errorCodes } from '@roar/utils'
 import { useNavigate } from 'react-router-dom'
 
 import { basePath } from '@/constants'
@@ -37,6 +37,7 @@ export const useLogin = () => {
                   if (data && data.state === 'AUTHENTICATED') {
                     clearInterval(loginStatusLoop)
                     setLoading(false)
+                    cookieService.set('AUTHENTICATED', data.state)
                     navigate('/dashboard')
                   }
                 })
@@ -77,6 +78,7 @@ export const useLogout = () => {
     try {
       await logout()
       sessionStorage.clear()
+      cookieService.remove('AUTHENTICATED')
       window.location.pathname = `/${basePath}/`
     } catch (error) {
       console.error('Logout failed:', error)
