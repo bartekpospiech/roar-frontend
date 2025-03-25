@@ -54,6 +54,8 @@ export const KeyInformationTab = (): JSX.Element => {
   }, [data])
 
   const variant = variantMap[data?.status || 'IN_STOCK']
+  const propertyManageByTenant =
+    data?.assignedTo && 'managedBy' in data.assignedTo && data.assignedTo.managedBy === 'TENANT'
 
   const handleLeavePage = () => {
     setKeyEditMode(false), reset(defaultValues)
@@ -134,9 +136,21 @@ export const KeyInformationTab = (): JSX.Element => {
               </Tooltip>
             </Flex>
           ) : (
-            <Button variant="outline" size="sm" px={5} onClick={() => setKeyEditMode(true)}>
-              <EditIcon color="transparent" /> {t('edit', { ns: 'translation' })}
-            </Button>
+            <Tooltip
+              label={t('edit_key_form.edit_key_blocked')}
+              placement="bottom"
+              isDisabled={!propertyManageByTenant}
+            >
+              <Button
+                variant="outline"
+                size="sm"
+                px={5}
+                onClick={() => setKeyEditMode(true)}
+                disabled={propertyManageByTenant}
+              >
+                <EditIcon color="transparent" /> {t('edit', { ns: 'translation' })}
+              </Button>
+            </Tooltip>
           )}
         </Flex>
         <Divider orientation="horizontal" borderColor="blackAlpha.300" mb={6} />
