@@ -9,6 +9,7 @@ export type Path = {
   name: string
   path: string
   id: string
+  requiredPermissions: string[]
 }
 
 export type SubPath = Omit<Path, 'path'> & {

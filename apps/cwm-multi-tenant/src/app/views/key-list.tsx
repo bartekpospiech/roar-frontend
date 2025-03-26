@@ -104,7 +104,7 @@ const KeyList = (): JSX.Element => {
         ),
       },
       {
-        header: () => <RefreshCircleIcon fill="primary.light" color="transparent" />,
+        header: () => <RefreshCircleIcon fill="primary.light" color="transparent" p={0.5} />,
         accessorFn: row => row.pendingUpdate,
         cell: ({ getValue }) => (getValue() ? <CheckIcon color="green.600" /> : <XMarkIcon color="error" />),
         id: 'Pending Update',

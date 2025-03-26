@@ -2,13 +2,9 @@ import { useTranslation } from '@roar/locales'
 import { Container, Heading } from '@roar/ui'
 
 import { Shortcuts } from '@/components'
-import { useSystemSession } from '@/hooks'
 
 const LandingPage = (): JSX.Element => {
-  const { data } = useSystemSession()
   const { t } = useTranslation()
-
-  console.info(data)
 
   return (
     <Container py={20} px={4} spacing={0}>

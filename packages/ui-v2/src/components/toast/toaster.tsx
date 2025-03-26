@@ -4,6 +4,12 @@ export const toaster = createToaster({
   placement: 'top-end',
   pauseOnPageIdle: true,
   duration: 5000,
+  offsets: {
+    left: '0px',
+    right: '10px',
+    top: '70px',
+    bottom: '0px',
+  },
 })
 
 export const Toaster = () => (

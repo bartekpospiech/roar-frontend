@@ -217,7 +217,7 @@ const CylinderList = (): JSX.Element => {
           <Box w="75%">
             <SearchForm options={searchFormOptions.options} onFilterClick={onOpen} isDropdown isIcon isFilter />
           </Box>
-          <Box>
+          <Box mt={4}>
             {data?.cylinders.length === 0 ? (
               <EmptyState
                 title={t('empty_state.title')}

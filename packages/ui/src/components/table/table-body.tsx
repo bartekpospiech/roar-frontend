@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom'
 type RowData = {
   uuid: string
 }
+
 type TableBodyProps = {
   isNavigate?: boolean
   getRowModel: () => RowModel<RowData>

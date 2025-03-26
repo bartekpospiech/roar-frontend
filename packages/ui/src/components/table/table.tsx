@@ -1,8 +1,14 @@
-import { Table as ChakraTable, TableProps as ChakraTableProps, Skeleton, useDisclosure } from '@chakra-ui/react'
+import {
+  Table as ChakraTable,
+  TableProps as ChakraTableProps,
+  Skeleton,
+  useControllableState,
+  useDisclosure,
+} from '@chakra-ui/react'
 import { CustomizeIcon } from '@roar/icons'
 import { Button } from '@roar/ui-v2'
-import { ColumnDef, getCoreRowModel, SortingState, useReactTable } from '@tanstack/react-table'
-import { useEffect, useState } from 'react'
+import { ColumnDef, getCoreRowModel, RowData, SortingState, useReactTable } from '@tanstack/react-table'
+import { useEffect } from 'react'
 
 import { useTableSort } from '../../hooks/table.hooks'
 import { Box } from '../box/box'
@@ -16,9 +22,9 @@ import { TableHeader } from './table-header'
 import { TablePagination } from './table-pagination'
 
 type TableProps = {
-  data: unknown[]
+  data: RowData[]
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  columns: ColumnDef<any, any>[]
+  columns: ColumnDef<any, RowData>[]
   options?: {
     label: string
     value: string
@@ -58,10 +64,18 @@ export const Table = ({
   setLimit,
   ...ChakraTableProps
 }: TableProps) => {
-  const [rowSelection, setRowSelection] = useState({})
-  const [sorting, setSorting] = useState<SortingState>([{ id: defaultSortBy, desc: true }])
-  const [density, setDensity] = useState('md')
-  const [columnVisibility, setColumnVisibility] = useState({})
+  const [rowSelection, setRowSelection] = useControllableState({
+    defaultValue: {},
+  })
+  const [sorting, setSorting] = useControllableState<SortingState>({
+    defaultValue: [{ id: defaultSortBy, desc: true }],
+  })
+  const [density, setDensity] = useControllableState({
+    defaultValue: 'md',
+  })
+  const [columnVisibility, setColumnVisibility] = useControllableState({
+    defaultValue: {},
+  })
   const { handleSearch } = useTableSort({ sorting })
 
   const { isOpen, onOpen, onClose } = useDisclosure()
@@ -120,7 +134,7 @@ export const Table = ({
             {customizeString}
           </Button>
         )}
-        <Box shadow="md" border="1px solid" borderColor="blackAlpha.400" borderRadius={6}>
+        <Box shadow="md" border="1px solid" borderColor="blackAlpha.400" borderRadius={6} overflow="hidden">
           <ChakraTable size={density} {...ChakraTableProps}>
             <TableHeader getHeaderGroups={getHeaderGroups} />
             <TableBody isNavigate={isNavigate} getRowModel={getRowModel} />
