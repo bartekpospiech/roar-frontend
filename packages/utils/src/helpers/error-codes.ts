@@ -37,7 +37,20 @@ export const getEditPropertyError = (code: number) => {
       }
     default:
       return {
-        description: i18n.t('editPropertyForm.generic_error_description', { ns: 'properties' }),
+        description: i18n.t('generic_error_description', { ns: 'properties' }),
+      }
+  }
+}
+
+export const getActivateMobileManagerError = (code: number) => {
+  switch (code) {
+    case 409:
+      return {
+        description: i18n.t('activateMobileManager.error_409_description', { ns: 'properties' }),
+      }
+    default:
+      return {
+        description: i18n.t('generic_error_description', { ns: 'properties' }),
       }
   }
 }

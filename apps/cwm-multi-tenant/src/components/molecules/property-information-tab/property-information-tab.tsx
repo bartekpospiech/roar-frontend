@@ -20,7 +20,7 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
     return <div>{t('missing_uuid_error', { ns: 'translation' })}</div>
   }
 
-  const { data, isPending } = useSingleProperty({ uuid })
+  const { data, isPending, refetch } = useSingleProperty({ uuid })
   const { handleResendEmail, isPending: isResendEmailPending } = useResendEmail({ uuid })
 
   if (isPending || !data) {
@@ -77,7 +77,13 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
           <Button size="md" mb={4} fontWeight={400}>
             {t('hand_out_key')}
           </Button>
-          <ActivateAppUser disabled={data.activated || Boolean(!data.email)} propertyEmail={data.email} />
+          <ActivateAppUser
+            disabled={Boolean(data.tenant) || Boolean(!data.email)}
+            propertyEmail={data.email}
+            uuid={uuid}
+            emailUnique={data.emailUnique}
+            onRevalidate={refetch}
+          />
         </Flex>
       </Flex>
       <Box bgColor="white" py={9} px={7} w="full" borderRadius="lg" height="auto" flex="1">
@@ -104,12 +110,12 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
             <Text fontSize="md" mb={4}>
               {data.email || 'No email'}
             </Text>
-            {data.activated && (
+            {data.tenant && (
               <Box mb={4}>
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={handleResendEmail}
+                  onClick={() => data.tenant && handleResendEmail(data.tenant.uuid)}
                   loading={isResendEmailPending}
                   loadingText={t('resend_email_loading_text')}
                 >

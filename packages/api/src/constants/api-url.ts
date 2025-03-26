@@ -32,8 +32,10 @@ export const propertyUrl = ({ uuid }: { uuid: string }) =>
   `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/property/${uuid}`
 export const editPropertyUrl = ({ uuid }: { uuid: string }) =>
   `/administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/property/${uuid}`
-export const resendEmailUrl = ({ uuid }: { uuid: string }) =>
-  `/administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/property/${uuid}/tenant/${uuid}/send-account-activation-email`
+export const resendEmailUrl = ({ uuid, tenant_id }: { uuid: string; tenant_id: string }) =>
+  `/administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/property/${uuid}/tenant/${tenant_id}/send-account-activation-email`
+export const activateMobileManagerUrl = ({ uuid }: { uuid: string }) =>
+  `/administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/property/${uuid}/tenant`
 
 //cylinder api urls
 export const cylinderListUrl = () =>
