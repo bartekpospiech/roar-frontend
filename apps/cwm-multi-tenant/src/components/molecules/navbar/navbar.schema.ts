@@ -1,6 +1,6 @@
 import { SettingsIcon, SystemManagementIcon, ThunderIcon } from '@roar/icons'
 
-import { AppRoute } from '@/app/routes/app-route'
+import { AppRoute, requiredPermissions } from '@/app/routes'
 
 import { NavbarSchemaProps } from './navbar.enum'
 
@@ -10,8 +10,18 @@ export const navbarSchema: NavbarSchemaProps = [
     id: crypto.randomUUID(),
     icon: ThunderIcon,
     paths: [
-      { name: 'hand_out_key', path: '/hand_out', id: crypto.randomUUID() },
-      { name: 'hand_in_key', path: '/hand_in', id: crypto.randomUUID() },
+      {
+        name: 'hand_out_key',
+        path: '/hand_out',
+        id: crypto.randomUUID(),
+        requiredPermissions: requiredPermissions.HAND_OUT,
+      },
+      {
+        name: 'hand_in_key',
+        path: '/hand_in',
+        id: crypto.randomUUID(),
+        requiredPermissions: requiredPermissions.HAND_IN,
+      },
     ],
   },
   {
@@ -22,14 +32,33 @@ export const navbarSchema: NavbarSchemaProps = [
       {
         name: 'keys_and_persons',
         id: crypto.randomUUID(),
-        subPaths: [{ name: 'keys', path: AppRoute.KEYS.KEY_LIST, id: crypto.randomUUID() }],
+        requiredPermissions: requiredPermissions.KEY,
+        subPaths: [
+          {
+            name: 'keys',
+            path: AppRoute.KEYS.KEY_LIST,
+            id: crypto.randomUUID(),
+            requiredPermissions: requiredPermissions.KEY_LIST,
+          },
+        ],
       },
       {
         name: 'accesses_and_devices',
         id: crypto.randomUUID(),
+        requiredPermissions: requiredPermissions.CYLINDER,
         subPaths: [
-          { name: 'cylinders', path: AppRoute.CYLINDERS.CYLINDER_LIST, id: crypto.randomUUID() },
-          { name: 'properties', path: AppRoute.PROPERTIES.PROPERTY_LIST, id: crypto.randomUUID() },
+          {
+            name: 'cylinders',
+            path: AppRoute.CYLINDERS.CYLINDER_LIST,
+            id: crypto.randomUUID(),
+            requiredPermissions: requiredPermissions.CYLINDER_LIST,
+          },
+          {
+            name: 'properties',
+            path: AppRoute.PROPERTIES.PROPERTY_LIST,
+            id: crypto.randomUUID(),
+            requiredPermissions: requiredPermissions.PROPERTY_LIST,
+          },
         ],
       },
     ],
@@ -38,6 +67,13 @@ export const navbarSchema: NavbarSchemaProps = [
     name: 'settings',
     id: crypto.randomUUID(),
     icon: SettingsIcon,
-    paths: [{ name: 'system_settings', path: AppRoute.SYSTEM_SETTINGS, id: crypto.randomUUID() }],
+    paths: [
+      {
+        name: 'system_settings',
+        path: AppRoute.SYSTEM_SETTINGS,
+        id: crypto.randomUUID(),
+        requiredPermissions: requiredPermissions.SYSTEM_SETTING,
+      },
+    ],
   },
 ]

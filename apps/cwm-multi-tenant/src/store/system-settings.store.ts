@@ -1,3 +1,4 @@
+import { LoggedInAdministrator, Permissions } from '@roar/api'
 import { atom } from 'recoil'
 
 export type SystemSettingsStoreProps = {
@@ -52,5 +53,55 @@ export const systemSettingsStore = atom<SystemSettingsStoreProps>({
     csvDelimiter: null,
     externalLinksRoot: '',
     collectLoginDate: false,
+  },
+})
+
+export const permissionStore = atom<Permissions>({
+  key: 'permissions',
+  default: {
+    CYLINDER: 'NONE',
+    KEY: 'NONE',
+    KEY_AUTHORISATION: 'NONE',
+    CYLINDER_AUTHORISATION: 'NONE',
+    PROGRAMMING: 'NONE',
+    EMPLOYEE: 'NONE',
+    VISITOR: 'NONE',
+    HAND_IN_HAND_OUT: 'NONE',
+    AUDIT_TRAIL: 'NONE',
+    APPROVAL: 'NONE',
+    REMOTE_PD: 'NONE',
+    SYSTEM_SETTING: 'NONE',
+    MAINTENANCE: 'NONE',
+    FIRMWARE: 'NONE',
+    IMPORT_EMPLOYEES: 'NONE',
+    SYSTEM_STATUS: 'NONE',
+    STATISTICS: 'NONE',
+    SCHEDULE_TEMPLATE: 'NONE',
+    RECEIPT_TEMPLATE: 'NONE',
+    CKEY: 'NONE',
+    ROLE: 'NONE',
+    DOMAIN: 'NONE',
+    ACCESS_PROFILE: 'NONE',
+    ACCESS_PROFILE_AUTHORISATION: 'NONE',
+    FLEXIBLE_REVALIDATION: 'NONE',
+    TEMPORARY_ACCESS_GROUP: 'NONE',
+    KEY_VALIDITY: 'NONE',
+    KEY_SCHEDULE_BY_TEMPLATE: 'NONE',
+    KEY_SCHEDULE: 'NONE',
+    AUTOMATIC_AUDIT_TRAIL: 'NONE',
+    KEY_HOLDER_DEACTIVATION: 'NONE',
+    LDAP_INTEGRATION: 'NONE',
+    CKEY_HAND_IN_HAND_OUT: 'NONE',
+    KEY_UPDATE_HISTORY: 'NONE',
+  },
+})
+
+export const administartorStore = atom<LoggedInAdministrator>({
+  key: 'administartor',
+  default: {
+    userAccount: {
+      displayName: '',
+      uuid: '',
+    },
   },
 })

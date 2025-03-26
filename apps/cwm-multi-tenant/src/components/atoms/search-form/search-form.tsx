@@ -58,7 +58,7 @@ export const SearchForm = ({
 
   return (
     <Box>
-      <Stack direction="row" mb={4} align="center" spacing={4} position="relative" zIndex={9}>
+      <Stack direction="row" mb={4} align="center" spacing={4} position="relative" zIndex={1}>
         <InputGroup>
           {isDropdown && (
             <InputLeftAddon

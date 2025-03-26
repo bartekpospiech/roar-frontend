@@ -4,6 +4,8 @@ import { Box, Collapse, Flex, Icon, Stack, Text } from '@roar/ui'
 import { Button } from '@roar/ui-v2'
 import { NavLink } from 'react-router-dom'
 
+import { ProtectedComponent } from '@/components'
+
 import { buttonStyles } from './navbar-styles'
 import { NavbarComponentProps } from './navbar.enum'
 
@@ -27,27 +29,29 @@ export const NavbarItem = ({ name, icon, paths, isOpen, onToggle }: NavbarCompon
         <Stack spacing="1" alignItems="stretch" ps="10" py="1">
           {paths.map(item =>
             'path' in item ? (
-              <NavLink key={item.id} to={item.path} id={item.id}>
-                {({ isActive }) => (
-                  <>
-                    {isActive ? (
-                      <Button
-                        size="md"
-                        variant="ghost"
-                        {...buttonStyles}
-                        bg="{colors.brand.200}"
-                        color="{colors.primary.default}"
-                      >
-                        {t(item.name)}
-                      </Button>
-                    ) : (
-                      <Button size="md" variant="ghost" {...buttonStyles}>
-                        {t(item.name)}
-                      </Button>
-                    )}
-                  </>
-                )}
-              </NavLink>
+              <ProtectedComponent key={item.id} requiredPermissions={item.requiredPermissions}>
+                <NavLink to={item.path} id={item.id}>
+                  {({ isActive }) => (
+                    <>
+                      {isActive ? (
+                        <Button
+                          size="md"
+                          variant="ghost"
+                          {...buttonStyles}
+                          bg="{colors.brand.200}"
+                          color="{colors.primary.default}"
+                        >
+                          {t(item.name)}
+                        </Button>
+                      ) : (
+                        <Button size="md" variant="ghost" {...buttonStyles}>
+                          {t(item.name)}
+                        </Button>
+                      )}
+                    </>
+                  )}
+                </NavLink>
+              </ProtectedComponent>
             ) : (
               <Box key={item.id} ml={-4}>
                 <Text my={3} ml={-3} color="blackAlpha.400" fontSize="xs">
@@ -55,27 +59,29 @@ export const NavbarItem = ({ name, icon, paths, isOpen, onToggle }: NavbarCompon
                 </Text>
                 <Stack spacing="1" ps="4">
                   {item.subPaths.map(subItem => (
-                    <NavLink key={subItem.id} to={subItem.path} id={subItem.id}>
-                      {({ isActive }) => (
-                        <>
-                          {isActive ? (
-                            <Button
-                              size="md"
-                              variant="ghost"
-                              {...buttonStyles}
-                              bg="{colors.brand.200}"
-                              color="{colors.primary.default}"
-                            >
-                              {t(subItem.name)}
-                            </Button>
-                          ) : (
-                            <Button size="md" variant="ghost" {...buttonStyles}>
-                              {t(subItem.name)}
-                            </Button>
-                          )}
-                        </>
-                      )}
-                    </NavLink>
+                    <ProtectedComponent key={subItem.id} requiredPermissions={subItem.requiredPermissions}>
+                      <NavLink key={subItem.id} to={subItem.path} id={subItem.id}>
+                        {({ isActive }) => (
+                          <>
+                            {isActive ? (
+                              <Button
+                                size="md"
+                                variant="ghost"
+                                {...buttonStyles}
+                                bg="{colors.brand.200}"
+                                color="{colors.primary.default}"
+                              >
+                                {t(subItem.name)}
+                              </Button>
+                            ) : (
+                              <Button size="md" variant="ghost" {...buttonStyles}>
+                                {t(subItem.name)}
+                              </Button>
+                            )}
+                          </>
+                        )}
+                      </NavLink>
+                    </ProtectedComponent>
                   ))}
                 </Stack>
               </Box>

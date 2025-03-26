@@ -1,18 +1,43 @@
 import { CogWheelMenuIcon, KeyIcon, LockIcon, PropertyIcon } from '@roar/icons'
 import { As } from '@roar/ui'
 
-import { AppRoute } from '@/app/routes'
+import { AppRoute, requiredPermissions } from '@/app/routes'
 
 type ShortcutsProps = {
   icon: As
   link: string
   label: string
   id: number | string
+  requiredPermissions: string[]
 }[]
 
 export const shortcuts: ShortcutsProps = [
-  { label: 'keys', link: AppRoute.KEYS.KEY_LIST, id: crypto.randomUUID(), icon: KeyIcon },
-  { label: 'cylinders', link: AppRoute.CYLINDERS.CYLINDER_LIST, id: crypto.randomUUID(), icon: LockIcon },
-  { label: 'properties', link: AppRoute.PROPERTIES.PROPERTY_LIST, id: crypto.randomUUID(), icon: PropertyIcon },
-  { label: 'system_settings', link: AppRoute.SYSTEM_SETTINGS, id: crypto.randomUUID(), icon: CogWheelMenuIcon },
+  {
+    label: 'keys',
+    link: AppRoute.KEYS.KEY_LIST,
+    id: crypto.randomUUID(),
+    icon: KeyIcon,
+    requiredPermissions: requiredPermissions.KEY_LIST,
+  },
+  {
+    label: 'cylinders',
+    link: AppRoute.CYLINDERS.CYLINDER_LIST,
+    id: crypto.randomUUID(),
+    icon: LockIcon,
+    requiredPermissions: requiredPermissions.CYLINDER_LIST,
+  },
+  {
+    label: 'properties',
+    link: AppRoute.PROPERTIES.PROPERTY_LIST,
+    id: crypto.randomUUID(),
+    icon: PropertyIcon,
+    requiredPermissions: requiredPermissions.PROPERTY_LIST,
+  },
+  {
+    label: 'system_settings',
+    link: AppRoute.SYSTEM_SETTINGS,
+    id: crypto.randomUUID(),
+    icon: CogWheelMenuIcon,
+    requiredPermissions: requiredPermissions.SYSTEM_SETTING,
+  },
 ]

@@ -14,7 +14,8 @@ import { Button, CloseButton, Tag } from '@roar/ui-v2'
 import { useDeferredValue, useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 
-import { AppRoute } from '@/app/routes/app-route'
+import { AppRoute, requiredPermissions } from '@/app/routes'
+import { ProtectedComponent } from '@/components'
 
 import { NavbarItem } from './navbar-item'
 import { NavbarPopoverItem } from './navbar-popover-item'
@@ -128,30 +129,38 @@ export const Navbar = (): JSX.Element => {
             <Text fontSize="xs" color="blackAlpha.300" casing="uppercase">
               {!isCollapsed && t('shortcuts')}
             </Text>
-            <NavLink to={AppRoute.PROPERTIES.PROPERTY_LIST}>
-              <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
-                <PropertyIcon mr="4" ml={isCollapsed ? '-1' : '-2'} h="6" w="6" fill="white" color="transparent" />
-                {!isCollapsed && t('properties')}
-              </Button>
-            </NavLink>
-            <NavLink to={AppRoute.KEYS.KEY_LIST}>
-              <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
-                <KeyIcon fill="white" color="transparent" mr="4" ml={isCollapsed ? '-1' : '-2'} />{' '}
-                {!isCollapsed && t('keys')}
-              </Button>
-            </NavLink>
-            <NavLink to={AppRoute.CYLINDERS.CYLINDER_LIST}>
-              <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
-                <LockIcon fill="white" color="transparent" mr="4" ml={isCollapsed ? '-1' : '-2'} />{' '}
-                {!isCollapsed && t('cylinders')}
-              </Button>
-            </NavLink>
-            <NavLink to={AppRoute.SYSTEM_SETTINGS}>
-              <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
-                <CogWheelMenuIcon fill="white" color="transparent" mr="4" ml={isCollapsed ? '-1' : '-2'} />{' '}
-                {!isCollapsed && t('system_settings')}
-              </Button>
-            </NavLink>
+            <ProtectedComponent requiredPermissions={requiredPermissions.PROPERTY_LIST}>
+              <NavLink to={AppRoute.PROPERTIES.PROPERTY_LIST}>
+                <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
+                  <PropertyIcon mr="4" ml={isCollapsed ? '-1' : '-2'} h="6" w="6" fill="white" color="transparent" />
+                  {!isCollapsed && t('properties')}
+                </Button>
+              </NavLink>
+            </ProtectedComponent>
+            <ProtectedComponent requiredPermissions={requiredPermissions.KEY_LIST}>
+              <NavLink to={AppRoute.KEYS.KEY_LIST}>
+                <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
+                  <KeyIcon fill="white" color="transparent" mr="4" ml={isCollapsed ? '-1' : '-2'} />{' '}
+                  {!isCollapsed && t('keys')}
+                </Button>
+              </NavLink>
+            </ProtectedComponent>
+            <ProtectedComponent requiredPermissions={requiredPermissions.CYLINDER_LIST}>
+              <NavLink to={AppRoute.CYLINDERS.CYLINDER_LIST}>
+                <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
+                  <LockIcon fill="white" color="transparent" mr="4" ml={isCollapsed ? '-1' : '-2'} />{' '}
+                  {!isCollapsed && t('cylinders')}
+                </Button>
+              </NavLink>
+            </ProtectedComponent>
+            <ProtectedComponent requiredPermissions={requiredPermissions.SYSTEM_SETTING}>
+              <NavLink to={AppRoute.SYSTEM_SETTINGS}>
+                <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
+                  <CogWheelMenuIcon fill="white" color="transparent" mr="4" ml={isCollapsed ? '-1' : '-2'} />{' '}
+                  {!isCollapsed && t('system_settings')}
+                </Button>
+              </NavLink>
+            </ProtectedComponent>
           </Stack>
         </Box>
       </Stack>

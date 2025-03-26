@@ -9,7 +9,7 @@ type TableHeaderProps = {
 } & TableHeadProps
 
 export const TableHeader = ({ getHeaderGroups }: TableHeaderProps) => (
-  <Thead backgroundColor="blackAlpha.100">
+  <Thead backgroundColor="blackAlpha.100" h="48px">
     {getHeaderGroups()?.map(headerGroup => (
       <Tr key={headerGroup.id}>
         {headerGroup.headers.map(header => (

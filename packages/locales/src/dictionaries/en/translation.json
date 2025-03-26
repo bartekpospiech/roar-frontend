@@ -90,6 +90,8 @@
   "missing_uuid_error": "Error: Property UUID is required",
   "modal_leave_page": "Leave page",
   "my_shortcuts": "My Shortcuts",
+  "no_access": "No access",
+  "no_access_description": "You do not have access to this page. Please contact your system administrator for more information.",
   "not_found": "Not found",
   "properties": "Properties",
   "property-details": "Property details",

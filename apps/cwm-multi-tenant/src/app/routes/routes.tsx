@@ -8,8 +8,9 @@ import { basePath } from '@/constants'
 
 import ReactQueryProvider from '../react-query-provider'
 
-import { AppRoute } from './app-route'
 import { ProtectedRoute, PublicRoute } from './components'
+
+import { AppRoute, requiredPermissions } from '.'
 
 const CylinderList = lazy(() => import('../views/cylinder-list'))
 const Cylinder = lazy(() => import('../views/cylinder'))
@@ -25,32 +26,67 @@ const NotFoundPage = lazy(() => import('../views/404-page/404-page'))
 export const App = (): JSX.Element => (
   <ChakraV3Provider>
     <Providers>
-      <BrowserRouter basename={basePath}>
-        <ReactQueryProvider>
+      <ReactQueryProvider>
+        <BrowserRouter basename={basePath}>
           <Routes>
             <Route path="/" element={<AuthLayout />}>
               <Route path={AppRoute.AUTH.LOGIN} element={<PublicRoute component={<Login />} />} />
             </Route>
             <Route element={<Layout />}>
-              <Route path={AppRoute.DASHBOARD} element={<ProtectedRoute component={<LandingPage />} />} />
-              <Route path={AppRoute.SYSTEM_SETTINGS} element={<ProtectedRoute component={<SystemSettings />} />} />
-              <Route path={AppRoute.KEYS.KEY_LIST} element={<ProtectedRoute component={<KeyList />} />} />
-              <Route path={AppRoute.KEYS.KEY} element={<ProtectedRoute component={<Key />} />} />
+              <Route
+                path={AppRoute.DASHBOARD}
+                element={
+                  <ProtectedRoute component={<LandingPage />} requiredPermissions={requiredPermissions.DASHBOARD} />
+                }
+              />
+              <Route
+                path={AppRoute.SYSTEM_SETTINGS}
+                element={
+                  <ProtectedRoute
+                    component={<SystemSettings />}
+                    requiredPermissions={requiredPermissions.SYSTEM_SETTING}
+                  />
+                }
+              />
+              <Route
+                path={AppRoute.KEYS.KEY_LIST}
+                element={<ProtectedRoute component={<KeyList />} requiredPermissions={requiredPermissions.KEY_LIST} />}
+              />
+              <Route
+                path={AppRoute.KEYS.KEY}
+                element={<ProtectedRoute component={<Key />} requiredPermissions={requiredPermissions.KEY} />}
+              />
               <Route
                 path={AppRoute.CYLINDERS.CYLINDER_LIST}
-                element={<ProtectedRoute component={<CylinderList />} />}
+                element={
+                  <ProtectedRoute
+                    component={<CylinderList />}
+                    requiredPermissions={requiredPermissions.CYLINDER_LIST}
+                  />
+                }
               />
-              <Route path={AppRoute.CYLINDERS.CYLINDER} element={<ProtectedRoute component={<Cylinder />} />} />
+              <Route
+                path={AppRoute.CYLINDERS.CYLINDER}
+                element={<ProtectedRoute component={<Cylinder />} requiredPermissions={requiredPermissions.CYLINDER} />}
+              />
               <Route
                 path={AppRoute.PROPERTIES.PROPERTY_LIST}
-                element={<ProtectedRoute component={<PropertyList />} />}
+                element={
+                  <ProtectedRoute
+                    component={<PropertyList />}
+                    requiredPermissions={requiredPermissions.PROPERTY_LIST}
+                  />
+                }
               />
-              <Route path={AppRoute.PROPERTIES.PROPERTY} element={<ProtectedRoute component={<Property />} />} />
+              <Route
+                path={AppRoute.PROPERTIES.PROPERTY}
+                element={<ProtectedRoute component={<Property />} requiredPermissions={requiredPermissions.PROPERTY} />}
+              />
             </Route>
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
-        </ReactQueryProvider>
-      </BrowserRouter>
+        </BrowserRouter>
+      </ReactQueryProvider>
     </Providers>
   </ChakraV3Provider>
 )

@@ -3,9 +3,11 @@ import { useTranslation } from '@roar/locales'
 import { Box, Divider, Flex, LanguagePicker, Popover, Spinner, Stack, Text } from '@roar/ui'
 import { Button, IconButton } from '@roar/ui-v2'
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 
+import { AppRoute } from '@/app/routes'
 import { KeyBox } from '@/components'
-import { useLogout } from '@/hooks'
+import { useLogout, useSystemSession } from '@/hooks'
 
 import { optionsLang } from './topbar.schema'
 
@@ -15,6 +17,7 @@ export const Topbar = (): JSX.Element => {
   const [selectedOption, setSelectedOption] = useState(selectedLanguage || 'en')
 
   const { handleLogout, isLoggingOut } = useLogout()
+  const { administrator } = useSystemSession()
 
   const handleChange = (value: string | string[]) => {
     i18n.changeLanguage(value as string)
@@ -74,13 +77,15 @@ export const Topbar = (): JSX.Element => {
           }
         >
           <Text color="black" fontWeight="bold">
-            Fist Lastname
+            {administrator?.userAccount?.displayName}
           </Text>
           <Text color="blackAlpha.700" fontSize="xs">
             name@assaabloy.com
           </Text>
           <Divider borderBottom="1px solid" borderColor="blackAlpha.300" my={4} />
-          <Text>{t('account_settings')}</Text>
+          <Link to={AppRoute.SYSTEM_SETTINGS}>
+            <Text>{t('account_settings')}</Text>
+          </Link>
           <Divider borderBottom="1px solid" borderColor="blackAlpha.300" my={4} />
           <Button
             variant="ghost"
