@@ -1,4 +1,4 @@
-import { editPropertyUrl } from '../constants'
+import { activateMobileManagerUrl, editPropertyUrl } from '../constants'
 import { propertyListUrl, propertyUrl, resendEmailUrl } from '../constants'
 
 import { request } from '../utils'
@@ -83,10 +83,21 @@ export const editProperty = async ({
     },
   })
 
-export const resendEmail = async ({ uuid }: { uuid: string }): Promise<unknown> =>
+export const resendEmail = async ({ uuid, tenant_id }: { uuid: string; tenant_id: string }): Promise<unknown> =>
   await request<unknown, unknown>({
     method: Methods.post,
-    url: resendEmailUrl({ uuid }),
+    url: resendEmailUrl({ uuid, tenant_id }),
+    withCredentials: true,
+    headers: {
+      'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
+    },
+    data: {},
+  })
+
+export const activateMobileManager = async ({ uuid }: { uuid: string }): Promise<unknown> =>
+  await request<unknown, unknown>({
+    method: Methods.post,
+    url: activateMobileManagerUrl({ uuid }),
     withCredentials: true,
     headers: {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),

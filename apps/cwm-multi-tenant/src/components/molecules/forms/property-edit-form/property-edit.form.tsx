@@ -188,7 +188,7 @@ export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: Prop
                 id={PropertyEditFields.EMAIL}
                 variant="outline"
                 size="md"
-                isDisabled={data.activated}
+                isDisabled={Boolean(data.tenant)}
                 {...register('email')}
                 touched={'email' in touchedFields}
                 error={errors.email && errors.email.message}

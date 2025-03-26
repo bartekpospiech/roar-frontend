@@ -1,7 +1,14 @@
-import { editProperty, fetchProperty, fetchPropertyList, PropertyDetailsUpdateRequest, resendEmail } from '@roar/api'
+import {
+  activateMobileManager,
+  editProperty,
+  fetchProperty,
+  fetchPropertyList,
+  PropertyDetailsUpdateRequest,
+  resendEmail,
+} from '@roar/api'
 import { useTranslation } from '@roar/locales'
 import { toaster } from '@roar/ui-v2'
-import { getEditPropertyError } from '@roar/utils'
+import { getActivateMobileManagerError, getEditPropertyError } from '@roar/utils'
 import { transformArrayToObject } from '@roar/utils'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useRecoilValue } from 'recoil'
@@ -113,7 +120,7 @@ export const useEditProperty = ({
 export const useResendEmail = ({ uuid }: { uuid: string }) => {
   const { t } = useTranslation(['properties', 'translation'])
   const { mutate, isPending } = useMutation({
-    mutationFn: () => resendEmail({ uuid }),
+    mutationFn: (tenant_id: string) => resendEmail({ uuid, tenant_id }),
     onError: () => {
       toaster.create({
         description: t('resend_email_error', { ns: 'properties' }),
@@ -136,7 +143,56 @@ export const useResendEmail = ({ uuid }: { uuid: string }) => {
     },
   })
 
-  const handleResendEmail = () => mutate()
+  return { handleResendEmail: mutate, isPending }
+}
 
-  return { handleResendEmail, isPending }
+export const useActivateMobileManager = ({
+  uuid,
+  onSuccess,
+  onAlreadyActivated,
+  onUnknownError,
+}: {
+  uuid: string
+  onSuccess: () => void
+  onAlreadyActivated: () => void
+  onUnknownError: () => void
+}) => {
+  const { t } = useTranslation(['properties', 'translation'])
+  const { mutate, isPending } = useMutation({
+    mutationFn: () => activateMobileManager({ uuid }),
+    onError: (error: { status: number }) => {
+      const { description } = getActivateMobileManagerError(error.status)
+
+      toaster.create({
+        description,
+        type: 'error',
+        duration: 5000,
+        meta: {
+          closable: true,
+        },
+      })
+
+      if (error.status === 409) {
+        onAlreadyActivated()
+      } else {
+        onUnknownError()
+      }
+    },
+    onSuccess: () => {
+      toaster.create({
+        description: t('activateMobileManager.success_description'),
+        type: 'success',
+        duration: 5000,
+        meta: {
+          closable: true,
+        },
+      })
+
+      onSuccess()
+    },
+  })
+
+  const handleActivateMobileManager = () => mutate()
+
+  return { handleActivateMobileManager, isPending }
 }

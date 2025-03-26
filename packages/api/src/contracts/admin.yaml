@@ -291,6 +291,492 @@ paths:
             - SYSTEM_STATUS:VIEW
             - LDAP_INTEGRATION:VIEW
 
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/employee:
+    post:
+      tags:
+        - key-holders
+      summary: Creates a new Employee
+      description: Creates a new Employee, in response it returns identifier of newly created entity.
+        The logged user can create an Employee only in Domains that he is authorised to.
+      operationId: administrator.createEmployee
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+      requestBody:
+        content:
+          application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json:
+            schema:
+              $ref: '#/components/schemas/CreateEmployeeRequest'
+            examples:
+              Create Employee with minimal set of fields:
+                value:
+                  firstName: Jan
+                  lastName: Kowalski
+              Create Employee with all fields:
+                value:
+                  firstName: Jan
+                  lastName: Kowalski
+                  domainUuid: 376fa87a-b9b8-4b06-b122-11887f35fb51
+                  identifier: jankowalski
+                  email: jan.kowalski@example.com
+                  phone: '+48123456789'
+                  title: Mr.
+                  organisation: Sample Company
+                  department: Electrical Infrastructure Department
+                  street: Aleja Słowackiego
+                  zipCode: 11-111
+                  language: Polish
+                  region: Powiat Krakowski
+                  job: Receptionist
+                  city: Kraków
+                  state: Małopolska
+                  country: Poland
+                  companyAddress: Aleja Słowackiego
+                  location: Aleja Mickiewicza
+                  mobilePhone: '+48987654321'
+                  gmdText: Some text
+      responses:
+        201:
+          description: Successful operation, the identifier of newly created Employee is returned in 'Location' header.
+          headers:
+            Location:
+              description: Location where to find newly created entity.
+              schema:
+                type: string
+                example: /administrator/operating-company/3/system/V1002594/employee/ac6df71d-cce2-4c55-895b-cb91bc2e6db1
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          $ref: '#/components/responses/404'
+        415:
+          $ref: '#/components/responses/415'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - MutualTLS: []
+        - OpenId:
+            - EMPLOYEE:FULL
+
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/employee/{employee_id}:
+    get:
+      tags:
+        - key-holders
+      summary: Get details information about the Employee
+      description:
+        Get Employee's details returns in response information about the Employee with given as path parameter uuid.
+        The logged user can request for details of Employees that belong to Domains that are authorised Domains for the user.
+      operationId: administrator.getEmployeeDetails
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - name: employee_id
+          in: path
+          description: Unique identifier of Employee
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        200:
+          description: Successful operation.
+          content:
+            'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json':
+              schema:
+                $ref: '#/components/schemas/Employee'
+              examples:
+                Get Employee with minimal set of fields:
+                  value:
+                    uuid: ac6df71d-cce2-4c55-895b-cb91bc2e6db1
+                    version: 12
+                    firstName: Jan
+                    lastName: Kowalski
+                    domainUuid: 376fa87a-b9b8-4b06-b122-11887f35fb51
+                    identifier: 202305011700:11
+                    source: CWM
+                Get Employee that is deactivated:
+                  value:
+                    uuid: ac6df71d-cce2-4c55-895b-cb91bc2e6db1
+                    version: 12
+                    firstName: Jan
+                    lastName: Kowalski
+                    domainUuid: 376fa87a-b9b8-4b06-b122-11887f35fb51
+                    identifier: 202305011700:11
+                    source: CWM
+                    deactivated: true
+                Get Employee that is marked as deleted:
+                  value:
+                    uuid: ac6df71d-cce2-4c55-895b-cb91bc2e6db1
+                    version: 12
+                    firstName: Jan
+                    lastName: Kowalski
+                    domainUuid: 376fa87a-b9b8-4b06-b122-11887f35fb51
+                    identifier: 202305011700:11
+                    source: CWM
+                    deleted: true
+                Get Employee with all fields:
+                  value:
+                    uuid: ac6df71d-cce2-4c55-895b-cb91bc2e6db1
+                    version: 12
+                    firstName: Jan
+                    lastName: Kowalski
+                    domainUuid: 376fa87a-b9b8-4b06-b122-11887f35fb51
+                    identifier: jankowalski
+                    connectPlusUser: true
+                    source: CWM
+                    email: jan.kowalski@example.com
+                    phone: '+48123456789'
+                    title: Mr.
+                    organisation: Sample Company
+                    department: Electrical Infrastructure Department
+                    street: Aleja Słowackiego
+                    zipCode: 11-111
+                    language: Polish
+                    region: Powiat Krakowski
+                    job: Receptionist
+                    city: Kraków
+                    state: Małopolska
+                    country: Poland
+                    companyAddress: Aleja Słowackiego
+                    location: Aleja Mickiewicza
+                    mobilePhone: '+48987654321'
+                    gmdText: Some text
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          $ref: '#/components/responses/404'
+        406:
+          $ref: '#/components/responses/406'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - MutualTLS: []
+        - OpenId:
+            - EMPLOYEE:VIEW
+    delete:
+      tags:
+        - key-holder
+      summary: Deletes the Employee
+      description: Deletes the Employee with given as path parameter uuid.
+        The logged user can delete Employees that belong to Domains that are authorised Domains for the user.
+      operationId: administrator.deleteEmployee
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - name: employee_id
+          in: path
+          description: Unique identifier of Employee
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        204:
+          description: Successful operation.
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          $ref: '#/components/responses/404'
+        409:
+          description: Employee cannot be deleted because he has key(s) handed out to him.
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - MutualTLS: []
+        - OpenId:
+            - EMPLOYEE:FULL
+
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/employee/search:
+    post:
+      tags:
+        - key-holders
+      summary: Gets list of Employees according to search criteria
+      description: Allows to get list of Employees that fulfils search criteria. If no search criteria provided
+        it returns first 10 Employees sorted by last name with ascending order.
+      operationId: administrator.searchEmployees
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/MaxPages'
+        - $ref: '#/components/parameters/SortBy'
+        - $ref: '#/components/parameters/SortOrder'
+      requestBody:
+        content:
+          application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json:
+            schema:
+              $ref: '#/components/schemas/SearchEmployeeRequest'
+            examples:
+              No search criteria:
+                value: {}
+              First name starts with 'Ja' AND (Connect+ user OR Non Connect+ user):
+                value:
+                  firstName: Ja
+                  showConnectPlusUsers: true
+                  showNonConnectPlusUsers: true
+              Domain name starts with 'Peop' AND Connect+ users:
+                value:
+                  domain: Peop
+                  showConnectPlusUsers: true
+                  showNonConnectPlusUsers: false
+              Show deactivated users:
+                value:
+                  showDeactivatedUsers: true
+              Show deleted users:
+                value:
+                  showDeletedUsers: true
+
+      responses:
+        200:
+          description: Successful operation.
+          headers:
+            X-Total-Count:
+              $ref: '#/components/headers/X-Total-Count'
+          content:
+            'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json':
+              schema:
+                $ref: '#/components/schemas/SearchEmployeeResponse'
+              examples:
+                One page of results:
+                  value:
+                    employees:
+                      - uuid: ac6df71d-cce2-4c55-895b-cb91bc2e6db1
+                        firstName: Jan
+                        lastName: Kowalski
+                        domainUuid: cc6df71d-cce2-4c55-895b-cb91bc2e6db1
+                        identifier: jankowalski
+                        deleted: false
+                        deactivated: false
+                      - uuid: ac6df71d-cce2-4c55-895b-cb91bc2e6db2
+                        firstName: Jan
+                        lastName: Nowak
+                        domainUuid: cc6df71d-cce2-4c55-895b-cb91bc2e6db1
+                        identifier: jannowak
+                        deleted: false
+                        deactivated: false
+                No results:
+                  value:
+                    employees: []
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          $ref: '#/components/responses/404'
+        415:
+          $ref: '#/components/responses/415'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - MutualTLS: []
+        - OpenId:
+            - EMPLOYEE:LIST
+
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/visitor:
+    post:
+      tags:
+        - key-holders
+      summary: Creates a new Visitor
+      description: Creates a new Visitor, in response it returns identifier of newly created entity.
+        The logged user can create an Visitor only in Domains that he is authorised to.
+      operationId: administrator.createVisitor
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+      requestBody:
+        content:
+          application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json:
+            schema:
+              $ref: '#/components/schemas/CreateVisitorRequest'
+            examples:
+              Create Visitor with minimal set of fields:
+                value:
+                  firstName: Jan
+                  lastName: Kowalski
+              Create Visitor with all fields:
+                value:
+                  firstName: Jan
+                  lastName: Kowalski
+                  domainUuid: 376fa87a-b9b8-4b06-b122-11887f35fb51
+                  identifier: jankowalski
+                  email: jan.kowalski@example.com
+                  phone: '+48123456789'
+                  title: Mr.
+                  organisation: Sample Company
+                  department: Electrical Infrastructure Department
+                  street: Aleja Słowackiego
+                  zipCode: 11-111
+                  language: Polish
+                  region: Powiat Krakowski
+                  job: Receptionist
+                  city: Kraków
+                  state: Małopolska
+                  country: Poland
+                  companyAddress: Aleja Słowackiego
+                  location: Aleja Mickiewicza
+                  mobilePhone: '+48987654321'
+      responses:
+        201:
+          description: Successful operation, the identifier of newly created Visitor is returned in 'Location' header.
+          headers:
+            Location:
+              description: Location where to find newly created entity.
+              schema:
+                type: string
+                example: /administrator/operating-company/3/system/V1002594/visitor/ac6df71d-cce2-4c55-895b-cb91bc2e6db1
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          $ref: '#/components/responses/404'
+        415:
+          $ref: '#/components/responses/415'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - MutualTLS: []
+        - OpenId:
+            - Visitor:FULL
+
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/visitor/{visitor_id}:
+    get:
+      tags:
+        - key-holders
+      summary: Get details information about the Visitor
+      description:
+        Get Visitor's details returns in response information about the Visitor with given as path parameter uuid.
+        The logged user can request for details of Employees that belong to Domains that are authorised Domains for the user.
+      operationId: administrator.getVisitorDetails
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - name: visitor_id
+          in: path
+          description: Unique identifier of Visitor
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        200:
+          description: Successful operation.
+          content:
+            'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json':
+              schema:
+                $ref: '#/components/schemas/Visitor'
+              examples:
+                Get Visitor with minimal set of fields:
+                  value:
+                    uuid: ac6df71d-cce2-4c55-895b-cb91bc2e6db1
+                    version: 12
+                    firstName: Jan
+                    lastName: Kowalski
+                    domainUuid: 376fa87a-b9b8-4b06-b122-11887f35fb51
+                    identifier: 202305011700:11
+                Get Visitor that is marked as deleted:
+                  value:
+                    uuid: ac6df71d-cce2-4c55-895b-cb91bc2e6db1
+                    version: 12
+                    firstName: Jan
+                    lastName: Kowalski
+                    domainUuid: 376fa87a-b9b8-4b06-b122-11887f35fb51
+                    identifier: 202305011700:11
+                    deleted: true
+                Get Visitor with all fields:
+                  value:
+                    uuid: ac6df71d-cce2-4c55-895b-cb91bc2e6db1
+                    version: 12
+                    firstName: Jan
+                    lastName: Kowalski
+                    domainUuid: 376fa87a-b9b8-4b06-b122-11887f35fb51
+                    identifier: jankowalski
+                    connectPlusUser: true
+                    email: jan.kowalski@example.com
+                    phone: '+48123456789'
+                    title: Mr.
+                    organisation: Sample Company
+                    department: Electrical Infrastructure Department
+                    street: Aleja Słowackiego
+                    zipCode: 11-111
+                    language: Polish
+                    region: Powiat Krakowski
+                    job: Receptionist
+                    city: Kraków
+                    state: Małopolska
+                    country: Poland
+                    companyAddress: Aleja Słowackiego
+                    location: Aleja Mickiewicza
+                    mobilePhone: '+48987654321'
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          $ref: '#/components/responses/404'
+        406:
+          $ref: '#/components/responses/406'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - MutualTLS: []
+        - OpenId:
+            - VISITOR:VIEW
+    delete:
+      tags:
+        - key-holder
+      summary: Deletes the Visitor
+      description: Deletes the Visitor with given as path parameter uuid.
+        The logged user can delete Visitor that belong to Domains that are authorised Domains for the user.
+      operationId: administrator.deleteVisitor
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - name: visitor_id
+          in: path
+          description: Unique identifier of Visitor
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        204:
+          description: Successful operation.
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          $ref: '#/components/responses/404'
+        409:
+          description: Visitor cannot be deleted because he has key(s) handed out to him.
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - MutualTLS: []
+        - OpenId:
+            - VISITOR:FULL
+
   /administrator/operating-company/{operating_company_code}/system/{system_name}/property/{property_id}/tenant:
     post:
       tags:
@@ -313,7 +799,7 @@ paths:
               description: Location where to find newly created entity.
               schema:
                 type: string
-                example: /administrator/operating-company/3/system/V1002594/property/ac6df71d-cce2-4c55-895b-cb91bc2e6db1/tanant/1b6df71d-cce2-4c55-895b-cb91bc2e6d11
+                example: /administrator/operating-company/3/system/V1002594/property/ac6df71d-cce2-4c55-895b-cb91bc2e6db1/tenant/1b6df71d-cce2-4c55-895b-cb91bc2e6d11
         400:
           $ref: '#/components/responses/400'
         401:
@@ -3311,10 +3797,12 @@ components:
           $ref: '#/components/schemas/PropertyStatus'
         address:
           $ref: '#/components/schemas/Address'
-        activated:
-          type: boolean
         emailUnique:
           type: boolean
+        tenant:
+          $ref: '#/components/schemas/Tenant'
+          description: When set to null, no tenant user account exists for that property.
+          nullable: true
       required:
         - uuid
         - identifier
@@ -3325,7 +3813,7 @@ components:
         - rooms
         - address
         - status
-        - activated
+        - tenant
       example:
         uuid: 2ed16679-cb2b-4238-87d7-2c771508a35c
         identifier: property-1
@@ -3339,8 +3827,19 @@ components:
           street: street 1
           zipCode: 30-256
           city: Cracow
-        activated: true
         emailUnique: true
+        tenant:
+          uuid: 600dc99c-549a-4ed5-bcd3-99b816cc4121
+    Tenant:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+      required:
+        - uuid
     PropertyDetailsUpdateRequest:
       type: object
       properties:
@@ -3785,7 +4284,6 @@ components:
         - required:
             - currentLoalSize
             - maxLoalSize
-
     CylinderDetails:
       type: object
       allOf:
@@ -4093,6 +4591,8 @@ components:
 tags:
   - name: authentication
     description: These endpoints relate to Authentication.
+  - name: key-holders
+    description: Key holders (Employees/Visitors) management
   - name: landlord-ui
     description: Endpoints for Landlord UI
   - name: key

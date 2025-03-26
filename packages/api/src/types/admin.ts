@@ -978,9 +978,8 @@ export interface Permissions {
   VISITOR?: PermissionLevel
 }
 
-/** @example {"uuid":"2ed16679-cb2b-4238-87d7-2c771508a35c","identifier":"property-1","email":"property-1@assaabloy.com","location":"Location 1","otherInformation":"Extra property info","rooms":"2+","managedBy":"ADMIN","status":"HANDED_OUT","address":{"street":"street 1","zipCode":"30-256","city":"Cracow"},"activated":true,"emailUnique":true} */
+/** @example {"uuid":"2ed16679-cb2b-4238-87d7-2c771508a35c","identifier":"property-1","email":"property-1@assaabloy.com","location":"Location 1","otherInformation":"Extra property info","rooms":"2+","managedBy":"ADMIN","status":"HANDED_OUT","address":{"street":"street 1","zipCode":"30-256","city":"Cracow"},"emailUnique":true,"tenant":{"uuid":"600dc99c-549a-4ed5-bcd3-99b816cc4121"}} */
 export interface PropertyDetails {
-  activated: boolean
   address: Address
   /**
    * @format email
@@ -1011,6 +1010,8 @@ export interface PropertyDetails {
    */
   rooms: string | null
   status: PropertyStatus
+  /** When set to null, no tenant user account exists for that property. */
+  tenant: Tenant | null
   /**
    * @format uuid
    * @minLength 36
@@ -1649,6 +1650,15 @@ export interface SystemSettingsWallPdGeneration28021XSettings {
   serverCaCertificate: CertificateDescription
 }
 
+export interface Tenant {
+  /**
+   * @format uuid
+   * @minLength 36
+   * @maxLength 36
+   */
+  uuid: string
+}
+
 /**
  * For time intervals applicable to all cylinder plugs there will be no cylinderPlugUuid
  * @example {"timeInterval":"R/-W-2-6T00:00/T23:59","cylinderPlugUuid":"ac6df71d-cce2-4c55-895b-cb91bc2e6db3"}
@@ -1662,7 +1672,7 @@ export interface TimeInterval {
    */
   cylinderPlugUuid?: string
   /**
-   * A time interval representation follows from the ISO 8601 representation of unbounded repeating  time intervals. Important: Time interval should be defined in the MKS timezone. The representation for a single day interval starts from 'R/-W-' prefix, then comes the day in a number format from 1 (Monday) to 7 (Sunday), then the start and the end time of the interval each beginning with the letter T so 'R/-W-5T01:39/T16:39' means Friday from 1:39 to 16:39. The representation for a multiday interval starts from 'R/-W-' prefix, then comes the start day in a number format from 1 (Monday) to 7 (Sunday), then '-', then the end day, then the start and the end time of the interval each beginning with the letter T so 'R/-W-2-6T00:00/T06:00' means from Tuesday 00:00 to Saturday 06:00.
+   * A time interval representation follows from the ISO 8601 representation of unbounded repeating time intervals. Important: Time interval should be defined in the MKS timezone. The representation for a single day interval starts from 'R/-W-' prefix, then comes the day in a number format from 1 (Monday) to 7 (Sunday), then the start and the end time of the interval each beginning with the letter T so 'R/-W-5T01:39/T16:39' means Friday from 1:39 to 16:39. The representation for a multiday interval starts from 'R/-W-' prefix, then comes the start day in a number format from 1 (Monday) to 7 (Sunday), then '-', then the end day, then the start and the end time of the interval each beginning with the letter T so 'R/-W-2-6T00:00/T06:00' means from Tuesday 00:00 to Saturday 06:00.
    * @example "R/-W-3-5T08:20/T16:40"
    */
   timeInterval: string
