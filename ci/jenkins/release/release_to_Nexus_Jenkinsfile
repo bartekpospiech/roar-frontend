@@ -1,0 +1,132 @@
+@Library('cwm-jenkins-shared-lib@master')
+import com.assaabloy.cliq.AwsConstants
+import com.assaabloy.cliq.AwsRegions
+import com.assaabloy.cliq.Constants
+
+pipeline {
+    agent { label 'linux_docker' }
+
+    options {
+        timeout(time: 30, activity: true, unit: 'MINUTES')
+        timestamps()
+        buildDiscarder(logRotator(numToKeepStr: '25'))
+        disableConcurrentBuilds()
+    }
+
+    environment {
+        MAVEN_OPTS = "-Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn"
+        MAVEN_ARGS = "--global-settings=${WORKSPACE}/ci/jenkins/release/settings.xml --batch-mode --no-snapshot-updates"
+        PNPM_HOME = "/tmp/pnpm"
+    }
+
+    parameters {
+        gitParameter(
+                name: 'branch',
+                branchFilter: 'origin/(.*)',
+                defaultValue: 'main',
+                type: 'PT_BRANCH',
+                description: 'CWM Branch to build from. Tagged commit will be created here.',
+                selectedValue: 'DEFAULT',
+                useRepository: Constants.CWM_FRONTEND_REPOSITORY_URL,
+                sortMode: 'ASCENDING_SMART',
+                quickFilterEnabled: true,
+                listSize: '15')
+
+        booleanParam(
+                name: 'finalRelease',
+                description: 'If true, the pipeline updates pom.xml files ' +
+                        'and creates a release branch with tagged commit in addition to putting the artifact in Nexus',
+                defaultValue: false)
+
+        string(
+                name: 'releaseVersion',
+                defaultValue: '',
+                description: 'Required when finalRelease is true. Name of the version to put in Nexus.')
+
+        string(
+                name: 'nextSnapshotVersion',
+                defaultValue: '',
+                description: 'Required when finalRelease is true. Next SNAPSHOT version to set in pom.xml')
+    }
+
+    stages {
+        stage("Checkout") {
+            steps {
+                script {
+                    buildName "#${BUILD_NUMBER} ${params.branch} ${params.releaseVersion}"
+                    utils.cleanFullWorkspace(true)
+                    checkout(
+                            [$class           : 'GitSCM',
+                             branches         : [[name: "${params.branch}"]],
+                             extensions       : [[$class: 'LocalBranch', localBranch: "**"]],
+                             userRemoteConfigs: [[credentialsId: Constants.GIT_USER_CREDENTIALS_ID,
+                                                  url          : Constants.CWM_FRONTEND_REPOSITORY_URL]]])
+                }
+            }
+        }
+        stage("Deploy Artifacts") {
+            steps {
+                script {
+                    dockerUtils.withEcr(awsCredentialsId: AwsConstants.AWS_ACCOUNT_CREDENTIALS_ID, awsRegion: AwsRegions.DEFAULT_REGION, ecrUri: AwsConstants.ECR_URI) {
+                        withCredentials([
+                                usernamePassword(credentialsId: Constants.GIT_USER_CREDENTIALS_ID,
+                                        usernameVariable: 'git_user',
+                                        passwordVariable: 'git_password'),
+                                usernamePassword(credentialsId: 'nexus.deployment',
+                                        usernameVariable: 'deployment_user',
+                                        passwordVariable: 'deployment_password')
+                        ]) {
+                            docker.image(AwsConstants.ECR_URI + '/pipelines/build-tools-fe:java1.8.0-mvn3.9.9-node23.9.0-yarn1.22.22').inside("-e HOME=/tmp") {
+                                if(params.finalRelease == true) {
+                                    if(!params.releaseVersion?.trim() || !params.nextSnapshotVersion?.trim()) {
+                                        error "Properties 'releaseVersion' and 'nextSnapshotVersion' are required during finalRelease!"
+                                    }
+                                    if(!params.nextSnapshotVersion.trim().endsWith('-SNAPSHOT')) {
+                                        error "Property 'nextSnapshotVersion' must be end with SNAPSHOT"
+                                    }
+                                    sh label: "Setup Git",
+                                        script: 'git config --global user.name "${git_user}" && ' +
+                                                'git config --global user.email "${git_user}@assaabloy.com" &&' +
+                                                'git config --global credential.helper store && ' +
+                                                'echo "https://${git_user}:${git_password}@sourcery.assaabloy.net" > $HOME/.git-credentials'
+
+                                    sh label: "Create release branch",
+                                        script: "git checkout -b release/${params.releaseVersion}"
+
+                                    sh label: "Set release version in pom.xml",
+                                        script: "mvn versions:set -DgenerateBackupPoms=false -DnewVersion=\"${params.releaseVersion}\" "
+
+                                    sh label: "Commit and tag release version",
+                                        script: "git add \$(git ls-files --modified \"pom.xml\" \"**/pom.xml\") && git commit -m \"[ci] Release ${params.releaseVersion}\" && git tag v${params.releaseVersion}"
+
+                                    sh label: "Build artifacts",
+                                        script: "pnpm install --no-color --force --config.confirmModulesPurge=false &&" +
+                                                "pnpm build --no-color"
+
+                                    sh label: "Push to Nexus",
+                                        script: "mvn --batch-mode clean package deploy"
+
+                                    sh label: "Set next SNAPSHOT version in pom.xml",
+                                        script: "mvn versions:set -DgenerateBackupPoms=false -DnewVersion=\"${params.nextSnapshotVersion}\" "
+
+                                    sh label: "Prepare pom.xml for next development iteration",
+                                        script: "git add \$(git ls-files --modified \"pom.xml\" \"**/pom.xml\") && git commit -m \"[ci] Prepare for next development iteration\" --no-verify"
+
+                                    sh label: "Push changes to git",
+                                        script: "git push --set-upstream origin release/${params.releaseVersion} && git push --tags"
+                                } else {
+                                    sh label: "Build artifacts",
+                                        script: "pnpm install --no-color --force --config.confirmModulesPurge=false &&" +
+                                                "pnpm build --no-color"
+
+                                    sh label: "Push to Nexus",
+                                        script: "mvn clean package deploy"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
