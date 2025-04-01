@@ -1,0 +1,26 @@
+<settings>
+    <localRepository>${env.WORKSPACE}/.mvn/repository</localRepository>
+    <interactiveMode>false</interactiveMode>
+    <profiles>
+        <profile>
+            <id>release</id>
+            <activation><activeByDefault>true</activeByDefault></activation>
+            <properties>
+                <project.scm.id>git</project.scm.id>
+                <code.sign.pin>${env.code_sign_pin}</code.sign.pin>
+            </properties>
+        </profile>
+    </profiles>
+    <servers>
+        <server>
+            <id>git</id>
+            <username>${env.git_user}</username>
+            <password>${env.git_password}</password>
+        </server>
+        <server>
+            <id>nexus</id>
+            <username>${env.deployment_user}</username>
+            <password>${env.deployment_password}</password>
+        </server>
+    </servers>
+</settings>
