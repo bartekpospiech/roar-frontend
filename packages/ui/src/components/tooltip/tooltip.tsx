@@ -34,6 +34,7 @@ export const Tooltip = ({
   closeDelay = 300,
   label,
   placement,
+  isDisabled,
   ...ChakraTooltipProps
 }: TooltipProps): JSX.Element => {
   return (
@@ -45,7 +46,8 @@ export const Tooltip = ({
       closeDelay={closeDelay}
       hasArrow={hasArrow}
       offset={[0, 2]}
-      shouldWrapChildren
+      isDisabled={isDisabled}
+      shouldWrapChildren={!isDisabled}
       {...ChakraTooltipProps}
     >
       {children}
