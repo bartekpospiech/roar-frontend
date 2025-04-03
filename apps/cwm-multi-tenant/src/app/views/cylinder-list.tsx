@@ -17,7 +17,6 @@ import {
   Box,
   Breadcrumb,
   ColumnDef,
-  Container,
   Drawer,
   Heading,
   Image,
@@ -28,7 +27,7 @@ import {
   useDisclosure,
   useTablePagination,
 } from '@roar/ui'
-import { Tag } from '@roar/ui-v2'
+import { Container, Tag } from '@roar/ui-v2'
 import { cylinderSearchOptions, formatLabel, variantMap } from '@roar/utils'
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
@@ -95,7 +94,7 @@ const CylinderList = (): JSX.Element => {
             </Box>
           )
         },
-        size: 12,
+        size: 4,
         enableSorting: false,
       },
       {
@@ -103,7 +102,7 @@ const CylinderList = (): JSX.Element => {
         accessorKey: 'marking',
         id: 'marking',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} maxW={48} fontSize="sm">
+          <Text noOfLines={1} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -113,7 +112,7 @@ const CylinderList = (): JSX.Element => {
         accessorKey: 'name',
         id: 'name',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} maxW={60} fontSize="sm">
+          <Text noOfLines={1} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -123,7 +122,7 @@ const CylinderList = (): JSX.Element => {
         accessorKey: 'location',
         id: 'location',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} maxW={60} fontSize="sm">
+          <Text noOfLines={1} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -133,7 +132,7 @@ const CylinderList = (): JSX.Element => {
         accessorKey: 'group',
         id: 'group',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={36} fontSize="sm">
+          <Text noOfLines={1} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -145,7 +144,7 @@ const CylinderList = (): JSX.Element => {
         cell: ({ getValue }) => {
           const value = getValue() as string
           return (
-            <Tag size="sm" fontWeight="bold" variant={variantMap[value] || 'gray'}>
+            <Tag size="sm" fontWeight="bold" minW={14} variant={variantMap[value] || 'gray'}>
               {formatLabel(value)}
             </Tag>
           )
@@ -176,6 +175,7 @@ const CylinderList = (): JSX.Element => {
         },
         id: 'pending_update',
         enableSorting: false,
+        size: 4,
       },
     ],
     [t]
@@ -208,15 +208,13 @@ const CylinderList = (): JSX.Element => {
 
   return (
     <>
-      <Container p={4} spacing={0}>
+      <Container p={4} fluid>
         <Breadcrumb paths={['cylinder-list']} />
         <Heading as="h1" fontSize="xl" mb={6} mt={4}>
           {t('cylinder_list')}
         </Heading>
         <Box bg="white" p={4} borderRadius={'sm'}>
-          <Box w="75%">
-            <SearchForm options={searchFormOptions.options} onFilterClick={onOpen} isDropdown isIcon isFilter />
-          </Box>
+          <SearchForm options={searchFormOptions.options} onFilterClick={onOpen} isDropdown isIcon isFilter />
           <Box mt={4}>
             {data?.cylinders.length === 0 ? (
               <EmptyState

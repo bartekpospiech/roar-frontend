@@ -46,7 +46,7 @@ type TableProps = {
 } & ChakraTableProps
 
 export const Table = ({
-  defaultSortBy = 'name',
+  defaultSortBy,
   data,
   columns,
   page,
@@ -96,6 +96,10 @@ export const Table = ({
     getCoreRowModel: getCoreRowModel(),
     debugTable: true,
     manualSorting: true,
+    manualPagination: true,
+    defaultColumn: {
+      size: 4,
+    },
   })
 
   useEffect(() => {

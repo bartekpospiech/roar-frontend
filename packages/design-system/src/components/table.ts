@@ -12,6 +12,8 @@ export const Table: Dict = defineStyleConfig({
         bgColor: 'white',
         td: {
           px: 4,
+          fontSize: 'sm',
+          w: 'auto',
         },
       },
       thead: {
@@ -26,6 +28,7 @@ export const Table: Dict = defineStyleConfig({
           borderBottom: '1px solid',
           borderColor: 'blackAlpha.400',
           lineHeight: 'normal',
+          w: 'auto',
         },
       },
     },

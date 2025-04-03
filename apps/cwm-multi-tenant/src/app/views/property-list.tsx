@@ -4,7 +4,6 @@ import {
   Box,
   Breadcrumb,
   ColumnDef,
-  Container,
   Drawer,
   Heading,
   Image,
@@ -14,7 +13,7 @@ import {
   useDisclosure,
   useTablePagination,
 } from '@roar/ui'
-import { Tag } from '@roar/ui-v2'
+import { Container, Tag } from '@roar/ui-v2'
 import { formatLabel, propertySearchOptions, variantMap } from '@roar/utils'
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
@@ -37,7 +36,7 @@ const PropertyList = (): JSX.Element => {
         accessorKey: 'identifier',
         id: 'identifier',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} maxW={48} fontSize="sm">
+          <Text noOfLines={1} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -47,7 +46,7 @@ const PropertyList = (): JSX.Element => {
         accessorKey: 'location',
         id: 'location',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} maxW={60} fontSize="sm">
+          <Text noOfLines={1} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -57,7 +56,7 @@ const PropertyList = (): JSX.Element => {
         accessorKey: 'address.street',
         id: 'street',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} maxW={60} fontSize="sm">
+          <Text noOfLines={1} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -67,7 +66,7 @@ const PropertyList = (): JSX.Element => {
         accessorKey: 'address.zipCode',
         id: 'zip_code',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} maxW={48} fontSize="sm">
+          <Text noOfLines={1} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -117,15 +116,13 @@ const PropertyList = (): JSX.Element => {
 
   return (
     <>
-      <Container p={4} spacing={0}>
+      <Container p={4} fluid>
         <Breadcrumb paths={['properties']} />
         <Heading as="h1" fontSize="xl" mb={6} mt={4}>
           {t('properties')}
         </Heading>
         <Box bg="white" p={4} borderRadius="sm">
-          <Box w="75%">
-            <SearchForm options={searchFormOptions.options} onFilterClick={onOpen} isDropdown isIcon isFilter />
-          </Box>
+          <SearchForm options={searchFormOptions.options} onFilterClick={onOpen} isDropdown isIcon isFilter />
           <Box mt={4}>
             {data?.properties.length === 0 ? (
               <EmptyState

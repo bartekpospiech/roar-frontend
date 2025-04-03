@@ -1,4 +1,4 @@
-import { Container } from '@roar/ui'
+import { Container } from '@roar/ui-v2'
 
 import { SystemSettingsHeader, SystemSettingsTabs } from '@/components'
 

@@ -124,7 +124,7 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
               </Box>
             )}
             <Heading fontSize="sm" mb={2}>
-              {t('administrator_of_system')}
+              {t('administrator_of_property')}
             </Heading>
             <Text mb={4} textTransform="capitalize">
               {data.managedBy.toLocaleLowerCase()}

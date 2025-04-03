@@ -57,7 +57,7 @@ export const SearchForm = ({
   const searchFormDisabled = useMemo(() => options.find(option => option.isDisabled === false), [options])
 
   return (
-    <Box>
+    <Box maxW="container.lg" w={{ base: '100%', lg: '75%', '2xl': '50%' }}>
       <Stack direction="row" mb={4} align="center" spacing={4} position="relative" zIndex={1}>
         <InputGroup>
           {isDropdown && (
