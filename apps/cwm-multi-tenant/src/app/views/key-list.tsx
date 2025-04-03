@@ -5,7 +5,6 @@ import {
   Box,
   Breadcrumb,
   ColumnDef,
-  Container,
   Drawer,
   Heading,
   Image,
@@ -15,7 +14,7 @@ import {
   useDisclosure,
   useTablePagination,
 } from '@roar/ui'
-import { Tag } from '@roar/ui-v2'
+import { Container, Tag } from '@roar/ui-v2'
 import { formatLabel, keySearchOptions, variantMap } from '@roar/utils'
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
@@ -40,7 +39,6 @@ const KeyList = (): JSX.Element => {
         cell: ({ getValue }) => (
           <>{getValue() === 'DYNAMIC' ? <KeyDynamic color="brand.800" /> : <KeyNormal color="brand.800" />}</>
         ),
-        size: 6,
         enableSorting: false,
       },
       {
@@ -48,18 +46,7 @@ const KeyList = (): JSX.Element => {
         accessorKey: 'marking',
         id: 'marking',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={32} fontSize="sm">
-            {getValue() as string}
-          </Text>
-        ),
-      },
-      {
-        header: t('second_marking'),
-        accessorKey: 'secondMarking',
-        id: 'second_marking',
-        isVisible: false,
-        cell: ({ getValue }) => (
-          <Text noOfLines={1} w={40} fontSize="sm">
+          <Text noOfLines={1} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -69,7 +56,7 @@ const KeyList = (): JSX.Element => {
         accessorKey: 'name',
         id: 'name',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={48} fontSize="sm">
+          <Text noOfLines={1} fontSize="sm" textOverflow="ellipsis" wordBreak="break-all">
             {getValue() as string}
           </Text>
         ),
@@ -81,7 +68,7 @@ const KeyList = (): JSX.Element => {
         cell: ({ getValue }) => {
           const value = getValue() as string
           return (
-            <Tag size="sm" fontWeight="bold" variant={variantMap[value] || 'gray'} w="max-content">
+            <Tag size="sm" fontWeight="bold" minW={14} variant={variantMap[value] || 'gray'} w="max-content">
               {formatLabel(value)}
             </Tag>
           )
@@ -98,7 +85,7 @@ const KeyList = (): JSX.Element => {
               : `${row.assignedTo?.identifier}`
             : '',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={48} fontSize="sm">
+          <Text noOfLines={1} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -147,15 +134,13 @@ const KeyList = (): JSX.Element => {
 
   return (
     <>
-      <Container p={4} spacing={0}>
+      <Container p={4} fluid>
         <Breadcrumb paths={['keys']} />
         <Heading as="h1" fontSize="xl" mb={6} mt={4}>
           {t('keys_list')}
         </Heading>
         <Box bg="white" p={4} borderRadius={'sm'}>
-          <Box w="75%">
-            <SearchForm options={searchFormOptions.options} onFilterClick={onOpen} isDropdown isIcon isFilter />
-          </Box>
+          <SearchForm options={searchFormOptions.options} onFilterClick={onOpen} isDropdown isIcon isFilter />
           <Box mt={4}>
             {data?.keys.length === 0 ? (
               <EmptyState

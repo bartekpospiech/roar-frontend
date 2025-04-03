@@ -1,8 +1,8 @@
+import { Container } from '@roar/ui-v2'
 import { RecoilState } from 'recoil'
 
 import { useStep } from '../../hooks/stepper.hooks'
 import { Box } from '../box/box'
-import { Container } from '../container/container'
 import { Stack } from '../stack/stack'
 
 import { Step } from './step'

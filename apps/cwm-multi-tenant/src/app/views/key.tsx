@@ -1,5 +1,6 @@
 import { useTranslation } from '@roar/locales'
-import { Breadcrumb, Container, Heading } from '@roar/ui'
+import { Breadcrumb, Heading } from '@roar/ui'
+import { Container } from '@roar/ui-v2'
 import { createBreadcrumbPaths } from '@roar/utils'
 import { useLocation } from 'react-router-dom'
 
@@ -10,7 +11,7 @@ const Key = () => {
   const { pathname } = useLocation()
 
   return (
-    <Container p={4} spacing={2}>
+    <Container p={4}>
       <Breadcrumb paths={createBreadcrumbPaths(pathname)} />
       <Heading as="h1" fontSize="xl" mt={4}>
         {t('key_details')}
