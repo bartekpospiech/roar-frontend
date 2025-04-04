@@ -194,7 +194,7 @@ export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: Prop
                 error={errors.email && errors.email.message}
               />
               <Heading fontSize="sm" mb={2} mt={4}>
-                {t('administrator_of_system')}
+                {t('administrator_of_property')}
               </Heading>
               <Text mb={4} textTransform="capitalize">
                 {data.managedBy.toLocaleLowerCase()}
