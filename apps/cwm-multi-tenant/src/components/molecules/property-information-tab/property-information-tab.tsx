@@ -5,7 +5,8 @@ import { Button, Tag } from '@roar/ui-v2'
 import { formatLabel, variantMap } from '@roar/utils'
 import { useParams } from 'react-router-dom'
 
-import { ActivateAppUser } from '@/components'
+import { requiredPermissions } from '@/app/routes'
+import { ActivateAppUser, ProtectedComponent } from '@/components'
 import { useResendEmail, useSingleProperty } from '@/hooks'
 
 type PropertyInformationTabProps = {
@@ -77,13 +78,15 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
           <Button size="md" mb={4} fontWeight={400}>
             {t('hand_out_key')}
           </Button>
-          <ActivateAppUser
-            disabled={Boolean(data.tenant) || Boolean(!data.email)}
-            propertyEmail={data.email}
-            uuid={uuid}
-            emailUnique={data.emailUnique}
-            onRevalidate={refetch}
-          />
+          <ProtectedComponent requiredPermissions={requiredPermissions.TENANT_ONBOARDING}>
+            <ActivateAppUser
+              disabled={Boolean(data.tenant) || Boolean(!data.email)}
+              propertyEmail={data.email}
+              uuid={uuid}
+              emailUnique={data.emailUnique}
+              onRevalidate={refetch}
+            />
+          </ProtectedComponent>
         </Flex>
       </Flex>
       <Box bgColor="white" py={9} px={7} w="full" borderRadius="lg" height="auto" flex="1">
@@ -110,19 +113,21 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
             <Text fontSize="md" mb={4}>
               {data.email || 'No email'}
             </Text>
-            {data.tenant && (
-              <Box mb={4}>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => data.tenant && handleResendEmail(data.tenant.uuid)}
-                  loading={isResendEmailPending}
-                  loadingText={t('resend_email_loading_text')}
-                >
-                  {t('resend_email')}
-                </Button>
-              </Box>
-            )}
+            <ProtectedComponent requiredPermissions={requiredPermissions.TENANT_ONBOARDING}>
+              {data.tenant && (
+                <Box mb={4}>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => data.tenant && handleResendEmail(data.tenant.uuid)}
+                    loading={isResendEmailPending}
+                    loadingText={t('resend_email_loading_text')}
+                  >
+                    {t('resend_email')}
+                  </Button>
+                </Box>
+              )}
+            </ProtectedComponent>
             <Heading fontSize="sm" mb={2}>
               {t('administrator_of_property')}
             </Heading>
