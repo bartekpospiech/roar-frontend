@@ -24,6 +24,8 @@ export const editKeyUrl = ({ uuid }: { uuid: string }) =>
 export const keyListUrl = () => `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/key/search`
 export const keyUrl = ({ uuid }: { uuid: string }) =>
   `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/key/${uuid}`
+export const reportKeyFoundUrl = ({ uuid }: { uuid: string }) =>
+  `/administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/key/${uuid}/report-found`
 
 //property api urls
 export const propertyListUrl = () =>

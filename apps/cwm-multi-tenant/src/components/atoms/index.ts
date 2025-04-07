@@ -18,6 +18,7 @@ export * from './search-form/search-form'
 export * from './shortcuts/shortcuts'
 export * from './time-reach/time-reach'
 export * from './validity-settings/validity-settings'
+export * from './report-key/report-key'
 
 //hooks
 export * from './search-form/search-form.hook'

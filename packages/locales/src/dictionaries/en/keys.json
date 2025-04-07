@@ -7,12 +7,12 @@
   "broken": "Broken",
   "c_key": "C-key",
   "c_key_master": "Master C-key",
+  "cancel": "Cancel",
   "choose_input_field": "Choose input field",
   "columns_in_list": "Columns in list",
   "company": "Company",
   "complete": "Complete",
   "contact_information": "Contact information",
-  "create_new_person": "Create New Person",
   "createPersonFormLabels": {
     "address": "Address",
     "city": "City",
@@ -37,6 +37,7 @@
     "visitor": "Visitor",
     "zip_code": "Zip code"
   },
+  "create_new_person": "Create New Person",
   "current_local_size": "Access size list",
   "customize": "Customize",
   "customize_table": "Customize table",
@@ -49,7 +50,7 @@
   "edit_key_form": {
     "cancel": "Cancel",
     "edit_key_blocked": "When property is managed by Tenant, the key cannot be edited",
-    "error_404_description": "The resource you are trying to edit has been modified by another user. Please perform a GET request to retrieve the latest resource state and try again.",
+    "error_404_description": "Master Key System not found or Master Key System is not multi-tenant or the logged user is not authorised to Domain from which he wants to perform operation or the entity does not exist or not sufficient permissions to perform this operation.",
     "error_412_description": "The resource you are trying to edit has been modified by another user.",
     "error_428_description": "Precondition Required. The server requires a precondition to be satisfied before allowing the request. The precondition is defined in the request header fields.",
     "generic_error_description": "An error occurred. Please try again.",
@@ -114,8 +115,32 @@
   "person_and_key": "Person and key",
   "personal_information": "Personal information",
   "quartz": "Quartz",
-  "report_key_found": "Report key found",
-  "report_key_lost": "Report key lost",
+  "report": "Report",
+  "report_key": "Report key",
+  "report_key_broken": {
+    "dialog_description": "The status of the key will be set to broken.",
+    "dialog_title": "Report broken",
+    "label": "Broken"
+  },
+  "report_key_found": {
+    "dialog_description": "The status of the key will be set to found. Pending jobs to unauthorise the key will be canceled.",
+    "dialog_title": "Report found",
+    "error_409_description": "Provided key cannot be reported as found",
+    "error_412_description": "The resource you are trying to edit has been modified by another user.",
+    "generic_error_description": "There was an error reporting key found",
+    "label": "Found",
+    "success_description": "Key was reported as found"
+  },
+  "report_key_lost": {
+    "dialog_description": "The status of the key will be set to lost.",
+    "dialog_title": "Report lost",
+    "label": "Lost"
+  },
+  "report_key_operational": {
+    "dialog_description": "The status of the key will be set to operational.",
+    "dialog_title": "Report operational",
+    "label": "Operational"
+  },
   "searchForm": {
     "firstName": "First name",
     "key_holder": "Key Holder",

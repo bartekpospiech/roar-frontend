@@ -9,7 +9,7 @@ import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { useParams } from 'react-router-dom'
 
-import { ConfirmationModal, KeyEditForm, useKeyEditSchema } from '@/components'
+import { ConfirmationModal, KeyEditForm, ReportKey, useKeyEditSchema } from '@/components'
 import { useEditKey, useSingleKey } from '@/hooks'
 
 import { iconStyle } from './key-information-tab.styles'
@@ -61,7 +61,7 @@ export const KeyInformationTab = (): JSX.Element => {
     setKeyEditMode(false), reset(defaultValues)
   }
 
-  if (isPending) {
+  if (isPending || !data) {
     return (
       <Box mt={10} ml={10}>
         <Spinner size="xs" />
@@ -105,9 +105,7 @@ export const KeyInformationTab = (): JSX.Element => {
               {t('hand_in_key_title')}
             </Button>
           )}
-          <Button size="md" mb={4} variant="outline">
-            {data?.status === 'LOST' ? t('report_key_found') : t('report_key_lost')}
-          </Button>
+          <ReportKey status={data.status} uuid={data.uuid} ifMatch={data.headers.etag} onRevalidate={refetch} />
         </Flex>
       </Flex>
       <Box bgColor="white" py={9} px={7} w="full" borderRadius="lg" height="auto" flex={1}>
