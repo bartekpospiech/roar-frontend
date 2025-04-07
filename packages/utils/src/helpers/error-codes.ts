@@ -75,3 +75,20 @@ export const getEditKeyError = (code: number) => {
       }
   }
 }
+
+export const getReportKeyFoundError = (code: number) => {
+  switch (code) {
+    case 409:
+      return {
+        description: i18n.t('report_key_found.error_409_description', { ns: 'keys' }),
+      }
+    case 412:
+      return {
+        description: i18n.t('report_key_found.error_412_description', { ns: 'keys' }),
+      }
+    default:
+      return {
+        description: i18n.t('report_key_found.generic_error_description', { ns: 'keys' }),
+      }
+  }
+}

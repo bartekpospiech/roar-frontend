@@ -1,7 +1,7 @@
-import { editKey, fetchKey, fetchKeyList, KeyUpdate } from '@roar/api'
+import { editKey, fetchKey, fetchKeyList, KeyUpdate, reportKeyFound } from '@roar/api'
 import { useTranslation } from '@roar/locales'
 import { toaster } from '@roar/ui-v2'
-import { getEditKeyError, transformArrayToObject } from '@roar/utils'
+import { getEditKeyError, getReportKeyFoundError, transformArrayToObject } from '@roar/utils'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useRecoilValue } from 'recoil'
 
@@ -104,4 +104,54 @@ export const useEditKey = ({
   const handleEditKey = (data: KeyUpdate) => mutate(data)
 
   return { handleEditKey, isPending }
+}
+
+export const useReportKeyFound = ({
+  uuid,
+  ifMatch,
+  onSuccess,
+  onError,
+  onRevalidate,
+}: {
+  uuid: string
+  ifMatch: string
+  onSuccess: () => void
+  onError: () => void
+  onRevalidate: () => void
+}) => {
+  const { t } = useTranslation('keys')
+  const { mutate, isPending } = useMutation({
+    mutationFn: () => reportKeyFound({ uuid, ifMatch }),
+    onSuccess: () => {
+      toaster.create({
+        description: t('report_key_found.success_description'),
+        type: 'success',
+        meta: {
+          closable: true,
+        },
+      })
+
+      onSuccess()
+    },
+    onError: (error: { status: number }) => {
+      const { description } = getReportKeyFoundError(error.status)
+      toaster.create({
+        description,
+        type: 'error',
+        meta: {
+          closable: true,
+        },
+      })
+
+      if (error.status === 412) {
+        onRevalidate()
+      } else {
+        onError()
+      }
+    },
+  })
+
+  const handleReportKeyFound = () => mutate()
+
+  return { handleReportKeyFound, isPending }
 }

@@ -1,4 +1,4 @@
-import { keyListUrl, keyUrl } from '../constants'
+import { keyListUrl, keyUrl, reportKeyFoundUrl } from '../constants'
 
 import { request } from '../utils'
 import { DynamicKey, KeyDetails, KeyUpdate, Methods } from '../types'
@@ -79,6 +79,18 @@ export const editKey = async ({
     method: Methods.patch,
     url: keyUrl({ uuid }),
     data,
+    withCredentials: true,
+    headers: {
+      'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
+      'If-Match': ifMatch,
+    },
+  })
+
+export const reportKeyFound = async ({ uuid, ifMatch }: { uuid: string; ifMatch: string }) =>
+  await request<unknown, void>({
+    method: Methods.post,
+    url: reportKeyFoundUrl({ uuid }),
+    data: {},
     withCredentials: true,
     headers: {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
