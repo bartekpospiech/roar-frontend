@@ -236,7 +236,7 @@ const CylinderList = (): JSX.Element => {
                 isLoading={isPending}
                 isNavigate={true}
                 setLimit={handleSetLimit}
-                onChange={e => handleSetPage('page' in e ? e.page : page)}
+                onPageChange={e => handleSetPage('page' in e ? e.page : page)}
               />
             )}
           </Box>

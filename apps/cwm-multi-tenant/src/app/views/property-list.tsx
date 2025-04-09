@@ -142,7 +142,7 @@ const PropertyList = (): JSX.Element => {
                 isLoading={isPending}
                 setLimit={handleSetLimit}
                 isNavigate={true}
-                onChange={e => handleSetPage('page' in e ? e.page : page)}
+                onPageChange={e => handleSetPage('page' in e ? e.page : page)}
               />
             )}
           </Box>

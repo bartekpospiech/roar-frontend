@@ -11,7 +11,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@chakra-ui-v3/react": "npm:@chakra-ui/react@^3.8.1",
+    "@chakra-ui-v3/react": "npm:@chakra-ui/react@^3.15.0",
     "@fontsource/noto-sans": "^5.1.1"
   },
   "devDependencies": {
