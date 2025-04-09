@@ -6,20 +6,17 @@ import {
   useDisclosure,
 } from '@chakra-ui/react'
 import { CustomizeIcon } from '@roar/icons'
-import { Button } from '@roar/ui-v2'
+import { Button, Flex, Pagination, Stack } from '@roar/ui-v2'
 import { ColumnDef, getCoreRowModel, RowData, SortingState, useReactTable } from '@tanstack/react-table'
 import { useEffect } from 'react'
 
 import { useTableSort } from '../../hooks/table.hooks'
 import { Box } from '../box/box'
 import { Drawer } from '../drawer/drawer'
-import { Flex } from '../flex/flex'
-import { Stack } from '../stack/stack'
 
 import { TableBody } from './table-body'
 import { TableCustomize } from './table-customize'
 import { TableHeader } from './table-header'
-import { TablePagination } from './table-pagination'
 
 type TableProps = {
   data: RowData[]
@@ -40,9 +37,10 @@ type TableProps = {
   isNavigate?: boolean
   customizeString?: string
   customizeHeader?: string
-  onChange?: (details: { page: number; pageSize: number }) => void
+  onPageChange?: (details: { page: number; pageSize: number }) => void
   limit?: string
   setLimit?: (limit: string | number) => void
+  selectRowText?: string
 } & ChakraTableProps
 
 export const Table = ({
@@ -52,7 +50,7 @@ export const Table = ({
   page,
   pageSize,
   count,
-  onChange,
+  onPageChange,
   siblingCount,
   isLoading,
   isCustomize,
@@ -62,6 +60,7 @@ export const Table = ({
   isMultiRowSelection = true,
   limit,
   setLimit,
+  selectRowText,
   ...ChakraTableProps
 }: TableProps) => {
   const [rowSelection, setRowSelection] = useControllableState({
@@ -144,14 +143,15 @@ export const Table = ({
             <TableBody isNavigate={isNavigate} getRowModel={getRowModel} />
           </ChakraTable>
           {paginationVisible && (
-            <TablePagination
+            <Pagination
               page={page}
               pageSize={pageSize}
               count={count}
-              onChange={onChange}
+              onPageChange={onPageChange}
               siblingCount={siblingCount}
               limit={limit}
               setLimit={setLimit}
+              selectRowText={selectRowText}
             />
           )}
         </Box>
