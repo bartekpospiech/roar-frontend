@@ -123,7 +123,7 @@
     "label": "Broken"
   },
   "report_key_found": {
-    "dialog_description": "The status of the key will be set to found. Pending jobs to unauthorise the key will be canceled.",
+    "dialog_description": "The key will be reported found. Pending jobs to unauthorise the key will be canceled.",
     "dialog_title": "Report found",
     "error_409_description": "Provided key cannot be reported as found",
     "error_412_description": "The resource you are trying to edit has been modified by another user.",
@@ -137,7 +137,7 @@
     "label": "Lost"
   },
   "report_key_operational": {
-    "dialog_description": "The status of the key will be set to operational.",
+    "dialog_description": "The key will be reported operational.",
     "dialog_title": "Report operational",
     "label": "Operational"
   },
