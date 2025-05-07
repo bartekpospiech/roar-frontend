@@ -19,6 +19,7 @@ const Login = lazy(() => import('../views/login'))
 const Key = lazy(() => import('../views/key'))
 const KeyList = lazy(() => import('../views/key-list'))
 const Property = lazy(() => import('../views/property'))
+const PrivacyStatement = lazy(() => import('../views/privacy-statement'))
 const PropertyList = lazy(() => import('../views/property-list'))
 const SystemSettings = lazy(() => import('../views/system-settings'))
 const NotFoundPage = lazy(() => import('../views/404-page/404-page'))
@@ -78,6 +79,7 @@ export const App = (): JSX.Element => (
                   />
                 }
               />
+              <Route path={AppRoute.PRIVACY_STATEMENT} element={<PublicRoute component={<PrivacyStatement />} />} />
               <Route
                 path={AppRoute.PROPERTIES.PROPERTY}
                 element={<ProtectedRoute component={<Property />} requiredPermissions={requiredPermissions.PROPERTY} />}
