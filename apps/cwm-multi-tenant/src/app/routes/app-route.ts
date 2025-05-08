@@ -13,6 +13,7 @@ export const AppRoute = {
     KEY_LIST: '/keys',
     KEY: '/keys/:uuid',
   },
+  PRIVACY_STATEMENT: '/privacy-statement',
   PROPERTIES: {
     PROPERTY_LIST: '/properties',
     PROPERTY: '/properties/:uuid',

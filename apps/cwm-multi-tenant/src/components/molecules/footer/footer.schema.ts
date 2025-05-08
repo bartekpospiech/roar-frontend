@@ -5,6 +5,5 @@ type FooterLinkProps = {
 }[]
 
 export const footerLinksSchema: FooterLinkProps = [
-  { name: 'information_notice', id: crypto.randomUUID(), path: '/' },
-  { name: 'license_agreement', id: crypto.randomUUID(), path: '/' },
+  { name: 'privacy_statement', id: crypto.randomUUID(), path: '/privacy-statement' },
 ]
