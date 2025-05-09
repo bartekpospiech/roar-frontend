@@ -5,25 +5,25 @@ import { AppRoute, requiredPermissions } from '@/app/routes'
 import { NavbarSchemaProps } from './navbar.enum'
 
 export const navbarSchema: NavbarSchemaProps = [
-  {
-    name: 'work',
-    id: crypto.randomUUID(),
-    icon: ThunderIcon,
-    paths: [
-      {
-        name: 'hand_out_key',
-        path: '/hand_out',
-        id: crypto.randomUUID(),
-        requiredPermissions: requiredPermissions.HAND_OUT,
-      },
-      {
-        name: 'hand_in_key',
-        path: '/hand_in',
-        id: crypto.randomUUID(),
-        requiredPermissions: requiredPermissions.HAND_IN,
-      },
-    ],
-  },
+  // {
+  //   name: 'work',
+  //   id: crypto.randomUUID(),
+  //   icon: ThunderIcon,
+  //   paths: [
+  //     {
+  //       name: 'hand_out_key',
+  //       path: '/hand_out',
+  //       id: crypto.randomUUID(),
+  //       requiredPermissions: requiredPermissions.HAND_OUT,
+  //     },
+  //     {
+  //       name: 'hand_in_key',
+  //       path: '/hand_in',
+  //       id: crypto.randomUUID(),
+  //       requiredPermissions: requiredPermissions.HAND_IN,
+  //     },
+  //   ],
+  // },
   {
     name: 'system_management',
     id: crypto.randomUUID(),
@@ -63,17 +63,17 @@ export const navbarSchema: NavbarSchemaProps = [
       },
     ],
   },
-  {
-    name: 'settings',
-    id: crypto.randomUUID(),
-    icon: SettingsIcon,
-    paths: [
-      {
-        name: 'system_settings',
-        path: AppRoute.SYSTEM_SETTINGS,
-        id: crypto.randomUUID(),
-        requiredPermissions: requiredPermissions.SYSTEM_SETTING,
-      },
-    ],
-  },
+  // {
+  //   name: 'settings',
+  //   id: crypto.randomUUID(),
+  //   icon: SettingsIcon,
+  //   paths: [
+  //     {
+  //       name: 'system_settings',
+  //       path: AppRoute.SYSTEM_SETTINGS,
+  //       id: crypto.randomUUID(),
+  //       requiredPermissions: requiredPermissions.SYSTEM_SETTING,
+  //     },
+  //   ],
+  // },
 ]
