@@ -40,7 +40,7 @@ export const Topbar = (): JSX.Element => {
       data-testid="topbar"
     >
       <Flex>
-        <Text color="blackAlpha.700">V7000241</Text>
+        <Text color="blackAlpha.700">{sessionStorage.getItem('mksType')}</Text>
       </Flex>
       <Flex align="center">
         <Box pr={8} pl={2}>
