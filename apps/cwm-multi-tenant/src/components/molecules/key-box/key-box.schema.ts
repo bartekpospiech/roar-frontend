@@ -9,15 +9,22 @@ type KeysProps = {
 }[]
 
 export const keys: KeysProps = [
-  { marking: 'PSM04', type: 'c_key', name: 'PSM04', id: crypto.randomUUID() },
+  { marking: 'N/A', type: 'c_key', name: 'N/A', id: crypto.randomUUID() },
   {
-    marking: '1.12',
+    marking: 'N/A',
     type: 'key',
-    name: 'Longer key name',
+    name: 'N/A',
     id: crypto.randomUUID(),
-    batteryStatus: 80,
-    firmwareVersion: '1.0.0',
-    timeInKey: '19-Oct-2024 17:41',
+    batteryStatus: 0,
+    firmwareVersion: 'N/A',
+    timeInKey: new Date().toLocaleDateString('en-GB', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+    }),
   },
 ]
 

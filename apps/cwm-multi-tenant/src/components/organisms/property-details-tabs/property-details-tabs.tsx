@@ -2,7 +2,7 @@ import { useTranslation } from '@roar/locales'
 import { Tabs } from '@roar/ui'
 import { useState } from 'react'
 
-import { PropertyCylindersTab, PropertyInformationEditTab, PropertyInformationTab, PropertyKeysTab } from '@/components'
+import { NotFound, PropertyInformationEditTab, PropertyInformationTab } from '@/components'
 
 import { PropertyDetailsTabsSchema } from './property-details-tabs.schema'
 
@@ -17,8 +17,8 @@ export const PropertyDetailsTabs = (): JSX.Element => {
       ) : (
         <PropertyInformationTab onEditEnter={() => setPropertyEditMode(true)} />
       )}
-      <PropertyKeysTab />
-      <PropertyCylindersTab />
+      <NotFound />
+      <NotFound />
     </Tabs>
   )
 }
