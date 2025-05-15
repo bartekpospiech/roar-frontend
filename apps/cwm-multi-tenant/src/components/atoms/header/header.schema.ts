@@ -10,19 +10,20 @@ type LanguageOption = {
 }[]
 
 export const options = (t: (typeof i18n)['t']) => [
-  // {
-  //   label: t('license_agreement'),
-  //   id: crypto.randomUUID(),
-  //   testId: 'license-agreement',
-  //   href: 'license',
-  // },
   {
-    label: t('privacy_statement'),
+    label: t('license_agreement'),
     id: crypto.randomUUID(),
-    testId: 'privacy-statement',
-    href: 'privacy-statement',
+    testId: 'license-agreement',
+    href: 'license',
+  },
+  {
+    label: t('information_notice'),
+    id: crypto.randomUUID(),
+    testId: 'information-notice',
+    href: 'notice',
   },
 ]
+
 export const optionsLang: LanguageOption = [
   { label: 'English', value: 'en', id: 'en', icon: EnglishIcon, testId: 'en-lang-button' },
   { label: 'Polski', value: 'pl', id: 'pl', icon: PolishIcon, testId: 'pl-lang-button' },
