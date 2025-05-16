@@ -25,7 +25,11 @@ export const AuthLayout = (): JSX.Element => {
   }
 
   if (isError) {
-    return <div>Something went wrong</div>
+    return (
+      <Flex justifyContent="center" alignItems="center" h="screen">
+        Something went wrong, please try to use different browser.
+      </Flex>
+    )
   }
 
   return (

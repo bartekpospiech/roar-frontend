@@ -1,4 +1,4 @@
-import { CogWheelMenuIcon, KeyIcon, LockIcon, PropertyIcon } from '@roar/icons'
+import { KeyIcon, LockIcon, PropertyIcon } from '@roar/icons'
 import { As } from '@roar/ui'
 
 import { AppRoute, requiredPermissions } from '@/app/routes'
@@ -33,11 +33,11 @@ export const shortcuts: ShortcutsProps = [
     icon: PropertyIcon,
     requiredPermissions: requiredPermissions.PROPERTY_LIST,
   },
-  {
-    label: 'system_settings',
-    link: AppRoute.SYSTEM_SETTINGS,
-    id: crypto.randomUUID(),
-    icon: CogWheelMenuIcon,
-    requiredPermissions: requiredPermissions.SYSTEM_SETTING,
-  },
+  // {
+  //   label: 'system_settings',
+  //   link: AppRoute.SYSTEM_SETTINGS,
+  //   id: crypto.randomUUID(),
+  //   icon: CogWheelMenuIcon,
+  //   requiredPermissions: requiredPermissions.SYSTEM_SETTING,
+  // },
 ]
