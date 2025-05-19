@@ -7,7 +7,7 @@
     <parent>
         <groupId>com.assaabloy.shared.cliq.landlord-ui</groupId>
         <artifactId>landlord-ui-parent</artifactId>
-        <version>2025.1</version>
+        <version>2025.2-SNAPSHOT</version>
         <relativePath>../..</relativePath>
     </parent>
 
