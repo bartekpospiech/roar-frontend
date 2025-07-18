@@ -1,7 +1,6 @@
 import { LogoIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Divider, Flex, Modal, Text } from '@roar/ui'
-import { Button } from '@roar/ui-v2'
+import { Button, Flex, Modal, Separator, Text } from '@roar/ui'
 import { useState } from 'react'
 
 import PrivacyStatement from '@/app/views/privacy-statement'
@@ -26,13 +25,13 @@ export const AuthorizationFooter = (): JSX.Element => {
       <Text fontSize="sm" color="blackAlpha.700">
         © ASSA ABLOY
       </Text>
-      <Divider orientation="vertical" borderColor="blackAlpha.700" />
+      <Separator orientation="vertical" h={4} borderColor="blackAlpha.700" w="1px" />
       <Text fontSize="sm" color="blackAlpha.800" fontWeight="700">
         {APP_VERSION}
       </Text>
-      <Divider orientation="vertical" borderColor="blackAlpha.700" />
+      <Separator orientation="vertical" h={4} borderColor="blackAlpha.700" w="1px" />
       <Button size="sm" onClick={() => setIsOpen(true)} variant="ghost">
-        Privacy Statement
+        <Text color="blackAlpha.700">{t('privacy_statement')}</Text>
       </Button>
       <LogoIcon ml="auto" />
       <Modal

@@ -1,26 +1,27 @@
-import { TableBodyProps as ChakraTableBodyProps, Tbody, Td, Tr } from '@chakra-ui/react'
-import { flexRender, RowModel } from '@tanstack/react-table'
+import { TableBodyProps as ChakraTableBodyProps, Table } from '@chakra-ui/react'
+import { flexRender, RowData, RowModel } from '@tanstack/react-table'
 import { useNavigate } from 'react-router-dom'
 
-type RowData = {
-  uuid: string
-}
-
-type TableBodyProps = {
+type TableBodyProps<TData> = {
   isNavigate?: boolean
-  getRowModel: () => RowModel<RowData>
+  getRowModel: () => RowModel<TData>
 } & ChakraTableBodyProps
 
-export const TableBody = ({ getRowModel, isNavigate = false, ...ChakraTableBodyProps }: TableBodyProps) => {
+export const TableBody = <TData extends RowData & { uuid: string }>({
+  getRowModel,
+  isNavigate = false,
+  ...ChakraTableBodyProps
+}: TableBodyProps<TData>) => {
   const navigate = useNavigate()
 
   return (
-    <Tbody {...ChakraTableBodyProps}>
+    <Table.Body {...ChakraTableBodyProps}>
       {getRowModel().rows.map(row => {
         return (
-          <Tr
-            onClick={() => (isNavigate ? navigate(row?.original.uuid.toString()) : {})}
-            key={row?.original.uuid}
+          <Table.Row
+            onClick={() => (isNavigate ? navigate(row.original.uuid.toString()) : {})}
+            key={row.original.uuid}
+            data-testid={`row-${row.original.uuid}`}
             bg={row.getIsSelected() ? 'brand.200' : 'white'}
             _hover={{
               bg: row.getIsSelected() ? 'brand.200' : 'blackAlpha.100',
@@ -29,14 +30,14 @@ export const TableBody = ({ getRowModel, isNavigate = false, ...ChakraTableBodyP
           >
             {row.getVisibleCells().map(cell => {
               return (
-                <Td key={cell.id} w={cell.column.getSize()}>
+                <Table.Cell key={cell.id} w={cell.column.getSize()}>
                   {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                </Td>
+                </Table.Cell>
               )
             })}
-          </Tr>
+          </Table.Row>
         )
       })}
-    </Tbody>
+    </Table.Body>
   )
 }

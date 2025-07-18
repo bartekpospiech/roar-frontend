@@ -1,27 +1,23 @@
-import {
-  Table as ChakraTable,
-  TableProps as ChakraTableProps,
-  Skeleton,
-  useControllableState,
-  useDisclosure,
-} from '@chakra-ui/react'
+import { Table as ChakraTable, TableRootProps as ChakraTableProps, Skeleton, useDisclosure } from '@chakra-ui/react'
 import { CustomizeIcon } from '@roar/icons'
-import { Button, Flex, Pagination, Stack } from '@roar/ui-v2'
 import { ColumnDef, getCoreRowModel, RowData, SortingState, useReactTable } from '@tanstack/react-table'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 import { useTableSort } from '../../hooks/table.hooks'
 import { Box } from '../box/box'
+import { Button } from '../button/button'
 import { Drawer } from '../drawer/drawer'
+import { Flex } from '../flex/flex'
+import { Pagination } from '../pagination/pagination'
+import { Stack } from '../stack/stack'
 
 import { TableBody } from './table-body'
 import { TableCustomize } from './table-customize'
 import { TableHeader } from './table-header'
 
-type TableProps = {
-  data: RowData[]
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  columns: ColumnDef<any, RowData>[]
+type TableProps<TData> = {
+  data: TData[]
+  columns: ColumnDef<TData>[]
   options?: {
     label: string
     value: string
@@ -43,7 +39,7 @@ type TableProps = {
   selectRowText?: string
 } & ChakraTableProps
 
-export const Table = ({
+export const Table = <TData extends RowData & { uuid: string }>({
   defaultSortBy,
   data,
   columns,
@@ -53,7 +49,7 @@ export const Table = ({
   onPageChange,
   siblingCount,
   isLoading,
-  isCustomize,
+  isCustomize = true,
   isNavigate,
   customizeString = 'Customize',
   customizeHeader = 'Customize Table',
@@ -62,22 +58,15 @@ export const Table = ({
   setLimit,
   selectRowText,
   ...ChakraTableProps
-}: TableProps) => {
-  const [rowSelection, setRowSelection] = useControllableState({
-    defaultValue: {},
-  })
-  const [sorting, setSorting] = useControllableState<SortingState>({
-    defaultValue: [{ id: defaultSortBy, desc: true }],
-  })
-  const [density, setDensity] = useControllableState({
-    defaultValue: 'md',
-  })
-  const [columnVisibility, setColumnVisibility] = useControllableState({
-    defaultValue: {},
-  })
+}: TableProps<TData>) => {
+  const [rowSelection, setRowSelection] = useState({})
+  const [sorting, setSorting] = useState<SortingState>([{ id: defaultSortBy, desc: true }])
+  const [density, setDensity] = useState<'sm' | 'md' | 'lg'>('md')
+  const [columnVisibility, setColumnVisibility] = useState({})
   const { handleSearch } = useTableSort({ sorting })
-
-  const { isOpen, onOpen, onClose } = useDisclosure()
+  const { open, onOpen, onClose } = useDisclosure({
+    defaultOpen: false,
+  })
 
   const { getHeaderGroups, getRowModel, getAllLeafColumns } = useReactTable({
     data,
@@ -107,7 +96,7 @@ export const Table = ({
 
   if (isLoading) {
     return (
-      <Stack>
+      <Stack data-testid="table-loading">
         {Array.from({ length: Number(limit) }).map((_, index) => (
           <Flex key={index} justify="space-between" align="center">
             <Skeleton h={12} w="full" />
@@ -121,8 +110,8 @@ export const Table = ({
 
   return (
     <>
-      <Flex direction="column" gap={2}>
-        {isCustomize ?? (
+      <Flex direction="column" gap={2} data-testid="table">
+        {isCustomize && (
           <Button
             onClick={onOpen}
             alignSelf="flex-end"
@@ -132,16 +121,17 @@ export const Table = ({
             color="{colors.brand.600}"
             border="1px solid {colors.blackAlpha.400}"
             _hover={{ bg: '{colors.blackAlpha.300}' }}
+            data-testid="table-customize-button"
           >
             <CustomizeIcon flexShrink={0} fill="primary.light" color="transparent" />
             {customizeString}
           </Button>
         )}
         <Box shadow="md" border="1px solid" borderColor="blackAlpha.400" borderRadius={6} overflow="hidden">
-          <ChakraTable size={density} {...ChakraTableProps}>
+          <ChakraTable.Root size={density} {...ChakraTableProps}>
             <TableHeader getHeaderGroups={getHeaderGroups} />
             <TableBody isNavigate={isNavigate} getRowModel={getRowModel} />
-          </ChakraTable>
+          </ChakraTable.Root>
           {paginationVisible && (
             <Pagination
               page={page}
@@ -156,7 +146,13 @@ export const Table = ({
           )}
         </Box>
       </Flex>
-      <Drawer header={customizeHeader} isOpen={isOpen} onClose={onClose} id="customize_table">
+      <Drawer
+        header={customizeHeader}
+        open={open}
+        onClose={onClose}
+        id="customize_table"
+        data-testid="table-customize-drawer"
+      >
         <TableCustomize density={density} setDensity={setDensity} tableColumns={getAllLeafColumns()} />
       </Drawer>
     </>

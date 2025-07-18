@@ -1,6 +1,6 @@
+import { useTranslation } from '@roar/locales'
 import { Flex, LanguagePicker, Logo } from '@roar/ui'
 import { useState } from 'react'
-import { useTranslation } from '@roar/locales'
 
 import { ResetPinForm } from '@/components'
 

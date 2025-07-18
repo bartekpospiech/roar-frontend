@@ -1,10 +1,10 @@
-import { Box, Stack, StackProps } from '@roar/ui'
+import { Box, Stack } from '@roar/ui'
 
 import type { Meta, StoryObj } from '@storybook/react'
 
 type StackWithCountProps = {
   count: number
-} & StackProps
+}
 const meta: Meta<StackWithCountProps> = {
   component: Stack,
   tags: ['autodocs'],
@@ -12,7 +12,7 @@ const meta: Meta<StackWithCountProps> = {
     count: {
       control: { type: 'number', min: 0, max: 10 },
     },
-    spacing: {
+    gap: {
       control: { type: 'range', min: 0.5, max: 96 },
     },
     direction: {

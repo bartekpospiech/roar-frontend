@@ -16,7 +16,7 @@ export const KeyAuditTrailTab = () => {
         accessorKey: 'date',
         id: 'date',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} fontSize="sm">
+          <Text lineClamp={1} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -27,7 +27,7 @@ export const KeyAuditTrailTab = () => {
         accessorKey: 'name',
         id: 'Name',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} fontSize="sm">
+          <Text lineClamp={1} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -38,7 +38,7 @@ export const KeyAuditTrailTab = () => {
         accessorKey: 'marking',
         id: 'Marking',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} fontSize="sm" fontWeight="bold">
+          <Text lineClamp={1} fontSize="sm" fontWeight="bold">
             {getValue()}
           </Text>
         ),
@@ -49,7 +49,7 @@ export const KeyAuditTrailTab = () => {
         accessorKey: 'assignedTo',
         id: 'assignedTo',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} fontSize="sm">
+          <Text lineClamp={1} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -72,7 +72,11 @@ export const KeyAuditTrailTab = () => {
             words[0] = words[0].charAt(0).toUpperCase() + words[0].slice(1)
             return `• ${words.join(' ')}`
           }
-          return <Tag label={formatLabel(value)} size="sm" fontWeight="bold" variant={variant} />
+          return (
+            <Tag size="sm" fontWeight="bold" variant={variant}>
+              {formatLabel(value)}
+            </Tag>
+          )
         },
         enableSorting: false,
       },
@@ -80,7 +84,7 @@ export const KeyAuditTrailTab = () => {
     [t]
   )
   return (
-    <Stack spacing={6} w="full" my={6} alignItems="stretch">
+    <Stack gap={6} w="full" my={6} alignItems="stretch">
       <Flex justifyContent="space-between" alignItems="center" mb={3}>
         <Heading as="h3" fontSize="lg">
           {t('audit_trail')}
@@ -91,6 +95,7 @@ export const KeyAuditTrailTab = () => {
         <Table
           data={auditTrailDummy}
           columns={auditTrailColumns}
+          defaultSortBy="date"
           page={1}
           count={3}
           pageSize={10}

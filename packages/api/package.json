@@ -10,8 +10,8 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@roar/eslint-config": "workspace:^",
-    "@roar/typescript-config": "workspace:^",
+    "@roar/eslint-config": "*",
+    "@roar/typescript-config": "*",
     "axios": "^1.7.2",
     "swagger-typescript-api": "^13.0.22",
     "typescript": "^5.4.5"

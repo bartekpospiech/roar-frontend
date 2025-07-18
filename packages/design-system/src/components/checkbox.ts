@@ -1,59 +1,61 @@
-import { defineStyle, defineStyleConfig } from '@chakra-ui/react'
+import { defineSlotRecipe } from '@chakra-ui/react'
+import { checkboxAnatomy } from '@chakra-ui/react/anatomy'
 
-type Dict = Record<string, unknown>
-
-export const Checkbox: Dict = defineStyleConfig({
-  baseStyle: {
-    label: defineStyle({
-      marginLeft: 3,
-      color: 'text.muted',
-    }),
-    container: defineStyle({
+export const checkboxRecipe = defineSlotRecipe({
+  slots: checkboxAnatomy.keys(),
+  base: {
+    root: {
       position: 'static',
-    }),
-    control: defineStyle({
+    },
+    label: {
+      marginLeft: 3,
+      color: '{colors.text.muted}',
+    },
+    control: {
       ring: 0,
       borderRadius: 'sm',
-      borderColor: 'blackAlpha.600',
+      borderColor: '{colors.blackAlpha.600}',
       _checked: {
-        bg: 'brand.600',
-        borderColor: 'brand.600',
+        bg: '{colors.brand.600}',
+        borderColor: '{colors.brand.600}',
         _hover: {
-          bg: 'brand.700',
-          borderColor: 'brand.700',
+          bg: '{colors.brand.700}',
+          borderColor: '{colors.brand.700}',
         },
       },
       _indeterminate: {
-        bg: 'brand.600',
-        borderColor: 'brand.600',
+        bg: '{colors.brand.600}',
+        borderColor: '{colors.brand.600}',
       },
-    }),
-    icon: defineStyle({
+    },
+    indicator: {
       strokeWidth: '1.2 !important',
-    }),
-  },
-  sizes: {
-    md: {
-      control: defineStyle({
-        boxSize: 4,
-      }),
-      icon: defineStyle({
-        size: 'md',
-      }),
-    },
-    lg: {
-      control: defineStyle({
-        boxSize: 6,
-      }),
-      icon: defineStyle({
-        fontSize: '13px',
-      }),
-      label: defineStyle({
-        fontSize: 'sm',
-      }),
     },
   },
-  defaultProps: {
+  variants: {
+    size: {
+      md: {
+        control: {
+          boxSize: 4,
+        },
+        icon: {
+          size: 'md',
+        },
+      },
+      lg: {
+        control: {
+          boxSize: 6,
+        },
+        icon: {
+          fontSize: '13px',
+        },
+        label: {
+          fontSize: 'sm',
+        },
+      },
+    },
+  },
+  defaultVariants: {
     size: 'lg',
   },
 })

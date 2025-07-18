@@ -1,20 +1,15 @@
 import { useTranslation } from '@roar/locales'
-import { Flex, Form, PinInput } from '@roar/ui'
-import { Button } from '@roar/ui-v2'
-import { FormEvent } from 'react'
+import { Button, Flex, Form, PinInput } from '@roar/ui'
+import { FormEvent, useState } from 'react'
 
 import { useLogin } from '@/hooks'
 
-type PinInputFormProps = {
-  value: string
-  setValue: (value: string) => void
-}
-
-export const PinInputForm = ({ value, setValue }: PinInputFormProps): JSX.Element => {
+export const PinInputForm = (): JSX.Element => {
   const { t } = useTranslation()
   const { handleSubmit, loading } = useLogin()
+  const [value, setValue] = useState('')
 
-  const handleLogin = (event: FormEvent<HTMLDivElement>) => {
+  const handleLogin = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     handleSubmit(value)
   }
@@ -25,7 +20,6 @@ export const PinInputForm = ({ value, setValue }: PinInputFormProps): JSX.Elemen
         <PinInput
           id="pin-input"
           label={t('forms.enter_key_pin')}
-          variant="outline"
           fields={6}
           type="alphanumeric"
           value={value}

@@ -1,0 +1,137 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders correctly and matches snapshot 1`] = `
+<DocumentFragment>
+  <div
+    class="chakra-tabs__root css-15y578w"
+    data-orientation="horizontal"
+    data-part="root"
+    data-scope="tabs"
+    dir="ltr"
+    id="tabs::r2:"
+  >
+    <div
+      aria-orientation="horizontal"
+      class="chakra-tabs__list css-v7msso"
+      data-orientation="horizontal"
+      data-part="list"
+      data-scope="tabs"
+      dir="ltr"
+      id="tabs::r2::list"
+      role="tablist"
+    >
+      <button
+        aria-controls="tabs::r2::content-0"
+        aria-selected="true"
+        class="chakra-tabs__trigger css-p8ehvp"
+        data-focus=""
+        data-orientation="horizontal"
+        data-ownedby="tabs::r2::list"
+        data-part="trigger"
+        data-scope="tabs"
+        data-selected=""
+        data-ssr=""
+        data-testid="tabs-trigger-0"
+        data-value="0"
+        dir="ltr"
+        id="tabs::r2::trigger-0"
+        role="tab"
+        tabindex="0"
+        type="button"
+      >
+        Tab 1
+      </button>
+      <button
+        aria-selected="false"
+        class="chakra-tabs__trigger css-p8ehvp"
+        data-orientation="horizontal"
+        data-ownedby="tabs::r2::list"
+        data-part="trigger"
+        data-scope="tabs"
+        data-ssr=""
+        data-testid="tabs-trigger-1"
+        data-value="1"
+        dir="ltr"
+        id="tabs::r2::trigger-1"
+        role="tab"
+        tabindex="-1"
+        type="button"
+      >
+        Tab 2
+      </button>
+      <button
+        aria-selected="false"
+        class="chakra-tabs__trigger css-p8ehvp"
+        data-orientation="horizontal"
+        data-ownedby="tabs::r2::list"
+        data-part="trigger"
+        data-scope="tabs"
+        data-ssr=""
+        data-testid="tabs-trigger-2"
+        data-value="2"
+        dir="ltr"
+        id="tabs::r2::trigger-2"
+        role="tab"
+        tabindex="-1"
+        type="button"
+      >
+        Tab 3
+      </button>
+    </div>
+    <div
+      aria-labelledby="tabs::r2::trigger-0"
+      class="chakra-tabs__content css-1prpykn"
+      data-orientation="horizontal"
+      data-ownedby="tabs::r2::list"
+      data-part="content"
+      data-scope="tabs"
+      data-selected=""
+      data-state="open"
+      dir="ltr"
+      id="tabs::r2::content-0"
+      role="tabpanel"
+      tabindex="0"
+    >
+      <div>
+        First tab
+      </div>
+    </div>
+    <div
+      aria-labelledby="tabs::r2::trigger-1"
+      class="chakra-tabs__content css-1prpykn"
+      data-orientation="horizontal"
+      data-ownedby="tabs::r2::list"
+      data-part="content"
+      data-scope="tabs"
+      data-state="closed"
+      dir="ltr"
+      hidden=""
+      id="tabs::r2::content-1"
+      role="tabpanel"
+      tabindex="0"
+    >
+      <div>
+        Second tab
+      </div>
+    </div>
+    <div
+      aria-labelledby="tabs::r2::trigger-2"
+      class="chakra-tabs__content css-1prpykn"
+      data-orientation="horizontal"
+      data-ownedby="tabs::r2::list"
+      data-part="content"
+      data-scope="tabs"
+      data-state="closed"
+      dir="ltr"
+      hidden=""
+      id="tabs::r2::content-2"
+      role="tabpanel"
+      tabindex="0"
+    >
+      <div>
+        Third tab
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;

@@ -1,0 +1,22 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders correctly and matches snapshot 1`] = `
+<DocumentFragment>
+  <svg
+    aria-hidden="true"
+    class="chakra-icon chakra-icon css-fsyt6h"
+    fill="none"
+    focusable="false"
+    name="check"
+    stroke="currentColor"
+    stroke-width="2"
+    viewBox="0 0 24 24"
+  >
+    <path
+      d="M4.5 12.75l6 6 9-13.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+</DocumentFragment>
+`;

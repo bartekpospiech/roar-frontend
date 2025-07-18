@@ -1,0 +1,34 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders correctly and matches snapshot 1`] = `
+<DocumentFragment>
+  <div
+    class="chakra-editable__root css-12zd86v"
+    data-part="root"
+    data-scope="editable"
+    dir="ltr"
+    id="editable::r1:"
+  >
+    <span
+      aria-label="edit"
+      class="chakra-editable__preview css-1sgchwc"
+      data-part="preview"
+      data-placeholder-shown=""
+      data-scope="editable"
+      dir="ltr"
+      id="editable::r1::preview"
+      tabindex="0"
+    />
+    <input
+      aria-label="editable input"
+      class="chakra-editable__input css-1mjwr5n"
+      data-part="input"
+      data-scope="editable"
+      dir="ltr"
+      hidden=""
+      id="editable::r1::input"
+      value=""
+    />
+  </div>
+</DocumentFragment>
+`;

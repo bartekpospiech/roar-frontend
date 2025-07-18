@@ -1,0 +1,49 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders correctly and matches snapshot 1`] = `
+<DocumentFragment>
+  <label
+    class="chakra-checkbox__root css-1gjp30p"
+    data-part="root"
+    data-scope="checkbox"
+    data-state="unchecked"
+    dir="ltr"
+    for="checkbox::r0::input"
+    id="checkbox::r0:"
+  >
+    <input
+      aria-invalid="false"
+      aria-labelledby="checkbox::r0::label"
+      id="checkbox::r0::input"
+      style="border: 0px; height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap; word-wrap: normal;"
+      type="checkbox"
+      value="on"
+    />
+    <div
+      aria-hidden="true"
+      class="chakra-checkbox__control css-o5cxfk"
+      data-part="control"
+      data-scope="checkbox"
+      data-state="unchecked"
+      dir="ltr"
+      id="checkbox::r0::control"
+    >
+      <svg
+        class="css-xu2ueb"
+        data-state="unchecked"
+        viewBox="0 0 24 24"
+      />
+    </div>
+    <span
+      class="chakra-checkbox__label css-ujcxp8"
+      data-part="label"
+      data-scope="checkbox"
+      data-state="unchecked"
+      dir="ltr"
+      id="checkbox::r0::label"
+    >
+      Checkbox Label
+    </span>
+  </label>
+</DocumentFragment>
+`;

@@ -9,8 +9,7 @@ import {
   EditIcon,
 } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Divider, Flex, Heading, Spinner, Stack, Text } from '@roar/ui'
-import { Button, Tag } from '@roar/ui-v2'
+import { Box, Button, Flex, Heading, Separator, Spinner, Stack, Tag, Text } from '@roar/ui'
 import { formatLabel, variantMap } from '@roar/utils'
 import { useParams } from 'react-router-dom'
 
@@ -50,7 +49,7 @@ export const CylinderInformationTab = (): JSX.Element => {
   const variant = variantMap[valueStatus]
 
   return (
-    <Stack direction="row" spacing={6} w="full" my={6} alignItems="stretch">
+    <Stack direction="row" gap={6} w="full" my={6} alignItems="stretch">
       <Flex direction="column" justifyContent="flex-start" alignItems="center">
         <Flex direction="initial" justifyContent="center" alignItems="center" mt="0px" zIndex={2}>
           {icon}
@@ -87,7 +86,7 @@ export const CylinderInformationTab = (): JSX.Element => {
             <EditIcon color="transparent" /> {t('edit', { ns: 'translation' })}
           </Button>
         </Flex>
-        <Divider orientation="horizontal" borderColor="blackAlpha.300" mb={6} />
+        <Separator orientation="horizontal" borderColor="blackAlpha.300" mb={6} />
         {data?.plugB ? (
           <Stack direction="row" gap={6}>
             <Flex direction="column" flex="1">
@@ -107,7 +106,7 @@ export const CylinderInformationTab = (): JSX.Element => {
                   </Text>
                 </>
               )}
-              <Heading fontSize="sm" mb={2}>
+              <Heading fontSize="sm" mb={2} fontWeight="800">
                 {t('cylinder_model')}
               </Heading>
               <Text fontSize="sm" mb={4}>

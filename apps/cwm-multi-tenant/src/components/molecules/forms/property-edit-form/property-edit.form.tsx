@@ -3,11 +3,11 @@ import { PropertyDetailsUpdateRequest } from '@roar/api'
 import { PropertyDetails } from '@roar/api'
 import { PropertyIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Divider, Flex, Form, Heading, Input, Stack, Text, Tooltip } from '@roar/ui'
-import { Button, Tag } from '@roar/ui-v2'
+import { Box, Button, Flex, Form, Heading, Input, Separator, Stack, Tag, Text, Tooltip } from '@roar/ui'
 import { formatLabel, variantMap } from '@roar/utils'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
+import { useBlocker } from 'react-router-dom'
 
 import { ConfirmationModal } from '@/components'
 
@@ -24,6 +24,7 @@ type PropertyEditFormProps = {
 export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: PropertyEditFormProps): JSX.Element => {
   const { t } = useTranslation('properties')
   const { propertyInformationSchema } = usePropertyInformationSchema()
+  const [isModalOpen, setModalOpen] = useState(false)
 
   const defaultValues = {
     address: data.address,
@@ -41,6 +42,15 @@ export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: Prop
     defaultValues,
     resolver: zodResolver(propertyInformationSchema),
   })
+
+  const blocker = useBlocker(
+    ({ currentLocation, nextLocation }) =>
+      isDirty && (currentLocation.pathname !== nextLocation.pathname || currentLocation.hash !== nextLocation.hash)
+  )
+
+  useEffect(() => {
+    blocker.state === 'blocked' && setModalOpen(true)
+  }, [blocker.state])
 
   useEffect(() => {
     reset(defaultValues)
@@ -73,12 +83,19 @@ export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: Prop
   const variant = variantMap[valueStatus] || 'gray'
 
   const handleLeavePage = () => {
-    onEditExit(), reset(defaultValues)
+    if (blocker.state === 'blocked') {
+      blocker.proceed()
+    }
+
+    reset(defaultValues)
+    onEditExit()
   }
+
+  const handleKeepEditing = () => blocker.state === 'blocked' && blocker.reset()
 
   return (
     <Form onSubmit={handleSubmit(data => onSubmit(getDirtyValues(data)))}>
-      <Stack direction="row" spacing={6} w="full" my={6} alignItems="stretch">
+      <Stack direction="row" gap={6} w="full" my={6} alignItems="stretch">
         <Flex direction="column" justifyContent="flex-start" alignItems="center">
           <Flex
             direction="initial"
@@ -112,7 +129,7 @@ export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: Prop
               id={PropertyEditFields.IDENTIFIER}
               variant="outline"
               size="md"
-              isDisabled={true}
+              disabled={true}
               value={data.identifier}
             />
             <Heading fontSize="sm" mb={2} mt={5}>
@@ -159,15 +176,23 @@ export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: Prop
               {t('information')}
             </Heading>
             <Flex gap={2}>
-              <ConfirmationModal onSaveHandle={handleLeavePage} exitEditMode={() => onEditExit()} isDirty={isDirty} />
-              <Tooltip label={t('no_saved_changes')} placement="bottom" isDisabled={isDirty}>
-                <Button variant="solid" type="submit" size="sm" px={5} loading={isPending} disabled={!isDirty}>
-                  {t('save')}
-                </Button>
+              <ConfirmationModal
+                isDirty={isDirty}
+                isOpen={isModalOpen}
+                onOpenChange={setModalOpen}
+                onLeavePage={handleLeavePage}
+                onKeepEditing={handleKeepEditing}
+              />
+              <Tooltip content={t('no_saved_changes')} placement="bottom" disabled={isDirty}>
+                <Box>
+                  <Button variant="solid" type="submit" size="sm" px={5} loading={isPending} disabled={!isDirty}>
+                    {t('save')}
+                  </Button>
+                </Box>
               </Tooltip>
             </Flex>
           </Flex>
-          <Divider orientation="horizontal" borderColor="blackAlpha.300" mb={6} />
+          <Separator orientation="horizontal" borderColor="blackAlpha.300" mb={6} />
           <Stack direction="row" gap={10}>
             <Flex direction="column" flex="1">
               <Heading fontSize="sm" mb={2}>
@@ -188,7 +213,7 @@ export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: Prop
                 id={PropertyEditFields.EMAIL}
                 variant="outline"
                 size="md"
-                isDisabled={Boolean(data.tenant)}
+                disabled={Boolean(data.tenant)}
                 {...register('email')}
                 touched={'email' in touchedFields}
                 error={errors.email && errors.email.message}

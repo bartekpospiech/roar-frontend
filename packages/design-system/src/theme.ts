@@ -1,68 +1,68 @@
-import { theme as baseTheme, extendTheme, type ThemeConfig } from '@chakra-ui/react'
-
+import { createSystem, defaultConfig, defineConfig, defineTokens } from '@chakra-ui/react'
 import { breakpoints } from './breakpoints'
 import { colors } from './colors'
 import {
-  Alert,
-  Checkbox,
-  Divider,
-  Drawer,
-  Input,
-  Menu,
-  MenuLink,
-  Modal,
-  PinInput,
-  Popover,
-  Radio,
-  Select,
-  Switch,
-  Table,
-  Tabs,
-  Tag,
-  Tooltip,
-} from './components'
-import { semantic_tokens } from './semantic-tokens'
+  accordionRecipe,
+  alertSlotRecipe,
+  buttonRecipe,
+  checkboxRecipe,
+  separatorRecipe,
+  drawerRecipe,
+  inputRecipe,
+  menuRecipe,
+  menuLinkRecipe,
+  dialogRecipe,
+  pinInputRecipe,
+  popoverRecipe,
+  radioGroupSlotRecipe,
+  switchRecipe,
+  tableRecipe,
+  tabsRecipe,
+  tagRecipe,
+  tooltipRecipe,
+  toastRecipe,
+  breadcrumbRecipe,
+  radiomarkRecipe,
+} from './components/index.js'
+import { semanticTokens } from './semantic-tokens'
 import { sizes } from './sizes'
 import { typography } from './typography'
 
-const config: ThemeConfig = {
-  initialColorMode: 'light',
-  useSystemColorMode: false,
-}
-
-export const theme = extendTheme({
-  config,
-  ...typography,
-  breakpoints,
-  colors: {
-    ...baseTheme.colors,
-    brand: colors.brand,
-    blackAlpha: colors.blackAlpha,
-    black: colors.black,
-    red: colors.red,
-    white: colors.white,
-    yellow: colors.yellow,
-    green: colors.green,
-  },
-  sizes,
-  semanticTokens: semantic_tokens,
-  components: {
-    Alert,
-    Checkbox,
-    Divider,
-    Drawer,
-    Radio,
-    Input,
-    Menu,
-    MenuLink,
-    Modal,
-    PinInput,
-    Popover,
-    Select,
-    Table,
-    Switch,
-    Tabs,
-    Tag,
-    Tooltip,
+const config = defineConfig({
+  theme: {
+    tokens: defineTokens({
+      colors,
+      sizes,
+      ...typography,
+    }),
+    semanticTokens,
+    breakpoints,
+    recipes: {
+      button: buttonRecipe,
+      separator: separatorRecipe,
+      input: inputRecipe,
+      menuLink: menuLinkRecipe,
+      radiomark: radiomarkRecipe,
+    },
+    slotRecipes: {
+      accordion: accordionRecipe,
+      alert: alertSlotRecipe,
+      drawer: drawerRecipe,
+      checkbox: checkboxRecipe,
+      radioGroup: radioGroupSlotRecipe,
+      menu: menuRecipe,
+      dialog: dialogRecipe,
+      popover: popoverRecipe,
+      table: tableRecipe,
+      switch: switchRecipe,
+      tabs: tabsRecipe,
+      tag: tagRecipe,
+      tooltip: tooltipRecipe,
+      toast: toastRecipe,
+      pinInput: pinInputRecipe,
+      breadcrumb: breadcrumbRecipe,
+    },
   },
 })
+
+export const system = createSystem(defaultConfig, config, { disableLayers: true })

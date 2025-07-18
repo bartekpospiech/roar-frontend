@@ -1,14 +1,13 @@
 import { useTranslation } from '@roar/locales'
-import { Flex, Heading, Modal, PinInput, Stack, Text, useBoolean, useControllableState, useDisclosure } from '@roar/ui'
-import { Button } from '@roar/ui-v2'
-import { useEffect } from 'react'
+import { Button, Flex, Heading, Modal, PinInput, Stack, Text, useControllableState, useDisclosure } from '@roar/ui'
+import { useEffect, useState } from 'react'
 
 import { ResetPinFormInputs, ResetPinFormLabels, ResetPinFormValidationSchema } from './reset-pin.schema'
 
 export const ResetPinForm = (): JSX.Element => {
   const { t } = useTranslation()
-  const [isSubmitting, setIsSubmitting] = useBoolean()
-  const { isOpen, onOpen, onClose } = useDisclosure()
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const { open, onOpen, onClose } = useDisclosure()
   const [elementFocused, setElementFocused] = useControllableState({
     defaultValue: ResetPinFormInputs.PIN,
   })
@@ -48,7 +47,8 @@ export const ResetPinForm = (): JSX.Element => {
   const onCloseModal = () => {
     setDefaultFormInputs()
     setDefaultFormErrors()
-    setIsSubmitting.off()
+    setIsSubmitting(false)
+
     onClose()
   }
 
@@ -86,7 +86,7 @@ export const ResetPinForm = (): JSX.Element => {
     }
 
     if (result.success) {
-      setIsSubmitting.on()
+      setIsSubmitting(true)
     }
   }
 
@@ -100,7 +100,7 @@ export const ResetPinForm = (): JSX.Element => {
         {t('forms.change_pin')}
       </Button>
       <Modal
-        isOpen={isOpen}
+        isOpen={open}
         onClose={onCloseModal}
         saveDisabled={!isFormValid()}
         isCentered
@@ -120,7 +120,7 @@ export const ResetPinForm = (): JSX.Element => {
             <Heading size="md" mb={4}>
               {t('forms.reset_ckey_pin')}
             </Heading>
-            <Stack spacing={10} my={6}>
+            <Stack gap={10} my={6}>
               <PinInput
                 type="alphanumeric"
                 fields={6}
@@ -128,7 +128,7 @@ export const ResetPinForm = (): JSX.Element => {
                 label={t(ResetPinFormLabels.PIN)}
                 value={formData[ResetPinFormInputs.PIN]}
                 error={t(formErrors[ResetPinFormInputs.PIN])}
-                isInvalid={
+                invalid={
                   (elementFocused === ResetPinFormInputs.NEW_PIN ||
                     elementFocused === ResetPinFormInputs.NEW_PIN_CONFIRMATION) &&
                   isInputDirty(ResetPinFormInputs.PIN) &&
@@ -145,7 +145,7 @@ export const ResetPinForm = (): JSX.Element => {
                 label={t(ResetPinFormLabels.NEW_PIN)}
                 value={formData[ResetPinFormInputs.NEW_PIN]}
                 error={t(formErrors[ResetPinFormInputs.NEW_PIN])}
-                isInvalid={
+                invalid={
                   (elementFocused === ResetPinFormInputs.PIN ||
                     elementFocused === ResetPinFormInputs.NEW_PIN_CONFIRMATION) &&
                   isInputDirty(ResetPinFormInputs.NEW_PIN) &&
@@ -163,7 +163,7 @@ export const ResetPinForm = (): JSX.Element => {
                 label={t(ResetPinFormLabels.NEW_PIN_CONFIRMATION)}
                 value={formData[ResetPinFormInputs.NEW_PIN_CONFIRMATION]}
                 error={t(formErrors[ResetPinFormInputs.NEW_PIN_CONFIRMATION])}
-                isInvalid={
+                invalid={
                   isInputDirty(ResetPinFormInputs.NEW_PIN_CONFIRMATION) &&
                   Boolean(formErrors[ResetPinFormInputs.NEW_PIN_CONFIRMATION])
                 }

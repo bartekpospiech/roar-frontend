@@ -44,7 +44,6 @@ export default [
 
     rules: {
       'no-unused-vars': 'off',
-
       'turbo/no-undeclared-env-vars': [
         'error',
         {

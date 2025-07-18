@@ -11,5 +11,9 @@ export const PopoverIcon = ({ isOpen }: PopoverIconProps) => {
     transition: 'transform 0.2s',
     transformOrigin: 'center',
   }
-  return <Icon aria-hidden icon={ChevronDownIcon} __css={iconStyles} />
+  return (
+    <Icon aria-hidden style={iconStyles} h="6" w="6" fill="none" viewBox="0 0 24 24" strokeWidth="1">
+      <ChevronDownIcon />
+    </Icon>
+  )
 }

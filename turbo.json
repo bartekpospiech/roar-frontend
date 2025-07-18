@@ -21,6 +21,9 @@
     },
     "test:ci": {
       "dependsOn": ["^test:ci"]
+    },
+    "test:precommit": {
+      "dependsOn": ["^test:precommit"]
     }
   }
 }

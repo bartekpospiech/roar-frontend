@@ -1,72 +1,57 @@
-import { defineStyleConfig } from '@chakra-ui/react'
+import { defineSlotRecipe } from '@chakra-ui/react'
+import { tableAnatomy } from '@chakra-ui/react/anatomy'
 
-type Dict = Record<string, unknown>
-
-export const Table: Dict = defineStyleConfig({
-  variants: {
-    simple: {
-      table: {
-        w: 'full',
-      },
-      tbody: {
-        bgColor: 'white',
-        td: {
-          px: 4,
-          fontSize: 'sm',
-          w: 'auto',
-        },
-      },
-      thead: {
-        th: {
-          py: 2,
-          px: 4,
-          color: 'primary.default',
-          textAlign: 'left',
-          fontSize: 'sm',
-          textTransform: 'none',
-          letterSpacing: 'normal',
-          borderBottom: '1px solid',
-          borderColor: 'blackAlpha.400',
-          lineHeight: 'normal',
-          w: 'auto',
-        },
-      },
+export const tableRecipe = defineSlotRecipe({
+  slots: tableAnatomy.keys(),
+  base: {
+    root: {
+      w: 'full',
+    },
+    body: {
+      bgColor: 'white',
+      px: 4,
+      fontSize: 'sm',
+      w: 'auto',
+    },
+    cell: {
+      height: '48px',
+      py: 2,
+      paddingBlock: 0,
+      paddingInline: 0,
+    },
+    columnHeader: {
+      py: 2,
+      px: 4,
+      color: '{colors.primary.default}',
+      textAlign: 'left',
+      fontSize: 'sm',
+      textTransform: 'none',
+      letterSpacing: 'normal',
+      borderBottom: '1px solid',
+      borderColor: '{colors.blackAlpha.400}',
+      lineHeight: 'normal',
+      w: 'auto',
     },
   },
-  sizes: {
-    sm: {
-      tbody: {
-        td: {
-          py: 0,
-        },
-        tr: {
+  variants: {
+    size: {
+      sm: {
+        cell: {
           height: '40px',
         },
       },
-    },
-    md: {
-      tbody: {
-        td: {
-          py: 1,
-        },
-        tr: {
+      md: {
+        cell: {
+          py: 2,
           height: '48px',
         },
       },
-    },
-    lg: {
-      tbody: {
-        td: {
+      lg: {
+        cell: {
           py: 2,
-        },
-        tr: {
           height: '60px',
         },
       },
     },
-  },
-  defaultProps: {
-    variant: 'simple',
-    size: 'md',
   },
 })

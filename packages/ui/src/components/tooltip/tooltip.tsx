@@ -1,56 +1,39 @@
-import { Tooltip as ChakraTooltip, TooltipProps as ChakraTooltipProps } from '@chakra-ui/react'
-import { ReactNode } from 'react'
+import { Tooltip as ChakraTooltip } from '@chakra-ui/react'
+import { forwardRef, ReactNode, RefObject } from 'react'
 
-type TooltipProps = {
-  children: ReactNode
-  label: string
-  openDelay?: number
-  closeDelay?: number
-  hasArrow?: boolean
-  size?: 'sm' | 'md' | 'lg'
-  placement:
-    | 'auto'
-    | 'auto-start'
-    | 'auto-end'
-    | 'top'
-    | 'top-start'
-    | 'top-end'
-    | 'right'
-    | 'right-start'
-    | 'right-end'
-    | 'bottom'
-    | 'bottom-start'
-    | 'bottom-end'
-    | 'left'
-    | 'left-start'
-    | 'left-end'
-} & ChakraTooltipProps
+import { Portal } from '../portal/portal'
 
-export const Tooltip = ({
-  children,
-  size = 'md',
-  openDelay = 300,
-  hasArrow = false,
-  closeDelay = 300,
-  label,
-  placement,
-  isDisabled,
-  ...ChakraTooltipProps
-}: TooltipProps): JSX.Element => {
-  return (
-    <ChakraTooltip
-      size={size}
-      label={label}
-      placement={placement}
-      openDelay={openDelay}
-      closeDelay={closeDelay}
-      hasArrow={hasArrow}
-      offset={[0, 2]}
-      isDisabled={isDisabled}
-      shouldWrapChildren={!isDisabled}
-      {...ChakraTooltipProps}
-    >
-      {children}
-    </ChakraTooltip>
-  )
+export interface TooltipProps extends ChakraTooltip.RootProps {
+  showArrow?: boolean
+  portalled?: boolean
+  portalRef?: RefObject<HTMLElement>
+  content: ReactNode
+  contentProps?: ChakraTooltip.ContentProps
+  disabled?: boolean
 }
+
+export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(function Tooltip(props, ref) {
+  const { showArrow = false, children, disabled, portalled = true, content, contentProps, portalRef, ...rest } = props
+
+  if (disabled) {
+    return children
+  }
+
+  return (
+    <ChakraTooltip.Root {...rest}>
+      <ChakraTooltip.Trigger asChild>{children}</ChakraTooltip.Trigger>
+      <Portal disabled={!portalled} container={portalRef}>
+        <ChakraTooltip.Positioner>
+          <ChakraTooltip.Content ref={ref} {...contentProps}>
+            {showArrow && (
+              <ChakraTooltip.Arrow data-testid="tooltip-arrow">
+                <ChakraTooltip.ArrowTip />
+              </ChakraTooltip.Arrow>
+            )}
+            {content}
+          </ChakraTooltip.Content>
+        </ChakraTooltip.Positioner>
+      </Portal>
+    </ChakraTooltip.Root>
+  )
+})

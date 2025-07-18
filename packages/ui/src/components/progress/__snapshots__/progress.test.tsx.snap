@@ -1,0 +1,40 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`matches snapshot 1`] = `
+<DocumentFragment>
+  <div
+    class="chakra-progress__root css-3atfv1"
+    data-max="100"
+    data-orientation="horizontal"
+    data-part="root"
+    data-scope="progress"
+    data-state="indeterminate"
+    dir="ltr"
+    id="progress-:r0:"
+  >
+    <div
+      aria-label="loading..."
+      aria-valuemax="100"
+      aria-valuemin="0"
+      class="chakra-progress__track css-14xql2j"
+      data-max="100"
+      data-orientation="horizontal"
+      data-part="track"
+      data-scope="progress"
+      data-state="indeterminate"
+      dir="ltr"
+      id="progress-:r0:-track"
+      role="progressbar"
+    >
+      <div
+        class="chakra-progress__range css-f38d26"
+        data-orientation="horizontal"
+        data-part="range"
+        data-scope="progress"
+        data-state="indeterminate"
+        dir="ltr"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;

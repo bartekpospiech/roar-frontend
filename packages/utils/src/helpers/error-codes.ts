@@ -55,6 +55,19 @@ export const getActivateMobileManagerError = (code: number) => {
   }
 }
 
+export const getDeactivateMobileManagerError = (code: number) => {
+  switch (code) {
+    case 409:
+      return {
+        description: i18n.t('deactivateMobileManager.error_409_description', { ns: 'properties' }),
+      }
+    default:
+      return {
+        description: i18n.t('generic_error_description', { ns: 'properties' }),
+      }
+  }
+}
+
 export const getEditKeyError = (code: number) => {
   switch (code) {
     case 404:

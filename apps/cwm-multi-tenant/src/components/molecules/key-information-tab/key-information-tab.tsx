@@ -1,13 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { KeyUpdate } from '@roar/api'
-import { EditIcon, KeyDynamic, KeyNormal } from '@roar/icons'
+import { EditIcon, KeyDynamic, KeyNormalIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Divider, Flex, Heading, Spinner, Stack, Text, Tooltip, useControllableState } from '@roar/ui'
-import { Button, Tag } from '@roar/ui-v2'
+import { Box, Button, Flex, Heading, Separator, Spinner, Stack, Tag, Text, Tooltip } from '@roar/ui'
 import { formatLabel, variantMap } from '@roar/utils'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { useParams } from 'react-router-dom'
+import { useBlocker, useParams } from 'react-router-dom'
 
 import { ConfirmationModal, KeyEditForm, ReportKey, useKeyEditSchema } from '@/components'
 import { useEditKey, useSingleKey } from '@/hooks'
@@ -19,9 +18,8 @@ export const KeyInformationTab = (): JSX.Element => {
   const { data, isPending, etag, refetch } = useSingleKey({ uuid })
   const { t } = useTranslation(['keys', 'translation'])
   const { keyEditSchema } = useKeyEditSchema()
-  const [keyEditMode, setKeyEditMode] = useControllableState({
-    defaultValue: false,
-  })
+  const [keyEditMode, setKeyEditMode] = useState(false)
+  const [isModalOpen, setModalOpen] = useState(false)
 
   const defaultValues = {
     name: data?.name ?? '',
@@ -57,9 +55,25 @@ export const KeyInformationTab = (): JSX.Element => {
   const propertyManageByTenant =
     data?.assignedTo && 'managedBy' in data.assignedTo && data.assignedTo.managedBy === 'TENANT'
 
+  const blocker = useBlocker(
+    ({ currentLocation, nextLocation }) =>
+      isDirty && (currentLocation.pathname !== nextLocation.pathname || currentLocation.hash !== nextLocation.hash)
+  )
+
+  useEffect(() => {
+    blocker.state === 'blocked' && setModalOpen(true)
+  }, [blocker.state])
+
   const handleLeavePage = () => {
-    setKeyEditMode(false), reset(defaultValues)
+    if (blocker.state === 'blocked') {
+      blocker.proceed()
+    }
+
+    setKeyEditMode(false)
+    reset(defaultValues)
   }
+
+  const handleKeepEditing = () => blocker.state === 'blocked' && blocker.reset()
 
   if (isPending || !data) {
     return (
@@ -70,10 +84,10 @@ export const KeyInformationTab = (): JSX.Element => {
   }
 
   return (
-    <Stack direction="row" spacing={6} w="full" my={6} alignItems="stretch">
+    <Stack direction="row" gap={6} w="full" my={6} alignItems="stretch">
       <Flex direction="column" justifyContent="flex-start" alignItems="center">
         <Flex direction="initial" justifyContent="center" alignItems="center" p={4} mt="0px" zIndex={2}>
-          {data?.type === 'DYNAMIC' ? <KeyDynamic {...iconStyle} /> : <KeyNormal {...iconStyle} />}
+          {data?.type === 'DYNAMIC' ? <KeyDynamic {...iconStyle} /> : <KeyNormalIcon {...iconStyle} />}
         </Flex>
         <Flex
           direction="column"
@@ -110,48 +124,54 @@ export const KeyInformationTab = (): JSX.Element => {
       </Flex>
       <Box bgColor="white" py={9} px={7} w="full" borderRadius="lg" height="auto" flex={1}>
         <Flex justifyContent="space-between" alignItems="center" mb={6}>
-          <Heading color="brand.600" fontSize="sm">
+          <Heading color="brand.600" fontSize="md">
             {t('information')}
           </Heading>
           {keyEditMode ? (
             <Flex gap={2}>
               <ConfirmationModal
-                onSaveHandle={handleLeavePage}
-                exitEditMode={() => setKeyEditMode(false)}
+                isOpen={isModalOpen}
                 isDirty={isDirty}
+                onOpenChange={setModalOpen}
+                onLeavePage={handleLeavePage}
+                onKeepEditing={handleKeepEditing}
               />
-              <Tooltip label={t('no_saved_changes')} placement="bottom" isDisabled={isDirty}>
-                <Button
-                  variant="solid"
-                  size="sm"
-                  px={5}
-                  onClick={handleSubmit(data => handleEditKey(data))}
-                  disabled={!isDirty}
-                  loading={editKeyPending}
-                >
-                  {t('save', { ns: 'translation' })}
-                </Button>
+              <Tooltip content={t('no_saved_changes')} placement="bottom" disabled={isDirty}>
+                <Box>
+                  <Button
+                    variant="solid"
+                    size="sm"
+                    px={5}
+                    onClick={handleSubmit(data => handleEditKey(data))}
+                    disabled={!isDirty}
+                    loading={editKeyPending}
+                  >
+                    {t('save', { ns: 'translation' })}
+                  </Button>
+                </Box>
               </Tooltip>
             </Flex>
           ) : (
             <Tooltip
-              label={t('edit_key_form.edit_key_blocked')}
+              content={t('edit_key_form.edit_key_blocked')}
               placement="bottom"
-              isDisabled={!propertyManageByTenant}
+              disabled={!propertyManageByTenant}
             >
-              <Button
-                variant="outline"
-                size="sm"
-                px={5}
-                onClick={() => setKeyEditMode(true)}
-                disabled={propertyManageByTenant}
-              >
-                <EditIcon color="transparent" /> {t('edit', { ns: 'translation' })}
-              </Button>
+              <Box>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  px={5}
+                  onClick={() => setKeyEditMode(true)}
+                  disabled={propertyManageByTenant}
+                >
+                  <EditIcon color="transparent" /> {t('edit', { ns: 'translation' })}
+                </Button>
+              </Box>
             </Tooltip>
           )}
         </Flex>
-        <Divider orientation="horizontal" borderColor="blackAlpha.300" mb={6} />
+        <Separator orientation="horizontal" borderColor="blackAlpha.300" mb={6} />
         <Stack direction="row" gap={6}>
           <Flex direction="column" flex="1">
             <Heading fontSize="sm" mb={2} fontWeight="bold">

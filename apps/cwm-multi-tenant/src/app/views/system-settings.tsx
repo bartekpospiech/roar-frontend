@@ -1,12 +1,24 @@
-import { Container } from '@roar/ui-v2'
+import { Breadcrumb, Container } from '@roar/ui'
+import { createBreadcrumbPaths } from '@roar/utils'
+import { useState } from 'react'
+import { useLocation } from 'react-router-dom'
 
-import { SystemSettingsHeader, SystemSettingsTabs } from '@/components'
+import { SystemSettingsEditHeader, SystemSettingsHeader, SystemSettingsTabs } from '@/components'
 
-const SystemSettings = (): JSX.Element => (
-  <Container p={10}>
-    <SystemSettingsHeader />
-    <SystemSettingsTabs />
-  </Container>
-)
+const SystemSettings = (): JSX.Element => {
+  const { pathname } = useLocation()
+  const [settingsEditMode, setSettingsEditMode] = useState(false)
+  return (
+    <Container p={4}>
+      <Breadcrumb paths={createBreadcrumbPaths(pathname)} />
+      {settingsEditMode ? (
+        <SystemSettingsEditHeader onCancel={() => setSettingsEditMode(false)} />
+      ) : (
+        <SystemSettingsHeader onEdit={() => setSettingsEditMode(true)} />
+      )}
+      <SystemSettingsTabs settingsEditMode={settingsEditMode} />
+    </Container>
+  )
+}
 
 export default SystemSettings

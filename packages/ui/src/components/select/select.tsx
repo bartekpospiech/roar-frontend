@@ -1,10 +1,12 @@
-import { chakra, FormControl, FormErrorMessage, FormLabel, Input, useControllableState } from '@chakra-ui/react'
+import { chakra, useControllableState } from '@chakra-ui/react'
 import { ChevronDownIcon, ChevronUpIcon } from '@roar/icons'
-import { IconButton } from '@roar/ui-v2'
 import { useCombobox } from 'downshift'
 
+import { IconButton } from '../button/icon-button'
+import { FieldErrorText, FieldLabel, FieldRoot } from '../field/field'
 import { Flex } from '../flex/flex'
-import { Text } from '../text/text'
+import { Input } from '../input/input'
+import { Text } from '../typography/text'
 
 type SelectProps = {
   options: { label: string; value: string; id: string }[]
@@ -53,12 +55,26 @@ export const Select = ({
     })
 
   return (
-    <FormControl id={id} isRequired={isRequired} isInvalid={Boolean(error) && touched}>
-      <FormLabel fontSize="sm" color="blackAlpha.800" {...getLabelProps()}>
+    <FieldRoot
+      id={id}
+      required={isRequired}
+      invalid={Boolean(error) && touched}
+      position="relative"
+      data-testid="select-root"
+    >
+      <FieldLabel fontSize="sm" color="blackAlpha.800" {...getLabelProps()} data-testid="select-label">
         {label}
-      </FormLabel>
-      <Flex>
-        <Input placeholder={placeholder} size="md" variant="outline" name={name} pr={10} {...getInputProps()} />
+      </FieldLabel>
+      <Flex w="full">
+        <Input
+          placeholder={placeholder}
+          size="md"
+          variant="outline"
+          name={name}
+          pr={10}
+          {...getInputProps()}
+          data-testid="select-input"
+        />
         <IconButton
           aria-label="toggle"
           size="md"
@@ -68,8 +84,8 @@ export const Select = ({
           position="absolute"
           right={1}
           zIndex={9}
-          icon={isOpen ? <ChevronUpIcon fill="blackAlpha.600" /> : <ChevronDownIcon fill="blackAlpha.600" />}
           {...getToggleButtonProps()}
+          icon={isOpen ? <ChevronUpIcon fill="blackAlpha.600" /> : <ChevronDownIcon fill="blackAlpha.600" />}
         />
       </Flex>
       <chakra.ul
@@ -78,6 +94,7 @@ export const Select = ({
         shadow="lg"
         overflowY="auto"
         position="absolute"
+        top="100%"
         w="full"
         maxH={48}
         zIndex={3}
@@ -86,6 +103,7 @@ export const Select = ({
         {isOpen &&
           items.map((option, index) => (
             <chakra.li
+              data-testid="select-option"
               h={12}
               display="flex"
               alignItems="center"
@@ -104,10 +122,10 @@ export const Select = ({
       </chakra.ul>
 
       {Boolean(error) && touched && (
-        <FormErrorMessage pos="absolute" bottom={-6}>
+        <FieldErrorText pos="absolute" bottom={-6}>
           <Text color="red.600">{error}</Text>
-        </FormErrorMessage>
+        </FieldErrorText>
       )}
-    </FormControl>
+    </FieldRoot>
   )
 }

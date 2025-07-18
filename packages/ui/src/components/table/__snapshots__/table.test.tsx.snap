@@ -1,0 +1,233 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders correctly and matches snapshot 1`] = `
+<DocumentFragment>
+  <div
+    class="css-1op6ogi"
+    data-testid="table"
+  >
+    <button
+      class="chakra-button css-lu1vp3"
+      data-testid="table-customize-button"
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="chakra-icon css-hfnt7j"
+        fill="none"
+        focusable="false"
+        stroke="currentColor"
+        stroke-width="1.5"
+        viewBox="0 0 16 16"
+      >
+        <path
+          d="M4 8C3.72386 8 3.5 7.77614 3.5 7.5L3.50001 2.5C3.50001 2.22386 3.72387 2 4.00001 2C4.27615 2 4.50001 2.22386 4.50001 2.5L4.5 7.5C4.5 7.77614 4.27614 8 4 8Z"
+          fill="#00A0D0"
+        />
+        <path
+          d="M12 8C11.7239 8 11.5 7.77614 11.5 7.5L11.5 2.5C11.5 2.22386 11.7239 2 12 2C12.2762 2 12.5 2.22386 12.5 2.5L12.5 7.5C12.5 7.77614 12.2761 8 12 8Z"
+          fill="#00A0D0"
+        />
+        <path
+          d="M4.50001 13.5L4.5 12.5C4.5 12.2239 4.27614 12 4 12C3.72385 12 3.5 12.2239 3.5 12.5L3.50001 13.5C3.50001 13.7761 3.72387 14 4.00001 14C4.27616 14 4.50001 13.7761 4.50001 13.5Z"
+          fill="#00A0D0"
+        />
+        <path
+          d="M12.5 12.5L12.5 13.5C12.5 13.7761 12.2762 14 12 14C11.7239 14 11.5 13.7761 11.5 13.5L11.5 12.5C11.5 12.2239 11.7239 12 12 12C12.2761 12 12.5 12.2239 12.5 12.5Z"
+          fill="#00A0D0"
+        />
+        <path
+          d="M8.50001 3.5L8.5 2.5C8.5 2.22385 8.27614 2 8 2C7.72385 2 7.5 2.22386 7.5 2.5L7.50001 3.5C7.50001 3.77615 7.72387 4 8.00001 4C8.27616 4 8.50001 3.77614 8.50001 3.5Z"
+          fill="#00A0D0"
+        />
+        <path
+          d="M8 14C7.72386 14 7.5 13.7761 7.5 13.5V8.5C7.5 8.22386 7.72386 8 8 8C8.27614 8 8.5 8.22386 8.5 8.5V13.5C8.5 13.7761 8.27614 14 8 14Z"
+          fill="#00A0D0"
+        />
+        <path
+          d="M2.5 10C2.5 10.8284 3.17157 11.5 4 11.5C4.82843 11.5 5.5 10.8284 5.5 10C5.5 9.17157 4.82843 8.5 4 8.5C3.17157 8.5 2.5 9.17157 2.5 10Z"
+          fill="#00A0D0"
+        />
+        <path
+          d="M8 7.5C7.17157 7.5 6.5 6.82843 6.5 6C6.5 5.17157 7.17157 4.5 8 4.5C8.82843 4.5 9.5 5.17157 9.5 6C9.5 6.82843 8.82843 7.5 8 7.5Z"
+          fill="#00A0D0"
+        />
+        <path
+          d="M10.5 10C10.5 10.8284 11.1716 11.5 12 11.5C12.8284 11.5 13.5 10.8284 13.5 10C13.5 9.17157 12.8284 8.5 12 8.5C11.1716 8.5 10.5 9.17157 10.5 10Z"
+          fill="#00A0D0"
+        />
+      </svg>
+      Customize
+    </button>
+    <div
+      class="css-13l1ymf"
+    >
+      <table
+        class="chakra-table__root css-i2byn7"
+      >
+        <thead
+          class="chakra-table__header css-1yt3nlf"
+        >
+          <tr
+            class="chakra-table__row css-cmovnv"
+          >
+            <th
+              class="chakra-table__columnHeader css-vg843z"
+              colspan="1"
+            >
+              <div
+                class="css-163s716"
+              >
+                First name
+                <svg
+                  aria-hidden="true"
+                  class="chakra-icon css-5y3rjz"
+                  fill="none"
+                  focusable="false"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M10.0082 16.6749C9.82013 16.6749 9.63209 16.5972 9.48493 16.4505L6.21461 12.9978C5.92846 12.6956 5.92846 12.2036 6.21461 11.9015C6.34866 11.76 6.52217 11.6848 6.69818 11.6758C6.7219 11.6746 6.74566 11.6746 6.76937 11.6758C6.94538 11.6848 7.11889 11.76 7.25294 11.9015L10 14.8018L12.7471 11.9015C12.8811 11.76 13.0546 11.6848 13.2306 11.6758C13.2543 11.6746 13.2781 11.6746 13.3018 11.6758C13.4778 11.6848 13.6513 11.76 13.7854 11.9015C14.0715 12.2036 14.0715 12.6956 13.7854 12.9978L10.5151 16.4505C10.3679 16.6059 10.1799 16.6749 9.99182 16.6749H10.0082Z"
+                    fill="#1F627F"
+                  />
+                  <path
+                    d="M7.25294 11.9015L10 14.8018L12.7471 11.9015C12.8811 11.76 13.0546 11.6848 13.2306 11.6758L6.76937 11.6758C6.94538 11.6848 7.11889 11.76 7.25294 11.9015Z"
+                    fill="#1F627F"
+                  />
+                </svg>
+              </div>
+            </th>
+            <th
+              class="chakra-table__columnHeader css-1ilfvzr"
+              colspan="1"
+            >
+              <div
+                class="css-163s716"
+              >
+                Last name
+                <svg
+                  aria-hidden="true"
+                  class="chakra-icon css-1jkih8j"
+                  fill="none"
+                  focusable="false"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+            </th>
+            <th
+              class="chakra-table__columnHeader css-1ilfvzr"
+              colspan="1"
+            >
+              <div
+                class="css-163s716"
+              >
+                Age
+                <svg
+                  aria-hidden="true"
+                  class="chakra-icon css-1jkih8j"
+                  fill="none"
+                  focusable="false"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+            </th>
+          </tr>
+        </thead>
+        <tbody
+          class="chakra-table__body css-abkl0s"
+        >
+          <tr
+            class="chakra-table__row css-1g1uoss"
+            data-testid="row-2e975e86-9a5d-4d6b-99cb-405cb41d02dc"
+          >
+            <td
+              class="chakra-table__cell css-akz199"
+            >
+              tanner
+            </td>
+            <td
+              class="chakra-table__cell css-akz199"
+            >
+              linsley
+            </td>
+            <td
+              class="chakra-table__cell css-akz199"
+            >
+              24
+            </td>
+          </tr>
+          <tr
+            class="chakra-table__row css-1g1uoss"
+            data-testid="row-cdb64c85-169c-4dfe-99fd-4fbe9cfac130"
+          >
+            <td
+              class="chakra-table__cell css-akz199"
+            >
+              tandy
+            </td>
+            <td
+              class="chakra-table__cell css-akz199"
+            >
+              miller
+            </td>
+            <td
+              class="chakra-table__cell css-akz199"
+            >
+              40
+            </td>
+          </tr>
+          <tr
+            class="chakra-table__row css-1g1uoss"
+            data-testid="row-24c6fbf3-8868-460b-8a8e-8764150eda1d"
+          >
+            <td
+              class="chakra-table__cell css-akz199"
+            >
+              joe
+            </td>
+            <td
+              class="chakra-table__cell css-akz199"
+            >
+              dirte
+            </td>
+            <td
+              class="chakra-table__cell css-akz199"
+            >
+              45
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <button
+    aria-expanded="false"
+    aria-haspopup="dialog"
+    class="chakra-drawer__trigger css-0"
+    data-part="trigger"
+    data-scope="dialog"
+    data-state="closed"
+    dir="ltr"
+    id="dialog:customize_table:trigger"
+    type="button"
+  />
+</DocumentFragment>
+`;

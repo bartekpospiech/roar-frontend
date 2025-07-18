@@ -1,7 +1,13 @@
-import { BatteryStatus1Icon, BatteryStatus3Icon, ChevronDownIcon, CKeyIcon, KeyNormal, RefreshIcon } from '@roar/icons'
+import {
+  BatteryStatus1Icon,
+  BatteryStatus3Icon,
+  ChevronDownIcon,
+  CKeyIcon,
+  KeyNormalIcon,
+  RefreshIcon,
+} from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Divider, Flex, Popover, Stack, Text } from '@roar/ui'
-import { Button, IconButton } from '@roar/ui-v2'
+import { Box, Button, Flex, IconButton, Popover, Separator, Stack, Text } from '@roar/ui'
 
 import { keys, Views } from './key-box.schema'
 
@@ -16,10 +22,10 @@ export const KeyBox = (): JSX.Element => {
             bg="{colors.brand.100}"
             size="md"
             rounded="full"
-            icon={key.type === 'c_key' ? <CKeyIcon /> : <KeyNormal />}
+            icon={key.type === 'c_key' ? <CKeyIcon w="8" h="8" /> : <KeyNormalIcon />}
             aria-label={t(key.type)}
           />
-          <Text fontSize="sm" fontWeight="semibold" align="end" ml={3}>
+          <Text fontSize="sm" fontWeight="semibold" ml={3}>
             {key.marking}
           </Text>
         </Flex>
@@ -32,7 +38,7 @@ export const KeyBox = (): JSX.Element => {
             </Button>
           </Box>
         }
-        placement="bottom-end"
+        positioning={{ placement: 'bottom-end' }}
       >
         <Stack>
           {keys.map((key, index) => (
@@ -48,7 +54,7 @@ export const KeyBox = (): JSX.Element => {
                     size="md"
                     rounded="full"
                     mr={3}
-                    icon={key.type === 'c_key' ? <CKeyIcon /> : <KeyNormal />}
+                    icon={key.type === 'c_key' ? <CKeyIcon /> : <KeyNormalIcon />}
                     aria-label="Marking"
                   />
                   <Flex direction="column">
@@ -62,7 +68,7 @@ export const KeyBox = (): JSX.Element => {
                   <Text fontSize="sm" fontWeight="bold">
                     {t('name')}
                   </Text>
-                  <Text fontSize="sm" noOfLines={1}>
+                  <Text fontSize="sm" lineClamp={1}>
                     {key.name}
                   </Text>
                 </Flex>
@@ -73,9 +79,9 @@ export const KeyBox = (): JSX.Element => {
                     {key.batteryStatus && (
                       <Flex p={4} alignItems="center" flex="1 1 50%">
                         {key.batteryStatus >= 80 ? (
-                          <BatteryStatus3Icon color="success" mr={4} />
+                          <BatteryStatus3Icon color="success" mr={4} w="6" h="6" />
                         ) : (
-                          <BatteryStatus1Icon color="warning" mr={4} />
+                          <BatteryStatus1Icon color="warning" mr={4} w="6" h="6" />
                         )}
                         <Text fontSize="sm" fontWeight="bold">
                           {t('battery_status')}
@@ -112,7 +118,7 @@ export const KeyBox = (): JSX.Element => {
                   <RefreshIcon fill="primary.light" color="transparent" /> {t('get_key_status')}
                 </Button>
               )}
-              {index < keys.length - 1 && <Divider borderBottom="1px solid" borderColor="blackAlpha.300" />}
+              {index < keys.length - 1 && <Separator />}
             </Box>
           ))}
         </Stack>

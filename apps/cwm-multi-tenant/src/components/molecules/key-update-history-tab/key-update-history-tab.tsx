@@ -9,14 +9,14 @@ import { historyDummy } from './key-update-history-dummy.js'
 export const KeyUpdateHistoryTab = () => {
   const { t } = useTranslation('cylinders')
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const cylinderHistoryColumns = useMemo<ColumnDef<any, any>[]>(
+  const KeyHistoryColumns = useMemo<ColumnDef<any, any>[]>(
     () => [
       {
         header: t('created'),
         accessorKey: 'created',
         id: 'created',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} fontSize="sm">
+          <Text lineClamp={1} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -26,7 +26,7 @@ export const KeyUpdateHistoryTab = () => {
         accessorKey: 'type',
         id: 'type',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} fontSize="sm">
+          <Text lineClamp={1} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -37,7 +37,7 @@ export const KeyUpdateHistoryTab = () => {
         accessorKey: 'reason',
         id: 'reason',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} fontSize="sm">
+          <Text lineClamp={1} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -61,7 +61,11 @@ export const KeyUpdateHistoryTab = () => {
             words[0] = words[0].charAt(0).toUpperCase() + words[0].slice(1)
             return `• ${words.join(' ')}`
           }
-          return <Tag label={formatLabel(value)} size="sm" fontWeight="bold" variant={variant} />
+          return (
+            <Tag size="sm" fontWeight="bold" variant={variant}>
+              {formatLabel(value)}
+            </Tag>
+          )
         },
         enableSorting: false,
       },
@@ -69,7 +73,7 @@ export const KeyUpdateHistoryTab = () => {
         header: t('finished'),
         accessorKey: 'finishedTime',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} fontSize="sm">
+          <Text lineClamp={1} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -79,14 +83,15 @@ export const KeyUpdateHistoryTab = () => {
     [t]
   )
   return (
-    <Stack spacing={6} w="full" my={6} alignItems="stretch">
+    <Stack gap={6} w="full" my={6} alignItems="stretch">
       <Heading as="h3" fontSize="lg">
         {t('update_history')}
       </Heading>
       {Array.isArray(historyDummy) && historyDummy.length > 0 ? (
         <Table
           data={historyDummy}
-          columns={cylinderHistoryColumns}
+          columns={KeyHistoryColumns}
+          defaultSortBy="created"
           page={1}
           count={3}
           pageSize={10}

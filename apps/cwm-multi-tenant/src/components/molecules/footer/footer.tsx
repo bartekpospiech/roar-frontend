@@ -1,6 +1,6 @@
 import { useTranslation } from '@roar/locales'
-import { Box, Divider, Flex, Image, Text } from '@roar/ui'
-import { Link } from '@roar/ui'
+import { Box, Flex, Image, Separator, Text } from '@roar/ui'
+import { Link } from 'react-router-dom'
 
 import { basePath } from '@/constants'
 
@@ -16,14 +16,14 @@ export const Footer = (): JSX.Element => {
         <Text color="blackAlpha.700" fontSize="xs">
           © ASSA ABLOY {new Date().getFullYear()}
         </Text>
-        <Divider orientation="vertical" mx={4} h={4} bgColor="blackAlpha.700" w="1px" />
+        <Separator orientation="vertical" mx={4} h={4} bgColor="blackAlpha.700" w="1px" />
         <Text color="blackAlpha.700" fontSize="xs">
           {APP_VERSION}
         </Text>
-        <Divider orientation="vertical" mx={4} h={4} bgColor="blackAlpha.700" w="1px" />
+        <Separator orientation="vertical" mx={4} h={4} bgColor="blackAlpha.700" w="1px" />
         <Flex gap={4}>
           {footerLinksSchema.map(footerLink => (
-            <Link key={footerLink.id} href={footerLink.path}>
+            <Link key={footerLink.id} to={footerLink.path}>
               <Text color="blackAlpha.700" fontSize="xs">
                 {t(footerLink.name)}
               </Text>

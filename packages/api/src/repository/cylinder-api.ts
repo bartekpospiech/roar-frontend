@@ -12,8 +12,7 @@ type CylinderListRequest = {
   searchForm?: Record<string, string>
 }
 
-type CylinderResponse = {
-  cylinders: SearchCylindersResponse[]
+type CylinderResponse = SearchCylindersResponse & {
   headers: {
     'x-total-count': number
   }

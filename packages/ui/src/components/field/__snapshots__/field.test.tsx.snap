@@ -1,0 +1,25 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders correctly and matches snapshot 1`] = `
+<DocumentFragment>
+  <div
+    class="chakra-field__root css-ejv6nc"
+    data-part="root"
+    data-scope="field"
+    data-testid="field-root"
+    id="field:::r0:"
+    role="group"
+  >
+    <label
+      class="chakra-field__label css-1g6z4vm"
+      data-part="label"
+      data-scope="field"
+      for=":r0:"
+      id="field:::r0:::label"
+    >
+      Label
+    </label>
+    <input />
+  </div>
+</DocumentFragment>
+`;

@@ -1,12 +1,11 @@
 import { EditIcon, PropertyIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Divider, Flex, Heading, Spinner, Stack, Text } from '@roar/ui'
-import { Button, Tag } from '@roar/ui-v2'
+import { Box, Button, Flex, Heading, Separator, Spinner, Stack, Tag, Text } from '@roar/ui'
 import { formatLabel, variantMap } from '@roar/utils'
 import { useParams } from 'react-router-dom'
 
 import { requiredPermissions } from '@/app/routes'
-import { ActivateAppUser, ProtectedComponent } from '@/components'
+import { ActivateAppUser, DeactivateAppUser, ProtectedComponent } from '@/components'
 import { useResendEmail, useSingleProperty } from '@/hooks'
 
 type PropertyInformationTabProps = {
@@ -36,7 +35,7 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
   const variant = variantMap[valueStatus] || 'gray'
 
   return (
-    <Stack direction="row" spacing={6} w="full" my={6} alignItems="stretch">
+    <Stack direction="row" gap={6} w="full" my={6} alignItems="stretch">
       <Flex direction="column" justifyContent="flex-start" alignItems="center">
         <Flex
           direction="initial"
@@ -78,27 +77,39 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
           <Button size="md" mb={4} fontWeight={400}>
             {t('hand_out_key')}
           </Button>
-          <ProtectedComponent requiredPermissions={requiredPermissions.TENANT_ONBOARDING}>
-            <ActivateAppUser
-              disabled={Boolean(data.tenant) || Boolean(!data.email)}
-              propertyEmail={data.email}
-              uuid={uuid}
-              emailUnique={data.emailUnique}
-              onRevalidate={refetch}
-            />
-          </ProtectedComponent>
+          {data.tenant ? (
+            <ProtectedComponent requiredPermissions={requiredPermissions.TENANT_DEACTIVATION}>
+              <DeactivateAppUser
+                disabled={data.managedBy === 'TENANT'}
+                propertyEmail={data.email}
+                uuid={uuid}
+                tenantId={data.tenant.uuid}
+                onRevalidate={refetch}
+              />
+            </ProtectedComponent>
+          ) : (
+            <ProtectedComponent requiredPermissions={requiredPermissions.TENANT_ONBOARDING}>
+              <ActivateAppUser
+                disabled={Boolean(!data.email)}
+                propertyEmail={data.email}
+                uuid={uuid}
+                emailUnique={data.emailUnique}
+                onRevalidate={refetch}
+              />
+            </ProtectedComponent>
+          )}
         </Flex>
       </Flex>
       <Box bgColor="white" py={9} px={7} w="full" borderRadius="lg" height="auto" flex="1">
         <Flex justifyContent="space-between" alignItems="center" mb={6}>
           <Heading color="brand.600" fontSize="md">
-            {t('information')}
+            {t('property_details.information')}
           </Heading>
           <Button variant="outline" size="sm" px={5} onClick={onEditClick}>
             <EditIcon color="transparent" /> {t('edit')}
           </Button>
         </Flex>
-        <Divider orientation="horizontal" borderColor="blackAlpha.300" mb={6} />
+        <Separator orientation="horizontal" borderColor="blackAlpha.300" mb={6} />
         <Stack direction="row" gap={10}>
           <Flex direction="column" flex="1">
             <Heading fontSize="sm" mb={2}>

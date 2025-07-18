@@ -16,7 +16,7 @@ export const CylinderEventsTab = () => {
         accessorKey: 'date',
         id: 'date',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={60} fontSize="sm">
+          <Text lineClamp={1} w={60} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -26,7 +26,7 @@ export const CylinderEventsTab = () => {
         accessorKey: 'event',
         id: 'event',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={60} fontSize="sm">
+          <Text lineClamp={1} w={60} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -36,7 +36,7 @@ export const CylinderEventsTab = () => {
         header: t('performed_by'),
         accessorKey: 'performedBy',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={60} fontSize="sm">
+          <Text lineClamp={1} w={60} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -46,7 +46,7 @@ export const CylinderEventsTab = () => {
     [t]
   )
   return (
-    <Stack spacing={6} w="full" my={6} alignItems="stretch">
+    <Stack gap={6} w="full" my={6} alignItems="stretch">
       <Heading as="h3" fontSize="lg">
         {t('events')}
       </Heading>
@@ -54,6 +54,7 @@ export const CylinderEventsTab = () => {
         <Table
           data={eventsDummy}
           columns={cylinderEventsColumns}
+          defaultSortBy="date"
           page={1}
           count={3}
           pageSize={10}

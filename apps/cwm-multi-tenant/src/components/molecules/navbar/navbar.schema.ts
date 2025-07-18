@@ -1,4 +1,4 @@
-import { SettingsIcon, SystemManagementIcon, ThunderIcon } from '@roar/icons'
+import { SettingsIcon, SystemManagementIcon } from '@roar/icons'
 
 import { AppRoute, requiredPermissions } from '@/app/routes'
 
@@ -63,17 +63,17 @@ export const navbarSchema: NavbarSchemaProps = [
       },
     ],
   },
-  // {
-  //   name: 'settings',
-  //   id: crypto.randomUUID(),
-  //   icon: SettingsIcon,
-  //   paths: [
-  //     {
-  //       name: 'system_settings',
-  //       path: AppRoute.SYSTEM_SETTINGS,
-  //       id: crypto.randomUUID(),
-  //       requiredPermissions: requiredPermissions.SYSTEM_SETTING,
-  //     },
-  //   ],
-  // },
+  {
+    name: 'settings',
+    id: crypto.randomUUID(),
+    icon: SettingsIcon,
+    paths: [
+      {
+        name: 'system_settings',
+        path: AppRoute.SYSTEM_SETTINGS,
+        id: crypto.randomUUID(),
+        requiredPermissions: requiredPermissions.SYSTEM_SETTING,
+      },
+    ],
+  },
 ]

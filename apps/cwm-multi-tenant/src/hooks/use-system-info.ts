@@ -1,4 +1,4 @@
-import { fetchSystemInfo, fetchSystemSession } from '@roar/api'
+import { fetchSystemInfo, fetchSystemSession, fetchSystemSettings } from '@roar/api'
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useMemo } from 'react'
 import { useRecoilState } from 'recoil'
@@ -43,4 +43,13 @@ export const useSystemSession = () => {
   )
 
   return { administrator, permissions: permissionsArray, error, status, isError, isPending }
+}
+
+export const useSystemSettings = () => {
+  const { data, error, status, isError, isSuccess, isPending } = useQuery({
+    queryFn: fetchSystemSettings,
+    queryKey: [queryKeys.GET_SYSTEM_SETTINGS],
+  })
+
+  return { data, error, status, isError, isSuccess, isPending }
 }

@@ -1,50 +1,52 @@
-import {
-  Popover as ChakraPopover,
-  PopoverProps as ChakraPopoverProps,
-  PopoverArrow,
-  PopoverBody,
-  PopoverCloseButton,
-  PopoverContent,
-  PopoverHeader,
-  PopoverTrigger,
-} from '@chakra-ui/react'
+import { Popover as ChakraPopover, PopoverRootProps } from '@chakra-ui/react'
 import { ReactNode } from 'react'
 
-type PopoverProps = {
+import { Portal } from '../portal/portal'
+
+export interface PopoverProps extends PopoverRootProps {
   children: ReactNode
   buttonTrigger: ReactNode
+  testId?: string
+  isContentTitle?: boolean
   isClose?: boolean
-  isHeader?: boolean
-  isFooter?: boolean
   hasArrow?: boolean
+  header?: ReactNode | string
   size?: 'sm' | 'md'
   variant?: 'base' | 'dark'
-  header?: ReactNode | string
-  footer?: ReactNode | string
   contentMargin?: number | string
-} & ChakraPopoverProps
+}
 
-export const Popover = ({
-  children,
-  buttonTrigger,
-  isClose = false,
-  hasArrow = true,
-  isHeader = false,
-  size = 'md',
-  header = null,
-  variant = 'base',
-  contentMargin = 0,
-  ...ChakraPopoverProps
-}: PopoverProps) => {
+export const Popover = (props: PopoverProps) => {
+  const {
+    children,
+    buttonTrigger,
+    testId,
+    isClose = false,
+    hasArrow = true,
+    isContentTitle = false,
+    size = 'md',
+    variant = 'base',
+    header,
+    contentMargin = 0,
+    ...rest
+  } = props
   return (
-    <ChakraPopover size={size} variant={variant} {...ChakraPopoverProps}>
-      <PopoverTrigger>{buttonTrigger}</PopoverTrigger>
-      <PopoverContent m={contentMargin}>
-        {hasArrow && <PopoverArrow />}
-        {isHeader && <PopoverHeader>{header}</PopoverHeader>}
-        {isClose && <PopoverCloseButton />}
-        <PopoverBody>{children}</PopoverBody>
-      </PopoverContent>
-    </ChakraPopover>
+    <ChakraPopover.Root size={size} variant={variant} {...rest}>
+      <ChakraPopover.Trigger asChild data-test-id={testId}>
+        {buttonTrigger}
+      </ChakraPopover.Trigger>
+      <Portal>
+        <ChakraPopover.Positioner>
+          <ChakraPopover.Content m={contentMargin}>
+            {isClose && <ChakraPopover.CloseTrigger />}
+            {hasArrow && <ChakraPopover.Arrow />}
+            <ChakraPopover.Body>
+              {isContentTitle && <ChakraPopover.Title fontWeight="medium">{header}</ChakraPopover.Title>}
+              {children}
+            </ChakraPopover.Body>
+          </ChakraPopover.Content>
+        </ChakraPopover.Positioner>
+      </Portal>
+    </ChakraPopover.Root>
   )
 }

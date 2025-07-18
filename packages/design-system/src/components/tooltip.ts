@@ -1,34 +1,44 @@
-import { defineStyleConfig } from '@chakra-ui/react'
+import { defineSlotRecipe } from '@chakra-ui/react'
+import { tooltipAnatomy } from '@chakra-ui/react/anatomy'
 
-type Dict = Record<string, unknown>
-
-export const Tooltip: Dict = defineStyleConfig({
-  baseStyle: {
-    bg: '#3D3D3D',
-    color: 'white',
-    borderRadius: 'md',
-    fontWeight: '400',
-    shadow: 'md',
-  },
-  sizes: {
-    sm: {
-      fontSize: 'xs',
-      px: 2,
-      py: 1,
-      maxW: 240,
-    },
-    md: {
-      fontSize: 'sm',
-      px: 3,
-      py: 1,
-    },
-    lg: {
-      fontSize: 'md',
-      px: 4,
-      py: 2,
+export const tooltipRecipe = defineSlotRecipe({
+  slots: tooltipAnatomy.keys(),
+  base: {
+    content: {
+      bg: '{colors.blackAlpha.900}',
+      color: '{colors.blackAlpha.400}',
+      borderRadius: '4px',
+      fontWeight: '400',
+      maxW: 'full',
     },
   },
-  defaultProps: {
+  variants: {
+    size: {
+      sm: {
+        content: {
+          fontSize: 'xs',
+          px: 2,
+          py: 1,
+          maxW: 240,
+        },
+      },
+      md: {
+        content: {
+          fontSize: 'sm',
+          px: 4,
+          py: 2,
+        },
+      },
+      lg: {
+        content: {
+          fontSize: 'md',
+          px: 4,
+          py: 2,
+        },
+      },
+    },
+  },
+  defaultVariants: {
     size: 'md',
   },
 })

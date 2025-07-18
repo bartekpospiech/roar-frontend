@@ -1,0 +1,11 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders correctly and matches snapshot 1`] = `
+<DocumentFragment>
+  <form
+    class="css-0"
+  >
+    Text
+  </form>
+</DocumentFragment>
+`;

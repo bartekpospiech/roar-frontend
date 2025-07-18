@@ -3232,7 +3232,7 @@ components:
     SystemSettingsRemoteSettings:
       type: object
       properties:
-        globalUrl:
+        generalUrl:
           type: string
           minLength: 1
           maxLength: 255
@@ -3241,7 +3241,7 @@ components:
           type: string
           minLength: 1
           maxLength: 255
-          description: Remote Service URL that will be used by Programing Devices. Usually it should be the same as globalUrl.
+          description: Remote Service URL that will be used by Programing Devices. Usually it should be the same as generalUrl.
         alternativeUrl:
           type: string
           minLength: 1
@@ -3249,7 +3249,7 @@ components:
         serverCaCertificate:
           $ref: '#/components/schemas/CertificateDescription'
       required:
-        - globalUrl
+        - generalUrl
         - url
         - alternativeUrl
         - serverCaCertificate

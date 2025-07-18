@@ -1,18 +1,16 @@
-import { defineStyle } from '@chakra-ui/react'
+import { defineRecipe } from '@chakra-ui/react'
 
-type Dict = Record<string, unknown>
-
-export const MenuLink: Dict = defineStyle({
-  baseStyle: {
+export const menuLinkRecipe = defineRecipe({
+  base: {
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
     textAlign: 'center',
-    color: 'blackAlpha.800',
-    _focus: { bg: 'brand.100' },
-    _hover: { bg: 'brand.100' },
-    svg: {
-      color: 'primary.default',
+    color: '{colors.blackAlpha.800}',
+    _focus: { bg: '{colors.brand.100}' },
+    _hover: { bg: '{colors.brand.100}' },
+    '& svg': {
+      color: '{colors.primary.default}',
     },
   },
 })

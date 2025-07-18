@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders correctly and matches snapshot 1`] = `
+<DocumentFragment>
+  <div
+    class="chakra-tag__root css-1egyxwf"
+  >
+    <span
+      class="chakra-tag__label css-7r050u"
+    >
+      Tag 1
+    </span>
+  </div>
+</DocumentFragment>
+`;

@@ -1,7 +1,7 @@
 import { Status } from '@roar/api'
 import { ChevronDownIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Flex, Heading, Menu, Modal, Text } from '@roar/ui'
+import { Button, Flex, Menu, Modal, Text } from '@roar/ui'
 import { useState } from 'react'
 
 import { requiredPermissions } from '@/app/routes'
@@ -37,18 +37,18 @@ export const ReportKey = ({ uuid, ifMatch, status, onRevalidate }: ReportKeyProp
       <ProtectedComponent requiredPermissions={requiredPermissions.REPORT_KEY}>
         <Menu
           options={options}
-          iconMr={2}
-          closeOnSelect={true}
-          isLazy
-          menuButton
-          type="radio"
-          onChange={value => (handleSelect(value as string), setIsModalOpen(true))}
+          positioning={{ sameWidth: true }}
+          unsetMinWidth
+          onChange={value => (handleSelect(value), setIsModalOpen(true))}
         >
-          {t('report_key')}
-          <ChevronDownIcon ml={2} mt={0.5} fill="primary.light" w={5} h={5} />
+          <Button variant="outline" size="md" w="full">
+            {t('report_key')}
+            <ChevronDownIcon ml={2} mt={0.5} fill="primary.light" w={5} h={5} />
+          </Button>
         </Menu>
       </ProtectedComponent>
       <Modal
+        title={title}
         onClose={() => setIsModalOpen(false)}
         onSaveHandle={handleConfirm}
         isOpen={isModalOpen}
@@ -60,9 +60,6 @@ export const ReportKey = ({ uuid, ifMatch, status, onRevalidate }: ReportKeyProp
         loading={isPending}
       >
         <Flex direction="column">
-          <Heading size="md" mb={4} color="primary.default">
-            {title}
-          </Heading>
           <Text mb={5}>{description}</Text>
         </Flex>
       </Modal>

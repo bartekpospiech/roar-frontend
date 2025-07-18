@@ -1,19 +1,19 @@
-import { TableHeadProps, Th, Thead, Tr } from '@chakra-ui/react'
+import { TableHeaderProps as ChakraTableHeaderProps, Table } from '@chakra-ui/react'
 import { ArrowUpDownIcon, AscendingIcon, DescendingIcon } from '@roar/icons'
-import { flexRender, HeaderGroup } from '@tanstack/react-table'
+import { flexRender, HeaderGroup, RowData } from '@tanstack/react-table'
 
 import { Box } from '../box/box'
 
-type TableHeaderProps = {
-  getHeaderGroups: () => HeaderGroup<unknown>[]
-} & TableHeadProps
+type TableHeaderProps<TData> = {
+  getHeaderGroups: () => HeaderGroup<TData>[]
+} & ChakraTableHeaderProps
 
-export const TableHeader = ({ getHeaderGroups }: TableHeaderProps) => (
-  <Thead backgroundColor="blackAlpha.100" h="48px">
+export const TableHeader = <TData extends RowData>({ getHeaderGroups }: TableHeaderProps<TData>) => (
+  <Table.Header backgroundColor="blackAlpha.100" h="48px">
     {getHeaderGroups()?.map(headerGroup => (
-      <Tr key={headerGroup.id}>
+      <Table.Row key={headerGroup.id}>
         {headerGroup.headers.map(header => (
-          <Th
+          <Table.ColumnHeader
             key={header.id}
             w={header.column.getSize()}
             colSpan={header.colSpan}
@@ -36,9 +36,9 @@ export const TableHeader = ({ getHeaderGroups }: TableHeaderProps) => (
             ) : (
               flexRender(header.column.columnDef.header, header.getContext())
             )}
-          </Th>
+          </Table.ColumnHeader>
         ))}
-      </Tr>
+      </Table.Row>
     ))}
-  </Thead>
+  </Table.Header>
 )

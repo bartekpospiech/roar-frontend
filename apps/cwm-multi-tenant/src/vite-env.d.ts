@@ -10,6 +10,6 @@ declare global {
   }
 }
 
-interface ImportMeta {
+export interface ImportMeta {
   readonly env: ImportMetaEnv
 }

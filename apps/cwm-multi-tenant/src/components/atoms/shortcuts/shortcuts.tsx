@@ -1,6 +1,5 @@
 import { useTranslation } from '@roar/locales'
-import { Box, Flex, Icon, LinkOverlay, Text } from '@roar/ui'
-import { IconButton } from '@roar/ui-v2'
+import { Box, Flex, Icon, IconButton, LinkOverlay, Text } from '@roar/ui'
 
 import { ProtectedComponent } from '@/components'
 
@@ -13,7 +12,7 @@ export const Shortcuts = () => {
       <Text fontSize="base" fontWeight="semibold" color="primary.default">
         {t('shortcuts')}
       </Text>
-      <Flex direction="row" align="center" gap={6}>
+      <Flex direction="row" align="center" gap={6} wrap="wrap">
         {shortcuts.map(shortcut => (
           <ProtectedComponent key={shortcut.id} requiredPermissions={shortcut.requiredPermissions}>
             <LinkOverlay href={shortcut.link}>
@@ -26,11 +25,15 @@ export const Shortcuts = () => {
                     size="md"
                     h={16}
                     w={16}
-                    icon={<Icon fill="primary.light" color="transparent" icon={shortcut.icon} />}
+                    icon={
+                      <Icon fill="primary.light" color="transparent" h="8" w="8" ml="-1">
+                        <shortcut.icon />
+                      </Icon>
+                    }
                     aria-label={t('key')}
                   />
 
-                  <Text fontSize="md" lineHeight="10" fontWeight="semibold" noOfLines={1}>
+                  <Text fontSize="md" lineHeight="taller" mt={4} fontWeight="semibold" lineClamp={1}>
                     {t(shortcut.label)}
                   </Text>
                 </Flex>

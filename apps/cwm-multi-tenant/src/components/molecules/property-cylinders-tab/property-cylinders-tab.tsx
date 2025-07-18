@@ -17,7 +17,7 @@ export const PropertyCylindersTab = () => {
         accessorKey: 'marking',
         id: 'Marking',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={48} fontSize="sm" fontWeight="bold">
+          <Text lineClamp={1} w={48} fontSize="sm" fontWeight="bold">
             {getValue()}
           </Text>
         ),
@@ -27,7 +27,7 @@ export const PropertyCylindersTab = () => {
         accessorKey: 'name',
         id: 'Name',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={60} fontSize="sm">
+          <Text lineClamp={1} w={60} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -41,6 +41,7 @@ export const PropertyCylindersTab = () => {
         <Table
           data={cylindersProperty}
           columns={keysColumns}
+          defaultSortBy="name"
           page={1}
           count={3}
           pageSize={10}

@@ -1,6 +1,5 @@
 import { useTranslation } from '@roar/locales'
-import { Editable, EditableInput, EditablePreview, Flex, Text } from '@roar/ui'
-import { Button } from '@roar/ui-v2'
+import { Button, EditableInput, EditablePreview, EditableRoot, Flex, Text } from '@roar/ui'
 
 type EditableButtonProps = {
   title: string
@@ -15,10 +14,10 @@ export const EditableButton = ({ title, icon, defaultValue }: EditableButtonProp
       <Text fontSize="sm" fontWeight="semibold">
         {title}
       </Text>
-      <Editable defaultValue={defaultValue} fontSize="sm" w={36} borderRadius="sm" display="flex" alignItems="center">
-        <EditablePreview w={36} noOfLines={1} as="i" />
-        <EditableInput border="solid 1px" borderColor="blackAlpha.700" h={10} />
-      </Editable>
+      <EditableRoot defaultValue={defaultValue} fontSize="sm" w={36}>
+        <EditablePreview width={36} />
+        <EditableInput h={10} />
+      </EditableRoot>
       <Button size="md">
         {t('change')} {icon}
       </Button>

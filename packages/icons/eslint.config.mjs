@@ -1,8 +1,8 @@
-import react from '@roar/eslint-config/react.mjs'
+import library from '@roar/eslint-config/library.mjs'
 import parser from '@typescript-eslint/parser'
 
 export default [
-  ...react,
+  ...library,
   {
     languageOptions: {
       parser,

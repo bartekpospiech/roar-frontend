@@ -1,18 +1,22 @@
 import { useTranslation } from '@roar/locales'
-import { Heading } from '@roar/ui'
-import { Container } from '@roar/ui-v2'
+import { Box, Container, Flex, Heading } from '@roar/ui'
 
-import { Shortcuts } from '@/components'
+import { Notifications, Shortcuts } from '@/components'
 
 const LandingPage = (): JSX.Element => {
   const { t } = useTranslation()
 
   return (
-    <Container py={20} px={4}>
-      <Heading size="md" color="primary.default">
-        {t('welcome_CWM')}
-      </Heading>
-      <Shortcuts />
+    <Container py={10} px={4}>
+      <Flex h="full" gap="100px">
+        <Box flexShrink={1}>
+          <Heading size="3xl" color="primary.default" mt={10}>
+            {t('welcome_CWM')}
+          </Heading>
+          <Shortcuts />
+        </Box>
+        <Notifications />
+      </Flex>
     </Container>
   )
 }

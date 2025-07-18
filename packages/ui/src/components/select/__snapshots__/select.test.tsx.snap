@@ -1,0 +1,82 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders correctly and matches snapshot 1`] = `
+<DocumentFragment>
+  <div
+    class="chakra-field__root css-ejv6nc"
+    data-part="root"
+    data-scope="field"
+    data-testid="select-root"
+    id="field::select-id"
+    role="group"
+  >
+    <label
+      class="chakra-field__label css-m55ffb"
+      data-part="label"
+      data-scope="field"
+      data-testid="select-label"
+      for="downshift-:rc:-input"
+      id="downshift-:rc:-label"
+    >
+      Select element
+    </label>
+    <div
+      class="css-ncfona"
+    >
+      <div
+        class="chakra-field__root css-ejv6nc"
+        data-part="root"
+        data-scope="field"
+        id="field:::rd:"
+        role="group"
+      >
+        <input
+          aria-activedescendant=""
+          aria-autocomplete="list"
+          aria-controls="downshift-:rc:-menu"
+          aria-expanded="false"
+          aria-labelledby="downshift-:rc:-label"
+          autocomplete="off"
+          class="chakra-input css-1tpi6ay"
+          data-part="input"
+          data-scope="field"
+          data-testid="select-input"
+          id="downshift-:rc:-input"
+          name="select"
+          placeholder="Select placeholder"
+          role="combobox"
+          value=""
+        />
+      </div>
+      <button
+        aria-controls="downshift-:rc:-menu"
+        aria-expanded="false"
+        aria-label="toggle"
+        class="chakra-button css-ahb73c"
+        id="downshift-:rc:-toggle-button"
+        tabindex="-1"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          class="chakra-icon css-2g5vfb"
+          fill="none"
+          focusable="false"
+          stroke-width="1"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M12 15C12.1971 15 12.3942 14.9346 12.5498 14.7946L18.7744 9.19273C19.0752 8.92197 19.0752 8.47382 18.7744 8.20307C18.4735 7.93231 17.9755 7.93231 17.6747 8.20307L12 13.3101L6.3253 8.20307C6.02445 7.93231 5.52649 7.93231 5.22564 8.20307C4.92479 8.47382 4.92479 8.92197 5.22564 9.19273L11.4502 14.7946C11.6058 14.9346 11.8029 15 12 15Z"
+          />
+        </svg>
+      </button>
+    </div>
+    <ul
+      aria-labelledby="downshift-:rc:-label"
+      class="css-16qr5px"
+      id="downshift-:rc:-menu"
+      role="listbox"
+    />
+  </div>
+</DocumentFragment>
+`;

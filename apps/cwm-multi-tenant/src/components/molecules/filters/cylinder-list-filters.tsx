@@ -1,6 +1,5 @@
 import { useTranslation } from '@roar/locales'
-import { Checkbox, Flex, Text, useCheckboxGroup } from '@roar/ui'
-import { Button } from '@roar/ui-v2'
+import { Button, Checkbox, Flex, Text, useCheckboxGroup, UseCheckboxGroupProps } from '@roar/ui'
 import { useEffect } from 'react'
 
 import { useTableFilters } from '@/hooks'
@@ -12,9 +11,9 @@ type CylinderListFiltersProps = {
 
 export const CylinderListFilters = ({ status = [], setStatus }: CylinderListFiltersProps) => {
   const { t } = useTranslation(['cylinders', 'translation'])
-  const { setValue: setValueStatus, getCheckboxProps: getStatusCheckboxProps } = useCheckboxGroup({
+  const { setValue: setValueStatus, getItemProps: getStatusCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
     defaultValue: status,
-    onChange: value => {
+    onChange: (value: string[]) => {
       setStatus(value as string[])
     },
   })

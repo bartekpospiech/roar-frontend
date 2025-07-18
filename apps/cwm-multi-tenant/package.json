@@ -8,18 +8,17 @@
     "build": "vite build",
     "lint": "eslint . --fix --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
-    "test": "pnpm playwright test",
-    "test:snapshot": "pnpm playwright test --update-snapshots",
-    "test:ci": "pnpm playwright test --project=chromium --workers=2"
+    "test": "npx playwright test",
+    "test:snapshot": "npx playwright test --update-snapshots",
+    "test:ci": "npx playwright test --project=chromium --workers=2"
   },
   "dependencies": {
     "@hookform/resolvers": "^4.1.3",
-    "@roar/api": "workspace:*",
-    "@roar/icons": "workspace:*",
-    "@roar/locales": "workspace:*",
-    "@roar/ui": "workspace:*",
-    "@roar/ui-v2": "workspace:*",
-    "@roar/utils": "workspace:*",
+    "@roar/api": "*",
+    "@roar/icons": "*",
+    "@roar/locales": "*",
+    "@roar/ui": "*",
+    "@roar/utils": "*",
     "@tanstack/react-query": "^5.67.1",
     "@tanstack/react-query-devtools": "^5.67.1",
     "react": "^18.3.1",
@@ -31,15 +30,15 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.50.1",
-    "@roar/eslint-config": "workspace:*",
-    "@roar/typescript-config": "workspace:*",
+    "@roar/eslint-config": "*",
+    "@roar/typescript-config": "*",
     "@types/node": "^20.17.23",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
     "@vitejs/plugin-react-swc": "^3.8.0",
     "eslint": "^9.21.0",
     "typescript": "^5.8.2",
-    "vite": "^5.4.14",
+    "vite": "^6.2.5",
     "vite-plugin-mkcert": "^1.17.7"
   }
 }

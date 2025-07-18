@@ -1,10 +1,10 @@
-import { KeyIcon, LockIcon, PropertyIcon } from '@roar/icons'
-import { As } from '@roar/ui'
+import { CogWheelMenuIcon, KeyIcon, LockIcon, PropertyIcon } from '@roar/icons'
+import { FC } from 'react'
 
 import { AppRoute, requiredPermissions } from '@/app/routes'
 
 type ShortcutsProps = {
-  icon: As
+  icon: FC<{ width?: number; height?: number }>
   link: string
   label: string
   id: number | string
@@ -33,11 +33,11 @@ export const shortcuts: ShortcutsProps = [
     icon: PropertyIcon,
     requiredPermissions: requiredPermissions.PROPERTY_LIST,
   },
-  // {
-  //   label: 'system_settings',
-  //   link: AppRoute.SYSTEM_SETTINGS,
-  //   id: crypto.randomUUID(),
-  //   icon: CogWheelMenuIcon,
-  //   requiredPermissions: requiredPermissions.SYSTEM_SETTING,
-  // },
+  {
+    label: 'system_settings',
+    link: AppRoute.SYSTEM_SETTINGS,
+    id: crypto.randomUUID(),
+    icon: CogWheelMenuIcon,
+    requiredPermissions: requiredPermissions.SYSTEM_SETTING,
+  },
 ]

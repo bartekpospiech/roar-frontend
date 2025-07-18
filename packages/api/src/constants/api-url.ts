@@ -5,6 +5,8 @@ const cKeyMarking = () => sessionStorage.getItem('cKeyMarking') || ''
 //system api urls
 export const systemInfoUrl = '/administrator/system-info'
 export const systemSessionUrl = () => `/administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/session`
+export const systemSettingsUrl = () =>
+  `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/system-settings`
 
 //auth api urls
 export const loginInitUrl = () =>
@@ -38,6 +40,8 @@ export const resendEmailUrl = ({ uuid, tenant_id }: { uuid: string; tenant_id: s
   `/administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/property/${uuid}/tenant/${tenant_id}/send-account-activation-email`
 export const activateMobileManagerUrl = ({ uuid }: { uuid: string }) =>
   `/administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/property/${uuid}/tenant`
+export const deactivateMobileManagerUrl = ({ uuid, tenant_id }: { uuid: string; tenant_id: string }) =>
+  `/administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/property/${uuid}/tenant/${tenant_id}/deactivate`
 
 //cylinder api urls
 export const cylinderListUrl = () =>

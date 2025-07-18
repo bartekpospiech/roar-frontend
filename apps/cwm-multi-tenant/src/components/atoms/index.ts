@@ -1,4 +1,5 @@
 export * from './activate-app-user/activate-app-user'
+export * from './deactivate-app-user/deactivate-app-user'
 export * from './auth-footer/auth-footer'
 export * from './auth-form/auth-form'
 export * from './auth-title/auth-title'
@@ -19,6 +20,7 @@ export * from './shortcuts/shortcuts'
 export * from './time-reach/time-reach'
 export * from './validity-settings/validity-settings'
 export * from './report-key/report-key'
+export * from './notifications/notifications'
 
 //hooks
 export * from './search-form/search-form.hook'

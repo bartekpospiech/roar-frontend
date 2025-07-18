@@ -1,22 +1,22 @@
 import { KeyResult } from '@roar/api'
-import { CheckIcon, KeyDynamic, KeyNormal, RefreshCircleIcon, XMarkIcon } from '@roar/icons'
+import { CheckIcon, KeyDynamic, KeyNormalIcon, RefreshCircleIcon, XMarkIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import {
   Box,
   Breadcrumb,
   ColumnDef,
+  Container,
   Drawer,
   Heading,
   Image,
   Table,
+  Tag,
   Text,
-  useControllableState,
   useDisclosure,
   useTablePagination,
 } from '@roar/ui'
-import { Container, Tag } from '@roar/ui-v2'
 import { formatLabel, keySearchOptions, variantMap } from '@roar/utils'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useRecoilValue } from 'recoil'
 
@@ -29,7 +29,7 @@ const KeyList = (): JSX.Element => {
   const searchForm = useRecoilValue(searchFormState)
   const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
   const { t } = useTranslation('keys')
-  const { isOpen, onOpen, onClose } = useDisclosure()
+  const { open, onOpen, onClose } = useDisclosure()
   const keysColumns = useMemo<ColumnDef<KeyResult>[]>(
     () => [
       {
@@ -37,7 +37,7 @@ const KeyList = (): JSX.Element => {
         accessorKey: 'type',
         id: 'type',
         cell: ({ getValue }) => (
-          <>{getValue() === 'DYNAMIC' ? <KeyDynamic color="brand.800" /> : <KeyNormal color="brand.800" />}</>
+          <>{getValue() === 'DYNAMIC' ? <KeyDynamic color="brand.800" /> : <KeyNormalIcon color="brand.800" />}</>
         ),
         enableSorting: false,
       },
@@ -46,7 +46,7 @@ const KeyList = (): JSX.Element => {
         accessorKey: 'marking',
         id: 'marking',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} fontSize="sm">
+          <Text lineClamp={1} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -56,7 +56,7 @@ const KeyList = (): JSX.Element => {
         accessorKey: 'name',
         id: 'name',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} fontSize="sm" textOverflow="ellipsis" wordBreak="break-all">
+          <Text lineClamp={1} fontSize="sm" textOverflow="ellipsis" wordBreak="break-all">
             {getValue() as string}
           </Text>
         ),
@@ -85,7 +85,7 @@ const KeyList = (): JSX.Element => {
               : `${row.assignedTo?.identifier}`
             : '',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} fontSize="sm">
+          <Text lineClamp={1} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -117,13 +117,9 @@ const KeyList = (): JSX.Element => {
     statusFilter,
   })
 
-  const [status, setStatus] = useControllableState<string[]>({
-    defaultValue: [],
-  })
+  const [status, setStatus] = useState<string[]>([])
 
-  const [type, setType] = useControllableState<string[]>({
-    defaultValue: [],
-  })
+  const [type, setType] = useState<string[]>([])
 
   const searchFormOptions = {
     options: keySearchOptions(t).map(option => ({
@@ -168,7 +164,7 @@ const KeyList = (): JSX.Element => {
           </Box>
         </Box>
       </Container>
-      <Drawer header={t('filter')} isOpen={isOpen} onClose={onClose} id="key_filters">
+      <Drawer header={t('filter')} open={open} onClose={onClose} id="key_filters">
         <KeyListFilters status={status} type={type} setStatus={setStatus} setType={setType} />
       </Drawer>
     </>

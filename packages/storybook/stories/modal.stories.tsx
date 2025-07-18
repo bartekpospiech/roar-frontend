@@ -1,4 +1,5 @@
-import { Button, Center, Modal } from '@roar/ui'
+import { Modal } from '@roar/ui'
+import { Button, Center } from '@roar/ui'
 import { useState } from 'react'
 
 import type { Meta, StoryObj } from '@storybook/react'

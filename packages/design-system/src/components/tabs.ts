@@ -1,57 +1,45 @@
-import { defineStyle } from '@chakra-ui/react'
+import { defineSlotRecipe } from '@chakra-ui/react'
+import { tabsAnatomy } from '@chakra-ui/react/anatomy'
 
-type Dict = Record<string, unknown>
-
-export const Tabs: Dict = defineStyle({
+export const tabsRecipe = defineSlotRecipe({
+  slots: tabsAnatomy.keys(),
   variants: {
-    line: {
-      tab: {
-        color: 'blackAlpha.700',
-        _selected: {
-          color: 'primary.default',
-          borderBottomWidth: '3px',
-          mb: '-2px',
-          borderColor: 'primary.light',
+    variant: {
+      line: {
+        indicator: {
+          h: 2,
         },
-        _active: {
-          bgColor: 'white',
-          color: 'primary.default',
+        trigger: {
+          h: 'unset',
+          color: '{colors.blackAlpha.700}',
+          fontSize: 'md',
+          fontWeight: 400,
+          _selected: {
+            color: '{colors.primary.default}',
+            _horizontal: {
+              '--indicator-color': '{colors.primary.light}',
+              '--indicator-thickness': '3px',
+            },
+          },
+        },
+        list: {
+          borderBottomWidth: '1px',
+        },
+        content: {
+          w: 'full',
+          py: 4,
         },
       },
-      tablist: {
-        borderBottom: '1px',
-      },
-      tabpanel: {
-        w: 'full',
-        py: 4,
+    },
+    size: {
+      md: {
+        trigger: {
+          padding: 4,
+        },
       },
     },
   },
-  sizes: {
-    md: {
-      tab: {
-        padding: 4,
-        _selected: {
-          color: 'primary.default',
-          borderBottomWidth: '3px',
-        },
-        _active: {
-          bgColor: 'white',
-          color: 'primary.default',
-        },
-        _focus: {
-          bgColor: 'transparent',
-        },
-        _hover: {
-          cursor: 'pointer',
-        },
-      },
-      tabpanel: {
-        padding: 0,
-      },
-    },
-  },
-  defaultProps: {
+  defaultVariants: {
     variant: 'line',
     size: 'md',
   },

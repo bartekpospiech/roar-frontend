@@ -9,7 +9,7 @@ export const CylinderDetailsTabs = (): JSX.Element => {
   const { t } = useTranslation('cylinders')
 
   return (
-    <Tabs tabs={CylinderDetailsTabsSchema(t)} size="md" mt={4} variant="line" isLazy={true} lazyBehavior="unmount">
+    <Tabs tabs={CylinderDetailsTabsSchema(t)} defaultValue="0" mt={4} lazyMount unmountOnExit>
       <CylinderInformationTab />
       <NotFound />
       <NotFound />

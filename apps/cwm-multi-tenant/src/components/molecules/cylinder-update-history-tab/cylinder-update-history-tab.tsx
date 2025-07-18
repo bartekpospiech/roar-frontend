@@ -1,6 +1,5 @@
 import { useTranslation } from '@roar/locales'
-import { ColumnDef, Heading, Stack, Table, Text } from '@roar/ui'
-import { Tag } from '@roar/ui-v2'
+import { ColumnDef, Heading, Stack, Table, Tag, Text } from '@roar/ui'
 import { useMemo } from 'react'
 
 import { NotFound } from '@/components'
@@ -17,7 +16,7 @@ export const CylinderUpdateHistoryTab = () => {
         accessorKey: 'created',
         id: 'created',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={60} fontSize="sm">
+          <Text lineClamp={1} w={60} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -27,7 +26,7 @@ export const CylinderUpdateHistoryTab = () => {
         accessorKey: 'type',
         id: 'type',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} maxW={60} fontSize="sm">
+          <Text lineClamp={1} maxW={60} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -63,7 +62,7 @@ export const CylinderUpdateHistoryTab = () => {
         header: t('requested_by'),
         accessorKey: 'requestedBy',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} maxW={60} fontSize="sm">
+          <Text lineClamp={1} maxW={60} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -73,7 +72,7 @@ export const CylinderUpdateHistoryTab = () => {
         header: t('finished'),
         accessorKey: 'finishedTime',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} maxW={60} fontSize="sm">
+          <Text lineClamp={1} maxW={60} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -83,7 +82,7 @@ export const CylinderUpdateHistoryTab = () => {
     [t]
   )
   return (
-    <Stack spacing={6} w="full" my={6} alignItems="stretch">
+    <Stack gap={6} w="full" my={6} alignItems="stretch">
       <Heading as="h3" fontSize="lg">
         {t('update_history')}
       </Heading>
@@ -91,6 +90,7 @@ export const CylinderUpdateHistoryTab = () => {
         <Table
           data={historyDummy}
           columns={cylinderHistoryColumns}
+          defaultSortBy="created"
           page={1}
           count={3}
           pageSize={10}

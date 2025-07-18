@@ -1,6 +1,5 @@
 import { useTranslation } from '@roar/locales'
-import { useControllableState } from '@roar/ui'
-import { ChangeEvent, useEffect } from 'react'
+import { ChangeEvent, useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useRecoilState } from 'recoil'
 
@@ -19,12 +18,8 @@ export const useSearchForm = ({ options = [] }: useSearchFormProps) => {
   const { pathname } = useLocation()
   const { t } = useTranslation()
 
-  const [searchValue, setSearchValue] = useControllableState<string>({
-    defaultValue: '',
-  })
-  const [selectedAttribute, setSelectedAttribute] = useControllableState<string>({
-    defaultValue: '',
-  })
+  const [searchValue, setSearchValue] = useState<string>('')
+  const [selectedAttribute, setSelectedAttribute] = useState<string>('')
   const [searchForm, setSearchForm] = useRecoilState(searchFormState)
 
   useEffect(() => {

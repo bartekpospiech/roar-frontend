@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Card Component > renders correctly with default props 1`] = `
+<DocumentFragment>
+  <div
+    class="chakra-stack css-1r6bisx"
+  >
+    <div
+      class="css-yytjtr"
+    >
+      Test Content
+    </div>
+  </div>
+</DocumentFragment>
+`;

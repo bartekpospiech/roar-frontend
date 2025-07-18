@@ -1,6 +1,5 @@
 import { useTranslation } from '@roar/locales'
-import { ColumnDef, Flex, Heading, Stack, Table, Text } from '@roar/ui'
-import { Tag } from '@roar/ui-v2'
+import { ColumnDef, Flex, Heading, Stack, Table, Tag, Text } from '@roar/ui'
 import { useMemo } from 'react'
 
 import { NotFound, RequestAuditTrail } from '@/components'
@@ -17,7 +16,7 @@ export const CylinderAuditTrailTab = () => {
         accessorKey: 'date',
         id: 'date',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} maxW={60} fontSize="sm">
+          <Text lineClamp={1} maxW={60} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -28,7 +27,7 @@ export const CylinderAuditTrailTab = () => {
         accessorKey: 'name',
         id: 'Name',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} maxW={48} fontSize="sm">
+          <Text lineClamp={1} maxW={48} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -39,7 +38,7 @@ export const CylinderAuditTrailTab = () => {
         accessorKey: 'marking',
         id: 'Marking',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} maxW={48} fontSize="sm" fontWeight="bold">
+          <Text lineClamp={1} maxW={48} fontSize="sm" fontWeight="bold">
             {getValue()}
           </Text>
         ),
@@ -50,7 +49,7 @@ export const CylinderAuditTrailTab = () => {
         accessorKey: 'assignedTo',
         id: 'assignedTo',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} maxW={60} fontSize="sm">
+          <Text lineClamp={1} maxW={60} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -60,7 +59,7 @@ export const CylinderAuditTrailTab = () => {
         header: t('command'),
         accessorKey: 'command',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} maxW={48} fontSize="sm">
+          <Text lineClamp={1} maxW={48} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -95,7 +94,7 @@ export const CylinderAuditTrailTab = () => {
     [t]
   )
   return (
-    <Stack spacing={6} w="full" my={6} alignItems="stretch">
+    <Stack gap={6} w="full" my={6} alignItems="stretch">
       <Flex justifyContent="space-between" alignItems="center" mb={3}>
         <Heading as="h3" fontSize="lg">
           {t('audit_trail')}
@@ -106,6 +105,7 @@ export const CylinderAuditTrailTab = () => {
         <Table
           data={auditTrailDummy}
           columns={auditTrailColumns}
+          defaultSortBy="name"
           page={1}
           count={3}
           pageSize={10}

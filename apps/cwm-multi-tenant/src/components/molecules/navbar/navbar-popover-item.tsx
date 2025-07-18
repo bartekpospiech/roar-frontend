@@ -1,6 +1,6 @@
 import { useTranslation } from '@roar/locales'
-import { Box, Icon, Popover, Stack, Text } from '@roar/ui'
-import { Button } from '@roar/ui-v2'
+import { Box, Button, Icon, Popover, Stack, Text } from '@roar/ui'
+import { createElement } from 'react'
 import { NavLink } from 'react-router-dom'
 
 import { ProtectedComponent } from '@/components'
@@ -16,15 +16,16 @@ export const NavbarPopoverItem = ({ name, icon, paths }: NavbarComponentProps) =
       size="sm"
       id={name}
       variant="dark"
-      contentMargin={2}
       buttonTrigger={
         <Box>
           <Button size="md" variant="ghost" {...buttonStyles}>
-            <Icon icon={icon} ml="-1" cursor="pointer" />
+            <Icon ml="-1" cursor="pointer" size="lg" h="6" w="6">
+              {icon && createElement(icon)}
+            </Icon>
           </Button>
         </Box>
       }
-      placement="right-start"
+      positioning={{ placement: 'right-start' }}
     >
       <Stack background="blackAlpha.900" px={2}>
         {paths.map(item =>

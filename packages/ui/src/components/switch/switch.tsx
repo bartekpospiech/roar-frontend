@@ -1,37 +1,24 @@
-import { Switch as ChakraSwitch, SwitchProps as ChakraSwitchProps, Flex, FormLabel } from '@chakra-ui/react'
-
-import { FormControl } from '../form/form-control'
+import { Switch as ChakraSwitch } from '@chakra-ui/react'
 
 type SwitchProps = {
-  id: string
+  checked: boolean
+  onCheckedChange: (checked: boolean) => void
+  size?: 'sm' | 'md' | 'lg'
   label?: string
-  isChecked?: boolean
-  isReadOnly?: boolean
-  isDisabled?: boolean
-} & ChakraSwitchProps
+}
 
-export const Switch = ({
-  id,
-  label,
-  isChecked,
-  isReadOnly,
-  isDisabled,
-  ...ChakraSwitchProps
-}: SwitchProps): JSX.Element => (
-  <FormControl>
-    <Flex justifyContent="flex-start" alignItems="center">
-      {label && (
-        <FormLabel htmlFor={id} mb={0}>
-          {label}
-        </FormLabel>
-      )}
-      <ChakraSwitch
-        id={id}
-        isChecked={isChecked}
-        isReadOnly={isReadOnly}
-        isDisabled={isDisabled}
-        {...ChakraSwitchProps}
-      />
-    </Flex>
-  </FormControl>
+export const Switch = ({ checked, label, onCheckedChange, size = 'lg' }: SwitchProps) => (
+  <ChakraSwitch.Root
+    checked={checked}
+    onCheckedChange={e => onCheckedChange(e.checked)}
+    my={3}
+    size={size}
+    data-testid="switch-root"
+  >
+    <ChakraSwitch.HiddenInput />
+    <ChakraSwitch.Control>
+      <ChakraSwitch.Thumb />
+    </ChakraSwitch.Control>
+    <ChakraSwitch.Label>{label}</ChakraSwitch.Label>
+  </ChakraSwitch.Root>
 )

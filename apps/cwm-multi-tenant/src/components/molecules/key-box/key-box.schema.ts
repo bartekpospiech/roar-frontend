@@ -15,7 +15,7 @@ export const keys: KeysProps = [
     type: 'key',
     name: 'N/A',
     id: crypto.randomUUID(),
-    batteryStatus: 0,
+    batteryStatus: 80,
     firmwareVersion: 'N/A',
     timeInKey: new Date().toLocaleDateString('en-GB', {
       year: 'numeric',

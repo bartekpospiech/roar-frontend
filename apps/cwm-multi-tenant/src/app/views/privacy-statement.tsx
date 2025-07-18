@@ -1,5 +1,4 @@
-import { Heading, Link } from '@roar/ui'
-import { Container, Stack, Text } from '@roar/ui-v2'
+import { Container, Heading, Link, Stack, Text } from '@roar/ui'
 
 const PrivacyStatement = () => {
   return (

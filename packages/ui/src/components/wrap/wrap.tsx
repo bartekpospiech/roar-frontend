@@ -1,3 +1,1 @@
-import { Wrap } from '@chakra-ui/react'
-
-export { Wrap }
+export { Wrap } from '@chakra-ui/react'
