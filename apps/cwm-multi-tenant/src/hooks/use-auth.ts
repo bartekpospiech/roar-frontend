@@ -1,15 +1,13 @@
 import { loginInit, loginStatus, logout } from '@roar/api'
-import { useControllableState } from '@roar/ui'
-import { toaster } from '@roar/ui-v2'
+import { toaster } from '@roar/ui'
 import { cookieService, errorCodes } from '@roar/utils'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 import { basePath } from '@/constants'
 
 export const useLogin = () => {
-  const [loading, setLoading] = useControllableState({
-    defaultValue: false,
-  })
+  const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
 
   const handleSubmit = async (value: string) => {
@@ -69,9 +67,7 @@ export const useLogin = () => {
 }
 
 export const useLogout = () => {
-  const [isLoggingOut, setIsLoggingOut] = useControllableState({
-    defaultValue: false,
-  })
+  const [isLoggingOut, setIsLoggingOut] = useState(false)
 
   const handleLogout = async () => {
     setIsLoggingOut(true)

@@ -1,5 +1,5 @@
 import { useTranslation } from '@roar/locales'
-import { Flex, Radio, RadioGroup, Text } from '@roar/ui'
+import { Flex, RadioGroup, Text } from '@roar/ui'
 
 type PrintReceiptsProps = {
   value: string
@@ -16,15 +16,18 @@ export const PrintReceipts = ({ value, onChange }: PrintReceiptsProps): JSX.Elem
       <RadioGroup
         name="print-receipts"
         value={value}
-        onChange={onChange}
+        onValueChange={onChange}
         display="flex"
-        flexDirection="column"
+        direction="column"
         gap={4}
         defaultValue="separately"
-      >
-        <Radio value="separately" label={t('separately')} />
-        <Radio value="combined" label={t('combined')} />
-      </RadioGroup>
+        items={items}
+      />
     </Flex>
   )
 }
+
+const items = [
+  { label: 'separately', value: 'separately' },
+  { label: 'combined', value: 'combined' },
+]

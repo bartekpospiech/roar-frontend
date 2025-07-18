@@ -1,104 +1,106 @@
-import { defineStyle, defineStyleConfig } from '@chakra-ui/react'
+import { defineSlotRecipe } from '@chakra-ui/react'
+import { tagAnatomy } from '@chakra-ui/react/anatomy'
 
-type Dict = Record<string, unknown>
-
-export const Tag: Dict = defineStyleConfig({
-  baseStyle: {
-    container: defineStyle({
+export const tagRecipe = defineSlotRecipe({
+  slots: tagAnatomy.keys(),
+  base: {
+    root: {
       border: '1px solid',
       borderColor: 'transparent',
       borderRadius: 'full',
-    }),
-    label: defineStyle({
+    },
+    label: {
       whiteSpace: 'normal',
       overflow: 'visible',
       textWrap: 'nowrap',
       textOverflow: 'clip',
-    }),
-    closeButton: defineStyle({
+    },
+    closeTrigger: {
       fontSize: '20px',
-      color: 'primary.light',
+      color: '{colors.primary.light}',
       opacity: '1',
-    }),
-  },
-  sizes: {
-    sm: { fontSize: 'sm', container: { px: 2, py: 1 } },
-    md: { fontSize: 'sm', container: { px: 4, py: '6px' } },
-    lg: { fontSize: 'base', container: { px: 6, py: 2 } },
+    },
   },
   variants: {
-    subtle: {
-      container: {
-        bg: 'brand.100',
-        color: 'brand.600',
-        borderColor: 'brand.400',
-      },
-      label: {
-        fontWeight: '400',
-      },
+    size: {
+      sm: { root: { px: 2, py: 1, fontSize: 'sm' } },
+      md: { root: { px: 4, py: '6px', fontSize: 'sm' } },
+      lg: { root: { px: 6, py: 2, fontSize: 'base' } },
     },
-    solid: {
-      container: {
-        bg: 'brand.100',
-        borderColor: 'brand.400',
+    variant: {
+      subtle: {
+        root: {
+          bg: '{colors.brand.100}',
+          color: '{colors.brand.600}',
+          borderColor: '{colors.brand.400}',
+        },
+        label: {
+          fontWeight: '400',
+        },
       },
-      label: {
-        color: 'primary.default',
-        fontWeight: '400',
+      solid: {
+        root: {
+          bg: '{colors.brand.100}',
+          borderColor: '{colors.brand.400}',
+        },
+        label: {
+          color: '{colors.primary.default}',
+          fontWeight: '400',
+        },
       },
-    },
-    warning: {
-      container: {
-        bg: 'yellow.100',
-        borderColor: 'yellow.300',
+      warning: {
+        root: {
+          bg: '{colors.yellow.100}',
+          borderColor: '{colors.yellow.300}',
+        },
+        label: {
+          color: '{colors.blackAlpha.900}',
+          fontWeight: '400',
+        },
       },
-      label: {
-        color: 'blackAlpha.900',
-        fontWeight: '400',
+      danger: {
+        root: {
+          bg: '{colors.red.100}',
+          borderColor: '{colors.red.200}',
+        },
+        label: {
+          color: '{colors.red.700}',
+          fontWeight: '400',
+        },
       },
-    },
-    danger: {
-      container: {
-        bg: 'red.100',
-        borderColor: 'red.200',
+      error: {
+        root: {
+          bg: '{colors.error}',
+          borderColor: '{colors.error}',
+        },
+        label: {
+          color: 'white',
+          fontWeight: '400',
+        },
       },
-      label: {
-        color: 'red.700',
-        fontWeight: '400',
+      gray: {
+        root: {
+          bg: '{colors.blackAlpha.100}',
+          borderColor: '{colors.blackAlpha.300}',
+        },
+        label: {
+          color: '{colors.blackAlpha.800}',
+          fontWeight: '400',
+        },
       },
-    },
-    error: {
-      container: {
-        bg: 'error',
-        borderColor: 'error',
-      },
-      label: {
-        color: 'white',
-        fontWeight: '400',
-      },
-    },
-    gray: {
-      container: {
-        bg: 'blackAlpha.100',
-        borderColor: 'blackAlpha.300',
-      },
-      label: {
-        color: 'blackAlpha.800',
-        fontWeight: '400',
-      },
-    },
-    success: {
-      container: {
-        bg: 'green.100',
-        borderColor: 'green.400',
-      },
-      label: {
-        color: 'success',
-        fontWeight: '400',
+      success: {
+        root: {
+          bg: '{colors.green.100}',
+          borderColor: '{colors.green.400}',
+        },
+        label: {
+          color: '{colors.success}',
+          fontWeight: '400',
+        },
       },
     },
   },
-  defaultProps: {
+  defaultVariants: {
     size: 'md',
   },
 })

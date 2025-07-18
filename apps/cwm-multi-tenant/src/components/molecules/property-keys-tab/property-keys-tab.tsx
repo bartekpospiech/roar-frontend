@@ -17,7 +17,7 @@ export const PropertyKeysTab = () => {
         accessorKey: 'marking',
         id: 'Marking',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={48} fontSize="sm" fontWeight="bold">
+          <Text lineClamp={1} w={48} fontSize="sm" fontWeight="bold">
             {getValue()}
           </Text>
         ),
@@ -27,7 +27,7 @@ export const PropertyKeysTab = () => {
         accessorKey: 'name',
         id: 'Name',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={60} fontSize="sm">
+          <Text lineClamp={1} w={60} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -37,7 +37,7 @@ export const PropertyKeysTab = () => {
         accessorKey: 'secondMarking',
         id: 'SecondMarking',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} w={60} fontSize="sm">
+          <Text lineClamp={1} w={60} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -51,6 +51,7 @@ export const PropertyKeysTab = () => {
         <Table
           data={keysProperty}
           columns={keysColumns}
+          defaultSortBy="marking"
           page={1}
           count={3}
           pageSize={10}

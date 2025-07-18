@@ -1,11 +1,11 @@
-import { Providers } from '@roar/ui'
+import { Provider } from '@roar/ui'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 
 import ReactQueryProvider from './react-query-provider'
 import { LandingPage } from './views/landing-page'
 
 export const App = (): JSX.Element => (
-  <Providers>
+  <Provider>
     <BrowserRouter>
       <ReactQueryProvider>
         <Routes>
@@ -13,5 +13,5 @@ export const App = (): JSX.Element => (
         </Routes>
       </ReactQueryProvider>
     </BrowserRouter>
-  </Providers>
+  </Provider>
 )

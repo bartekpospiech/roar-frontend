@@ -1,8 +1,7 @@
-import { As, Menu as ChakraMenu, MenuProps as ChakraMenuProps, MenuButton, MenuItem, MenuList } from '@chakra-ui/react'
+import { Menu as ChakraMenu, MenuRootProps } from '@chakra-ui/react'
 import { ReactNode } from 'react'
 
-import { Icon } from '../icon/icon'
-import { LinkOverlay } from '../link/link-overlay'
+import { Portal } from '../portal/portal'
 
 type MenuLinkProps = {
   children: ReactNode
@@ -10,39 +9,26 @@ type MenuLinkProps = {
     label: string
     id: string
     href: string
-    icon?: As
     testId?: string
   }[]
-  autoSelect?: boolean
-  closeOnSelect?: boolean
-  iconMr?: number
   testId?: string
-  color?: string
-} & ChakraMenuProps
+} & MenuRootProps
 
-export const MenuLink = ({
-  children,
-  options,
-  iconMr,
-  closeOnSelect = false,
-  color = 'blackAlpha.700',
-  autoSelect = false,
-  testId,
-  ...ChakraMenuProps
-}: MenuLinkProps): JSX.Element => (
-  <ChakraMenu closeOnSelect={closeOnSelect} autoSelect={autoSelect} isLazy {...ChakraMenuProps}>
-    <MenuButton data-testid={testId} color={color}>
+export const MenuLink = ({ children, options, testId, ...rest }: MenuLinkProps): JSX.Element => (
+  <ChakraMenu.Root {...rest}>
+    <ChakraMenu.Trigger asChild data-test-id={testId}>
       {children}
-    </MenuButton>
-    <MenuList>
-      {options?.map(({ id, label, icon, href, testId }) => (
-        <LinkOverlay key={id} href={href} _hover={{ textDecoration: 'none' }}>
-          <MenuItem data-testid={testId}>
-            {icon && <Icon icon={icon} mr={iconMr} />}
-            {label}
-          </MenuItem>
-        </LinkOverlay>
-      ))}
-    </MenuList>
-  </ChakraMenu>
+    </ChakraMenu.Trigger>
+    <Portal>
+      <ChakraMenu.Positioner>
+        <ChakraMenu.Content>
+          {options?.map(({ id, href, label, testId }) => (
+            <ChakraMenu.Item key={id} value={label} data-testid={testId} asChild>
+              <a href={href}>{label}</a>
+            </ChakraMenu.Item>
+          ))}
+        </ChakraMenu.Content>
+      </ChakraMenu.Positioner>
+    </Portal>
+  </ChakraMenu.Root>
 )

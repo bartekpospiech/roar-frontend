@@ -1,61 +1,35 @@
-import { defineStyle } from '@chakra-ui/react'
+import { defineSlotRecipe } from '@chakra-ui/react'
+import { menuAnatomy } from '@chakra-ui/react/anatomy'
 
-type Dict = Record<string, unknown>
-
-export const Menu: Dict = defineStyle({
-  baseStyle: {
-    list: defineStyle({
+export const menuRecipe = defineSlotRecipe({
+  slots: menuAnatomy.keys(),
+  base: {
+    content: {
       borderRadius: 'lg',
-      borderColor: 'blackAlpha.400',
+      borderColor: '{colors.blackAlpha.400}',
       borderWidth: '1px',
       boxShadow: 'lg',
       overflowY: 'auto',
-      maxH: '247px',
+      maxH: '260px',
       px: 2,
-    }),
-    item: defineStyle({
+    },
+    item: {
       display: 'flex',
-      color: 'blackAlpha.800',
-      _focus: { bg: 'brand.100' },
-      _hover: { bg: 'brand.100' },
-      svg: {
-        color: 'primary.default',
-      },
-    }),
-    groupTitle: defineStyle({
-      color: 'blackAlpha.900',
-      fontWeight: 'normal',
-      fontSize: 'md',
-      textTransform: 'uppercase',
-      letterSpacing: 'wide',
-      borderBottom: '1px solid',
-      borderColor: 'blackAlpha.300',
-      pb: 2,
-    }),
-    button: defineStyle({
-      display: 'inline-flex',
-      w: 'fit-content',
-      alignItems: 'center',
-      justifyContent: 'center',
-    }),
+      color: '{colors.blackAlpha.800}',
+      _focus: { bg: '{colors.brand.100}' },
+      _hover: { bg: '{colors.brand.100}', cursor: 'pointer' },
+    },
   },
   variants: {
-    simple: {
-      button: {
-        border: 'none',
-        color: 'blackAlpha.700',
-        p: 'unset',
-      },
-    },
-    grey: {
-      button: {
-        border: '2px solid',
-        borderColor: 'blackAlpha.300',
-        borderRadius: 'base',
-        color: 'brand.600',
-        fontWeight: 'semibold',
-        px: 6,
-        h: 12,
+    size: {
+      md: {
+        content: {
+          minW: '3xs',
+        },
+        item: {
+          fontSize: 'md',
+          py: 2,
+        },
       },
     },
   },

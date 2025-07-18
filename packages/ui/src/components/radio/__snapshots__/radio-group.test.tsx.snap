@@ -1,0 +1,158 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders correctly and matches snapshot 1`] = `
+<DocumentFragment>
+  <div
+    aria-labelledby="radio-group::r0::label"
+    aria-orientation="vertical"
+    class="chakra-radio-group__root css-1vu2yqv"
+    data-orientation="vertical"
+    data-part="root"
+    data-scope="radio-group"
+    dir="ltr"
+    id="radio-group::r0:"
+    role="radiogroup"
+    style="position: relative;"
+  >
+    <div
+      class="chakra-stack css-aejenj"
+    >
+      <label
+        class="chakra-radio-group__item css-1myu7rh"
+        data-orientation="vertical"
+        data-part="item"
+        data-scope="radio-group"
+        data-ssr=""
+        data-state="checked"
+        dir="ltr"
+        for="radio-group::r0::radio:input:option1"
+        id="radio-group::r0::radio:option1"
+      >
+        <input
+          checked=""
+          data-ownedby="radio-group::r0:"
+          id="radio-group::r0::radio:input:option1"
+          name=":r0:"
+          style="border: 0px; height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap; word-wrap: normal;"
+          type="radio"
+          value="option1"
+        />
+        <span
+          aria-hidden="true"
+          class="css-3eyrkm"
+          data-checked=""
+          data-orientation="vertical"
+          data-part="item-control"
+          data-scope="radio-group"
+          data-ssr=""
+          data-state="checked"
+          dir="ltr"
+          id="radio-group::r0::radio:control:option1"
+        >
+          <span
+            class="dot"
+          />
+        </span>
+        <span
+          class="chakra-radio-group__itemText css-0"
+          data-orientation="vertical"
+          data-part="item-text"
+          data-scope="radio-group"
+          data-ssr=""
+          data-state="checked"
+          dir="ltr"
+          id="radio-group::r0::radio:label:option1"
+        >
+          Option 1
+        </span>
+      </label>
+      <label
+        class="chakra-radio-group__item css-1myu7rh"
+        data-orientation="vertical"
+        data-part="item"
+        data-scope="radio-group"
+        data-ssr=""
+        data-state="unchecked"
+        dir="ltr"
+        for="radio-group::r0::radio:input:option2"
+        id="radio-group::r0::radio:option2"
+      >
+        <input
+          data-ownedby="radio-group::r0:"
+          id="radio-group::r0::radio:input:option2"
+          name=":r0:"
+          style="border: 0px; height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap; word-wrap: normal;"
+          type="radio"
+          value="option2"
+        />
+        <span
+          aria-hidden="true"
+          class="css-3eyrkm"
+          data-orientation="vertical"
+          data-part="item-control"
+          data-scope="radio-group"
+          data-ssr=""
+          data-state="unchecked"
+          dir="ltr"
+          id="radio-group::r0::radio:control:option2"
+        />
+        <span
+          class="chakra-radio-group__itemText css-0"
+          data-orientation="vertical"
+          data-part="item-text"
+          data-scope="radio-group"
+          data-ssr=""
+          data-state="unchecked"
+          dir="ltr"
+          id="radio-group::r0::radio:label:option2"
+        >
+          Option 2
+        </span>
+      </label>
+      <label
+        class="chakra-radio-group__item css-1myu7rh"
+        data-orientation="vertical"
+        data-part="item"
+        data-scope="radio-group"
+        data-ssr=""
+        data-state="unchecked"
+        dir="ltr"
+        for="radio-group::r0::radio:input:option3"
+        id="radio-group::r0::radio:option3"
+      >
+        <input
+          data-ownedby="radio-group::r0:"
+          id="radio-group::r0::radio:input:option3"
+          name=":r0:"
+          style="border: 0px; height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap; word-wrap: normal;"
+          type="radio"
+          value="option3"
+        />
+        <span
+          aria-hidden="true"
+          class="css-3eyrkm"
+          data-orientation="vertical"
+          data-part="item-control"
+          data-scope="radio-group"
+          data-ssr=""
+          data-state="unchecked"
+          dir="ltr"
+          id="radio-group::r0::radio:control:option3"
+        />
+        <span
+          class="chakra-radio-group__itemText css-0"
+          data-orientation="vertical"
+          data-part="item-text"
+          data-scope="radio-group"
+          data-ssr=""
+          data-state="unchecked"
+          dir="ltr"
+          id="radio-group::r0::radio:label:option3"
+        >
+          Option 3
+        </span>
+      </label>
+    </div>
+  </div>
+</DocumentFragment>
+`;

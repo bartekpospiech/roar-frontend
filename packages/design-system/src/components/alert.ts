@@ -1,32 +1,50 @@
-import { defineStyleConfig } from '@chakra-ui/react'
-import { colorStatus } from '@roar/utils'
+import { alertAnatomy } from '@chakra-ui/react/anatomy'
+import { defineSlotRecipe } from '@chakra-ui/react'
 
-type Dict = Record<string, unknown>
-
-export const Alert: Dict = defineStyleConfig({
-  baseStyle: ({ status }) => ({
-    container: {
-      p: 3,
-      borderRadius: 'md',
-      bgColor: 'white',
-      maxW: 'md',
-      w: 'md',
-      boxShadow: '0px 0px 20px rgba(0, 0, 0, 0.1)',
+export const alertSlotRecipe = defineSlotRecipe({
+  slots: alertAnatomy.keys(),
+  base: {
+    root: {
+      borderRadius: 'sm',
+      padding: 2,
+      borderLeftWidth: '3px',
+      borderLeftRadius: 'md',
     },
     title: {
-      fontWeight: '700',
-      color: 'blackAlpha.700',
-      fontSize: 16,
-      lineHeight: 2,
+      color: '{colors.black}',
     },
-    description: {
-      color: 'blackAlpha.600',
-      fontSize: 13,
+    indicator: {
+      h: 6,
+      w: 6,
     },
-    icon: {
-      color: colorStatus(status),
-      mt: 1,
-      ml: 1,
+  },
+  variants: {
+    status: {
+      info: {
+        root: {
+          borderLeftColor: '{colors.primary.light}',
+        },
+      },
+      warning: {
+        root: {
+          borderLeftColor: '{colors.warning}',
+        },
+      },
+      success: {
+        root: {
+          borderLeftColor: '{colors.green.500}',
+        },
+      },
+      error: {
+        root: {
+          borderLeftColor: '{colors.error}',
+        },
+      },
+      neutral: {
+        root: {
+          borderLeftColor: '{colors.blackAlpha.400}',
+        },
+      },
     },
-  }),
+  },
 })

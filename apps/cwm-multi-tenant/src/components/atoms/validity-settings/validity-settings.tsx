@@ -1,5 +1,5 @@
 import { useTranslation } from '@roar/locales'
-import { Flex, Radio, RadioGroup, Text } from '@roar/ui'
+import { Flex, RadioGroup, Text } from '@roar/ui'
 
 type ValiditySettingsProps = {
   value: string
@@ -16,16 +16,19 @@ export const ValiditySettings = ({ value, onChange }: ValiditySettingsProps): JS
       <RadioGroup
         name="validity"
         value={value}
-        onChange={onChange}
+        onValueChange={onChange}
         display="flex"
-        flexDirection="column"
+        direction="column"
         gap={4}
         defaultValue="always"
-      >
-        <Radio value="always" label={t('always_active')} />
-        <Radio value="inactive" label={t('inactive')} />
-        <Radio value="custom" label={t('active_between_dates')} />
-      </RadioGroup>
+        items={items}
+      />
     </Flex>
   )
 }
+
+const items = [
+  { label: 'always', value: 'always_active' },
+  { label: 'inactive', value: 'inactive' },
+  { label: 'custom', value: 'active_between_dates' },
+]

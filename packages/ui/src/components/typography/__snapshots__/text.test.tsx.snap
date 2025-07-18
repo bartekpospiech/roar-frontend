@@ -1,0 +1,11 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`matches snapshot 1`] = `
+<DocumentFragment>
+  <p
+    class="css-foouzf"
+  >
+    This is a description
+  </p>
+</DocumentFragment>
+`;

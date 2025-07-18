@@ -4,18 +4,18 @@ import {
   Box,
   Breadcrumb,
   ColumnDef,
+  Container,
   Drawer,
   Heading,
   Image,
   Table,
+  Tag,
   Text,
-  useControllableState,
   useDisclosure,
   useTablePagination,
 } from '@roar/ui'
-import { Container, Tag } from '@roar/ui-v2'
 import { formatLabel, propertySearchOptions, variantMap } from '@roar/utils'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useRecoilValue } from 'recoil'
 
@@ -27,7 +27,7 @@ import { searchFormState } from '@/store'
 const PropertyList = (): JSX.Element => {
   const searchForm = useRecoilValue(searchFormState)
   const { t } = useTranslation('properties')
-  const { isOpen, onOpen, onClose } = useDisclosure()
+  const { open, onOpen, onClose } = useDisclosure()
   const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
   const propertyColumns = useMemo<ColumnDef<PropertyResult>[]>(
     () => [
@@ -36,7 +36,7 @@ const PropertyList = (): JSX.Element => {
         accessorKey: 'identifier',
         id: 'identifier',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} fontSize="sm">
+          <Text lineClamp={1} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -46,7 +46,7 @@ const PropertyList = (): JSX.Element => {
         accessorKey: 'location',
         id: 'location',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} fontSize="sm">
+          <Text lineClamp={1} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -56,7 +56,7 @@ const PropertyList = (): JSX.Element => {
         accessorKey: 'address.street',
         id: 'street',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} fontSize="sm">
+          <Text lineClamp={1} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -66,7 +66,7 @@ const PropertyList = (): JSX.Element => {
         accessorKey: 'address.zipCode',
         id: 'zip_code',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} fontSize="sm">
+          <Text lineClamp={1} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -103,9 +103,7 @@ const PropertyList = (): JSX.Element => {
     statusFilter,
   })
 
-  const [status, setStatus] = useControllableState<string[]>({
-    defaultValue: [],
-  })
+  const [status, setStatus] = useState<string[]>([])
 
   const searchFormOptions = {
     options: propertySearchOptions(t).map(option => ({
@@ -148,7 +146,7 @@ const PropertyList = (): JSX.Element => {
           </Box>
         </Box>
       </Container>
-      <Drawer header={t('filter')} isOpen={isOpen} onClose={onClose} id="key_filters">
+      <Drawer header={t('filter')} open={open} onClose={onClose} id="key_filters">
         <PropertyListFilters status={status} setStatus={setStatus} />
       </Drawer>
     </>

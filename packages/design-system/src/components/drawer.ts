@@ -1,10 +1,10 @@
-import { defineStyleConfig } from '@chakra-ui/react'
+import { defineSlotRecipe } from '@chakra-ui/react'
+import { drawerAnatomy } from '@chakra-ui/react/anatomy'
 
-type Dict = Record<string, unknown>
-
-export const Drawer: Dict = defineStyleConfig({
-  baseStyle: {
-    overlay: {
+export const drawerRecipe = defineSlotRecipe({
+  slots: drawerAnatomy.keys(),
+  base: {
+    backdrop: {
       bg: 'rgba(0, 0, 0, 0.4)',
     },
     body: {
@@ -14,25 +14,27 @@ export const Drawer: Dict = defineStyleConfig({
       fontSize: 'xl',
       fontWeight: 'normal',
     },
-    dialog: {
+    content: {
       bg: 'white',
       padding: 2,
       boxShadow: '0px 0px 20px rgba(0, 0, 0, 0.3)',
     },
-    closeButton: {
-      color: 'gray.500',
+    closeTrigger: {
+      color: '{colors.gray.500}',
       w: '2.5rem',
       h: '2.5rem',
     },
   },
-  sizes: {
-    md: {
-      dialog: {
-        maxWidth: '391px',
+  variants: {
+    size: {
+      md: {
+        content: {
+          maxWidth: '391px',
+        },
       },
     },
   },
-  defaultProps: {
+  defaultVariants: {
     size: 'md',
   },
 })

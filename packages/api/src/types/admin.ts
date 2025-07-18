@@ -1629,7 +1629,7 @@ export interface SystemSettingsRemoteSettings {
    * @minLength 1
    * @maxLength 255
    */
-  globalUrl: string
+  generalUrl: string
   serverCaCertificate: CertificateDescription
   /**
    * Remote Service URL that will be used by Programing Devices. Usually it should be the same as globalUrl.

@@ -1,0 +1,87 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders correctly and matches snapshot 1`] = `
+<DocumentFragment>
+  <div
+    class="chakra-accordion__root css-ntifh7"
+    data-orientation="vertical"
+    data-part="root"
+    data-scope="accordion"
+    dir="ltr"
+    id="accordion::r0:"
+  >
+    <div
+      class="chakra-accordion__item css-u2xk17"
+      data-orientation="vertical"
+      data-part="item"
+      data-scope="accordion"
+      data-state="closed"
+      dir="ltr"
+      id="collapsible:accordion::r0::item:item-1"
+    >
+      <button
+        aria-controls="accordion::r0::content:item-1"
+        aria-disabled="false"
+        aria-expanded="false"
+        class="chakra-accordion__itemTrigger css-1axo36f"
+        data-orientation="vertical"
+        data-ownedby="accordion::r0:"
+        data-part="item-trigger"
+        data-scope="accordion"
+        data-state="closed"
+        dir="ltr"
+        id="accordion::r0::trigger:item-1"
+        type="button"
+      >
+        <div
+          class="chakra-stack css-1nabzf2"
+        >
+          First Item
+        </div>
+        <div
+          aria-hidden="true"
+          class="chakra-accordion__itemIndicator css-n8ltjf"
+          data-orientation="vertical"
+          data-part="item-indicator"
+          data-scope="accordion"
+          data-state="closed"
+          dir="ltr"
+        >
+          <svg
+            aria-hidden="true"
+            class="chakra-icon css-11o80zb"
+            fill="none"
+            focusable="false"
+            stroke-width="1"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M12 15C12.1971 15 12.3942 14.9346 12.5498 14.7946L18.7744 9.19273C19.0752 8.92197 19.0752 8.47382 18.7744 8.20307C18.4735 7.93231 17.9755 7.93231 17.6747 8.20307L12 13.3101L6.3253 8.20307C6.02445 7.93231 5.52649 7.93231 5.22564 8.20307C4.92479 8.47382 4.92479 8.92197 5.22564 9.19273L11.4502 14.7946C11.6058 14.9346 11.8029 15 12 15Z"
+            />
+          </svg>
+        </div>
+      </button>
+      <div
+        aria-labelledby="accordion::r0::trigger:item-1"
+        class="chakra-accordion__itemContent css-5can02"
+        data-collapsible=""
+        data-orientation="vertical"
+        data-part="item-content"
+        data-scope="accordion"
+        data-state="closed"
+        dir="ltr"
+        hidden=""
+        id="accordion::r0::content:item-1"
+        role="region"
+        style="--height: 0px; --width: 0px;"
+      >
+        <div
+          class="chakra-accordion__itemBody css-16ilhpn"
+        >
+          Some value
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;

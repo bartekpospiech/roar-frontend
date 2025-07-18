@@ -1,0 +1,87 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`matches snapshot when \`open\` is true 1`] = `
+<DocumentFragment>
+  <button
+    aria-controls="dialog:drawer:content"
+    aria-expanded="true"
+    aria-haspopup="dialog"
+    class="chakra-drawer__trigger css-0"
+    data-part="trigger"
+    data-scope="dialog"
+    data-state="open"
+    dir="ltr"
+    id="dialog:drawer:trigger"
+    type="button"
+  />
+  <div
+    class="chakra-drawer__positioner css-s2p4su"
+    data-part="positioner"
+    data-scope="dialog"
+    dir="ltr"
+    id="dialog:drawer:positioner"
+  >
+    <div
+      aria-describedby="dialog:drawer:description"
+      aria-labelledby="dialog:drawer:title"
+      aria-modal="true"
+      class="chakra-drawer__content css-6fan8b"
+      data-part="content"
+      data-scope="dialog"
+      data-state="open"
+      dir="ltr"
+      id="dialog:drawer:content"
+      role="dialog"
+      tabindex="-1"
+    >
+      <button
+        aria-label="Close"
+        class="chakra-button chakra-drawer__closeTrigger css-1nni02m"
+        data-part="close-trigger"
+        data-scope="dialog"
+        data-testid="close-trigger"
+        dir="ltr"
+        id="dialog:drawer:close"
+        type="button"
+      >
+        <svg
+          class="css-kqzqgg"
+          viewBox="0 0 24 24"
+        >
+          <path
+            clip-rule="evenodd"
+            d="M18.7071 6.70711C19.0976 6.31658 19.0976 5.68342 18.7071 5.29289C18.3166 4.90237 17.6834 4.90237 17.2929 5.29289L12 10.5858L6.70711 5.29289C6.31658 4.90237 5.68342 4.90237 5.29289 5.29289C4.90237 5.68342 4.90237 6.31658 5.29289 6.70711L10.5858 12L5.29289 17.2929C4.90237 17.6834 4.90237 18.3166 5.29289 18.7071C5.68342 19.0976 6.31658 19.0976 6.70711 18.7071L12 13.4142L17.2929 18.7071C17.6834 19.0976 18.3166 19.0976 18.7071 18.7071C19.0976 18.3166 19.0976 17.6834 18.7071 17.2929L13.4142 12L18.7071 6.70711Z"
+            fill-rule="evenodd"
+          />
+        </svg>
+      </button>
+      <div
+        class="chakra-drawer__header css-e53o5s"
+      >
+        <h2
+          class="chakra-drawer__title css-1i2w9f4"
+          data-part="title"
+          data-scope="dialog"
+          dir="ltr"
+          id="dialog:drawer:title"
+        >
+          Header
+        </h2>
+      </div>
+      <div
+        class="chakra-drawer__body css-1cotp3i"
+      >
+        Content
+      </div>
+    </div>
+  </div>
+  <div
+    class="chakra-drawer__backdrop css-8uaa8c"
+    data-part="backdrop"
+    data-scope="dialog"
+    data-state="open"
+    dir="ltr"
+    id="dialog:drawer:backdrop"
+  />
+</DocumentFragment>
+`;

@@ -1,19 +1,6 @@
 import { ArrowDownIcon, FilterIcon, SearchIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import {
-  Box,
-  Flex,
-  Input,
-  InputGroup,
-  InputLeftAddon,
-  InputRightElement,
-  Menu,
-  Stack,
-  Text,
-  Wrap,
-  WrapItem,
-} from '@roar/ui'
-import { Button, CloseButton, Tag } from '@roar/ui-v2'
+import { Box, Button, CloseButton, Flex, Input, InputGroup, Menu, Stack, Tag, Text, Wrap } from '@roar/ui'
 import { selectedAttributeLabel } from '@roar/utils'
 import { useMemo } from 'react'
 
@@ -33,14 +20,7 @@ type SearchFormProps = {
   onFilterClick?: () => void
 }
 
-export const SearchForm = ({
-  isIcon,
-  options = [],
-  isFilter = false,
-  isDropdown,
-  titleMenuList,
-  onFilterClick,
-}: SearchFormProps) => {
+export const SearchForm = ({ isIcon, options = [], isFilter = false, isDropdown, onFilterClick }: SearchFormProps) => {
   const { t } = useTranslation()
   const {
     searchValue,
@@ -58,54 +38,46 @@ export const SearchForm = ({
 
   return (
     <Box maxW="container.lg" w={{ base: '100%', lg: '75%', '2xl': '50%' }}>
-      <Stack direction="row" mb={4} align="center" spacing={4} position="relative" zIndex={1}>
-        <InputGroup>
-          {isDropdown && (
-            <InputLeftAddon
-              borderTopLeftRadius="50px"
-              borderBottomLeftRadius="50px"
-              borderWidth="1px"
-              height="40px"
-              justifyContent={'center'}
-              zIndex={9}
-            >
-              <Menu
-                onChange={handleAttributeChange}
-                options={options}
-                title={titleMenuList}
-                translationNamespace="keys"
-                value={selectedAttribute}
-                isLazy
-                lazyBehavior="unmount"
-                closeOnSelect
-              >
-                <Flex direction="row" justify="space-between" align="center" py={2}>
-                  <Text color="brand.600" textTransform="capitalize" fontSize="md">
-                    {selectedAttributeLabel(selectedAttribute)}
-                  </Text>
-                  <ArrowDownIcon ml={2} mt={1} p={0.5} color="primary.light" />
-                </Flex>
+      <Stack direction="row" mb={4} align="center" gap={4} position="relative" zIndex={1}>
+        <InputGroup
+          border="1px solid {colors.blackAlpha.500}"
+          borderRadius="full"
+          startAddonProps={{ unstyled: true, zIndex: 9 }}
+          startAddon={
+            isDropdown && (
+              <Menu onChange={handleAttributeChange} options={options} value={selectedAttribute} type="radio">
+                <Button variant="plain" borderLeftRadius="full" height="40px" px={8} bg="blackAlpha.100">
+                  <Flex direction="row" justify="space-between" align="center">
+                    <Text color="brand.600" textTransform="capitalize" fontSize="md">
+                      {selectedAttributeLabel(selectedAttribute)}
+                    </Text>
+                    <ArrowDownIcon ml={2} mt={1} p={0.5} color="primary.light" />
+                  </Flex>
+                </Button>
               </Menu>
-            </InputLeftAddon>
-          )}
+            )
+          }
+          endElement={
+            isIcon && searchValue === '' ? (
+              <SearchIcon color="blackAlpha.600" boxSize={6} />
+            ) : (
+              <CloseButton color="{colors.brand.800}" size="sm" onClick={() => setSearchValue('')} />
+            )
+          }
+        >
           <Input
+            _placeholder={{ fontSize: 'md' }}
+            fontSize="md"
             bg="white"
             borderRightRadius="full"
-            borderWidth="1px"
+            border="none"
             id="searchInput"
             placeholder="Search..."
-            size={'md'}
+            size="md"
             type="text"
             value={searchValue}
             onChange={handleSearchValue}
           />
-          <InputRightElement h={10} position="absolute" pointerEvents="all" pr={0} justifyContent={'center'}>
-            {isIcon && searchValue === '' ? (
-              <SearchIcon color="blackAlpha.600" boxSize={6} />
-            ) : (
-              <CloseButton color="{colors.brand.800}" size="sm" onClick={() => setSearchValue('')} />
-            )}
-          </InputRightElement>
         </InputGroup>
         <Button
           type="submit"
@@ -135,14 +107,14 @@ export const SearchForm = ({
         )}
       </Stack>
 
-      <Wrap mt={6} spacing={2} align="center" position="relative" zIndex={1}>
+      <Wrap mt={6} gap={2} align="center" position="relative" zIndex={1}>
         {searchForm.length > 0 && <Text>{t('searches')}: </Text>}
         {searchForm.map(tag => (
-          <WrapItem key={tag}>
+          <Box key={tag}>
             <Tag closable onClose={() => handleClearTag(tag)}>
               {tag}
             </Tag>
-          </WrapItem>
+          </Box>
         ))}
         {searchForm.length > 0 && (
           <Button onClick={handleClearAllTags} variant="link">

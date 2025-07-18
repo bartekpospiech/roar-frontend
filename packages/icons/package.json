@@ -10,17 +10,19 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@chakra-ui/react": "^2.8.2"
+    "@chakra-ui/react": "^3.22.0",
+    "@emotion/react": "^11.14.0"
   },
   "devDependencies": {
-    "@roar/eslint-config": "workspace:*",
-    "@roar/typescript-config": "workspace:*",
+    "@roar/eslint-config": "*",
+    "@roar/typescript-config": "*",
     "@types/eslint": "^9.6.1",
     "@types/node": "^20.14.5",
     "@types/react": "^18.3.3",
-    "@types/react-dom": "^18.3.0",
+    "@types/react-dom": "^18.3.5",
     "eslint": "^9.17.0",
     "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "typescript": "^5.4.5"
   },
   "publishConfig": {

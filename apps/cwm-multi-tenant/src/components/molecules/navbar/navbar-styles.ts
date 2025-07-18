@@ -13,4 +13,10 @@ export const buttonStyles = {
     fill: 'white',
     stroke: 'white',
   },
+  _expanded: {
+    bg: 'transparent',
+    color: '{colors.blackAlpha.300}',
+    fill: 'white',
+    stroke: 'white',
+  },
 }

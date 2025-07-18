@@ -1,5 +1,6 @@
 import {
   activateMobileManager,
+  deactivateMobileManager,
   editProperty,
   fetchProperty,
   fetchPropertyList,
@@ -7,8 +8,8 @@ import {
   resendEmail,
 } from '@roar/api'
 import { useTranslation } from '@roar/locales'
-import { toaster } from '@roar/ui-v2'
-import { getActivateMobileManagerError, getEditPropertyError } from '@roar/utils'
+import { toaster } from '@roar/ui'
+import { getActivateMobileManagerError, getDeactivateMobileManagerError, getEditPropertyError } from '@roar/utils'
 import { transformArrayToObject } from '@roar/utils'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useRecoilValue } from 'recoil'
@@ -195,4 +196,47 @@ export const useActivateMobileManager = ({
   const handleActivateMobileManager = () => mutate()
 
   return { handleActivateMobileManager, isPending }
+}
+
+export const useDeactivateMobileManager = ({
+  uuid,
+  onSuccess,
+  onError,
+}: {
+  uuid: string
+  onSuccess: () => void
+  onError: () => void
+}) => {
+  const { t } = useTranslation(['properties', 'translation'])
+  const { mutate, isPending } = useMutation({
+    mutationFn: (tenant_id: string) => deactivateMobileManager({ uuid, tenant_id }),
+    onError: (error: { status: number }) => {
+      const { description } = getDeactivateMobileManagerError(error.status)
+
+      toaster.create({
+        description,
+        type: 'error',
+        duration: 5000,
+        meta: {
+          closable: true,
+        },
+      })
+
+      onError()
+    },
+    onSuccess: () => {
+      toaster.create({
+        description: t('deactivateMobileManager.success_description'),
+        type: 'success',
+        duration: 5000,
+        meta: {
+          closable: true,
+        },
+      })
+
+      onSuccess()
+    },
+  })
+
+  return { handleDeactivateMobileManager: mutate, isPending }
 }

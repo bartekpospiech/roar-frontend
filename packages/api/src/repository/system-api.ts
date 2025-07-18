@@ -1,6 +1,6 @@
-import { systemInfoUrl, systemSessionUrl } from '../constants'
+import { systemInfoUrl, systemSessionUrl, systemSettingsUrl } from '../constants'
 import { request } from '../utils'
-import { AdministratorSession, Methods, SystemInfo } from '../types'
+import { AdministratorSession, Methods, SystemInfo, SystemSettings } from '../types'
 
 export const fetchSystemInfo = async (): Promise<SystemInfo> =>
   await request<unknown, SystemInfo>({
@@ -16,6 +16,16 @@ export const fetchSystemSession = async (): Promise<AdministratorSession> =>
   await request<unknown, AdministratorSession>({
     method: Methods.get,
     url: systemSessionUrl(),
+    withCredentials: true,
+    headers: {
+      'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
+    },
+  })
+
+export const fetchSystemSettings = async (): Promise<SystemSettings> =>
+  await request<unknown, SystemSettings>({
+    method: Methods.get,
+    url: systemSettingsUrl(),
     withCredentials: true,
     headers: {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),

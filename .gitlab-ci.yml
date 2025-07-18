@@ -5,6 +5,7 @@ default:
     - cwm_linux_frankfurt
 
 stages:
+  - lint
   - build
   - push
 
@@ -23,22 +24,34 @@ stages:
 ### Jobs ###
 ############
 
+# Lint
+lint:
+  stage: lint
+  extends:
+    - .archives
+  script:
+    - npm install
+    - npm run format
+    - npm run lint
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web"
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+  when: always
+  needs: []
+
 # Build
 build:
   stage: build
   extends:
     - .archives
   script:
-    - export PATH="/opt/pnpm:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-    - export PNPM_HOME="/opt/pnpm"
-    - echo $SHELL
-    - echo $PATH
-    - pnpm install --no-color --force --config.confirmModulesPurge=false
-    - pnpm build --no-color
+    - npm install
+    - npm run build
   rules:
     - if: $CI_PIPELINE_SOURCE == "web"
-  when: manual
-  needs: []
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+  when: always
+  needs: ["lint"]
 
 # Push
 push_to_nexus:
@@ -57,8 +70,9 @@ push_to_nexus:
     - | 
       echo "Push to Nexus"
       mvn --batch-mode clean package deploy
-      
   rules:
-    - if: $CI_PIPELINE_SOURCE == "web"
-  when: manual
+    - if: '$CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"' 
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: never
   needs: ["build"]

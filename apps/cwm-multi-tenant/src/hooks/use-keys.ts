@@ -1,6 +1,6 @@
 import { editKey, fetchKey, fetchKeyList, KeyUpdate, reportKeyFound } from '@roar/api'
 import { useTranslation } from '@roar/locales'
-import { toaster } from '@roar/ui-v2'
+import { toaster } from '@roar/ui'
 import { getEditKeyError, getReportKeyFoundError, transformArrayToObject } from '@roar/utils'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useRecoilValue } from 'recoil'

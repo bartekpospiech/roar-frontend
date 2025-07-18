@@ -1,0 +1,42 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders correctly and matches snapshot 1`] = `
+<DocumentFragment>
+  <div
+    class="chakra-collapsible__root css-0"
+    data-part="root"
+    data-scope="collapsible"
+    data-state="closed"
+    data-testid="collapsible-root"
+    dir="ltr"
+    id="collapsible::r0:"
+  >
+    <button
+      aria-controls="collapsible::r0::content"
+      aria-expanded="false"
+      class="chakra-collapsible__trigger css-0"
+      data-part="trigger"
+      data-scope="collapsible"
+      data-state="closed"
+      dir="ltr"
+      id="collapsible::r0::trigger"
+      type="button"
+    >
+      Toggle
+    </button>
+    <div
+      class="chakra-collapsible__content css-egben7"
+      data-collapsible=""
+      data-part="content"
+      data-scope="collapsible"
+      data-state="closed"
+      data-testid="collapsible-content"
+      hidden=""
+      id="collapsible::r0::content"
+      style="--height: 0px; --width: 0px;"
+    >
+      Collapsible Content
+    </div>
+  </div>
+</DocumentFragment>
+`;

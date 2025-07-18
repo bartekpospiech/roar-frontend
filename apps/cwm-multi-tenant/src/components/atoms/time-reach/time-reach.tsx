@@ -1,5 +1,5 @@
 import { useTranslation } from '@roar/locales'
-import { Flex, Input, InputGroup, InputRightElement, Text } from '@roar/ui'
+import { Flex, Input, InputGroup, Text } from '@roar/ui'
 
 type ValidityTimeProps = {
   title: string
@@ -16,7 +16,7 @@ export const TimeReach = ({ title, description, value, onChange }: ValidityTimeP
         <Text fontSize="sm" fontWeight="semibold">
           {title}
         </Text>
-        <InputGroup w="fit-content" ml={6}>
+        <InputGroup endAddonProps={{ unstyled: true, ml: 6 }} endAddon={t('days')} w="fit-content" ml={6}>
           <Input
             id="days"
             variant="outline"
@@ -30,9 +30,6 @@ export const TimeReach = ({ title, description, value, onChange }: ValidityTimeP
             onChange={onChange}
             onFocus={e => e.target.select()}
           />
-          <InputRightElement ml={6}>
-            <Text>{t('days')}</Text>
-          </InputRightElement>
         </InputGroup>
       </Flex>
       {description && (

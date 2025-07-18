@@ -17,19 +17,19 @@ import {
   Box,
   Breadcrumb,
   ColumnDef,
+  Container,
   Drawer,
   Heading,
   Image,
   Table,
+  Tag,
   Text,
   Tooltip,
-  useControllableState,
   useDisclosure,
   useTablePagination,
 } from '@roar/ui'
-import { Container, Tag } from '@roar/ui-v2'
 import { cylinderSearchOptions, formatLabel, variantMap } from '@roar/utils'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useRecoilValue } from 'recoil'
 
@@ -55,7 +55,7 @@ const CylinderList = (): JSX.Element => {
   const searchForm = useRecoilValue(searchFormState)
   const { t } = useTranslation('cylinders')
   const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
-  const { isOpen, onOpen, onClose } = useDisclosure()
+  const { open, onOpen, onClose } = useDisclosure()
   const keysColumns = useMemo<ColumnDef<CylinderResult>[]>(
     () => [
       {
@@ -102,7 +102,7 @@ const CylinderList = (): JSX.Element => {
         accessorKey: 'marking',
         id: 'marking',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} fontSize="sm">
+          <Text lineClamp={1} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -112,7 +112,7 @@ const CylinderList = (): JSX.Element => {
         accessorKey: 'name',
         id: 'name',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} fontSize="sm">
+          <Text lineClamp={1} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -122,7 +122,7 @@ const CylinderList = (): JSX.Element => {
         accessorKey: 'location',
         id: 'location',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} fontSize="sm">
+          <Text lineClamp={1} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -132,7 +132,7 @@ const CylinderList = (): JSX.Element => {
         accessorKey: 'group',
         id: 'group',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} fontSize="sm">
+          <Text lineClamp={1} fontSize="sm">
             {getValue() as string}
           </Text>
         ),
@@ -167,9 +167,18 @@ const CylinderList = (): JSX.Element => {
         cell: ({ getValue }) => {
           const value = getValue() as string
           const iconStatus = JobStatusIconMap[value] || null
+          if (!iconStatus) {
+            return null
+          }
           return (
-            <Tooltip hasArrow label={t(`job-status.${value}`)} offset={[0, 6]} placement="bottom-start" fontSize="sm">
-              {iconStatus}
+            <Tooltip
+              showArrow
+              content={t(`job-status.${value}`)}
+              positioning={{ offset: { mainAxis: 0, crossAxis: 6 } }}
+              placement="bottom-start"
+              fontSize="sm"
+            >
+              <Box>{iconStatus}</Box>
             </Tooltip>
           )
         },
@@ -195,9 +204,7 @@ const CylinderList = (): JSX.Element => {
     statusFilter,
   })
 
-  const [status, setStatus] = useControllableState<string[]>({
-    defaultValue: [],
-  })
+  const [status, setStatus] = useState<string[]>([])
 
   const searchFormOptions = {
     options: cylinderSearchOptions(t).map(option => ({
@@ -209,7 +216,7 @@ const CylinderList = (): JSX.Element => {
   return (
     <>
       <Container p={4} fluid>
-        <Breadcrumb paths={['cylinder-list']} />
+        <Breadcrumb paths={['cylinders']} />
         <Heading as="h1" fontSize="xl" mb={6} mt={4}>
           {t('cylinder_list')}
         </Heading>
@@ -242,7 +249,7 @@ const CylinderList = (): JSX.Element => {
           </Box>
         </Box>
       </Container>
-      <Drawer header={t('filter')} isOpen={isOpen} onClose={onClose} id="cylinder_filters">
+      <Drawer header={t('filter')} open={open} onClose={onClose} id="cylinder_filters">
         <CylinderListFilters status={status} setStatus={setStatus} />
       </Drawer>
     </>

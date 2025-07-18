@@ -1,0 +1,11 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders correctly and matches snapshot 1`] = `
+<DocumentFragment>
+  <img
+    alt="Test image"
+    class="chakra-image css-1phd9a0"
+    src="/test-image.jpg"
+  />
+</DocumentFragment>
+`;

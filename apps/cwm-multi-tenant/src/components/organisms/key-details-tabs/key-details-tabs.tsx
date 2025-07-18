@@ -2,13 +2,23 @@ import { useTranslation } from '@roar/locales'
 import { Tabs } from '@roar/ui'
 
 import { KeyInformationTab, NotFound } from '@/components'
+import { useTabsNavigation } from '@/hooks'
 
 import { KeyDetailsTabsSchema } from './key-details-tabs.schema'
 
 export const KeyDetailsTabs = (): JSX.Element => {
   const { t } = useTranslation('keys')
+  const { currentTab, handleTabChange } = useTabsNavigation({ defaultValue: '0' })
+
   return (
-    <Tabs tabs={KeyDetailsTabsSchema(t)} size="md" mt={4} variant="line" isLazy={true} lazyBehavior="unmount">
+    <Tabs
+      tabs={KeyDetailsTabsSchema(t)}
+      mt={4}
+      lazyMount
+      unmountOnExit
+      value={currentTab}
+      onValueChange={handleTabChange}
+    >
       <KeyInformationTab />
       <NotFound />
       <NotFound />

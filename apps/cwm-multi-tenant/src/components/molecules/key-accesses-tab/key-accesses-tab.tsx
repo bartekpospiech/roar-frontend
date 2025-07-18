@@ -1,11 +1,17 @@
-import { KeyDynamic, KeyNormal } from '@roar/icons'
+import { KeyDynamic, KeyNormalIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import {
+  AccordionItem,
+  AccordionItemContent,
+  AccordionItemTrigger,
+  AccordionRoot,
   Box,
+  Button,
   ColumnDef,
   Drawer,
   Flex,
   Heading,
+  IconButton,
   Stack,
   Table,
   Text,
@@ -13,25 +19,17 @@ import {
   useControllableState,
   useDisclosure,
 } from '@roar/ui'
-import {
-  AccordionItem,
-  AccordionItemContent,
-  AccordionItemTrigger,
-  AccordionRoot,
-  Button,
-  IconButton,
-} from '@roar/ui-v2'
 import { useMemo } from 'react'
 
 import { KeyListFilters, NotFound, SearchForm } from '@/components'
 
-import { accessKeysDummy } from './key-access-keys-dummy.js'
+import { accessKeysDummy } from './key-access-keys-dummy'
 
 export const KeyAccessesTab = () => {
   const { t } = useTranslation('cylinders')
-  const { isOpen, onOpen, onClose } = useDisclosure()
+  const { open, onOpen, onClose } = useDisclosure()
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const cylinderAccessesColumns = useMemo<ColumnDef<any, any>[]>(
+  const keyAccessesColumns = useMemo<ColumnDef<any, any>[]>(
     () => [
       {
         header: t('type'),
@@ -45,7 +43,7 @@ export const KeyAccessesTab = () => {
             variant="plain"
             rounded="full"
             position="static"
-            icon={getValue() === 'DYNAMIC' ? <KeyDynamic color="brand.800" /> : <KeyNormal color="brand.800" />}
+            icon={getValue() === 'DYNAMIC' ? <KeyDynamic color="brand.800" /> : <KeyNormalIcon color="brand.800" />}
           />
         ),
         enableSorting: false,
@@ -56,7 +54,7 @@ export const KeyAccessesTab = () => {
         accessorKey: 'name',
         id: 'Name',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} fontSize="sm">
+          <Text lineClamp={1} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -66,7 +64,7 @@ export const KeyAccessesTab = () => {
         accessorKey: 'marking',
         id: 'Marking',
         cell: ({ getValue }) => (
-          <Text noOfLines={1} fontSize="sm" fontWeight="bold">
+          <Text lineClamp={1} fontSize="sm" fontWeight="bold">
             {getValue()}
           </Text>
         ),
@@ -75,7 +73,7 @@ export const KeyAccessesTab = () => {
         header: t('key_holder'),
         accessorFn: row => (row.assignedTo ? `${row.assignedTo?.firstName} ${row.assignedTo?.lastName}` : ''),
         cell: ({ getValue }) => (
-          <Text noOfLines={1} fontSize="sm">
+          <Text lineClamp={1} fontSize="sm">
             {getValue()}
           </Text>
         ),
@@ -90,7 +88,7 @@ export const KeyAccessesTab = () => {
     defaultValue: [],
   })
   return (
-    <Stack spacing={6} w="full" my={6} alignItems="stretch">
+    <Stack gap={6} w="full" my={6} alignItems="stretch">
       <Flex justifyContent="space-between" alignItems="center" mb={3}>
         <Heading as="h3" fontSize="lg">
           {t('accesses')}
@@ -105,10 +103,10 @@ export const KeyAccessesTab = () => {
         </Flex>
       </Flex>
       <Flex gap={4}>
-        <Text size="sm">
+        <Text fontSize="sm">
           {t('Currently cylinders that this key can open are displayed. Click change authorizations to edit accesses')}
         </Text>
-        <Tooltip hasArrow label={t('accesses_tab_tooltip')} placement="bottom-start">
+        <Tooltip showArrow content={t('accesses_tab_tooltip')} placement="bottom-start">
           <Box w="20px" h="20px" borderRadius="full" bg="primary.light" cursor="pointer">
             <Text textAlign="center" fontSize="xs" color="white">
               ?
@@ -156,14 +154,15 @@ export const KeyAccessesTab = () => {
                   </Box>
                   <Table
                     data={accessKeysDummy}
-                    columns={cylinderAccessesColumns}
+                    defaultSortBy="marking"
+                    columns={keyAccessesColumns}
                     page={1}
                     count={3}
                     pageSize={10}
                     limit="10"
                     isCustomize={false}
                   />
-                  <Drawer header={t('filter')} isOpen={isOpen} onClose={onClose} id="key_filters">
+                  <Drawer header={t('filter')} open={open} onClose={onClose} id="key_filters">
                     <KeyListFilters status={status} type={type} setStatus={setStatus} setType={setType} />
                   </Drawer>
                 </>

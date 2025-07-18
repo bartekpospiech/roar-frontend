@@ -1,7 +1,6 @@
 import { LogoutIcon, UserIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Divider, Flex, LanguagePicker, Popover, Spinner, Stack, Text } from '@roar/ui'
-import { Button, IconButton } from '@roar/ui-v2'
+import { Box, Button, Flex, IconButton, LanguagePicker, Popover, Separator, Spinner, Stack, Text } from '@roar/ui'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
@@ -34,13 +33,13 @@ export const Topbar = (): JSX.Element => {
       bg="white"
       borderBottom="1px solid"
       borderColor="blackAlpha.200"
-      px={6}
+      px={8}
       py={1}
       zIndex={3}
       data-testid="topbar"
     >
       <Flex>
-        <Text color="blackAlpha.700">{sessionStorage.getItem('mksType')}</Text>
+        <Text color="blackAlpha.700">{sessionStorage.getItem('mksName')}</Text>
       </Flex>
       <Flex align="center">
         <Box pr={8} pl={2}>
@@ -51,9 +50,9 @@ export const Topbar = (): JSX.Element => {
             langString={t('language')}
           />
         </Box>
-        <Divider orientation="vertical" color="blackAlpha.300" h="48px" />
+        <Separator orientation="vertical" color="blackAlpha.300" h="48px" />
         <KeyBox />
-        <Divider orientation="vertical" color="blackAlpha.300" h="48px" />
+        <Separator orientation="vertical" color="blackAlpha.300" h="48px" />
         <Popover
           size="sm"
           placement="bottom"
@@ -82,11 +81,11 @@ export const Topbar = (): JSX.Element => {
           <Text color="blackAlpha.700" fontSize="xs">
             name@assaabloy.com
           </Text>
-          <Divider borderBottom="1px solid" borderColor="blackAlpha.300" my={4} />
+          <Separator my={4} />
           <Link to={AppRoute.SYSTEM_SETTINGS}>
             <Text>{t('account_settings')}</Text>
           </Link>
-          <Divider borderBottom="1px solid" borderColor="blackAlpha.300" my={4} />
+          <Separator my={4} />
           <Button
             variant="ghost"
             size="md"

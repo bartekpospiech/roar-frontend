@@ -1,5 +1,5 @@
 import { useTranslation } from '@roar/locales'
-import { Flex, Radio, RadioGroup, Text, Tooltip } from '@roar/ui'
+import { Flex, RadioGroup, Text } from '@roar/ui'
 
 type DeletePersonProps = {
   value: string
@@ -16,24 +16,19 @@ export const DeletePerson = ({ value, onChange }: DeletePersonProps): JSX.Elemen
       <RadioGroup
         name="delete-person"
         value={value}
-        onChange={onChange}
+        onValueChange={onChange}
         display="flex"
-        flexDirection="column"
+        direction="column"
         gap={4}
         defaultValue="permanently"
         position="relative"
-      >
-        <Radio value="permanently" label={t('permanently')} />
-        <Tooltip
-          label={t('system_settings.mark_as_deleted_description')}
-          placement="bottom-start"
-          openDelay={300}
-          offset={[0, 12]}
-          fontSize="sm"
-        >
-          <Radio value="mark_as_deleted" label={t('mark_as_deleted')} isDisabled />
-        </Tooltip>
-      </RadioGroup>
+        items={items}
+      />
     </Flex>
   )
 }
+
+const items = [
+  { label: 'permanently', value: 'permanently' },
+  { label: 'mark_as_deleted', value: 'mark_as_deleted' },
+]

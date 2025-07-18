@@ -1,0 +1,295 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders correctly and matches snapshot 1`] = `
+<DocumentFragment>
+  <nav
+    aria-label="pagination"
+    class="css-0"
+    data-part="root"
+    data-scope="pagination"
+    dir="ltr"
+    id="pagination::r0:"
+  >
+    <div
+      class="css-7m9bwm"
+    >
+      <div
+        class="css-j8s19n"
+        data-testid="limit-menu"
+      >
+        <p
+          class="css-18g4zd"
+        >
+          Rows per page: 
+        </p>
+        <button
+          aria-haspopup="menu"
+          class="chakra-button chakra-menu__trigger css-1hftjem"
+          data-part="trigger"
+          data-scope="menu"
+          data-state="closed"
+          data-uid=":r1:"
+          dir="ltr"
+          id="menu::r1::trigger"
+          type="button"
+        >
+          10
+          <svg
+            aria-hidden="true"
+            class="chakra-icon css-15tpwo7"
+            fill="none"
+            focusable="false"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M19.5 8.25l-7.5 7.5-7.5-7.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+      <div
+        class="chakra-group css-1nqyc1b"
+      >
+        <button
+          aria-current="page"
+          aria-label="First Page"
+          class="chakra-button css-m0idwt"
+          data-first=""
+          data-group-item=""
+          data-index="1"
+          data-part="item"
+          data-scope="pagination"
+          data-selected=""
+          dir="ltr"
+          disabled=""
+          id="pagination::r0::item:1"
+          style="--group-count: 5; --group-index: 0;"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="chakra-icon css-ikvtv3"
+            fill="none"
+            focusable="false"
+            stroke="currentColor"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M18.75 19.5l-7.5-7.5 7.5-7.5m-6 15L5.25 12l7.5-7.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+        <button
+          aria-label="Previous Page"
+          class="chakra-button css-1ke20fe"
+          data-between=""
+          data-disabled=""
+          data-group-item=""
+          data-part="prev-trigger"
+          data-scope="pagination"
+          dir="ltr"
+          disabled=""
+          id="pagination::r0::prev"
+          style="--group-count: 5; --group-index: 1;"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="chakra-icon css-ikvtv3"
+            fill="none"
+            focusable="false"
+            stroke="currentColor"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M15.75 19.5L8.25 12l7.5-7.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+        <button
+          aria-current="page"
+          aria-label="page 1"
+          class="chakra-button css-183nwsp"
+          data-between=""
+          data-group-item=""
+          data-index="1"
+          data-part="item"
+          data-scope="pagination"
+          data-selected=""
+          dir="ltr"
+          id="pagination::r0::item:1"
+          style="--group-count: 5; --group-index: 2;"
+          type="button"
+        >
+          1
+        </button>
+        <button
+          aria-label="page 2"
+          class="chakra-button css-183nwsp"
+          data-between=""
+          data-group-item=""
+          data-index="2"
+          data-part="item"
+          data-scope="pagination"
+          dir="ltr"
+          id="pagination::r0::item:2"
+          style="--group-count: 5; --group-index: 2;"
+          type="button"
+        >
+          2
+        </button>
+        <button
+          aria-label="page 3"
+          class="chakra-button css-183nwsp"
+          data-between=""
+          data-group-item=""
+          data-index="3"
+          data-part="item"
+          data-scope="pagination"
+          dir="ltr"
+          id="pagination::r0::item:3"
+          style="--group-count: 5; --group-index: 2;"
+          type="button"
+        >
+          3
+        </button>
+        <button
+          aria-label="page 4"
+          class="chakra-button css-183nwsp"
+          data-between=""
+          data-group-item=""
+          data-index="4"
+          data-part="item"
+          data-scope="pagination"
+          dir="ltr"
+          id="pagination::r0::item:4"
+          style="--group-count: 5; --group-index: 2;"
+          type="button"
+        >
+          4
+        </button>
+        <span
+          class="chakra-button css-1ij4u26"
+          data-between=""
+          data-group-item=""
+          data-part="ellipsis"
+          data-scope="pagination"
+          dir="ltr"
+          id="pagination::r0::ellipsis:4"
+          style="--group-count: 5; --group-index: 2;"
+          type="button"
+        >
+          <svg
+            class="css-k68odi"
+            viewBox="0 0 24 24"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="1"
+            />
+            <circle
+              cx="19"
+              cy="12"
+              r="1"
+            />
+            <circle
+              cx="5"
+              cy="12"
+              r="1"
+            />
+          </svg>
+        </span>
+        <button
+          aria-label="last page, page 6"
+          class="chakra-button css-183nwsp"
+          data-between=""
+          data-group-item=""
+          data-index="6"
+          data-part="item"
+          data-scope="pagination"
+          dir="ltr"
+          id="pagination::r0::item:6"
+          style="--group-count: 5; --group-index: 2;"
+          type="button"
+        >
+          6
+        </button>
+        <button
+          aria-label="Next Page"
+          class="chakra-button css-14j8wv7"
+          data-between=""
+          data-group-item=""
+          data-part="next-trigger"
+          data-scope="pagination"
+          dir="ltr"
+          id="pagination::r0::next"
+          style="--group-count: 5; --group-index: 3;"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="chakra-icon css-ikvtv3"
+            fill="none"
+            focusable="false"
+            stroke="currentColor"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M8.25 4.5l7.5 7.5-7.5 7.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+        <button
+          aria-label="Last Page"
+          class="chakra-button css-m0idwt"
+          data-group-item=""
+          data-index="6"
+          data-last=""
+          data-part="item"
+          data-scope="pagination"
+          dir="ltr"
+          id="pagination::r0::item:6"
+          style="--group-count: 5; --group-index: 4;"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="chakra-icon css-ikvtv3"
+            fill="none"
+            focusable="false"
+            stroke="currentColor"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M11.25 4.5l7.5 7.5-7.5 7.5m-6-15l7.5 7.5-7.5 7.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+      <div
+        class="css-vjrovm"
+        data-testid="pagination-page-text"
+      >
+        1 - 10 of 56
+      </div>
+    </div>
+  </nav>
+</DocumentFragment>
+`;

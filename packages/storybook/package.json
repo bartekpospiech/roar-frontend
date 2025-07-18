@@ -13,18 +13,17 @@
   "license": "ISC",
   "devDependencies": {
     "@chakra-ui/storybook-addon": "^5.1.0",
-    "@roar/design-system": "workspace:*",
-    "@roar/eslint-config": "workspace:*",
-    "@roar/icons": "workspace:*",
-    "@roar/typescript-config": "workspace:*",
-    "@roar/ui": "workspace:*",
-    "@storybook/addon-essentials": "^7.6.7",
+    "@roar/design-system": "*",
+    "@roar/eslint-config": "*",
+    "@roar/icons": "*",
+    "@roar/typescript-config": "*",
+    "@roar/ui": "*",
+    "@storybook/addon-essentials": "^8.6.12",
     "@storybook/addon-interactions": "^7.6.7",
     "@storybook/addon-links": "^7.6.7",
-    "@storybook/addon-onboarding": "^1.0.10",
-    "@storybook/blocks": "^7.6.7",
-    "@storybook/nextjs": "^7.6.7",
-    "@storybook/react": "^7.6.7",
+    "@storybook/addon-onboarding": "^8.6.12",
+    "@storybook/blocks": "^8.6.12",
+    "@storybook/react": "^8.6.12",
     "@storybook/test": "^7.6.7",
     "@types/eslint": "^9.6.1",
     "@types/node": "^20.10.6",
@@ -34,7 +33,10 @@
     "eslint-plugin-storybook": "^0.6.15",
     "react": "^18.3.1",
     "react-dom": "^18.2.0",
-    "storybook": "^7.6.7",
+    "storybook": "^8.6.12",
     "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "vite": "6.2.5"
   }
 }

@@ -24,6 +24,10 @@
     "error_409_description": "Tenant has already been activated.",
     "success_description": "Activation code generated and email sent"
   },
+  "deactivateMobileManager": {
+    "error_409_description": "Access to CLIQ Mobile Manager cannot be deactivated. Property is managed by Tenant or CLIQ Mobile Manager access was not activated.",
+    "success_description": "Tenant has been deactivated."
+  },
   "email": "Email",
   "empty_state": {
     "description": "There were no properties found, please change your search criteria.",
@@ -40,11 +44,17 @@
   "no_saved_changes": "No changes to be saved",
   "properties": "Properties",
   "property_details": {
+    "deactivate": "Deactivate",
+    "deactivate_title": "Deactivate CLIQ Mobile Manager",
+    "deactivate_app_user": "Deactivate app user",
+    "deactivate_managed_by_tenant": "This property is managed by owner",
+    "deactivate_description": "This action will deactivate the CLIQ Mobile Manager user:",
+    "deactivate_no_access_info": "The user will no longer have access to the CLIQ Mobile Manager app.",
     "activate": "Activate",
     "activate_app_user": "Activate app user",
     "activate_app_user_info": "An activation email will be sent with instructions for the tenant to start using the app. The app account can be deactivated if the tenant gives you administration rights.",
     "add_app_user": "Add app user",
-    "add_app_user_error": "App already has been activated or email is invalid/missing",
+    "add_app_user_no_email": "Email required to activate CLIQ Mobile Manager",
     "adress": "Adress",
     "city": "City",
     "events": "Events",

@@ -1,4 +1,4 @@
-import { Box, Flex, Image, Show, Spinner } from '@roar/ui'
+import { Box, Flex, Image, Show, Spinner, useMediaQuery } from '@roar/ui'
 import { useEffect } from 'react'
 import { Outlet } from 'react-router-dom'
 
@@ -9,6 +9,7 @@ import loginImage from '/assets/login.svg'
 
 export const AuthLayout = (): JSX.Element => {
   const { data, isError, isPending } = useSystemInfo()
+  const [isLargerThanMd] = useMediaQuery(['(min-width: 1024px)'])
 
   useEffect(() => {
     if (data) {
@@ -33,7 +34,7 @@ export const AuthLayout = (): JSX.Element => {
   }
 
   return (
-    <Show above="md">
+    <Show when={isLargerThanMd}>
       <Flex h="screen" direction="column" bgColor="brand.100">
         <Flex direction="row" flex="1">
           <Flex w={{ base: '2xl', '2xl': '3xl' }} h="full" p={4} direction="column" bgColor="white">
@@ -41,7 +42,7 @@ export const AuthLayout = (): JSX.Element => {
             <Outlet />
           </Flex>
           <Flex justifyContent="center" alignItems="center" flex="1" px={{ base: 6, '2xl': 0 }}>
-            <Image src={loginImage} alt="CLIQ Products" maxW="527" maxH="595px" w="full" />
+            <Image src={loginImage} alt="CLIQ Products" maxH="860px" w="auto" />
           </Flex>
         </Flex>
         <AuthorizationFooter />

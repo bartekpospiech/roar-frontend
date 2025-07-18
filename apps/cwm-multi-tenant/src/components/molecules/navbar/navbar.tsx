@@ -9,8 +9,7 @@ import {
   PropertyIcon,
 } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Divider, Flex, Stack, Text, useMediaQuery } from '@roar/ui'
-import { Button, CloseButton, Tag } from '@roar/ui-v2'
+import { Box, Button, CloseButton, Flex, Separator, Stack, Tag, Text, useMediaQuery } from '@roar/ui'
 import { useDeferredValue, useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 
@@ -25,7 +24,7 @@ import { navbarSchema } from './navbar.schema'
 
 export const Navbar = (): JSX.Element => {
   const { t } = useTranslation('translation')
-  const [isLargeDesktop] = useMediaQuery('(min-width: 1440px)')
+  const [isLargeDesktop] = useMediaQuery(['(min-width: 1440px)'])
   const defferedIsLargeDesktop = useDeferredValue(isLargeDesktop)
   const [isCollapsed, setIsCollapsed] = useState(false)
   useEffect(() => {
@@ -78,10 +77,10 @@ export const Navbar = (): JSX.Element => {
               </>
             )}
           </Flex>
-          <Stack spacing="2" w="full">
+          <Stack gap={2} w="full">
             <NavLink to={AppRoute.DASHBOARD}>
-              <Button size="md" variant="ghost" {...buttonStyles} pl={4}>
-                <HomeIcon mr="2" ml="-2" /> {!isCollapsed && t('home')}
+              <Button size="md" variant="ghost" {...buttonStyles}>
+                <HomeIcon ml={-1} /> {!isCollapsed && t('home')}
               </Button>
             </NavLink>
             {navbarSchema.map(({ name, id, icon, paths }) => {
@@ -97,7 +96,7 @@ export const Navbar = (): JSX.Element => {
                 />
               )
             })}
-            <Divider borderColor="blackAlpha.600" h="1px" w="100%" orientation="horizontal" my="1" />
+            <Separator borderColor="blackAlpha.600" h="1px" w="100%" orientation="horizontal" my="1" />
             <NavLink to={AppRoute.DASHBOARD}>
               <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
                 <Flex alignItems="center" justifyContent="space-between" w="full">
@@ -125,8 +124,8 @@ export const Navbar = (): JSX.Element => {
                 <BulbIcon mr="4" ml={isCollapsed ? '-1' : '-2'} /> {!isCollapsed && t('help')}
               </Button>
             </NavLink>
-            <Divider borderColor="blackAlpha.600" h="1px" w="100%" orientation="horizontal" my="1" />
-            <Text fontSize="xs" color="blackAlpha.300" casing="uppercase">
+            <Separator borderColor="blackAlpha.600" h="1px" w="100%" orientation="horizontal" my="1" />
+            <Text fontSize="xs" color="blackAlpha.300" textTransform="uppercase">
               {!isCollapsed && t('shortcuts')}
             </Text>
             <ProtectedComponent requiredPermissions={requiredPermissions.PROPERTY_LIST}>

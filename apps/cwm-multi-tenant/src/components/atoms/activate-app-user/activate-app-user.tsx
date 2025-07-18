@@ -1,7 +1,5 @@
-import { ExclamationTriangle } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Flex, Heading, Input, Modal, Text, Tooltip } from '@roar/ui'
-import { Button } from '@roar/ui-v2'
+import { Box, Button, ErrorAlert, Flex, Input, Modal, Text, Tooltip } from '@roar/ui'
 import { useState } from 'react'
 
 import { useActivateMobileManager } from '@/hooks'
@@ -39,9 +37,9 @@ export const ActivateAppUser = ({
   return (
     <>
       <Tooltip
-        label={t('property_details.add_app_user_error', { ns: 'properties' })}
+        content={t('property_details.add_app_user_no_email', { ns: 'properties' })}
         placement="bottom"
-        isDisabled={!disabled}
+        disabled={!disabled}
       >
         <Button
           w="full"
@@ -58,17 +56,14 @@ export const ActivateAppUser = ({
         loading={isPending}
         onClose={() => setIsOpen(false)}
         isOpen={isOpen}
-        isCentered
-        size="xl"
+        size="lg"
+        title={t('property_details.activate_app_user', { ns: 'properties' })}
         onSaveHandle={handleActivateMobileManager}
         cancel={t('cancel', { ns: 'translation' })}
         save={t('property_details.activate', { ns: 'properties' })}
         saveDisabled={!emailUnique}
       >
         <Flex direction="column">
-          <Heading size="md" mb={4} color="primary.default">
-            {t('property_details.activate_app_user', { ns: 'properties' })}
-          </Heading>
           <Text mb={5}>{t('property_details.activate_app_user_info', { ns: 'properties' })}</Text>
           <Box maxW="312px">
             <Input
@@ -81,22 +76,9 @@ export const ActivateAppUser = ({
               disabled
             />
             {!emailUnique && (
-              <Box
-                mt="2px"
-                color="red.700"
-                borderWidth="1px"
-                borderColor="red.200"
-                borderRadius="2px"
-                bg="red.100"
-                display="flex"
-                alignItems="center"
-                gap="4px"
-                p="4px"
-                fontSize="13px"
-              >
-                <ExclamationTriangle color="error" w="20px" h="20px" />
+              <ErrorAlert mt={0.5} p={1} fontSize="13px">
                 {t('activateMobileManager.email_in_use')}
-              </Box>
+              </ErrorAlert>
             )}
           </Box>
         </Flex>

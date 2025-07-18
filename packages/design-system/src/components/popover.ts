@@ -1,36 +1,42 @@
-import { defineStyle } from '@chakra-ui/react'
+import { defineSlotRecipe } from '@chakra-ui/react'
+import { popoverAnatomy } from '@chakra-ui/react/anatomy'
 
-type Dict = Record<string, unknown>
-
-export const Popover: Dict = defineStyle({
-  sizes: {
-    md: {
-      content: {
-        width: '400px',
-      },
-    },
-    sm: {
-      content: {
-        width: '266px',
-      },
-    },
-  },
+export const popoverRecipe = defineSlotRecipe({
+  slots: popoverAnatomy.keys(),
   variants: {
-    base: {
-      content: {
-        bg: 'white',
+    size: {
+      sm: {
+        content: {
+          width: '266px',
+        },
+      },
+      md: {
+        content: {
+          width: '400px',
+        },
       },
     },
-    dark: {
-      content: {
-        bg: 'blackAlpha.900',
+    variant: {
+      base: {
+        content: {
+          bg: 'white',
+        },
+        arrowTip: {
+          borderWidth: '0',
+        },
       },
-      arrow: {
-        bg: 'blackAlpha.900!important',
+      dark: {
+        content: {
+          bg: 'blackAlpha.900',
+        },
+        arrowTip: {
+          bg: 'blackAlpha.900!important',
+          borderWidth: '0',
+        },
       },
     },
   },
-  defaultProps: {
+  defaultVariants: {
     size: 'md',
   },
 })

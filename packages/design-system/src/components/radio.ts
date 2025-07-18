@@ -1,64 +1,45 @@
-import { defineStyle, defineStyleConfig } from '@chakra-ui/react'
+import { defineSlotRecipe } from '@chakra-ui/react'
+import { radioGroupAnatomy } from '@chakra-ui/react/anatomy'
+import { radiomarkRecipe } from './radiomark.js'
 
-type Dict = Record<string, unknown>
-
-export const Radio: Dict = defineStyleConfig({
-  baseStyle: {
-    label: defineStyle({
+export const radioGroupSlotRecipe = defineSlotRecipe({
+  slots: radioGroupAnatomy.keys(),
+  base: {
+    item: {
       fontSize: 'sm',
       marginLeft: 3,
       outline: 0,
       _checked: { outline: 0 },
-    }),
-    container: defineStyle({
+    },
+    root: {
       position: 'static',
-    }),
-    control: defineStyle({
-      borderColor: 'blackAlpha.600',
-      borderWidth: '3px',
-      outline: 0,
-      boxShadow: 'none',
-      _focus: {
-        boxShadow: 'none',
+    },
+    itemControl: radiomarkRecipe.base,
+  },
+  variants: {
+    variant: {
+      solid: {
+        itemControl: radiomarkRecipe.variants?.variant?.solid,
       },
-      _checked: {
-        bg: 'white',
-        borderColor: 'primary.light',
-        outline: 0,
-        boxShadow: 'none',
-        _before: {
-          content: '""',
-          bg: 'primary.light',
-          width: '70%',
-          height: '70%',
-        },
-        _hover: {
-          borderColor: 'primary.light',
-          boxShadow: 'none',
+    },
+    size: {
+      md: {
+        itemControl: {
+          borderWidth: 4,
         },
       },
-      _hover: {
-        boxShadow: 'none',
-        bg: 'white!important',
+      lg: {
+        itemControl: {
+          boxSize: 6,
+        },
+        label: {
+          fontSize: 'sm',
+        },
       },
-    }),
-  },
-  sizes: {
-    md: {
-      control: defineStyle({
-        borderWidth: 4,
-      }),
-    },
-    lg: {
-      control: defineStyle({
-        boxSize: 6,
-      }),
-      label: defineStyle({
-        fontSize: 'sm',
-      }),
     },
   },
-  defaultProps: {
+  defaultVariants: {
     size: 'lg',
+    variant: 'solid',
   },
 })

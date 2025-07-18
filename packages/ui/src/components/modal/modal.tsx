@@ -1,32 +1,24 @@
-import {
-  Modal as ChakraModal,
-  ModalProps as ChakraModalProps,
-  ModalBody,
-  ModalCloseButton,
-  ModalContent,
-  ModalFooter,
-  ModalHeader,
-  ModalOverlay,
-  Progress,
-  useBreakpointValue,
-} from '@chakra-ui/react'
-import { Button } from '@roar/ui-v2'
+import { Dialog, DialogRootProps, Progress } from '@chakra-ui/react'
 import { ReactNode } from 'react'
 
+import { Button } from '../button/button'
+import { CloseButton } from '../button/close-button'
 import { Flex } from '../flex/flex'
+import { Portal } from '../portal/portal'
 
 type ModalProps = {
   save: string
   cancel: string
   title?: string
-  isCentered?: boolean
-  loading?: boolean
   isOpen: boolean
+  loading?: boolean
+  size?: 'cover' | 'full' | 'md' | 'lg' | 'xl'
   saveDisabled?: boolean
-  onClose: ChakraModalProps['onClose']
+  onClose: () => void
   onSaveHandle: () => void
   children: ReactNode
-} & ChakraModalProps
+  danger?: boolean
+} & DialogRootProps
 
 export const Modal = ({
   save,
@@ -36,47 +28,59 @@ export const Modal = ({
   children,
   title,
   loading = false,
-  size = '4xl',
+  size = 'xl',
   saveDisabled = true,
-  isCentered = false,
   onSaveHandle,
+  danger,
   ...ChakraModalProps
 }: ModalProps): JSX.Element => {
-  const modalSize = useBreakpointValue({ base: 'full', md: size })
   return (
-    <ChakraModal isOpen={isOpen} onClose={onClose} size={modalSize} isCentered={isCentered} {...ChakraModalProps}>
-      <ModalOverlay />
-      <ModalContent pos="relative" overflow="hidden">
-        {loading && (
-          <Progress
-            size="md"
-            isIndeterminate
-            isAnimated
-            pos="absolute"
-            w="full"
-            top={0}
-            left={0}
-            colorScheme="brand"
-            variant="overlay"
-            value={75}
-          />
-        )}
-        {title && <ModalHeader>{title}</ModalHeader>}
-        {!loading && <ModalCloseButton />}
-        <ModalBody>{children}</ModalBody>
-        {!loading && (
-          <ModalFooter mt={2}>
-            <Flex gap={4}>
-              <Button variant="outline" onClick={onClose} size="md">
-                {cancel}
-              </Button>
-              <Button variant="solid" onClick={onSaveHandle} size="md" disabled={saveDisabled}>
-                {save}
-              </Button>
-            </Flex>
-          </ModalFooter>
-        )}
-      </ModalContent>
-    </ChakraModal>
+    <Dialog.Root
+      size={size}
+      open={isOpen}
+      lazyMount
+      unmountOnExit
+      onInteractOutside={onClose}
+      {...(ChakraModalProps as DialogRootProps)}
+    >
+      <Dialog.Trigger />
+      <Portal>
+        <Dialog.Backdrop />
+        <Dialog.Positioner>
+          <Dialog.Content overflow="hidden">
+            {loading ? (
+              <Progress.Root value={null} colorPalette="blue">
+                <Progress.Track>
+                  <Progress.Range />
+                </Progress.Track>
+              </Progress.Root>
+            ) : (
+              <Dialog.CloseTrigger asChild>
+                <CloseButton onClick={onClose} />
+              </Dialog.CloseTrigger>
+            )}
+            <Dialog.Header>{title && <Dialog.Title>{title}</Dialog.Title>}</Dialog.Header>
+            <Dialog.Body>{children}</Dialog.Body>
+            {!loading && (
+              <Dialog.Footer>
+                <Flex gap={4}>
+                  <Button variant="outline" onClick={onClose} size="md">
+                    {cancel}
+                  </Button>
+                  <Button
+                    variant={danger ? 'danger' : 'solid'}
+                    onClick={onSaveHandle}
+                    size="md"
+                    disabled={saveDisabled}
+                  >
+                    {save}
+                  </Button>
+                </Flex>
+              </Dialog.Footer>
+            )}
+          </Dialog.Content>
+        </Dialog.Positioner>
+      </Portal>
+    </Dialog.Root>
   )
 }

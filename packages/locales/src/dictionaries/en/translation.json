@@ -88,6 +88,7 @@
   "log_out": "Log Out",
   "logging_out": "Logging out ...",
   "missing_uuid_error": "Error: Property UUID is required",
+  "modal_keep_editing": "Keep editing",
   "modal_leave_page": "Leave page",
   "my_shortcuts": "My Shortcuts",
   "no_access": "No access",
@@ -119,5 +120,11 @@
   "user_settings": "User Settings",
   "welcome_CWM": "Welcome to CLIQ Web Manager",
   "welcome_to": "Welcome to",
-  "work": "Work"
+  "work": "Work",
+  "dashboard_notifications": {
+    "title": "Notifications",
+    "empty_heading": "No notifications right now",
+    "empty_text": "Things that needs attention will show up here",
+    "new": "New"
+  }
 }

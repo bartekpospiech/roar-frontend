@@ -1,8 +1,14 @@
-import { activateMobileManagerUrl, editPropertyUrl } from '../constants'
+import { activateMobileManagerUrl, deactivateMobileManagerUrl, editPropertyUrl } from '../constants'
 import { propertyListUrl, propertyUrl, resendEmailUrl } from '../constants'
 
 import { request } from '../utils'
-import { Methods, PropertyDetails, PropertyDetailsUpdateRequest, SearchPropertyResponse } from '../types'
+import {
+  Methods,
+  PropertyDetails,
+  PropertyDetailsUpdateRequest,
+  PropertyResult,
+  SearchPropertyResponse,
+} from '../types'
 
 type PropertyListRequest = {
   limit: number
@@ -13,8 +19,7 @@ type PropertyListRequest = {
   searchForm?: Record<string, string>
 }
 
-type PropertyListResponse = {
-  properties: SearchPropertyResponse[]
+type PropertyListResponse = SearchPropertyResponse & {
   headers: {
     'x-total-count': number
   }
@@ -98,6 +103,23 @@ export const activateMobileManager = async ({ uuid }: { uuid: string }): Promise
   await request<unknown, unknown>({
     method: Methods.post,
     url: activateMobileManagerUrl({ uuid }),
+    withCredentials: true,
+    headers: {
+      'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
+    },
+    data: {},
+  })
+
+export const deactivateMobileManager = async ({
+  uuid,
+  tenant_id,
+}: {
+  uuid: string
+  tenant_id: string
+}): Promise<unknown> =>
+  await request<unknown, unknown>({
+    method: Methods.post,
+    url: deactivateMobileManagerUrl({ uuid, tenant_id }),
     withCredentials: true,
     headers: {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),

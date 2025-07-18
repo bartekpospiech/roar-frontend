@@ -1,9 +1,8 @@
 import react from 'eslint-plugin-react'
 import onlyWarn from 'eslint-plugin-only-warn'
-import _import from 'eslint-plugin-import'
+import importPlugin from 'eslint-plugin-import'
 import prettier from 'eslint-plugin-prettier'
 import typescriptEslint from '@typescript-eslint/eslint-plugin'
-import { fixupPluginRules } from '@eslint/compat'
 import globals from 'globals'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -36,7 +35,7 @@ export default [
     plugins: {
       react,
       'only-warn': onlyWarn,
-      import: fixupPluginRules(_import),
+      import: importPlugin,
       prettier,
       '@typescript-eslint': typescriptEslint,
     },
@@ -57,16 +56,13 @@ export default [
           project,
         },
       },
-
       react: {
         version: 'detect',
       },
     },
-
     rules: {
       indent: ['error', 2, { SwitchCase: 1 }],
       'linebreak-style': ['error', 'unix'],
-
       'import/order': [
         'error',
         {
@@ -80,7 +76,6 @@ export default [
           'newlines-between': 'always',
         },
       ],
-
       'sort-imports': [
         'error',
         {
@@ -88,7 +83,6 @@ export default [
           ignoreCase: true,
         },
       ],
-
       quotes: [
         'error',
         'single',
@@ -97,9 +91,7 @@ export default [
           allowTemplateLiterals: true,
         },
       ],
-
       semi: ['error', 'never'],
-
       'react/function-component-definition': [
         2,
         {
@@ -107,29 +99,24 @@ export default [
           unnamedComponents: 'arrow-function',
         },
       ],
-
       '@typescript-eslint/no-explicit-any': 'warn',
       '@typescript-eslint/no-var-requires': 'error',
       '@typescript-eslint/prefer-as-const': 'error',
       'no-redeclare': 'off',
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-expressions': 'off',
-
       'no-console': [
         'error',
         {
           allow: ['warn', 'error', 'info'],
         },
       ],
-
       'no-debugger': 'warn',
       'no-lonely-if': 'error',
       'object-curly-spacing': ['error', 'always'],
       'block-spacing': 'error',
-      'react-hooks/exhaustive-deps': 'off',
       curly: 'error',
       eqeqeq: 'error',
-
       'turbo/no-undeclared-env-vars': [
         'error',
         {

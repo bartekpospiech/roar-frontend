@@ -1,7 +1,7 @@
 import { keyListUrl, keyUrl, reportKeyFoundUrl } from '../constants'
 
 import { request } from '../utils'
-import { DynamicKey, KeyDetails, KeyUpdate, Methods } from '../types'
+import { DynamicKey, KeyDetails, KeyResult, KeyUpdate, Methods, SearchKeysResponse } from '../types'
 
 type KeyListRequest = {
   limit: number
@@ -20,8 +20,7 @@ type KeyDetailsResponse = KeyDetails &
     }
   }
 
-type KeyListResponse = {
-  keys: KeyDetailsResponse[]
+type KeyListResponse = SearchKeysResponse & {
   headers: {
     'x-total-count': number
   }

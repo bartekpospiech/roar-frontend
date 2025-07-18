@@ -1,32 +1,36 @@
-import { Checkbox as ChakraCheckbox, CheckboxProps as ChakraCheckboxProps } from '@chakra-ui/react'
-import { ChangeEvent } from 'react'
+import { Checkbox as ChakraCheckbox } from '@chakra-ui/react'
 
-type CheckboxProps = {
+import type { CheckboxRootProps } from '@chakra-ui/react'
+
+export type CheckboxProps = {
+  isInvalid?: boolean
   isChecked?: boolean
   isIndeterminate?: boolean
   isReadOnly?: boolean
   name?: string
   label?: string | JSX.Element
-  onChange?: (event: ChangeEvent<HTMLInputElement>) => void
-} & ChakraCheckboxProps
+  onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void
+} & Omit<CheckboxRootProps, 'children'>
 
 export const Checkbox = ({
   label,
+  isInvalid = false,
   isChecked,
-  isIndeterminate,
   isReadOnly,
   name,
   onChange,
   ...ChakraCheckboxProps
 }: CheckboxProps): JSX.Element => (
-  <ChakraCheckbox
+  <ChakraCheckbox.Root
     name={name}
-    isChecked={isChecked}
-    isIndeterminate={isIndeterminate}
-    isReadOnly={isReadOnly}
+    checked={isChecked}
+    readOnly={isReadOnly}
     onChange={onChange}
+    invalid={isInvalid}
     {...ChakraCheckboxProps}
   >
-    {label}
-  </ChakraCheckbox>
+    <ChakraCheckbox.HiddenInput />
+    <ChakraCheckbox.Control />
+    <ChakraCheckbox.Label>{label}</ChakraCheckbox.Label>
+  </ChakraCheckbox.Root>
 )

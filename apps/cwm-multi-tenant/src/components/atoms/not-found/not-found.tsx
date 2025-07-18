@@ -12,7 +12,7 @@ export const NotFound = ({ title = 'not_found', description }: NotFoundProps): J
   const { t } = useTranslation()
   return (
     <Center>
-      <Stack>
+      <Stack pt={10}>
         <Image src={`/${basePath}/not_found.png`} alt={t('not_found')} />
         <Heading size="md" textAlign="center">
           {t(title)}

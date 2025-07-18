@@ -1,26 +1,28 @@
-export const semantic_tokens = {
+import { defineSemanticTokens } from '@chakra-ui/react'
+
+export const semanticTokens = defineSemanticTokens({
   colors: {
-    error: '#BA1A1A',
-    success: '#366B00',
-    warning: '#FFAE00',
+    error: { value: '#BA1A1A' },
+    success: { value: '#366B00' },
+    warning: { value: '#FFAE00' },
     text: {
-      default: 'black',
-      muted: 'blackAlpha.600',
-      subtle: 'blackAlpha.400',
+      default: { value: '{colors.black}' },
+      muted: { value: '{colors.blackAlpha.600}' },
+      subtle: { value: '{colors.blackAlpha.400}' },
     },
     primary: {
-      default: '#034B70',
-      light: '#00A0D0',
+      default: { value: '#034B70' },
+      light: { value: '#00A0D0' },
     },
     secondary: {
-      default: '#706467',
-      dark: '#4D3E42',
-      light: '#E9E5E6',
+      default: { value: '#706467' },
+      dark: { value: '#4D3E42' },
+      light: { value: '#E9E5E6' },
     },
     tertiary: {
-      default: '#945147',
-      dark: '#822B1D',
-      light: '#F0DFD6',
+      default: { value: '#945147' },
+      dark: { value: '#822B1D' },
+      light: { value: '#F0DFD6' },
     },
   },
-}
+})

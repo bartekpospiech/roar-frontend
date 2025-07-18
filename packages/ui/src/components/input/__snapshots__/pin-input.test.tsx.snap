@@ -1,0 +1,169 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders correctly and matches snapshot 1`] = `
+<DocumentFragment>
+  <div
+    class="chakra-field__root css-ejv6nc"
+    data-invalid=""
+    data-part="root"
+    data-scope="field"
+    data-testid="pin-input"
+    id="field:::rc:"
+    role="group"
+  >
+    <label
+      class="chakra-field__label css-narzd5"
+      data-invalid=""
+      data-part="label"
+      data-scope="field"
+      for=":rc:"
+      id="field:::rc:::label"
+    >
+      PIN
+    </label>
+    <div
+      class="chakra-pin-input__root css-0"
+      data-complete=""
+      data-invalid=""
+      data-part="root"
+      data-scope="pin-input"
+      dir="ltr"
+      id="pin-input::rd:"
+    >
+      <input
+        aria-hidden="true"
+        id=":rc:"
+        maxlength="0"
+        style="border: 0px; height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap; word-wrap: normal;"
+        tabindex="-1"
+        type="text"
+        value=""
+      />
+      <div
+        class="chakra-pin-input__control css-e77bna"
+        data-part="control"
+        data-scope="pin-input"
+        dir="ltr"
+        id="pin-input::rd::control"
+      >
+        <input
+          aria-invalid="true"
+          aria-label="pin code 1 of 0"
+          autocapitalize="none"
+          autocomplete="off"
+          class="chakra-pin-input__input css-smxqxk"
+          data-complete=""
+          data-index="0"
+          data-invalid=""
+          data-ownedby="pin-input::rd:"
+          data-part="input"
+          data-scope="pin-input"
+          data-testid="pin-input-0"
+          dir="ltr"
+          id="pin-input::rd::0"
+          inputmode="numeric"
+          placeholder="○"
+          type="password"
+          value="1"
+        />
+        <input
+          aria-invalid="true"
+          aria-label="pin code 2 of 0"
+          autocapitalize="none"
+          autocomplete="off"
+          class="chakra-pin-input__input css-smxqxk"
+          data-complete=""
+          data-index="1"
+          data-invalid=""
+          data-ownedby="pin-input::rd:"
+          data-part="input"
+          data-scope="pin-input"
+          data-testid="pin-input-1"
+          dir="ltr"
+          id="pin-input::rd::1"
+          inputmode="numeric"
+          placeholder="○"
+          type="password"
+          value="2"
+        />
+        <input
+          aria-invalid="true"
+          aria-label="pin code 3 of 0"
+          autocapitalize="none"
+          autocomplete="off"
+          class="chakra-pin-input__input css-smxqxk"
+          data-complete=""
+          data-index="2"
+          data-invalid=""
+          data-ownedby="pin-input::rd:"
+          data-part="input"
+          data-scope="pin-input"
+          data-testid="pin-input-2"
+          dir="ltr"
+          id="pin-input::rd::2"
+          inputmode="numeric"
+          placeholder="○"
+          type="password"
+          value="3"
+        />
+        <input
+          aria-invalid="true"
+          aria-label="pin code 4 of 0"
+          autocapitalize="none"
+          autocomplete="off"
+          class="chakra-pin-input__input css-smxqxk"
+          data-complete=""
+          data-index="3"
+          data-invalid=""
+          data-ownedby="pin-input::rd:"
+          data-part="input"
+          data-scope="pin-input"
+          data-testid="pin-input-3"
+          dir="ltr"
+          id="pin-input::rd::3"
+          inputmode="numeric"
+          placeholder="○"
+          type="password"
+          value="4"
+        />
+      </div>
+      <button
+        aria-label="Unmask pin input"
+        class="chakra-button css-qjt35v"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          class="chakra-icon css-ikvtv3"
+          fill="none"
+          focusable="false"
+          viewBox="0 0 20 21"
+        >
+          <path
+            d="M16.1679 9.09629C16.7587 8.64962 17.3168 8.12711 17.842 7.52874C18.0718 7.26748 18.0472 6.87138 17.7928 6.63541C17.5384 6.39943 17.1527 6.42472 16.9229 6.68597C15.06 8.80975 12.795 9.84635 9.99664 9.84635C7.19824 9.84635 4.94147 8.80975 3.0786 6.68597C2.84882 6.42472 2.46312 6.40786 2.20872 6.63541C1.95432 6.87138 1.93791 7.26748 2.15948 7.52874C2.68469 8.12711 3.24273 8.64962 3.8418 9.10472L2.10204 11.8184C1.91329 12.1134 1.99535 12.5011 2.27437 12.6949C2.38106 12.7623 2.49595 12.796 2.61084 12.796C2.80779 12.796 3.00475 12.6949 3.12784 12.5095L4.87581 9.77893C5.63081 10.2172 6.44325 10.5374 7.29672 10.7565L6.92743 13.7652C6.88639 14.1108 7.12438 14.431 7.46084 14.4731C7.48546 14.4731 7.51008 14.4731 7.5347 14.4731C7.83834 14.4731 8.10915 14.2372 8.14198 13.9169L8.49486 10.9925C8.97904 11.0599 9.47963 11.1021 9.98843 11.1021C10.4972 11.1021 10.9978 11.0599 11.482 10.9925L11.8349 13.9169C11.8759 14.2372 12.1385 14.4731 12.4422 14.4731C12.4668 14.4731 12.4914 14.4731 12.516 14.4731C12.8525 14.431 13.0905 14.1108 13.0494 13.7652L12.6801 10.7565C13.5336 10.5374 14.3461 10.2087 15.101 9.7705L16.8408 12.4842C16.9557 12.6696 17.1527 12.7708 17.3578 12.7708C17.4727 12.7708 17.5958 12.737 17.6943 12.6696C17.9815 12.4758 18.0554 12.0881 17.8666 11.7931L16.1351 9.09629H16.1679Z"
+            fill="#909090"
+          />
+        </svg>
+      </button>
+    </div>
+    <div
+      class="css-n1lvof"
+    >
+      <svg
+        aria-hidden="true"
+        class="chakra-icon css-8fid7v"
+        fill="none"
+        focusable="false"
+        stroke-width="2"
+        viewBox="0 0 20 21"
+      >
+        <path
+          d="M9.99947 3.47339C10.3375 3.47362 10.6704 3.55513 10.9701 3.711C11.2697 3.86686 11.5272 4.09248 11.7206 4.36869L11.7964 4.48349L17.7192 14.3353C17.8966 14.6419 17.9931 14.9883 17.9996 15.3422C18.0062 15.6961 17.9225 16.0459 17.7564 16.3588C17.5904 16.6716 17.3474 16.9374 17.0502 17.1313C16.753 17.3251 16.4113 17.4407 16.0571 17.4671L15.9166 17.4734H4.07535C3.72072 17.4692 3.37295 17.3755 3.06444 17.2012C2.75592 17.0269 2.49673 16.7776 2.31101 16.4766C2.1253 16.1755 2.01911 15.8325 2.00235 15.4795C1.98559 15.1265 2.0588 14.775 2.21515 14.4578L2.2861 14.3255L8.2046 4.47999C8.3918 4.1727 8.65529 3.91865 8.96967 3.74234C9.28405 3.56603 9.63871 3.4734 9.99947 3.47339ZM10.0486 13.2734L9.95943 13.2783C9.78869 13.2985 9.63132 13.3805 9.51715 13.5086C9.40297 13.6367 9.33991 13.8021 9.33991 13.9734C9.33991 14.1447 9.40297 14.3101 9.51715 14.4382C9.63132 14.5663 9.78869 14.6483 9.95943 14.6685L10.0416 14.6734L10.1308 14.6685C10.3016 14.6483 10.4589 14.5663 10.5731 14.4382C10.6873 14.3101 10.7504 14.1447 10.7504 13.9734C10.7504 13.8021 10.6873 13.6367 10.5731 13.5086C10.4589 13.3805 10.3016 13.2985 10.1308 13.2783L10.0486 13.2734ZM10.0416 7.67339C9.86955 7.67341 9.70348 7.73636 9.5749 7.85029C9.44632 7.96422 9.36417 8.12121 9.34404 8.29149L9.33913 8.37339V11.1734L9.34404 11.2553C9.36435 11.4254 9.44658 11.5822 9.57514 11.696C9.7037 11.8098 9.86967 11.8726 10.0416 11.8726C10.2136 11.8726 10.3795 11.8098 10.5081 11.696C10.6367 11.5822 10.7189 11.4254 10.7392 11.2553L10.7441 11.1734V8.37339L10.7392 8.29149C10.7191 8.12121 10.6369 7.96422 10.5083 7.85029C10.3798 7.73636 10.2137 7.67341 10.0416 7.67339Z"
+          fill="#BA1A1A"
+        />
+      </svg>
+      Error
+    </div>
+  </div>
+</DocumentFragment>
+`;

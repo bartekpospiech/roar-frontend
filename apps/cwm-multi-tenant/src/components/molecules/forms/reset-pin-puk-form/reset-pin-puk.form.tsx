@@ -1,14 +1,13 @@
 import { useTranslation } from '@roar/locales'
-import { Flex, Heading, Modal, PinInput, Stack, Text, useBoolean, useControllableState, useDisclosure } from '@roar/ui'
-import { Button } from '@roar/ui-v2'
-import { useEffect } from 'react'
+import { Button, Flex, Heading, Modal, PinInput, Stack, Text, useControllableState, useDisclosure } from '@roar/ui'
+import { useEffect, useState } from 'react'
 
 import { ResetPinPukFormInputs, ResetPinPukFormLabels, ResetPinPukFormValidationSchema } from './reset-pin-puk.schema'
 
 export const ResetPinPukForm = (): JSX.Element => {
   const { t } = useTranslation()
-  const [isSubmitting, setIsSubmitting] = useBoolean()
-  const { isOpen, onOpen, onClose } = useDisclosure()
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const { open, onOpen, onClose } = useDisclosure()
   const [formData, setFormData] = useControllableState({
     defaultValue: {
       [ResetPinPukFormInputs.PUK]: '',
@@ -49,7 +48,7 @@ export const ResetPinPukForm = (): JSX.Element => {
   const onCloseModal = () => {
     setDefaultFormInputs()
     setDefaultFormErrors()
-    setIsSubmitting.off()
+    setIsSubmitting(false)
     onClose()
   }
 
@@ -87,7 +86,7 @@ export const ResetPinPukForm = (): JSX.Element => {
     }
 
     if (result.success) {
-      setIsSubmitting.on()
+      setIsSubmitting(true)
     }
   }
 
@@ -111,14 +110,14 @@ export const ResetPinPukForm = (): JSX.Element => {
         {t('forgot_your_pin')}
       </Button>
       <Modal
-        isOpen={isOpen}
+        isOpen={open}
         onClose={onCloseModal}
         saveDisabled={!isFormValid()}
         isCentered
         save={t('save')}
         cancel={t('cancel')}
         onSaveHandle={handleFormSubmit}
-        size={isSubmitting ? 'lg' : '3xl'}
+        size={isSubmitting ? 'md' : 'xl'}
         loading={isSubmitting}
       >
         {isSubmitting ? (
@@ -132,14 +131,14 @@ export const ResetPinPukForm = (): JSX.Element => {
               {t('forms.reset_ckey_pin')}
             </Heading>
             <Text>{t('forms.use_puk_code_to_reset')}</Text>
-            <Stack spacing={10} my={6}>
+            <Stack gap={10} my={6}>
               <PinInput
                 type="alphanumeric"
                 fields={12}
                 id={ResetPinPukFormInputs.PUK}
                 label={ResetPinPukFormLabels.PUK}
                 value={formData[ResetPinPukFormInputs.PUK]}
-                isInvalid={
+                invalid={
                   (elementFocused === ResetPinPukFormInputs.NEW_PIN ||
                     elementFocused === ResetPinPukFormInputs.NEW_PIN_CONFIRMATION) &&
                   Boolean(formErrors[ResetPinPukFormInputs.PUK]) &&
@@ -156,7 +155,7 @@ export const ResetPinPukForm = (): JSX.Element => {
                 id={ResetPinPukFormInputs.NEW_PIN}
                 label={t(ResetPinPukFormLabels.NEW_PIN)}
                 value={formData[ResetPinPukFormInputs.NEW_PIN]}
-                isInvalid={
+                invalid={
                   (elementFocused === ResetPinPukFormInputs.PUK ||
                     elementFocused === ResetPinPukFormInputs.NEW_PIN_CONFIRMATION) &&
                   Boolean(formErrors[ResetPinPukFormInputs.NEW_PIN]) &&
@@ -175,7 +174,7 @@ export const ResetPinPukForm = (): JSX.Element => {
                 label={t(ResetPinPukFormLabels.NEW_PIN_CONFIRMATION)}
                 value={formData[ResetPinPukFormInputs.NEW_PIN_CONFIRMATION]}
                 error={t(formErrors[ResetPinPukFormInputs.NEW_PIN_CONFIRMATION])}
-                isInvalid={
+                invalid={
                   Boolean(formErrors[ResetPinPukFormInputs.NEW_PIN_CONFIRMATION]) &&
                   isInputDirty(ResetPinPukFormInputs.NEW_PIN_CONFIRMATION)
                 }

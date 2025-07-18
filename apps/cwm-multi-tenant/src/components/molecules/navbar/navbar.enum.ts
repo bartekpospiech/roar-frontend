@@ -1,4 +1,4 @@
-import { As } from '@roar/ui'
+import { FC } from 'react'
 
 export enum Views {
   NAVBAR = 'navbar',
@@ -19,7 +19,7 @@ export type SubPath = Omit<Path, 'path'> & {
 export type NavbarSchemaProps = {
   name: string
   id: string
-  icon: As
+  icon: FC<{ width?: number; height?: number }>
   paths: (Path | SubPath)[]
   isOpen?: boolean
   onToggle?: () => void

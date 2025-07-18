@@ -1,2 +1,2 @@
-pnpm build
 npx lint-staged
+npm run test:precommit

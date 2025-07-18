@@ -1,51 +1,34 @@
-import {
-  Drawer as ChakraDrawer,
-  DrawerProps as ChakraDrawerProps,
-  DrawerBody,
-  DrawerCloseButton,
-  DrawerContent,
-  DrawerHeader,
-} from '@chakra-ui/react'
+import { Drawer as ChakraDrawer, DrawerRootProps } from '@chakra-ui/react'
 import { ReactNode } from 'react'
 
-type DrawerSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'
+import { CloseButton } from '../button/close-button'
 
 type DrawerProps = {
-  children: ReactNode
+  header: string
   id: string
-  isOpen: boolean
-  header?: string
+  open: boolean
   finalFocusRef?: React.RefObject<HTMLElement>
-  size?: DrawerSize | DrawerSize[]
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'
   onClose: () => void
-} & ChakraDrawerProps
+  children: ReactNode
+} & DrawerRootProps
 
-export const Drawer = ({
-  id,
-  children,
-  header,
-  isOpen,
-  finalFocusRef,
-  onClose,
-  size = 'md',
-  ...ChakraDrawerProps
-}: DrawerProps): JSX.Element => {
-  return (
-    <ChakraDrawer
-      id={id}
-      isOpen={isOpen}
-      onClose={onClose}
-      finalFocusRef={finalFocusRef}
-      size={size}
-      blockScrollOnMount
-      {...ChakraDrawerProps}
-    >
-      <DrawerCloseButton />
-      <DrawerContent>
-        {header && <DrawerHeader>{header}</DrawerHeader>}
-        <DrawerCloseButton />
-        <DrawerBody>{children}</DrawerBody>
-      </DrawerContent>
-    </ChakraDrawer>
-  )
-}
+export const Drawer = ({ header, children, open, onOpenChange, onClose, ...DrawerRootProps }: DrawerProps) => (
+  <ChakraDrawer.Root open={open} onOpenChange={onOpenChange} {...DrawerRootProps}>
+    <ChakraDrawer.Trigger />
+    <ChakraDrawer.Positioner>
+      <ChakraDrawer.Content>
+        <ChakraDrawer.CloseTrigger asChild>
+          <CloseButton onClick={onClose} data-testid="close-trigger" />
+        </ChakraDrawer.CloseTrigger>
+        {header && (
+          <ChakraDrawer.Header>
+            <ChakraDrawer.Title>{header}</ChakraDrawer.Title>
+          </ChakraDrawer.Header>
+        )}
+        <ChakraDrawer.Body>{children}</ChakraDrawer.Body>
+      </ChakraDrawer.Content>
+    </ChakraDrawer.Positioner>
+    <ChakraDrawer.Backdrop />
+  </ChakraDrawer.Root>
+)

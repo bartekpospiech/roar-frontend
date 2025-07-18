@@ -1,8 +1,7 @@
-import { chakra, useMediaQuery } from '@chakra-ui/react'
-import { ReactNode, useDeferredValue } from 'react'
+import { chakra } from '@chakra-ui/react'
+import { ReactNode } from 'react'
 
 import { Stack } from '../stack/stack'
-import { VerticalStepper } from '../vertical-stepper/vertical-stepper'
 
 type CardProps = {
   children: ReactNode
@@ -13,30 +12,10 @@ type CardProps = {
   isFirst?: boolean
 }
 
-export const Card = ({
-  children,
-  isStepper = true,
-  isFirst = false,
-  height = 480,
-  top = 10,
-  padding = 10,
-}: CardProps): JSX.Element => {
-  const [isLargeDesktop] = useMediaQuery('(min-width: 1440px)')
-  const isStepperVisible = useDeferredValue(isLargeDesktop && isStepper)
+export const Card = ({ children, height = 480, top = 10, padding = 10 }: CardProps): JSX.Element => {
   return (
-    <Stack direction="row" spacing={4}>
-      {isStepperVisible && <VerticalStepper isFirst={isFirst} top={top} padding={padding} />}
-      <chakra.div
-        bg="white"
-        border="1px solid"
-        borderColor="blackAlpha.400"
-        borderRadius="2xl"
-        shadow="sm"
-        mt={top}
-        p={padding}
-        h={height}
-        w="100%"
-      >
+    <Stack direction="row" gap={4}>
+      <chakra.div bg="white" borderRadius="2xl" shadow="sm" mt={top} p={padding} h={height} w="100%">
         {children}
       </chakra.div>
     </Stack>

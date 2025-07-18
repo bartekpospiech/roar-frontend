@@ -1,0 +1,11 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders correctly and matches snapshot 1`] = `
+<DocumentFragment>
+  <span
+    aria-orientation="vertical"
+    class="chakra-separator css-1vdqp6a"
+    role="separator"
+  />
+</DocumentFragment>
+`;

@@ -1,1 +1,1 @@
-export { Editable, EditableInput, EditablePreview, EditableTextarea } from '@chakra-ui/react'
+export { EditableRoot, EditablePreview, EditableInput } from '@chakra-ui/react'
