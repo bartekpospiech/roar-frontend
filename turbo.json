@@ -1,6 +1,6 @@
 {
   "$schema": "https://turbo.build/schema.json",
-  "globalEnv": ["REACT_APP_BASE_API_URL", "ROBOTS_TAG_HEADER_VALUE", "DEPLOYMENT_ENV"],
+  "globalEnv": ["REACT_APP_BASE_API_URL", "ROBOTS_TAG_HEADER_VALUE", "DEPLOYMENT_ENV", "VITE_APP_VERSION"],
   "globalDependencies": ["**/.env.*", ".env.production", ".env"],
   "tasks": {
     "build": {
