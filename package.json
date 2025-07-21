@@ -3,8 +3,9 @@
   "private": true,
   "scripts": {
     "api": "json-server --id uuid --watch api/db.json --port 4000",
-    "build": "VITE_APP_VERSION=$(./app-version) turbo build",
-    "dev": "VITE_APP_VERSION=$(./app-version) turbo dev",
+    "prepare:version": "node version.js",
+    "build": "npm run prepare:version && turbo build",
+    "dev": "npm run prepare:version && turbo dev",
     "lint": "turbo lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\" --cache --cache-location node_modules/.cache/.prettier-cache --cache-strategy metadata",
     "test": "turbo test",
