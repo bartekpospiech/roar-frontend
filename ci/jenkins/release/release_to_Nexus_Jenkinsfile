@@ -100,7 +100,7 @@ pipeline {
 
                                     sh label: "Build artifacts",
                                         script: "npm install &&" +
-                                                "npm build"
+                                                "npm run build"
 
                                     sh label: "Push to Nexus",
                                         script: "mvn --batch-mode clean package deploy"
@@ -116,7 +116,7 @@ pipeline {
                                 } else {
                                     sh label: "Build artifacts",
                                         script: "npm install &&" +
-                                                "npm build"
+                                                "npm run build"
 
                                     sh label: "Push to Nexus",
                                         script: "mvn clean package deploy"
