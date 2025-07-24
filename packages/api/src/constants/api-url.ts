@@ -48,3 +48,9 @@ export const cylinderListUrl = () =>
   `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/cylinder/search`
 export const cylinderUrl = ({ uuid }: { uuid: string }) =>
   `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/cylinder/${uuid}`
+
+//local-pd api urls
+export const localPdBasicInfoUrl = () =>
+  `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/local-pd/basic-info`
+export const localPdExtendedInfoUrl = () =>
+  `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/local-pd/key2-extended-info`

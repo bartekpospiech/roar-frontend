@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { KeyUpdate } from '@roar/api'
-import { EditIcon, KeyDynamic, KeyNormalIcon } from '@roar/icons'
+import { EditIcon, KeyDynamicIcon, KeyNormalIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Box, Button, Flex, Heading, Separator, Spinner, Stack, Tag, Text, Tooltip } from '@roar/ui'
 import { formatLabel, variantMap } from '@roar/utils'
@@ -87,7 +87,7 @@ export const KeyInformationTab = (): JSX.Element => {
     <Stack direction="row" gap={6} w="full" my={6} alignItems="stretch">
       <Flex direction="column" justifyContent="flex-start" alignItems="center">
         <Flex direction="initial" justifyContent="center" alignItems="center" p={4} mt="0px" zIndex={2}>
-          {data?.type === 'DYNAMIC' ? <KeyDynamic {...iconStyle} /> : <KeyNormalIcon {...iconStyle} />}
+          {data?.type === 'DYNAMIC' ? <KeyDynamicIcon {...iconStyle} /> : <KeyNormalIcon {...iconStyle} />}
         </Flex>
         <Flex
           direction="column"
