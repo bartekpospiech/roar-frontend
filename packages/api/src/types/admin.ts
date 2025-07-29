@@ -27,7 +27,11 @@ export interface AfterRemoteUpdateNotificationSettings {
   includeMechanicalCylinders: boolean
 }
 
-export type Assigned = 'VISITOR' | 'EMPLOYEE' | 'UNASSIGNED'
+export enum Assigned {
+  VISITOR = 'VISITOR',
+  EMPLOYEE = 'EMPLOYEE',
+  UNASSIGNED = 'UNASSIGNED',
+}
 
 export type AssignedTo = AssignedToProperty | AssignedToPerson
 
@@ -77,7 +81,10 @@ export interface BasicKey {
   uuid: string
 }
 
-export type CLIQConnectKey = 'CLIQ_CONNECT_KEY' | 'NON_CLIQ_CONNECT_KEY'
+export enum CLIQConnectKey {
+  CLIQ_CONNECT_KEY = 'CLIQ_CONNECT_KEY',
+  NON_CLIQ_CONNECT_KEY = 'NON_CLIQ_CONNECT_KEY',
+}
 
 export type CLIQKey = BasicKey & {
   /** @default false */
@@ -369,14 +376,15 @@ export interface CylinderGroup {
 }
 
 /** Represents a cylinder plug job type */
-export type CylinderPlugJobType =
-  | 'REPROGRAMMING'
-  | 'LOST_KEY_PROGRAMMING'
-  | 'READ_AUDIT_TRAIL'
-  | 'CYLINDER_AUTHORISATION_UPDATE CYLINDER_GROUP_CHANGE'
-  | 'CYLINDER_OFFSET_UPDATE'
-  | 'CYLINDER_AUDIT_TRAIL_ENABLE'
-  | 'CYLINDER_AUDIT_TRAIL_DISABLE'
+export enum CylinderPlugJobType {
+  REPROGRAMMING = 'REPROGRAMMING',
+  LOST_KEY_PROGRAMMING = 'LOST_KEY_PROGRAMMING',
+  READ_AUDIT_TRAIL = 'READ_AUDIT_TRAIL',
+  CYLINDERAUTHORISATIONUPDATECYLINDERGROUPCHANGE = 'CYLINDER_AUTHORISATION_UPDATE CYLINDER_GROUP_CHANGE',
+  CYLINDER_OFFSET_UPDATE = 'CYLINDER_OFFSET_UPDATE',
+  CYLINDER_AUDIT_TRAIL_ENABLE = 'CYLINDER_AUDIT_TRAIL_ENABLE',
+  CYLINDER_AUDIT_TRAIL_DISABLE = 'CYLINDER_AUDIT_TRAIL_DISABLE',
+}
 
 /** Information about pending cylinder plug updates */
 export interface CylinderPlugPendingUpdates {
@@ -421,9 +429,16 @@ export interface CylinderResult {
   uuid: string
 }
 
-export type CylinderStatus = 'IN_STOCK' | 'INSTALLED' | 'BROKEN'
+export enum CylinderStatus {
+  IN_STOCK = 'IN_STOCK',
+  INSTALLED = 'INSTALLED',
+  BROKEN = 'BROKEN',
+}
 
-export type CylinderType = 'ELECTRONIC' | 'MECHANICAL'
+export enum CylinderType {
+  ELECTRONIC = 'ELECTRONIC',
+  MECHANICAL = 'MECHANICAL',
+}
 
 export interface Domain {
   /**
@@ -621,49 +636,78 @@ export interface EmployeeResult {
 }
 
 /**
- * CWM.0000 - Unknown error. Server was not able to find a proper error code to describe occurred error.<br> CWM.0001 - An already started login attempt discovered for the same certificate.<br> CWM.0002 - Multiple pairing requests.<br> CWM.0003 - Communication with the key failed.<br> CWM.0004 - The request timed out.<br> CWM.0005 - C-key is not in the C-key port, insert C-key used during login<br> CWM.0006 - No key in the user key port.<br> CWM.0007 - C-key in C-key port belongs to another system, insert C-key used during login<br> CWM.0008 - Key in the user key port belongs to a different system.<br> CWM.0009 - The battery level of the key in the user key port is critically low, the battery must be replaced.<br> CWM.0010 - The battery level of the key in the user key port is low.<br> CWM.0011 - Time and date is not set in the key, program time settings on this key to make sure the key works correctly.<br> CWM.0012 - The C-key contained unknown tasks. Unrecognised tasks will be removed from the C-key<br> CWM.0013 - Not all tasks were downloaded successfully, the tasks will be deleted from the C-key<br> CWM.0014 - An error occurred when communicating with the programming device.<br> CWM.0015 - Wrong user key is inserted in the programming device.<br> CWM.0016 - Wrong c-key is inserted in the programming device.<br> CWM.0017 - Failed to read user key.<br> CWM.0018 - An error occurred when processing the result from programming device.<br> CWM.0019 - C-key programming failed because the C-key does not have room for all the tasks.<br> CWM.0020 - The key is missing in the programming device.<br> CWM.0021 - The programming was interrupted and could not be completed.<br> CWM.0022 - Out of memory.<br> CWM.0023 - The programming was interrupted and could not be completed.<br> CWM.0024 - C-key not found. Make sure the key is properly inserted into the programming device.<br> CWM.0025 - Incorrect PIN. Note that the c-key will be locked after 5 incorrect attempts.<br> CWM.0026 - The PIN has been disabled. Use the PUK code to unlock the key (Settings -> C-key settings).<br> CWM.0027 - User key not found. Make sure the key is properly inserted into the programming device.<br> CWM.0028 - Incorrect PUK. Unlock failed. Note that the c-key will be permanently locked after 25 incorrect unlock attempts.<br> CWM.0029 - The key in the first port of the programming device is not a C-key.<br>
- * @example {"code":"CWM.0001"}
+ * CWM internal code meaning: <ul> <li>CWM.00.000 - Generic CWM error.</li> <li>CWM.01.000 - Generic login error.</li> <li>CWM.01.001 - An already started login attempt discovered for the same certificate.</li> <li>CWM.01.002 - Multiple pairing requests.</li> <li>CWM.01.003 - Communication with the key failed.</li> <li>CWM.02.000 - Generic local PD error.</li> <li>CWM.02.001 - The request timed out.</li> <li>CWM.02.002 - C-key is not in the C-key port, insert C-key used during login!</li> <li>CWM.02.003 - No key in the user key port.</li> <li>CWM.02.004 - C-key in C-key port belongs to another system, insert C-key used during login!</li> <li>CWM.02.005 - Key in the user key port belongs to a different system.</li> <li>CWM.02.006 - The battery level of the key in the user key port is critically low, the battery must be replaced.</li> <li>CWM.02.007 - The battery level of the key in the user key port is low.</li> <li>CWM.02.008 - Time and date is not set in the key, program time settings on this key to make sure the key works correctly.</li> <li>CWM.02.009 - The key in the first port of the programming device is not a C-key.</li> <li>CWM.03.000 - Generic programming error.</li> <li>CWM.03.001 - The C-key contained unknown tasks. Unrecognised tasks will be removed from the C-key.</li> <li>CWM.03.002 - Not all tasks were downloaded successfully, the tasks will be deleted from the C-key.</li> <li>CWM.03.003 - An error occurred when communicating with the programming device.</li> <li>CWM.03.004 - Wrong user key is inserted in the programming device.</li> <li>CWM.03.005 - Wrong c-key is inserted in the programming device.</li> <li>CWM.03.006 - Failed to read user key.</li> <li>CWM.03.007 - An error occurred when processing the result from programming device.</li> <li>CWM.03.008 - C-key programming failed because the C-key does not have room for all the tasks.</li> <li>CWM.03.009 - The key is missing in the programming device.</li> <li>CWM.03.010 - The programming was interrupted and could not be completed.</li> <li>CWM.03.011 - Out of memory</li> <li>CWM.03.012 - The programming was interrupted and could not be completed.</li> <li>CWM.03.013 - C-key not found. Make sure the key is properly inserted into the programming device.</li> <li>CWM.03.014 - Incorrect PIN. Note that the c-key will be locked after 5 incorrect attempts.</li> <li>CWM.03.015 - The PIN has been disabled. Use the PUK code to unlock the key (Settings -> C-key settings).</li> <li>CWM.03.016 - User key not found. Make sure the key is properly inserted into the programming device.</li> <li>CWM.03.017 - Incorrect PUK. Unlock failed. Note that the c-key will be permanently locked after 25 incorrect unlock attempts.</li> <li>CWM.04.000 - Generic job error.</li> <li>CWM.04.001 - Reading Audit trail from cylinder plug is disabled.</li> <li>CWM.04.002 - Cylinder plug has pending audit trail job.</li> <li>CWM.04.003 - Invalid job status. Only CREATED jobs can be cancelled.</li> <li>CWM.04.004 - Invalid job type.</li> <li>CWM.04.005 - Job not associated with the property.</li> <li>CWM.04.006 - Cylinder programming job assigned to a key.</li> <li>CWM.04.007 - Cancellation of key authorisation update job is unsupported.</li> <li>CWM.04.008 - Cancellation of key firmware upgrade job is unsupported.</li> <li>CWM.05.000 - Generic job assignment error.</li> <li>CWM.05.001 - Invalid assignment: Key does not exist.</li> <li>CWM.05.002 - Invalid assignment: Key is broken.</li> <li>CWM.05.003 - Invalid assignment: Key is blocked in cylinder.</li> <li>CWM.05.004 - Invalid assignment: job already assigned to another key.</li> <li>CWM.05.005 - Invalid assignment: no job can be assigned to the key.</li> <li>CWM.05.006 - Invalid assignment: no more than one READ_AUDIT_TRAIL job can be assigned to the key.</li> <li>CWM.05.007 - Invalid assignment: cylinder plug does not exist.</li> <li>CWM.05.008 - Invalid assignment: not sufficient memory on key.</li> <li>CWM.05.009 - The cylinder programming job is assigned to another key.</li> <li>CWM.05.010 - The specified cylinder does not exist or does not belong to the property.</li> </ul>
+ * @example {"code":"CWM.01.001"}
  */
-export type ErrorCode =
-  | 'CWM.0000'
-  | 'CWM.0001'
-  | 'CWM.0002'
-  | 'CWM.0003'
-  | 'CWM.0004'
-  | 'CWM.0005'
-  | 'CWM.0006'
-  | 'CWM.0007'
-  | 'CWM.0008'
-  | 'CWM.0009'
-  | 'CWM.0010'
-  | 'CWM.0011'
-  | 'CWM.0012'
-  | 'CWM.0013'
-  | 'CWM.0014'
-  | 'CWM.0015'
-  | 'CWM.0016'
-  | 'CWM.0017'
-  | 'CWM.0018'
-  | 'CWM.0019'
-  | 'CWM.0020'
-  | 'CWM.0021'
-  | 'CWM.0022'
-  | 'CWM.0023'
-  | 'CWM.0024'
-  | 'CWM.0025'
-  | 'CWM.0026'
-  | 'CWM.0027'
-  | 'CWM.0028'
-  | 'CWM.0029'
+export enum ErrorCode {
+  CWM00000 = 'CWM.00.000',
+  CWM01000 = 'CWM.01.000',
+  CWM01001 = 'CWM.01.001',
+  CWM01002 = 'CWM.01.002',
+  CWM01003 = 'CWM.01.003',
+  CWM02000 = 'CWM.02.000',
+  CWM02001 = 'CWM.02.001',
+  CWM02002 = 'CWM.02.002',
+  CWM02003 = 'CWM.02.003',
+  CWM02004 = 'CWM.02.004',
+  CWM02005 = 'CWM.02.005',
+  CWM02006 = 'CWM.02.006',
+  CWM02007 = 'CWM.02.007',
+  CWM02008 = 'CWM.02.008',
+  CWM02009 = 'CWM.02.009',
+  CWM03000 = 'CWM.03.000',
+  CWM03001 = 'CWM.03.001',
+  CWM03002 = 'CWM.03.002',
+  CWM03003 = 'CWM.03.003',
+  CWM03004 = 'CWM.03.004',
+  CWM03005 = 'CWM.03.005',
+  CWM03006 = 'CWM.03.006',
+  CWM03007 = 'CWM.03.007',
+  CWM03008 = 'CWM.03.008',
+  CWM03009 = 'CWM.03.009',
+  CWM03010 = 'CWM.03.010',
+  CWM03011 = 'CWM.03.011',
+  CWM03012 = 'CWM.03.012',
+  CWM03013 = 'CWM.03.013',
+  CWM03014 = 'CWM.03.014',
+  CWM03015 = 'CWM.03.015',
+  CWM03016 = 'CWM.03.016',
+  CWM03017 = 'CWM.03.017',
+  CWM04000 = 'CWM.04.000',
+  CWM04001 = 'CWM.04.001',
+  CWM04002 = 'CWM.04.002',
+  CWM04003 = 'CWM.04.003',
+  CWM04004 = 'CWM.04.004',
+  CWM04005 = 'CWM.04.005',
+  CWM04006 = 'CWM.04.006',
+  CWM04007 = 'CWM.04.007',
+  CWM04008 = 'CWM.04.008',
+  CWM05000 = 'CWM.05.000',
+  CWM05001 = 'CWM.05.001',
+  CWM05002 = 'CWM.05.002',
+  CWM05003 = 'CWM.05.003',
+  CWM05004 = 'CWM.05.004',
+  CWM05005 = 'CWM.05.005',
+  CWM05006 = 'CWM.05.006',
+  CWM05007 = 'CWM.05.007',
+  CWM05008 = 'CWM.05.008',
+  CWM05009 = 'CWM.05.009',
+  CWM05010 = 'CWM.05.010',
+}
 
 /**
  * Information about occurred errors with error code and detailed message.
- * @example {"code":"CWM.0001","message":"An already started login attempt discovered for the same certificate."}
+ * @example {"code":"CWM.01.001","message":"An already started login attempt discovered for the same certificate."}
  */
 export interface ErrorResponse {
-  /** CWM.0000 - Unknown error. Server was not able to find a proper error code to describe occurred error.<br> CWM.0001 - An already started login attempt discovered for the same certificate.<br> CWM.0002 - Multiple pairing requests.<br> CWM.0003 - Communication with the key failed.<br> CWM.0004 - The request timed out.<br> CWM.0005 - C-key is not in the C-key port, insert C-key used during login<br> CWM.0006 - No key in the user key port.<br> CWM.0007 - C-key in C-key port belongs to another system, insert C-key used during login<br> CWM.0008 - Key in the user key port belongs to a different system.<br> CWM.0009 - The battery level of the key in the user key port is critically low, the battery must be replaced.<br> CWM.0010 - The battery level of the key in the user key port is low.<br> CWM.0011 - Time and date is not set in the key, program time settings on this key to make sure the key works correctly.<br> CWM.0012 - The C-key contained unknown tasks. Unrecognised tasks will be removed from the C-key<br> CWM.0013 - Not all tasks were downloaded successfully, the tasks will be deleted from the C-key<br> CWM.0014 - An error occurred when communicating with the programming device.<br> CWM.0015 - Wrong user key is inserted in the programming device.<br> CWM.0016 - Wrong c-key is inserted in the programming device.<br> CWM.0017 - Failed to read user key.<br> CWM.0018 - An error occurred when processing the result from programming device.<br> CWM.0019 - C-key programming failed because the C-key does not have room for all the tasks.<br> CWM.0020 - The key is missing in the programming device.<br> CWM.0021 - The programming was interrupted and could not be completed.<br> CWM.0022 - Out of memory.<br> CWM.0023 - The programming was interrupted and could not be completed.<br> CWM.0024 - C-key not found. Make sure the key is properly inserted into the programming device.<br> CWM.0025 - Incorrect PIN. Note that the c-key will be locked after 5 incorrect attempts.<br> CWM.0026 - The PIN has been disabled. Use the PUK code to unlock the key (Settings -> C-key settings).<br> CWM.0027 - User key not found. Make sure the key is properly inserted into the programming device.<br> CWM.0028 - Incorrect PUK. Unlock failed. Note that the c-key will be permanently locked after 25 incorrect unlock attempts.<br> CWM.0029 - The key in the first port of the programming device is not a C-key.<br> */
+  /** CWM internal code meaning: <ul> <li>CWM.00.000 - Generic CWM error.</li> <li>CWM.01.000 - Generic login error.</li> <li>CWM.01.001 - An already started login attempt discovered for the same certificate.</li> <li>CWM.01.002 - Multiple pairing requests.</li> <li>CWM.01.003 - Communication with the key failed.</li> <li>CWM.02.000 - Generic local PD error.</li> <li>CWM.02.001 - The request timed out.</li> <li>CWM.02.002 - C-key is not in the C-key port, insert C-key used during login!</li> <li>CWM.02.003 - No key in the user key port.</li> <li>CWM.02.004 - C-key in C-key port belongs to another system, insert C-key used during login!</li> <li>CWM.02.005 - Key in the user key port belongs to a different system.</li> <li>CWM.02.006 - The battery level of the key in the user key port is critically low, the battery must be replaced.</li> <li>CWM.02.007 - The battery level of the key in the user key port is low.</li> <li>CWM.02.008 - Time and date is not set in the key, program time settings on this key to make sure the key works correctly.</li> <li>CWM.02.009 - The key in the first port of the programming device is not a C-key.</li> <li>CWM.03.000 - Generic programming error.</li> <li>CWM.03.001 - The C-key contained unknown tasks. Unrecognised tasks will be removed from the C-key.</li> <li>CWM.03.002 - Not all tasks were downloaded successfully, the tasks will be deleted from the C-key.</li> <li>CWM.03.003 - An error occurred when communicating with the programming device.</li> <li>CWM.03.004 - Wrong user key is inserted in the programming device.</li> <li>CWM.03.005 - Wrong c-key is inserted in the programming device.</li> <li>CWM.03.006 - Failed to read user key.</li> <li>CWM.03.007 - An error occurred when processing the result from programming device.</li> <li>CWM.03.008 - C-key programming failed because the C-key does not have room for all the tasks.</li> <li>CWM.03.009 - The key is missing in the programming device.</li> <li>CWM.03.010 - The programming was interrupted and could not be completed.</li> <li>CWM.03.011 - Out of memory</li> <li>CWM.03.012 - The programming was interrupted and could not be completed.</li> <li>CWM.03.013 - C-key not found. Make sure the key is properly inserted into the programming device.</li> <li>CWM.03.014 - Incorrect PIN. Note that the c-key will be locked after 5 incorrect attempts.</li> <li>CWM.03.015 - The PIN has been disabled. Use the PUK code to unlock the key (Settings -> C-key settings).</li> <li>CWM.03.016 - User key not found. Make sure the key is properly inserted into the programming device.</li> <li>CWM.03.017 - Incorrect PUK. Unlock failed. Note that the c-key will be permanently locked after 25 incorrect unlock attempts.</li> <li>CWM.04.000 - Generic job error.</li> <li>CWM.04.001 - Reading Audit trail from cylinder plug is disabled.</li> <li>CWM.04.002 - Cylinder plug has pending audit trail job.</li> <li>CWM.04.003 - Invalid job status. Only CREATED jobs can be cancelled.</li> <li>CWM.04.004 - Invalid job type.</li> <li>CWM.04.005 - Job not associated with the property.</li> <li>CWM.04.006 - Cylinder programming job assigned to a key.</li> <li>CWM.04.007 - Cancellation of key authorisation update job is unsupported.</li> <li>CWM.04.008 - Cancellation of key firmware upgrade job is unsupported.</li> <li>CWM.05.000 - Generic job assignment error.</li> <li>CWM.05.001 - Invalid assignment: Key does not exist.</li> <li>CWM.05.002 - Invalid assignment: Key is broken.</li> <li>CWM.05.003 - Invalid assignment: Key is blocked in cylinder.</li> <li>CWM.05.004 - Invalid assignment: job already assigned to another key.</li> <li>CWM.05.005 - Invalid assignment: no job can be assigned to the key.</li> <li>CWM.05.006 - Invalid assignment: no more than one READ_AUDIT_TRAIL job can be assigned to the key.</li> <li>CWM.05.007 - Invalid assignment: cylinder plug does not exist.</li> <li>CWM.05.008 - Invalid assignment: not sufficient memory on key.</li> <li>CWM.05.009 - The cylinder programming job is assigned to another key.</li> <li>CWM.05.010 - The specified cylinder does not exist or does not belong to the property.</li> </ul> */
   code?: ErrorCode
   message?: string
+}
+
+/** Notifications are first ordered by severity, with errors having the highest precedence. Within each severity level custom ordering is applied. */
+export interface GlobalNotifications {
+  notifications?: Notification[]
 }
 
 /**
@@ -679,17 +723,18 @@ export interface InteractionRequestId {
   interactionRequestId: string
 }
 
-export type JobStatus =
-  | 'CREATED'
-  | 'STARTED'
-  | 'DONE'
-  | 'FAILED'
-  | 'CANCELLED'
-  | 'PENDING_APPROVAL'
-  | 'PENDING_CANCEL'
-  | 'REJECTED'
-  | 'REPLACED'
-  | 'OVERFLOWED'
+export enum JobStatus {
+  CREATED = 'CREATED',
+  STARTED = 'STARTED',
+  DONE = 'DONE',
+  FAILED = 'FAILED',
+  CANCELLED = 'CANCELLED',
+  PENDING_APPROVAL = 'PENDING_APPROVAL',
+  PENDING_CANCEL = 'PENDING_CANCEL',
+  REJECTED = 'REJECTED',
+  REPLACED = 'REPLACED',
+  OVERFLOWED = 'OVERFLOWED',
+}
 
 export type KeyDetails = DynamicKey | BasicKey | CLIQKey
 
@@ -736,31 +781,74 @@ export interface KeyHolderNotificationSettings {
   zipCode: boolean
 }
 
-export type KeyHolderType = 'EMPLOYEE' | 'VISITOR' | 'PROPERTY'
+export enum KeyHolderType {
+  EMPLOYEE = 'EMPLOYEE',
+  VISITOR = 'VISITOR',
+  PROPERTY = 'PROPERTY',
+}
+
+/** @example {"uuid":"abcdef01-9563-4a25-9026-f9ffeefc0170","marking":"1.3.31","type":"DYNAMIC","bluetoothSupported":"false"} */
+export interface KeyInLocalPd {
+  /** @default false */
+  bluetoothSupported: boolean
+  /**
+   * @minLength 0
+   * @maxLength 255
+   */
+  marking: string
+  /**
+   * @minLength 0
+   * @maxLength 100
+   */
+  name?: string
+  type: 'NORMAL' | 'QUARTZ' | 'DYNAMIC' | 'MASTER_CKEY' | 'SUBMASTER_CKEY' | 'CKEY'
+  /**
+   * @format uuid
+   * @minLength 36
+   * @maxLength 36
+   */
+  uuid: string
+}
+
+/** @example {"status":"SUCCESS","key2":{"uuid":"abcdef01-9563-4a25-9026-f9ffeefc0170","marking":"1.3.31","type":"DYNAMIC","bluetoothSupported":"true"},"batteryLevel":"NORMAL","timeInKey":"2025-04-04T16:54:00.000Z","firmwareVersion":"16.3.5"} */
+export interface KeyInLocalPdExtendedInfo {
+  key2?: KeyInLocalPd
+  batteryLevel?: 'CRITICAL' | 'LOW' | 'NORMAL' | 'EXCELLENT'
+  firmwareVersion?: string
+  status: 'EMPTY_SLOT' | 'WAITING' | 'SUCCESS' | 'UNKNOWN_KEY' | 'NO_LOCAL_PD_SESSION' | 'UNKNOWN'
+  /** @format date-time */
+  timeInKey?: string
+}
+
+export interface KeyInLocalPdExtendedInfoStatus {
+  /** Status for interaction with Local Pd */
+  status: LocalPdOperationStatus
+}
 
 /** Represents a key job type */
-export type KeyJobType =
-  | 'LOCAL_KEY_VALIDITY_AUTHORISATION_SCHEDULE_UPDATE'
-  | 'LOCAL_KEY_VALIDITY_AUTHORISATION_SCHEDULE_PIN_VALIDATION_UPDATE'
-  | 'LOCAL_KEY_VALIDITY_SCHEDULE_UPDATE'
-  | 'LOCAL_KEY_VALIDITY_SCHEDULE_PIN_VALIDATION_UPDATE'
-  | 'LOCAL_KEY_AUTHORISATION_UPDATE'
-  | 'LOCAL_KEY_VALIDITY_UPDATE'
-  | 'LOCAL_KEY_PIN_VALIDATION_UPDATE'
-  | 'LOCAL_KEY_SCHEDULE_UPDATE'
-  | 'LOCAL_KEY_READ_AUDIT_TRAIL'
-  | 'LOCAL_KEY_VALIDITY_PIN_VALIDATION_UPDATE'
-  | 'LOCAL_KEY_ENABLE_AUDIT_TRAIL'
-  | 'LOCAL_KEY_DISABLE_AUDIT_TRAIL'
-  | 'REMOTE_KEY_ENABLE_AUDIT_TRAIL'
-  | 'REMOTE_KEY_DISABLE_AUDIT_TRAIL'
-  | 'REMOTE_KEY_AUTHORISATION_UPDATE'
-  | 'REMOTE_KEY_VALIDITY_UPDATE'
-  | 'REMOTE_KEY_AUDITTRAIL_REQUEST'
-  | 'REMOTE_KEY_FIRMWARE_UPGRADE'
-  | 'REMOTE_KEY_SCHEDULE_UPDATE'
-  | 'REMOTE_KEY_PIN_VALIDATION_UPDATE'
-  | 'AUTOMATIC_READ_AUDIT_TRAIL'
+export enum KeyJobType {
+  LOCAL_KEY_VALIDITY_AUTHORISATION_SCHEDULE_UPDATE = 'LOCAL_KEY_VALIDITY_AUTHORISATION_SCHEDULE_UPDATE',
+  LOCAL_KEY_VALIDITY_AUTHORISATION_SCHEDULE_PIN_VALIDATION_UPDATE = 'LOCAL_KEY_VALIDITY_AUTHORISATION_SCHEDULE_PIN_VALIDATION_UPDATE',
+  LOCAL_KEY_VALIDITY_SCHEDULE_UPDATE = 'LOCAL_KEY_VALIDITY_SCHEDULE_UPDATE',
+  LOCAL_KEY_VALIDITY_SCHEDULE_PIN_VALIDATION_UPDATE = 'LOCAL_KEY_VALIDITY_SCHEDULE_PIN_VALIDATION_UPDATE',
+  LOCAL_KEY_AUTHORISATION_UPDATE = 'LOCAL_KEY_AUTHORISATION_UPDATE',
+  LOCAL_KEY_VALIDITY_UPDATE = 'LOCAL_KEY_VALIDITY_UPDATE',
+  LOCAL_KEY_PIN_VALIDATION_UPDATE = 'LOCAL_KEY_PIN_VALIDATION_UPDATE',
+  LOCAL_KEY_SCHEDULE_UPDATE = 'LOCAL_KEY_SCHEDULE_UPDATE',
+  LOCAL_KEY_READ_AUDIT_TRAIL = 'LOCAL_KEY_READ_AUDIT_TRAIL',
+  LOCAL_KEY_VALIDITY_PIN_VALIDATION_UPDATE = 'LOCAL_KEY_VALIDITY_PIN_VALIDATION_UPDATE',
+  LOCAL_KEY_ENABLE_AUDIT_TRAIL = 'LOCAL_KEY_ENABLE_AUDIT_TRAIL',
+  LOCAL_KEY_DISABLE_AUDIT_TRAIL = 'LOCAL_KEY_DISABLE_AUDIT_TRAIL',
+  REMOTE_KEY_ENABLE_AUDIT_TRAIL = 'REMOTE_KEY_ENABLE_AUDIT_TRAIL',
+  REMOTE_KEY_DISABLE_AUDIT_TRAIL = 'REMOTE_KEY_DISABLE_AUDIT_TRAIL',
+  REMOTE_KEY_AUTHORISATION_UPDATE = 'REMOTE_KEY_AUTHORISATION_UPDATE',
+  REMOTE_KEY_VALIDITY_UPDATE = 'REMOTE_KEY_VALIDITY_UPDATE',
+  REMOTE_KEY_AUDITTRAIL_REQUEST = 'REMOTE_KEY_AUDITTRAIL_REQUEST',
+  REMOTE_KEY_FIRMWARE_UPGRADE = 'REMOTE_KEY_FIRMWARE_UPGRADE',
+  REMOTE_KEY_SCHEDULE_UPDATE = 'REMOTE_KEY_SCHEDULE_UPDATE',
+  REMOTE_KEY_PIN_VALIDATION_UPDATE = 'REMOTE_KEY_PIN_VALIDATION_UPDATE',
+  AUTOMATIC_READ_AUDIT_TRAIL = 'AUTOMATIC_READ_AUDIT_TRAIL',
+}
 
 /** Information about pending key updates */
 export interface KeyPendingUpdates {
@@ -827,12 +915,19 @@ export interface KeySchedule {
   timeIntervals: TimeInterval[]
 }
 
-export type KeyType = 'NORMAL' | 'QUARTZ' | 'DYNAMIC' | 'MECHANICAL'
+export enum KeyType {
+  NORMAL = 'NORMAL',
+  QUARTZ = 'QUARTZ',
+  DYNAMIC = 'DYNAMIC',
+  MECHANICAL = 'MECHANICAL',
+}
 
 export interface KeyUpdate {
   /**
+   * Name can not start or end with whitespace
    * @minLength 1
    * @maxLength 100
+   * @pattern ^[^\s](?:.*[^\s])?$
    */
   name: string
 }
@@ -853,6 +948,20 @@ export interface KeyValidity {
   startDateTime?: string
   /** @example "DATES" */
   validityType: 'ALWAYS' | 'DATES' | 'NEVER'
+}
+
+/** @example {"status":"SUCCESS","key1":{"uuid":"0abcdef0-9563-4a25-9026-f9ffeefc0170","marking":"1.3.31","name":"Master CKey","type":"MASTER_CKEY","bluetoothSupported":"false"},"key2":{"uuid":"abcdef01-9563-4a25-9026-f9ffeefc0170","marking":"1.3.31","type":"DYNAMIC","bluetoothSupported":"true"}} */
+export interface LocalPdBasicInfo {
+  key1?: KeyInLocalPd
+  key2?: KeyInLocalPd
+  /** Status for interaction with Local Pd */
+  status: LocalPdOperationStatus
+}
+
+/** Status for interaction with Local Pd */
+export enum LocalPdOperationStatus {
+  SUCCESS = 'SUCCESS',
+  NO_LOCAL_PD_SESSION = 'NO_LOCAL_PD_SESSION',
 }
 
 /** Primary information about currently logged in administrator. */
@@ -917,7 +1026,13 @@ export interface LoginInitRequest {
 }
 
 /** INITIATING - Login process started but CLIQ Connect PC is inactive or no C-Key in Local PD<br> WAITING_PARING - CLIQ Connect PC is active and popup has been shown<br> COMMUNICATING - During authentication process (i.e. PIN verification)<br> AUTHENTICATED - Login process is successful<br> ERROR - When previous request has been canceled/new login request started/incorrect PIN entered */
-export type LoginState = 'INITIATING' | 'WAITING_PARING' | 'COMMUNICATING' | 'AUTHENTICATED' | 'ERROR'
+export enum LoginState {
+  INITIATING = 'INITIATING',
+  WAITING_PARING = 'WAITING_PARING',
+  COMMUNICATING = 'COMMUNICATING',
+  AUTHENTICATED = 'AUTHENTICATED',
+  ERROR = 'ERROR',
+}
 
 /** @example [{"state":"AUTHENTICATED","accessToken":"eyJhbGciOiJSUzI1NiIsInR5cC...","refreshToken":"eyJhbGciOiJIUzI1NiIsInR5cC..."}] */
 export interface LoginStatusResponse {
@@ -935,10 +1050,50 @@ export interface MechanicalPlug {
   type: 'MECHANICAL'
 }
 
-/** Represents state of a job */
-export type PendingUpdatesJobStatus = 'CREATED' | 'STARTED' | 'PENDING_APPROVAL'
+/** Notification that has only code and severity properties, with no additional parameters. */
+export interface NoParamNotification {
+  /**
+   * Notification code described :
+   *  * `SYSTEM_IMPORT_FINISHED` - A new extension is imported and can be activated.
+   *  * `SYSTEM_READY_TO_UNLOCK` - The system is locked for normal usage, please unlock the system from the administration menu.
+   *  * `SYSTEM_LOCKED` - The system is locked and might currently be updated with a new factory extension.
+   *  * `LICENSE_MISSING` - Please contact your CLIQ provider to get a license to start using CLIQ Web Manager.
+   *  * `LICENSE_EXPIRED_SOFT` - Your CLIQ Web Manager license has expired. Please contact your CLIQ provider to renew your license to continue using the application. (soft expiration date has passed)
+   *  * `LICENSE_EXPIRED_HARD` - Your CLIQ Web Manager license has expired. Please contact your CLIQ provider to renew your license; otherwise the system will be locked. (hard expiration date has passed)
+   *  * `LICENSE_INCOMPATIBLE` - Your CLIQ Web Manager license is incompatible with cylinder groups. Please contact your CLIQ provider to update your license to continue using the application.
+   */
+  code:
+    | 'SYSTEM_IMPORT_FINISHED'
+    | 'SYSTEM_READY_TO_UNLOCK'
+    | 'SYSTEM_LOCKED'
+    | 'LICENSE_MISSING'
+    | 'LICENSE_EXPIRED_SOFT'
+    | 'LICENSE_EXPIRED_HARD'
+    | 'LICENSE_INCOMPATIBLE'
+  severity: NotificationSeverity
+}
 
-export type PermissionLevel = 'FULL' | 'VIEW' | 'LIST' | 'NONE'
+export type Notification = NoParamNotification | UpcomingSystemMaintenanceNotification
+
+export enum NotificationSeverity {
+  INFO = 'INFO',
+  WARN = 'WARN',
+  ERROR = 'ERROR',
+}
+
+/** Represents state of a job */
+export enum PendingUpdatesJobStatus {
+  CREATED = 'CREATED',
+  STARTED = 'STARTED',
+  PENDING_APPROVAL = 'PENDING_APPROVAL',
+}
+
+export enum PermissionLevel {
+  FULL = 'FULL',
+  VIEW = 'VIEW',
+  LIST = 'LIST',
+  NONE = 'NONE',
+}
 
 export interface Permissions {
   ACCESS_PROFILE?: PermissionLevel
@@ -1046,7 +1201,10 @@ export interface PropertyDetailsUpdateRequest {
   rooms?: string
 }
 
-export type PropertyManagedBy = 'ADMIN' | 'TENANT'
+export enum PropertyManagedBy {
+  ADMIN = 'ADMIN',
+  TENANT = 'TENANT',
+}
 
 export interface PropertyResult {
   address: Address
@@ -1070,7 +1228,10 @@ export interface PropertyResult {
   uuid: string
 }
 
-export type PropertyStatus = 'HANDED_OUT' | 'IN_STOCK'
+export enum PropertyStatus {
+  HANDED_OUT = 'HANDED_OUT',
+  IN_STOCK = 'IN_STOCK',
+}
 
 export interface SearchCylindersRequest {
   /**
@@ -1382,7 +1543,12 @@ export interface SearchPropertyResponse {
   properties?: PropertyResult[]
 }
 
-export type Status = 'HANDED_OUT' | 'IN_STOCK' | 'LOST' | 'BROKEN'
+export enum Status {
+  HANDED_OUT = 'HANDED_OUT',
+  IN_STOCK = 'IN_STOCK',
+  LOST = 'LOST',
+  BROKEN = 'BROKEN',
+}
 
 export interface SystemInfo {
   /**
@@ -1400,11 +1566,18 @@ export interface SystemInfo {
    */
   brandingCode: number
   /**
+   * C-key certificate expiration datetime.
+   * @format date-time
+   */
+  cKeyCertificateExpirationDateTime: string
+  /**
    * C-Key marking.
    * @maxLength 255
    * @example "PR03"
    */
   cKeyMarking: string
+  /** Indicates if server is integrated with Digital Content Server. */
+  dcsIntegrationEnabled: boolean
   /**
    * Master Key System name.
    * @maxLength 15
@@ -1518,6 +1691,7 @@ export interface SystemSettingsCylinderCustomField {
 
 export interface SystemSettingsGeneralSettings {
   approvalsEnabled: boolean
+  blockingLostKeysInNewCylindersDuringExtensionImport: boolean
   blockingLostKeysWithUserKeysEnabled: boolean
   /** Property is set when MKS feature FLEXIBLE_REVALIDATION is enabled in the license */
   flexibleRevalidationEnabled?: boolean
@@ -1629,7 +1803,7 @@ export interface SystemSettingsRemoteSettings {
    * @minLength 1
    * @maxLength 255
    */
-  generalUrl: string
+  globalUrl: string
   serverCaCertificate: CertificateDescription
   /**
    * Remote Service URL that will be used by Programing Devices. Usually it should be the same as globalUrl.
@@ -1672,7 +1846,7 @@ export interface TimeInterval {
    */
   cylinderPlugUuid?: string
   /**
-   * A time interval representation follows from the ISO 8601 representation of unbounded repeating time intervals. Important: Time interval should be defined in the MKS timezone. The representation for a single day interval starts from 'R/-W-' prefix, then comes the day in a number format from 1 (Monday) to 7 (Sunday), then the start and the end time of the interval each beginning with the letter T so 'R/-W-5T01:39/T16:39' means Friday from 1:39 to 16:39. The representation for a multiday interval starts from 'R/-W-' prefix, then comes the start day in a number format from 1 (Monday) to 7 (Sunday), then '-', then the end day, then the start and the end time of the interval each beginning with the letter T so 'R/-W-2-6T00:00/T06:00' means from Tuesday 00:00 to Saturday 06:00.
+   * A time interval representation follows from the ISO 8601 representation of unbounded repeating  time intervals. Important: Time interval should be defined in the MKS timezone. The representation for a single day interval starts from 'R/-W-' prefix, then comes the day in a number format from 1 (Monday) to 7 (Sunday), then the start and the end time of the interval each beginning with the letter T so 'R/-W-5T01:39/T16:39' means Friday from 1:39 to 16:39. The representation for a multiday interval starts from 'R/-W-' prefix, then comes the start day in a number format from 1 (Monday) to 7 (Sunday), then '-', then the end day, then the start and the end time of the interval each beginning with the letter T so 'R/-W-2-6T00:00/T06:00' means from Tuesday 00:00 to Saturday 06:00.
    * @example "R/-W-3-5T08:20/T16:40"
    */
   timeInterval: string
@@ -1688,6 +1862,21 @@ export interface TimeSettings {
   schedule?: KeySchedule
   /** Available for Normal, Quartz and Dynamic keys. No validity means that the key does not support this feature (i.e. it may be mechanical key or C-key). */
   validity?: KeyValidity
+}
+
+/** Notification indicating that the system will enter maintenance mode on the date specified by the parameter. */
+export interface UpcomingSystemMaintenanceNotification {
+  /** SYSTEM_LOCK_SCHEDULED - The system will go down for maintenance in {}. Please finish your work and log out. */
+  code: 'SYSTEM_LOCK_SCHEDULED'
+  parameters: {
+    /**
+     * Specifies the datetime when the system will go down for maintenance.
+     * @format date-time
+     */
+    maintenanceDateTime: string
+  }
+  /** @example "WARN" */
+  severity: NotificationSeverity
 }
 
 /** Used internally for optimistic locking if we add possibility to update an entity It should not be displayed presented, its value should be resend unchanged in case update operation. */

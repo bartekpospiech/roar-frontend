@@ -1,4 +1,4 @@
-import { KeyDynamic, KeyNormalIcon } from '@roar/icons'
+import { KeyDynamicIcon, KeyNormalIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { ColumnDef, Drawer, Table, useControllableState, useDisclosure } from '@roar/ui'
 import {
@@ -39,7 +39,7 @@ export const CylinderAccessesTab = () => {
             rounded="full"
             variant="plain"
             position="static"
-            icon={getValue() === 'DYNAMIC' ? <KeyDynamic color="brand.800" /> : <KeyNormalIcon color="brand.800" />}
+            icon={getValue() === 'DYNAMIC' ? <KeyDynamicIcon color="brand.800" /> : <KeyNormalIcon color="brand.800" />}
           />
         ),
         enableSorting: false,

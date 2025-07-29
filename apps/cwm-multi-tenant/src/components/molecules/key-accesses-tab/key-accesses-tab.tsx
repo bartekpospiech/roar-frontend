@@ -1,4 +1,4 @@
-import { KeyDynamic, KeyNormalIcon } from '@roar/icons'
+import { KeyDynamicIcon, KeyNormalIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import {
   AccordionItem,
@@ -43,7 +43,7 @@ export const KeyAccessesTab = () => {
             variant="plain"
             rounded="full"
             position="static"
-            icon={getValue() === 'DYNAMIC' ? <KeyDynamic color="brand.800" /> : <KeyNormalIcon color="brand.800" />}
+            icon={getValue() === 'DYNAMIC' ? <KeyDynamicIcon color="brand.800" /> : <KeyNormalIcon color="brand.800" />}
           />
         ),
         enableSorting: false,
@@ -98,7 +98,7 @@ export const KeyAccessesTab = () => {
             {t('change_authorizations')}
           </Button>
           <Button fontWeight="normal" variant="outline" size="sm" px={4} py={5}>
-            {t('Update key')} <KeyDynamic flexShrink={0} />
+            {t('Update key')} <KeyDynamicIcon flexShrink={0} />
           </Button>
         </Flex>
       </Flex>

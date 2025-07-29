@@ -1,6 +1,6 @@
 import { Icon, IconProps } from '@roar/ui'
 
-export const KeyDynamic = (props: IconProps) => (
+export const KeyDynamicIcon = (props: IconProps) => (
   <Icon w={8} h={8} {...props}>
     <svg fill="none" viewBox="0 0 32 32" strokeWidth="1" stroke="currentColor">
       <path

@@ -1,35 +1,75 @@
 import {
-  BatteryStatus1Icon,
-  BatteryStatus3Icon,
   ChevronDownIcon,
+  CKeyBlIcon,
   CKeyIcon,
+  CKeyMasterBlIcon,
+  CKeyMasterIcon,
+  KeyDynamicBlIcon,
+  KeyDynamicIcon,
+  KeyNormalBlIcon,
   KeyNormalIcon,
+  KeyQuartzBlIcon,
+  KeyQuartzIcon,
   RefreshIcon,
 } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Box, Button, Flex, IconButton, Popover, Separator, Stack, Text } from '@roar/ui'
+import { getIconKey } from '@roar/utils'
 
-import { keys, Views } from './key-box.schema'
+import { useLocalPD } from '@/hooks'
+
+import { Views } from './key-box.schema'
 
 export const KeyBox = (): JSX.Element => {
   const { t } = useTranslation('keys')
+  const { data, isPending, refetch } = useLocalPD()
+
+  const iconMap = {
+    CKey: <CKeyIcon color="transparent" />,
+    CKeyBl: <CKeyBlIcon color="transparent" />,
+    CKeyMaster: <CKeyMasterIcon color="transparent" />,
+    CKeyMasterBl: <CKeyMasterBlIcon color="transparent" />,
+    KeyDynamicBl: <KeyDynamicBlIcon color="transparent" />,
+    KeyDynamic: <KeyDynamicIcon color="transparent" />,
+    KeyQuartzBl: <KeyQuartzBlIcon color="transparent" />,
+    KeyQuartz: <KeyQuartzIcon color="transparent" />,
+    KeyNormalBl: <KeyNormalBlIcon color="transparent" />,
+    KeyNormal: <KeyNormalIcon color="transparent" />,
+  }
+
+  const iconKey1 = getIconKey(data?.key1?.type, data?.key1?.bluetoothSupported)
+  const iconKey2 = getIconKey(data?.key2?.type, data?.key2?.bluetoothSupported)
+
   return (
     <Flex px={8} gap={6} data-testid={Views.KEY_BOX} alignItems="center">
-      {keys.map(key => (
-        <Flex alignItems="center" key={key.id} pr={3}>
+      <Flex alignItems="center" id={data?.key1?.uuid} pr={3}>
+        <IconButton
+          variant="plain"
+          size="md"
+          rounded="full"
+          loading={isPending}
+          icon={iconKey1 ? iconMap[iconKey1] : <CKeyIcon />}
+          aria-label={t(data?.key1?.type || '')}
+        />
+        <Text fontSize="sm" fontWeight="semibold" ml={3}>
+          {data?.key1?.marking}
+        </Text>
+      </Flex>
+      {Object.keys(data?.key2 || {}).length !== 0 && (
+        <Flex alignItems="center" id={data?.key2?.uuid} pr={3}>
           <IconButton
             variant="plain"
-            bg="{colors.brand.100}"
             size="md"
             rounded="full"
-            icon={key.type === 'c_key' ? <CKeyIcon w="8" h="8" /> : <KeyNormalIcon />}
-            aria-label={t(key.type)}
+            loading={isPending}
+            icon={iconKey2 ? iconMap[iconKey2] : <KeyNormalIcon />}
+            aria-label={t(data?.key2?.type || '')}
           />
           <Text fontSize="sm" fontWeight="semibold" ml={3}>
-            {key.marking}
+            {data?.key2?.marking}
           </Text>
         </Flex>
-      ))}
+      )}
       <Popover
         buttonTrigger={
           <Box>
@@ -41,27 +81,60 @@ export const KeyBox = (): JSX.Element => {
         positioning={{ placement: 'bottom-end' }}
       >
         <Stack>
-          {keys.map((key, index) => (
-            <Box key={key.id}>
+          <Box key={data?.key1?.uuid}>
+            <Text fontSize="xs" color="blackAlpha.700">
+              {t('c_key')}
+            </Text>
+            <Flex gap={12} direction="row">
+              <Flex p={4} minW="170px">
+                <IconButton
+                  variant="plain"
+                  size="md"
+                  rounded="full"
+                  loading={isPending}
+                  mr={3}
+                  icon={iconKey1 ? iconMap[iconKey1] : <CKeyIcon />}
+                  aria-label="Marking"
+                />
+                <Flex direction="column">
+                  <Text fontSize="sm" fontWeight="bold">
+                    {t('marking')}
+                  </Text>
+                  <Text fontSize="sm">{data?.key1?.marking}</Text>
+                </Flex>
+              </Flex>
+              <Flex direction="column" p={4}>
+                <Text fontSize="sm" fontWeight="bold">
+                  {t('name')}
+                </Text>
+                <Text fontSize="sm" lineClamp={1}>
+                  {data?.key1?.name}
+                </Text>
+              </Flex>
+            </Flex>
+          </Box>
+          {Object.keys(data?.key2 || {}).length !== 0 && <Separator />}
+          {Object.keys(data?.key2 || {}).length !== 0 && (
+            <Box key={data?.key2?.uuid}>
               <Text fontSize="xs" color="blackAlpha.700">
-                {t(key.type)}
+                {t('key')}
               </Text>
               <Flex gap={12} direction="row">
-                <Flex p={4}>
+                <Flex p={4} minW="170px">
                   <IconButton
                     variant="plain"
-                    bg="{colors.brand.100}"
                     size="md"
                     rounded="full"
+                    loading={isPending}
                     mr={3}
-                    icon={key.type === 'c_key' ? <CKeyIcon /> : <KeyNormalIcon />}
+                    icon={iconKey2 ? iconMap[iconKey2] : <KeyNormalIcon />}
                     aria-label="Marking"
                   />
                   <Flex direction="column">
                     <Text fontSize="sm" fontWeight="bold">
                       {t('marking')}
                     </Text>
-                    <Text fontSize="sm">{key.marking}</Text>
+                    <Text fontSize="sm">{data?.key2?.marking}</Text>
                   </Flex>
                 </Flex>
                 <Flex direction="column" p={4}>
@@ -69,11 +142,11 @@ export const KeyBox = (): JSX.Element => {
                     {t('name')}
                   </Text>
                   <Text fontSize="sm" lineClamp={1}>
-                    {key.name}
+                    {data?.key2?.name}
                   </Text>
                 </Flex>
               </Flex>
-              {(key.batteryStatus || key.firmwareVersion || key.timeInKey) && (
+              {/* {(key.batteryStatus || key.firmwareVersion || key.timeInKey) && (
                 <Flex direction="column" mb={4}>
                   <Flex wrap="wrap" justifyContent="space-between">
                     {key.batteryStatus && (
@@ -112,15 +185,14 @@ export const KeyBox = (): JSX.Element => {
                     )}
                   </Flex>
                 </Flex>
-              )}
-              {key.type === 'key' && (
-                <Button variant="outline" size="md">
-                  <RefreshIcon fill="primary.light" color="transparent" /> {t('get_key_status')}
-                </Button>
-              )}
-              {index < keys.length - 1 && <Separator />}
+              )} */}
             </Box>
-          ))}
+          )}
+          <Box>
+            <Button variant="outline" size="md">
+              <RefreshIcon fill="primary.light" color="transparent" /> {t('get_key_status')}
+            </Button>
+          </Box>
         </Stack>
       </Popover>
       <IconButton
@@ -128,6 +200,8 @@ export const KeyBox = (): JSX.Element => {
         size="sm"
         aria-label={t('get_key_status')}
         icon={<RefreshIcon fill="primary.light" color="transparent" />}
+        onClick={() => refetch()}
+        loading={isPending}
       />
     </Flex>
   )

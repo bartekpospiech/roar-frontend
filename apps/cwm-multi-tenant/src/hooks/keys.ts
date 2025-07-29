@@ -8,6 +8,7 @@ export const queryKeys = {
   PROPERTY_LIST: 'property-list',
   PROPERTY: 'property',
   KEY: 'key',
+  LOCALPD: 'local-pd',
 }
 
 export const mutationKeys = {
