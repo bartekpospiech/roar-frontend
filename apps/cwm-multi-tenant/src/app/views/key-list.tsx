@@ -1,5 +1,5 @@
 import { KeyResult } from '@roar/api'
-import { CheckIcon, KeyDynamic, KeyNormalIcon, RefreshCircleIcon, XMarkIcon } from '@roar/icons'
+import { CheckIcon, KeyDynamicIcon, KeyNormalIcon, RefreshCircleIcon, XMarkIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import {
   Box,
@@ -37,7 +37,7 @@ const KeyList = (): JSX.Element => {
         accessorKey: 'type',
         id: 'type',
         cell: ({ getValue }) => (
-          <>{getValue() === 'DYNAMIC' ? <KeyDynamic color="brand.800" /> : <KeyNormalIcon color="brand.800" />}</>
+          <>{getValue() === 'DYNAMIC' ? <KeyDynamicIcon color="brand.800" /> : <KeyNormalIcon color="brand.800" />}</>
         ),
         enableSorting: false,
       },

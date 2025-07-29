@@ -1,7 +1,7 @@
 import { keyListUrl, keyUrl, reportKeyFoundUrl } from '../constants'
 
 import { request } from '../utils'
-import { DynamicKey, KeyDetails, KeyResult, KeyUpdate, Methods, SearchKeysResponse } from '../types'
+import { DynamicKey, KeyDetails, KeyUpdate, Methods, SearchKeysResponse } from '../types'
 
 type KeyListRequest = {
   limit: number
