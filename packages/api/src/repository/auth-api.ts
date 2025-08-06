@@ -3,6 +3,7 @@ import { request } from '../utils'
 import { Methods } from '../types'
 
 import type { InteractionRequestId, LoginStatusResponse } from '../types'
+import { CanceledError } from 'axios'
 
 type LoginInitRequest = {
   pin: string
@@ -55,8 +56,10 @@ export const refreshToken = async () => {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
     },
   }).catch(error => {
-    sessionStorage.clear()
-    window.location.pathname = `/${basePath}/`
+    if (!(error instanceof CanceledError)) {
+      sessionStorage.clear()
+      window.location.pathname = `/${basePath}/`
+    }
     return Promise.reject(error)
   })
 }

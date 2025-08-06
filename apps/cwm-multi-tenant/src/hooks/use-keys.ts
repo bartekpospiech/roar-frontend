@@ -1,4 +1,4 @@
-import { editKey, fetchKey, fetchKeyList, KeyUpdate, reportKeyFound } from '@roar/api'
+import { editKey, fetchKey, fetchKeyList, KeyUpdate, reportKeyFound, shouldRetry } from '@roar/api'
 import { useTranslation } from '@roar/locales'
 import { toaster } from '@roar/ui'
 import { getEditKeyError, getReportKeyFoundError, transformArrayToObject } from '@roar/utils'
@@ -72,7 +72,7 @@ export const useEditKey = ({
   const { t } = useTranslation(['keys', 'translation'])
   const { mutate, isPending } = useMutation({
     mutationFn: (data: KeyUpdate) => editKey({ uuid, ifMatch, data }),
-    retry: 2,
+    retry: shouldRetry(2),
     onSuccess: () => {
       toaster.create({
         description: t('edit_key_form.success_description'),
@@ -122,6 +122,7 @@ export const useReportKeyFound = ({
   const { t } = useTranslation('keys')
   const { mutate, isPending } = useMutation({
     mutationFn: () => reportKeyFound({ uuid, ifMatch }),
+    retry: shouldRetry(2),
     onSuccess: () => {
       toaster.create({
         description: t('report_key_found.success_description'),
