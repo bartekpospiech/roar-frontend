@@ -3,10 +3,10 @@ import type { IconProps } from '@roar/ui'
 
 export const CKeyBlIcon = (props: IconProps) => (
   <Icon w={8} h={8} {...props}>
-    <svg fill="none" viewBox="0 0 30 32" strokeWidth="1" stroke="#BA1A1A">
+    <svg fill="none" viewBox="0 0 30 33" strokeWidth="1" stroke="#BA1A1A">
+      <circle cx="12" cy="12.5" r="11.5" fill="#F9F1F1" stroke="#BA1A1A" />
       <path
-        d="M7.28089 18.5017L8.26157 17.5143L7.94135 17.1941L9.28896 15.8465L9.60918 16.
-1667L12.3778 13.3914L11.0969 12.1039L6 17.2141L7.28089 18.5017Z"
+        d="M7.28089 18.5017L8.26157 17.5143L7.94135 17.1941L9.28896 15.8465L9.60918 16.1667L12.3778 13.3914L11.0969 12.1039L6 17.2141L7.28089 18.5017Z"
         stroke="#BA1A1A"
         strokeLinecap="round"
         strokeLinejoin="round"
