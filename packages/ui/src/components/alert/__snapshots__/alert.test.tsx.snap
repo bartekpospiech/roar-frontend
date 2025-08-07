@@ -3,7 +3,7 @@
 exports[`renders correctly and matches snapshot 1`] = `
 <DocumentFragment>
   <div
-    class="chakra-alert__root css-pwz94o"
+    class="chakra-alert__root css-j7l6gk"
     data-testid="alert"
   >
     <span
@@ -22,7 +22,7 @@ exports[`renders correctly and matches snapshot 1`] = `
       class="chakra-alert__content css-obxxy7"
     >
       <div
-        class="chakra-alert__title css-xtjqan"
+        class="chakra-alert__title css-4ysc7n"
       >
         Title
       </div>

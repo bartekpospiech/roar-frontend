@@ -810,10 +810,11 @@ export interface KeyInLocalPd {
   uuid: string
 }
 
-/** @example {"status":"SUCCESS","key2":{"uuid":"abcdef01-9563-4a25-9026-f9ffeefc0170","marking":"1.3.31","type":"DYNAMIC","bluetoothSupported":"true"},"batteryLevel":"NORMAL","timeInKey":"2025-04-04T16:54:00.000Z","firmwareVersion":"16.3.5"} */
+/** @example {"status":"SUCCESS","key2":{"uuid":"abcdef01-9563-4a25-9026-f9ffeefc0170","marking":"1.3.31","type":"DYNAMIC","bluetoothSupported":"true"},"batteryLevel":"NORMAL","timeInKey":"2025-04-04T16:54:00.000Z","firmwareVersion":"16.3.5","expectedFirmwareVersion":"16.2.1"} */
 export interface KeyInLocalPdExtendedInfo {
   key2?: KeyInLocalPd
   batteryLevel?: 'CRITICAL' | 'LOW' | 'NORMAL' | 'EXCELLENT'
+  expectedFirmwareVersion?: string
   firmwareVersion?: string
   status: 'EMPTY_SLOT' | 'WAITING' | 'SUCCESS' | 'UNKNOWN_KEY' | 'NO_LOCAL_PD_SESSION' | 'UNKNOWN'
   /** @format date-time */
@@ -1803,7 +1804,7 @@ export interface SystemSettingsRemoteSettings {
    * @minLength 1
    * @maxLength 255
    */
-  globalUrl: string
+  generalUrl: string
   serverCaCertificate: CertificateDescription
   /**
    * Remote Service URL that will be used by Programing Devices. Usually it should be the same as globalUrl.

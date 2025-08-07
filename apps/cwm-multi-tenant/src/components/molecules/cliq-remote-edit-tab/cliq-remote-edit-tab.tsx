@@ -34,7 +34,7 @@ export const CLIQRemoteEditTab = (): JSX.Element => {
               <Text>O=ASSA ABLOY AB</Text>
               <Text>O=ASSA ABLOY AB</Text>
               <Text>O=ASSA ABLOY AB</Text>
-              <Alert status="error" title="The certificate has expired" icon={<ErrorAlertIcon />} />
+              <Alert status="error" title="The certificate has expired" icon={<ErrorAlertIcon fill="error" />} />
             </Stack>
           </Flex>
         </Flex>

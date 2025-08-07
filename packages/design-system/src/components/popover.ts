@@ -14,6 +14,9 @@ export const popoverRecipe = defineSlotRecipe({
         content: {
           width: '400px',
         },
+        body: {
+          padding: 2,
+        },
       },
     },
     variant: {

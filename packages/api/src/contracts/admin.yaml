@@ -4882,6 +4882,8 @@ components:
           format: 'date-time'
         firmwareVersion:
           type: string
+        expectedFirmwareVersion:
+          type: string
       required:
         - status
       example:
@@ -4897,6 +4899,7 @@ components:
           'batteryLevel': 'NORMAL',
           'timeInKey': '2025-04-04T16:54:00.000Z',
           'firmwareVersion': '16.3.5',
+          'expectedFirmwareVersion': '16.2.1',
         }
     GlobalNotifications:
       type: object
