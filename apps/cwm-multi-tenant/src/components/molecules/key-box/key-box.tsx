@@ -197,11 +197,14 @@ export const KeyBox = (): JSX.Element => {
                 <Flex direction="column" mb={4}>
                   <Flex gap={8} direction="row">
                     {extendedInfo.batteryLevel && (
-                      <Flex py={4} px={2} alignItems="center" minW="170px">
+                      <Flex py={4} px={2} minW="170px" alignItems="center" pl={4}>
                         {batteryIconMap[extendedInfo?.batteryLevel]}
-                        <Text fontSize="sm" fontWeight="bold">
-                          {t('battery_status')}
-                        </Text>
+                        <Flex direction="column" pl={1}>
+                          <Text fontSize="sm" fontWeight="bold">
+                            {t('battery_status')}
+                          </Text>
+                          <Text fontSize="sm">{t(`battery_level.${extendedInfo.batteryLevel.toLowerCase()}`)}</Text>
+                        </Flex>
                       </Flex>
                     )}
 
@@ -217,10 +220,12 @@ export const KeyBox = (): JSX.Element => {
                   <Flex gap={8} direction="row">
                     {extendedInfo.firmwareVersion && (
                       <Flex py={4} pl={12} direction="column" minW="170px">
-                        <Text fontSize="sm" fontWeight="bold">
+                        <Text fontSize="sm" fontWeight="bold" pl={3}>
                           {t('firmware')}
                         </Text>
-                        <Text fontSize="sm">{extendedInfo.firmwareVersion}</Text>
+                        <Text fontSize="sm" pl={3}>
+                          {extendedInfo.firmwareVersion}
+                        </Text>
                       </Flex>
                     )}
                     {extendedInfo.expectedFirmwareVersion && (
@@ -236,20 +241,22 @@ export const KeyBox = (): JSX.Element => {
               )}
             </Box>
           )}
-          <Box>
-            <Button
-              variant="outline"
-              size="md"
-              onClick={() => {
-                initiateExtendedInfo(undefined, {
-                  onSuccess: () => setShouldFetchExtended(true),
-                })
-              }}
-              loading={isInitiating || isPendingExtended}
-            >
-              <RefreshIcon fill="primary.light" color="transparent" /> {t('get_key_status')}
-            </Button>
-          </Box>
+          {Object.keys(data?.key2 || {}).length !== 0 && (
+            <Box>
+              <Button
+                variant="outline"
+                size="md"
+                onClick={() => {
+                  initiateExtendedInfo(undefined, {
+                    onSuccess: () => setShouldFetchExtended(true),
+                  })
+                }}
+                loading={isInitiating || isPendingExtended}
+              >
+                <RefreshIcon fill="primary.light" color="transparent" /> {t('get_key_status')}
+              </Button>
+            </Box>
+          )}
         </Stack>
       </Popover>
       <IconButton
