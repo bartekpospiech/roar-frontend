@@ -4,6 +4,12 @@
   "assigned_to": "Assigned to",
   "audit_trail": "Audit trail",
   "battery_status": "Battery status",
+  "battery_level": {
+    "critical": "Critical",
+    "low": "Low",
+    "normal": "Normal",
+    "excellent": "Excellent"
+  },
   "broken": "Broken",
   "c_key": "C-key",
   "c_key_master": "Master C-key",
