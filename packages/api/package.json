@@ -12,6 +12,7 @@
   "devDependencies": {
     "@roar/eslint-config": "*",
     "@roar/typescript-config": "*",
+    "@roar/utils": "*",
     "axios": "^1.7.2",
     "swagger-typescript-api": "^13.2.7",
     "typescript": "^5.4.5"

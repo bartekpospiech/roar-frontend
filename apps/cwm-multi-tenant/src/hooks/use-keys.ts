@@ -1,7 +1,7 @@
-import { editKey, fetchKey, fetchKeyList, KeyUpdate, reportKeyFound, shouldRetry } from '@roar/api'
+import { editKey, fetchKey, fetchKeyList, KeyUpdate, reportKeyBroken, reportKeyFound, shouldRetry } from '@roar/api'
 import { useTranslation } from '@roar/locales'
 import { toaster } from '@roar/ui'
-import { getEditKeyError, getReportKeyFoundError, transformArrayToObject } from '@roar/utils'
+import { getEditKeyError, getReportKeyBrokenError, getReportKeyFoundError, transformArrayToObject } from '@roar/utils'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useRecoilValue } from 'recoil'
 
@@ -111,13 +111,13 @@ export const useReportKeyFound = ({
   ifMatch,
   onSuccess,
   onError,
-  onRevalidate,
+  onAlreadyModified,
 }: {
   uuid: string
   ifMatch: string
   onSuccess: () => void
   onError: () => void
-  onRevalidate: () => void
+  onAlreadyModified: () => void
 }) => {
   const { t } = useTranslation('keys')
   const { mutate, isPending } = useMutation({
@@ -145,7 +145,7 @@ export const useReportKeyFound = ({
       })
 
       if (error.status === 412) {
-        onRevalidate()
+        onAlreadyModified()
       } else {
         onError()
       }
@@ -155,4 +155,55 @@ export const useReportKeyFound = ({
   const handleReportKeyFound = () => mutate()
 
   return { handleReportKeyFound, isPending }
+}
+
+export const useReportKeyBroken = ({
+  uuid,
+  ifMatch,
+  onSuccess,
+  onError,
+  onAlreadyModified,
+}: {
+  uuid: string
+  ifMatch: string
+  onSuccess: () => void
+  onError: () => void
+  onAlreadyModified: () => void
+}) => {
+  const { t } = useTranslation('keys')
+  const { mutate, isPending } = useMutation({
+    mutationFn: () => reportKeyBroken({ uuid, ifMatch }),
+    retry: shouldRetry(2),
+    onSuccess: () => {
+      toaster.create({
+        description: t('report_key_broken.success_description'),
+        type: 'success',
+        meta: {
+          closable: true,
+        },
+      })
+
+      onSuccess()
+    },
+    onError: (error: { status: number }) => {
+      const { description } = getReportKeyBrokenError(error.status)
+      toaster.create({
+        description,
+        type: 'error',
+        meta: {
+          closable: true,
+        },
+      })
+
+      if (error.status === 412) {
+        onAlreadyModified()
+      } else {
+        onError()
+      }
+    },
+  })
+
+  const handleReportKeyBroken = () => mutate()
+
+  return { handleReportKeyBroken, isPending }
 }

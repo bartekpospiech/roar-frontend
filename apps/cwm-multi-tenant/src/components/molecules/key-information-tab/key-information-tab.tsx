@@ -119,7 +119,13 @@ export const KeyInformationTab = (): JSX.Element => {
               {t('hand_in_key_title')}
             </Button>
           )}
-          <ReportKey status={data.status} uuid={data.uuid} ifMatch={data.headers.etag} onRevalidate={refetch} />
+          <ReportKey
+            status={data.status}
+            uuid={data.uuid}
+            ifMatch={data.headers.etag}
+            onRevalidate={refetch}
+            managedByTenant={propertyManageByTenant}
+          />
         </Flex>
       </Flex>
       <Box bgColor="white" py={9} px={7} w="full" borderRadius="lg" height="auto" flex={1}>

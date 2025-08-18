@@ -127,10 +127,15 @@
   "quartz": "Quartz",
   "report": "Report",
   "report_key": "Report key",
+  "key_managed_by_tenant": "No options to report a key, because property is managed by Tenant",
   "report_key_broken": {
-    "dialog_description": "The status of the key will be set to broken.",
+    "dialog_description": "The status of the key will be set to broken. All pending jobs will be cancelled. Please make sure to collect the broken key if not already handed in.",
     "dialog_title": "Report broken",
-    "label": "Broken"
+    "label": "Broken",
+    "success_description": "Key was reported as broken",
+    "cannot_report_as_broken": "Provided key cannot be reported as broken",
+    "error_412_description": "The resource you are trying to edit has been modified by another user.",
+    "generic_error_description": "There was an error reporting key broken"
   },
   "report_key_found": {
     "dialog_description": "The key will be reported found. Pending jobs to unauthorise the key will be canceled.",

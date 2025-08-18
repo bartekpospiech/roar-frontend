@@ -1,10 +1,8 @@
-import { loginInit, loginStatus, logout } from '@roar/api'
+import { exitAuthenticated, loginInit, loginStatus, logout } from '@roar/api'
 import { toaster } from '@roar/ui'
 import { cookieService, errorCodes } from '@roar/utils'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-
-import { basePath } from '@/constants'
 
 export const useLogin = () => {
   const [loading, setLoading] = useState(false)
@@ -73,9 +71,7 @@ export const useLogout = () => {
     setIsLoggingOut(true)
     try {
       await logout()
-      sessionStorage.clear()
-      cookieService.remove('AUTHENTICATED')
-      window.location.pathname = `/${basePath}/`
+      exitAuthenticated()
     } catch (error) {
       console.error('Logout failed:', error)
       toaster.create({
