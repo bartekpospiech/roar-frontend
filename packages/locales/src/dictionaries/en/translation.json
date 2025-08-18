@@ -35,12 +35,12 @@
   "email": "Email",
   "error": "Error",
   "error_codes": {
-    "incorrect_pin": "Incorrect PIN",
-    "incorrect_pin_description": "Incorrect PIN. Note that the c-key will be locked after 5 incorrect attempts.",
-    "pin_blocked": "PIN blocked",
-    "pin_blocked_description": "The PIN has been disabled. Use the PUK code to unlock the key (Settings -> C-key settings).",
-    "server_error": "Server error",
-    "generic_error_description": "An error occurred while processing your request. Please try login again."
+    "incorrect_pin": "Incorrect PIN. Note that the c-key will be locked after 5 incorrect attempts.",
+    "pin_blocked": "The PIN has been disabled. Use the PUK code to unlock the key (Settings -> C-key settings).",
+    "generic_error": "An error occurred while processing your request. Please try login again.",
+    "key_manged_by_tenant": "Key belongs to property managed by tenant.",
+    "key_lost": "Key is lost.",
+    "key_handed_out": "Key is handed out."
   },
   "filter": "Filter",
   "firmware": "Firmware",

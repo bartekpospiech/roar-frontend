@@ -28,6 +28,8 @@ export const keyUrl = ({ uuid }: { uuid: string }) =>
   `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/key/${uuid}`
 export const reportKeyFoundUrl = ({ uuid }: { uuid: string }) =>
   `/administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/key/${uuid}/report-found`
+export const reportKeyBrokenUrl = ({ uuid }: { uuid: string }) =>
+  `/administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/key/${uuid}/report-broken`
 
 //property api urls
 export const propertyListUrl = () =>

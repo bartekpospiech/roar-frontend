@@ -2,21 +2,17 @@ import i18n from '@roar/locales/src/i18n'
 
 export const errorCodes = (code?: string) => {
   switch (code) {
-    case 'CWM.0025':
+    case 'CWM.03.014':
       return {
-        description: i18n.t('error_codes.incorrect_pin_description'),
+        description: i18n.t('error_codes.incorrect_pin'),
       }
-    case 'CWM.0026':
+    case 'CWM.03.015':
       return {
-        description: i18n.t('error_codes.pin_blocked_description'),
-      }
-    case 'CWM.500':
-      return {
-        description: i18n.t('error_codes.server_error_description'),
+        description: i18n.t('error_codes.pin_blocked'),
       }
     default:
       return {
-        description: i18n.t('error_codes.generic_error_description'),
+        description: i18n.t('error_codes.generic_error'),
       }
   }
 }
@@ -102,6 +98,23 @@ export const getReportKeyFoundError = (code: number) => {
     default:
       return {
         description: i18n.t('report_key_found.generic_error_description', { ns: 'keys' }),
+      }
+  }
+}
+
+export const getReportKeyBrokenError = (code: number) => {
+  switch (code) {
+    case 409:
+      return {
+        description: i18n.t('report_key_broken.cannot_report_as_broken', { ns: 'keys' }),
+      }
+    case 412:
+      return {
+        description: i18n.t('report_key_broken.error_412_description', { ns: 'keys' }),
+      }
+    default:
+      return {
+        description: i18n.t('report_key_broken.generic_error_description', { ns: 'keys' }),
       }
   }
 }

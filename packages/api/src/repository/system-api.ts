@@ -1,6 +1,7 @@
 import { systemInfoUrl, systemSessionUrl, systemSettingsUrl } from '../constants'
-import { request } from '../utils'
+import { exitAuthenticated, request } from '../utils'
 import { AdministratorSession, Methods, SystemInfo, SystemSettings } from '../types'
+import { isAxiosError } from 'axios'
 
 export const fetchSystemInfo = async (): Promise<SystemInfo> =>
   await request<unknown, SystemInfo>({
@@ -20,6 +21,11 @@ export const fetchSystemSession = async (): Promise<AdministratorSession> =>
     headers: {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
     },
+  }).catch(error => {
+    if (isAxiosError(error) && error.status === 404) {
+      exitAuthenticated()
+    }
+    return Promise.reject(error)
   })
 
 export const fetchSystemSettings = async (): Promise<SystemSettings> =>

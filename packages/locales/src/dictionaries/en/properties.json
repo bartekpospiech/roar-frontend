@@ -47,7 +47,7 @@
     "deactivate": "Deactivate",
     "deactivate_title": "Deactivate CLIQ Mobile Manager",
     "deactivate_app_user": "Deactivate app user",
-    "deactivate_managed_by_tenant": "This property is managed by owner",
+    "deactivate_managed_by_tenant": "This property is managed by tenant",
     "deactivate_description": "This action will deactivate the CLIQ Mobile Manager user:",
     "deactivate_no_access_info": "The user will no longer have access to the CLIQ Mobile Manager app.",
     "activate": "Activate",
