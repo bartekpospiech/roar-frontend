@@ -1,3 +1,5 @@
+import { FastIcon, KeyIcon, PackageIcon } from '@roar/icons'
+
 export type KeyType = 'NORMAL' | 'QUARTZ' | 'DYNAMIC' | 'MASTER_CKEY' | 'SUBMASTER_CKEY' | 'CKEY'
 
 export type IconVariant =
@@ -32,6 +34,41 @@ export function getIconKey(type: KeyType | undefined, bluetoothSupported: boolea
       return bluetoothSupported ? 'KeyNormalBl' : 'KeyNormal'
   }
 }
+
+export const getNotificationDetails = (
+  code: string,
+  parameters?: {
+    [key: string]: string | number | undefined
+  }
+) => {
+  switch (code) {
+    case 'SYSTEM_IMPORT_FINISHED':
+      return {
+        title: 'System Import Finished',
+        description: 'A new extension is imported and can be activated.',
+        icon: PackageIcon,
+      }
+    case 'SYSTEM_READY_TO_UNLOCK':
+      return {
+        title: 'System Ready to Unlock',
+        description: 'The system is locked for normal usage, please unlock the system from the administration menu.',
+        icon: KeyIcon,
+      }
+    case 'SYSTEM_LOCKED':
+      return {
+        title: 'System Locked',
+        description: ' The system is locked and might currently be updated with a new factory extension.',
+        icon: FastIcon,
+      }
+    case 'SYSTEM_LOCK_SCHEDULED':
+      return {
+        title: 'System Lock Scheduled',
+        description: `The system will go down for maintenance in ${parameters?.maintenanceDateTime}. Please finish your work and log out.`,
+        icon: KeyIcon,
+      }
+  }
+}
+
 export const variantMap: Record<string, 'subtle' | 'gray' | 'warning' | 'danger'> = {
   LOST: 'warning',
   BROKEN: 'danger',

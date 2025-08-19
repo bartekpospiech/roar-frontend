@@ -10,6 +10,7 @@ export const queryKeys = {
   KEY: 'key',
   LOCALPD: 'local-pd',
   LOCALPD_EXTENDED: 'local-pd-extended',
+  NOTIFICATIONS: 'notifications',
 }
 
 export const mutationKeys = {
