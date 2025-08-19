@@ -71,6 +71,8 @@ push_to_nexus:
       echo "Push to Nexus"
       mvn --batch-mode clean package deploy
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
-    - when: manual
+    - if: '$CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"' 
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: never
   needs: ["build"]
