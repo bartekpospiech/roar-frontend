@@ -15,6 +15,7 @@ import {
   KeyNormalIcon,
   KeyQuartzBlIcon,
   KeyQuartzIcon,
+  KeyUnknownIcon,
   RefreshIcon,
 } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
@@ -83,7 +84,7 @@ export const KeyBox = (): JSX.Element => {
           rounded="full"
           loading={isPending}
           icon={iconKey1 ? keyIconMap[iconKey1] : <CKeyIcon />}
-          aria-label={t(data?.key1?.type.toLowerCase() || '')}
+          aria-label={t(data?.key1?.type?.toLowerCase() || t('unknown_key'))}
         />
         <Text fontSize="sm" fontWeight="semibold" ml={3}>
           {data?.key1?.marking}
@@ -96,11 +97,11 @@ export const KeyBox = (): JSX.Element => {
             size="md"
             rounded="full"
             loading={isPending}
-            icon={iconKey2 ? keyIconMap[iconKey2] : <KeyNormalIcon />}
-            aria-label={t(data?.key2?.type.toLowerCase() || '')}
+            icon={iconKey2 ? keyIconMap[iconKey2] : <KeyUnknownIcon w={10} h={10} mt={2} />}
+            aria-label={t(data?.key2?.type?.toLowerCase() || t('unknown_key'))}
           />
           <Text fontSize="sm" fontWeight="semibold" ml={3}>
-            {data?.key2?.marking}
+            {data?.key2?.status === 'SUCCESS' ? data?.key2?.marking : t('unknown')}
           </Text>
         </Flex>
       )}
@@ -128,7 +129,7 @@ export const KeyBox = (): JSX.Element => {
                   loading={isPending}
                   mr={3}
                   icon={iconKey1 ? keyIconMap[iconKey1] : <CKeyIcon />}
-                  aria-label={t(data?.key1?.type.toLowerCase() || '')}
+                  aria-label={t(data?.key1?.type?.toLowerCase() || '')}
                 />
                 <Flex direction="column">
                   <Text fontSize="sm" fontWeight="bold">
@@ -169,24 +170,28 @@ export const KeyBox = (): JSX.Element => {
                     rounded="full"
                     loading={isPending}
                     mr={3}
-                    icon={iconKey2 ? keyIconMap[iconKey2] : <KeyNormalIcon />}
-                    aria-label={t(data?.key2?.type.toLowerCase() || '')}
+                    icon={iconKey2 ? keyIconMap[iconKey2] : <KeyUnknownIcon w={10} h={10} />}
+                    aria-label={t(data?.key2?.type?.toLowerCase() || t('unknown_key'))}
                   />
                   <Flex direction="column">
                     <Text fontSize="sm" fontWeight="bold">
                       {t('marking')}
                     </Text>
-                    <Text fontSize="sm">{data?.key2?.marking}</Text>
+                    <Text fontSize="sm">
+                      {data?.key2?.status === 'SUCCESS' ? data?.key2?.marking : t('unknown_key')}
+                    </Text>
                   </Flex>
                 </Flex>
-                <Flex direction="column" py={4} px={2}>
-                  <Text fontSize="sm" fontWeight="bold">
-                    {t('name')}
-                  </Text>
-                  <Text fontSize="sm" lineClamp={1}>
-                    {data?.key2?.name}
-                  </Text>
-                </Flex>
+                {data?.key2?.name && (
+                  <Flex direction="column" py={4} px={2}>
+                    <Text fontSize="sm" fontWeight="bold">
+                      {t('name')}
+                    </Text>
+                    <Text fontSize="sm" lineClamp={1}>
+                      {data?.key2?.status === 'SUCCESS' ? data?.key2?.name : t('unknown_key')}
+                    </Text>
+                  </Flex>
+                )}
               </Flex>
               {extendedInfo?.status === 'WAITING' && (
                 <Flex py={2} justify="center">
@@ -203,7 +208,7 @@ export const KeyBox = (): JSX.Element => {
                           <Text fontSize="sm" fontWeight="bold">
                             {t('battery_status')}
                           </Text>
-                          <Text fontSize="sm">{t(`battery_level.${extendedInfo.batteryLevel.toLowerCase()}`)}</Text>
+                          <Text fontSize="sm">{t(`battery_level.${extendedInfo.batteryLevel?.toLowerCase()}`)}</Text>
                         </Flex>
                       </Flex>
                     )}
@@ -241,7 +246,7 @@ export const KeyBox = (): JSX.Element => {
               )}
             </Box>
           )}
-          {Object.keys(data?.key2 || {}).length !== 0 && (
+          {Object.keys(data?.key2 || {}).length !== 0 && data?.key2?.status !== 'UNKNOWN_KEY' && (
             <Box>
               <Button
                 variant="outline"

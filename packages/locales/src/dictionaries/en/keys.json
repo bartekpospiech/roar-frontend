@@ -172,6 +172,8 @@
   "time_settings": "Time Settings",
   "type": "Type",
   "unassigned": "Unassigned",
+  "unknown": "Unknown",
+  "unknown_key": "Unknown key",
   "update_history": "Update history",
   "validationErrors": {
     "adress_long": "Address is too long",

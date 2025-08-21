@@ -787,27 +787,28 @@ export enum KeyHolderType {
   PROPERTY = 'PROPERTY',
 }
 
-/** @example {"uuid":"abcdef01-9563-4a25-9026-f9ffeefc0170","marking":"1.3.31","type":"DYNAMIC","bluetoothSupported":"false"} */
+/** @example {"status":"SUCCESS","uuid":"abcdef01-9563-4a25-9026-f9ffeefc0170","marking":"1.3.31","type":"DYNAMIC","bluetoothSupported":"false"} */
 export interface KeyInLocalPd {
   /** @default false */
-  bluetoothSupported: boolean
+  bluetoothSupported?: boolean
   /**
    * @minLength 0
    * @maxLength 255
    */
-  marking: string
+  marking?: string
   /**
    * @minLength 0
    * @maxLength 100
    */
   name?: string
-  type: 'NORMAL' | 'QUARTZ' | 'DYNAMIC' | 'MASTER_CKEY' | 'SUBMASTER_CKEY' | 'CKEY'
+  status: 'SUCCESS' | 'UNKNOWN_KEY'
+  type?: 'NORMAL' | 'QUARTZ' | 'DYNAMIC' | 'MASTER_CKEY' | 'SUBMASTER_CKEY' | 'CKEY'
   /**
    * @format uuid
    * @minLength 36
    * @maxLength 36
    */
-  uuid: string
+  uuid?: string
 }
 
 /** @example {"status":"SUCCESS","key2":{"uuid":"abcdef01-9563-4a25-9026-f9ffeefc0170","marking":"1.3.31","type":"DYNAMIC","bluetoothSupported":"true"},"batteryLevel":"NORMAL","timeInKey":"2025-04-04T16:54:00.000Z","firmwareVersion":"16.3.5","expectedFirmwareVersion":"16.2.1"} */
@@ -951,7 +952,7 @@ export interface KeyValidity {
   validityType: 'ALWAYS' | 'DATES' | 'NEVER'
 }
 
-/** @example {"status":"SUCCESS","key1":{"uuid":"0abcdef0-9563-4a25-9026-f9ffeefc0170","marking":"1.3.31","name":"Master CKey","type":"MASTER_CKEY","bluetoothSupported":"false"},"key2":{"uuid":"abcdef01-9563-4a25-9026-f9ffeefc0170","marking":"1.3.31","type":"DYNAMIC","bluetoothSupported":"true"}} */
+/** @example {"status":"SUCCESS","key1":{"status":"SUCCESS","uuid":"0abcdef0-9563-4a25-9026-f9ffeefc0170","marking":"1.3.31","name":"Master CKey","type":"MASTER_CKEY","bluetoothSupported":"false"},"key2":{"status":"SUCCESS","uuid":"abcdef01-9563-4a25-9026-f9ffeefc0170","marking":"1.3.31","type":"DYNAMIC","bluetoothSupported":"true"}} */
 export interface LocalPdBasicInfo {
   key1?: KeyInLocalPd
   key2?: KeyInLocalPd
@@ -1541,7 +1542,7 @@ export interface SearchPropertyRequest {
 }
 
 export interface SearchPropertyResponse {
-  properties?: PropertyResult[]
+  properties: PropertyResult[]
 }
 
 export enum Status {
@@ -1807,7 +1808,7 @@ export interface SystemSettingsRemoteSettings {
   generalUrl: string
   serverCaCertificate: CertificateDescription
   /**
-   * Remote Service URL that will be used by Programing Devices. Usually it should be the same as globalUrl.
+   * Remote Service URL that will be used by Programing Devices. Usually it should be the same as generalUrl.
    * @minLength 1
    * @maxLength 255
    */

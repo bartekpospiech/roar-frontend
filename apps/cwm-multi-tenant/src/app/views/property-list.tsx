@@ -122,7 +122,7 @@ const PropertyList = (): JSX.Element => {
         <Box bg="white" p={4} borderRadius="sm">
           <SearchForm options={searchFormOptions.options} onFilterClick={onOpen} isDropdown isIcon isFilter />
           <Box mt={4}>
-            {data?.properties.length === 0 ? (
+            {data?.properties?.length === 0 ? (
               <EmptyState
                 title={t('empty_state.title')}
                 description={t('empty_state.description')}
