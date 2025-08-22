@@ -1,3 +1,6 @@
+import { FastIcon, KeyIcon, PackageIcon } from '@roar/icons'
+import i18n from '@roar/locales/src/i18n'
+
 export type KeyType = 'NORMAL' | 'QUARTZ' | 'DYNAMIC' | 'MASTER_CKEY' | 'SUBMASTER_CKEY' | 'CKEY'
 
 export type IconVariant =
@@ -32,6 +35,43 @@ export function getIconKey(type: KeyType | undefined, bluetoothSupported: boolea
       return bluetoothSupported ? 'KeyNormalBl' : 'KeyNormal'
   }
 }
+
+export const getNotificationDetails = (
+  code: string,
+  parameters?: {
+    [key: string]: string | number | undefined
+  }
+) => {
+  switch (code) {
+    case 'SYSTEM_IMPORT_FINISHED':
+      return {
+        title: i18n.t('dashboard_notifications.system_import_finished.title'),
+        description: i18n.t('dashboard_notifications.system_import_finished.description'),
+        icon: PackageIcon,
+      }
+    case 'SYSTEM_READY_TO_UNLOCK':
+      return {
+        title: i18n.t('dashboard_notifications.system_ready_to_unlock.title'),
+        description: i18n.t('dashboard_notifications.system_ready_to_unlock.description'),
+        icon: KeyIcon,
+      }
+    case 'SYSTEM_LOCKED':
+      return {
+        title: i18n.t('dashboard_notifications.system_locked.title'),
+        description: i18n.t('dashboard_notifications.system_locked.description'),
+        icon: FastIcon,
+      }
+    case 'SYSTEM_LOCK_SCHEDULED':
+      return {
+        title: i18n.t('dashboard_notifications.system_lock_scheduled.title'),
+        description: i18n.t('dashboard_notifications.system_lock_scheduled.description', {
+          maintenanceDateTime: parameters?.maintenanceDateTime,
+        }),
+        icon: KeyIcon,
+      }
+  }
+}
+
 export const variantMap: Record<string, 'subtle' | 'gray' | 'warning' | 'danger'> = {
   LOST: 'warning',
   BROKEN: 'danger',

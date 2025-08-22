@@ -7,6 +7,8 @@ export const systemInfoUrl = '/administrator/system-info'
 export const systemSessionUrl = () => `/administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/session`
 export const systemSettingsUrl = () =>
   `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/system-settings`
+export const notificationsUrl = () =>
+  `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/c-key/${cKeyMarking()}/notifications`
 
 //auth api urls
 export const loginInitUrl = () =>
