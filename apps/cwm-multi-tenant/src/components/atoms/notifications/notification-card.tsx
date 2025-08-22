@@ -1,26 +1,29 @@
+import { ErrorAlertIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Flex, Heading, Icon, Tag } from '@roar/ui'
-import { ReactNode } from 'react'
+import { Box, Flex, Heading, Icon, Tag, Text } from '@roar/ui'
+import { getNotificationDetails } from '@roar/utils'
 
 type NotificationCardProps = {
-  unread?: boolean
-  icon: ReactNode
-  title: string
-  date: string
-  children: ReactNode
+  code: string
+  severity: 'INFO' | 'WARN' | 'ERROR'
+  parameters?: {
+    [key: string]: string | number | undefined
+  }
 }
 
-export const NotificationCard = ({ unread, icon, title, date, children }: NotificationCardProps) => {
-  const { t } = useTranslation('translation')
+export const NotificationCard = ({ code, severity }: NotificationCardProps) => {
+  const { t } = useTranslation()
 
   return (
-    <Box
-      borderRadius="lg"
-      borderWidth="1px"
-      borderColor={unread ? '{colors.primary.light}' : '{colors.blackAlpha.300}'}
-      p={6}
-    >
-      <Flex justify="space-between">
+    <Box borderRadius="lg" borderWidth="1px" borderColor="colors.blackAlpha.300" p={6}>
+      {severity === 'ERROR' ? (
+        <Tag variant="error" size="md">
+          <Flex alignItems="center" gap={2} color="white">
+            <ErrorAlertIcon w={6} h={6} fill="white" />
+            <Text fontSize="xs">{t('alert')}</Text>
+          </Flex>
+        </Tag>
+      ) : (
         <Tag
           size="sm"
           variant="subtle"
@@ -32,28 +35,18 @@ export const NotificationCard = ({ unread, icon, title, date, children }: Notifi
           w={6}
           h={6}
         >
-          <Icon w="6" h="6">
-            {icon}
-          </Icon>
+          <Icon as={getNotificationDetails(code)?.icon} w={6} h={6} />
         </Tag>
-        {unread && (
-          <Tag size="sm" variant="subtle" alignSelf="start">
-            <Flex align="center" gap="5px">
-              <Box bgColor="{colors.primary.light}" w="6px" h="6px" borderRadius="full" />
-              {t('dashboard_notifications.new')}
-            </Flex>
-          </Tag>
-        )}
+      )}
+
+      <Flex direction="column" gap={2}>
+        <Heading size="lg" color="black" mt={3}>
+          {getNotificationDetails(code)?.title}
+        </Heading>
+        <Text fontSize="sm" color="blackAlpha.800">
+          {getNotificationDetails(code)?.description}
+        </Text>
       </Flex>
-      <Heading size="lg" color="black" mt={3}>
-        {title}
-      </Heading>
-      <Box color="blackAlpha.700" fontSize="13px" mt={1}>
-        {date}
-      </Box>
-      <Box mt={2} color="blackAlpha.800" fontSize="sm">
-        {children}
-      </Box>
     </Box>
   )
 }
