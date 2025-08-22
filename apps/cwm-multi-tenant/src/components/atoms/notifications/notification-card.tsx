@@ -1,4 +1,5 @@
 import { ErrorAlertIcon } from '@roar/icons'
+import { useTranslation } from '@roar/locales'
 import { Box, Flex, Heading, Icon, Tag, Text } from '@roar/ui'
 import { getNotificationDetails } from '@roar/utils'
 
@@ -10,38 +11,42 @@ type NotificationCardProps = {
   }
 }
 
-export const NotificationCard = ({ code, severity }: NotificationCardProps) => (
-  <Box borderRadius="lg" borderWidth="1px" borderColor="colors.blackAlpha.300" p={6}>
-    {severity === 'ERROR' ? (
-      <Tag variant="error" size="md">
-        <Flex alignItems="center" gap={2} color="white">
-          <ErrorAlertIcon w={6} h={6} fill="white" />
-          <Text fontSize="xs">Alert</Text>
-        </Flex>
-      </Tag>
-    ) : (
-      <Tag
-        size="sm"
-        variant="subtle"
-        borderRadius="4px"
-        display="flex"
-        alignItems="center"
-        justifyContent="center"
-        p={0}
-        w={6}
-        h={6}
-      >
-        <Icon as={getNotificationDetails(code)?.icon} w={6} h={6} />
-      </Tag>
-    )}
+export const NotificationCard = ({ code, severity, parameters }: NotificationCardProps) => {
+  const { t } = useTranslation()
 
-    <Flex direction="column" gap={2}>
-      <Heading size="lg" color="black" mt={3}>
-        {getNotificationDetails(code)?.title}
-      </Heading>
-      <Text fontSize="sm" color="blackAlpha.800">
-        {getNotificationDetails(code)?.description}
-      </Text>
-    </Flex>
-  </Box>
-)
+  return (
+    <Box borderRadius="lg" borderWidth="1px" borderColor="colors.blackAlpha.300" p={6}>
+      {severity === 'WARN' ? (
+        <Tag variant="error" size="md">
+          <Flex alignItems="center" gap={2} color="white">
+            <ErrorAlertIcon w={6} h={6} fill="white" />
+            <Text fontSize="xs">{t('alert')}</Text>
+          </Flex>
+        </Tag>
+      ) : (
+        <Tag
+          size="sm"
+          variant="subtle"
+          borderRadius="4px"
+          display="flex"
+          alignItems="center"
+          justifyContent="center"
+          p={0}
+          w={6}
+          h={6}
+        >
+          <Icon as={getNotificationDetails(code)?.icon} w={6} h={6} />
+        </Tag>
+      )}
+
+      <Flex direction="column" gap={2}>
+        <Heading size="lg" color="black" mt={3}>
+          {getNotificationDetails(code)?.title}
+        </Heading>
+        <Text fontSize="sm" color="blackAlpha.800">
+          {getNotificationDetails(code, parameters)?.description}
+        </Text>
+      </Flex>
+    </Box>
+  )
+}

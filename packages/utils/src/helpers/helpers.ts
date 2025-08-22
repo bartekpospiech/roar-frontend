@@ -1,4 +1,7 @@
 import { FastIcon, KeyIcon, PackageIcon } from '@roar/icons'
+import i18n from '@roar/locales/src/i18n'
+
+import { formatDistanceToNow } from 'date-fns'
 
 export type KeyType = 'NORMAL' | 'QUARTZ' | 'DYNAMIC' | 'MASTER_CKEY' | 'SUBMASTER_CKEY' | 'CKEY'
 
@@ -44,26 +47,52 @@ export const getNotificationDetails = (
   switch (code) {
     case 'SYSTEM_IMPORT_FINISHED':
       return {
-        title: 'System Import Finished',
-        description: 'A new extension is imported and can be activated.',
+        title: i18n.t('dashboard_notifications.system_import_finished.title'),
+        description: i18n.t('dashboard_notifications.system_import_finished.description'),
         icon: PackageIcon,
       }
     case 'SYSTEM_READY_TO_UNLOCK':
       return {
-        title: 'System Ready to Unlock',
-        description: 'The system is locked for normal usage, please unlock the system from the administration menu.',
+        title: i18n.t('dashboard_notifications.system_ready_to_unlock.title'),
+        description: i18n.t('dashboard_notifications.system_ready_to_unlock.description'),
         icon: KeyIcon,
       }
     case 'SYSTEM_LOCKED':
       return {
-        title: 'System Locked',
-        description: ' The system is locked and might currently be updated with a new factory extension.',
+        title: i18n.t('dashboard_notifications.system_locked.title'),
+        description: i18n.t('dashboard_notifications.system_locked.description'),
         icon: FastIcon,
       }
     case 'SYSTEM_LOCK_SCHEDULED':
       return {
-        title: 'System Lock Scheduled',
-        description: `The system will go down for maintenance in ${parameters?.maintenanceDateTime}. Please finish your work and log out.`,
+        title: i18n.t('dashboard_notifications.system_lock_scheduled.title'),
+        description: i18n.t('dashboard_notifications.system_lock_scheduled.description', {
+          maintenanceDateTime: formatDistanceToNow(new Date(parameters?.maintenanceDateTime!), { addSuffix: false }),
+        }),
+        icon: KeyIcon,
+      }
+    case 'LICENSE_EXPIRED_SOFT':
+      return {
+        title: i18n.t('dashboard_notifications.license_expired_soft.title'),
+        description: i18n.t('dashboard_notifications.license_expired_soft.description'),
+        icon: KeyIcon,
+      }
+    case 'LICENSE_EXPIRED_HARD':
+      return {
+        title: i18n.t('dashboard_notifications.license_expired_hard.title'),
+        description: i18n.t('dashboard_notifications.license_expired_hard.description'),
+        icon: KeyIcon,
+      }
+    case 'LICENSE_MISSING':
+      return {
+        title: i18n.t('dashboard_notifications.license_missing.title'),
+        description: i18n.t('dashboard_notifications.license_missing.description'),
+        icon: KeyIcon,
+      }
+    case 'LICENSE_INCOMPATIBLE':
+      return {
+        title: i18n.t('dashboard_notifications.license_incompatible.title'),
+        description: i18n.t('dashboard_notifications.license_incompatible.description'),
         icon: KeyIcon,
       }
   }
