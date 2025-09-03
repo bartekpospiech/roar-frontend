@@ -17,9 +17,10 @@
     "@roar/typescript-config": "*",
     "@types/eslint": "^9.6.1",
     "@types/js-cookie": "^3.0.6",
+    "axios": "^1.7.2",
+    "date-fns": "^4.1.0",
     "eslint": "^9.17.0",
     "js-cookie": "^3.0.5",
-    "axios": "^1.7.2",
     "typescript": "^5.3.3"
   },
   "publishConfig": {
