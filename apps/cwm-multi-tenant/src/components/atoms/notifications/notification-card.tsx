@@ -11,12 +11,12 @@ type NotificationCardProps = {
   }
 }
 
-export const NotificationCard = ({ code, severity }: NotificationCardProps) => {
+export const NotificationCard = ({ code, severity, parameters }: NotificationCardProps) => {
   const { t } = useTranslation()
 
   return (
     <Box borderRadius="lg" borderWidth="1px" borderColor="colors.blackAlpha.300" p={6}>
-      {severity === 'ERROR' ? (
+      {severity === 'WARN' ? (
         <Tag variant="error" size="md">
           <Flex alignItems="center" gap={2} color="white">
             <ErrorAlertIcon w={6} h={6} fill="white" />
@@ -44,7 +44,7 @@ export const NotificationCard = ({ code, severity }: NotificationCardProps) => {
           {getNotificationDetails(code)?.title}
         </Heading>
         <Text fontSize="sm" color="blackAlpha.800">
-          {getNotificationDetails(code)?.description}
+          {getNotificationDetails(code, parameters)?.description}
         </Text>
       </Flex>
     </Box>

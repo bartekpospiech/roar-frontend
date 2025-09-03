@@ -33,18 +33,38 @@
   "dashboard_notifications": {
     "empty_heading": "No notifications right now",
     "empty_text": "Things that needs attention will show up here",
+    "license_expired_hard": {
+      "description": "Your CLIQ Web Manager license has expired. Please contact your CLIQ provider to renew your license; otherwise the system will be locked.",
+      "title": "License expired"
+    },
+    "license_expired_soft": {
+      "description": "Your CLIQ Web Manager license has expired. Please contact your CLIQ provider to renew your license to continue using the application",
+      "title": "License expiring soon"
+    },
+    "license_incompatible": {
+      "description": "Your CLIQ Web Manager license is incompatible with cylinder groups. Please contact your CLIQ provider to update your license to continue using the application.",
+      "title": "License incompatible"
+    },
+    "license_missing": {
+      "description": "Please contact your CLIQ provider to get a license to start using CLIQ Web Manager.",
+      "title": "License missing"
+    },
     "new": "New",
     "system_import_finished": {
       "description": "A new extension is imported and can be activated.",
-      "title": "System Import Finished"
+      "title": "System import finished"
     },
     "system_lock_scheduled": {
       "description": "The system will go down for maintenance in {{maintenanceDateTime}}. Please finish your work and log out.",
-      "title": "System Lock Scheduled"
+      "title": "System lock scheduled"
+    },
+    "system_locked": {
+      "description": "The system is locked and might currently be updated with a new factory extension",
+      "title": "System locked"
     },
     "system_ready_to_unlock": {
       "description": "The system is ready to unlock. You can now use your keys.",
-      "title": "System Ready to Unlock"
+      "title": "System ready to unlock"
     },
     "title": "Notifications"
   },
