@@ -44,6 +44,7 @@ export const getNotificationDetails = (
     [key: string]: string | number | undefined
   }
 ) => {
+  if (!code) return null
   switch (code) {
     case 'SYSTEM_IMPORT_FINISHED':
       return {
@@ -67,7 +68,9 @@ export const getNotificationDetails = (
       return {
         title: i18n.t('dashboard_notifications.system_lock_scheduled.title'),
         description: i18n.t('dashboard_notifications.system_lock_scheduled.description', {
-          maintenanceDateTime: formatDistanceToNow(new Date(parameters?.maintenanceDateTime!), { addSuffix: false }),
+          maintenanceDateTime: parameters
+            ? formatDistanceToNow(parameters?.maintenanceDateTime!, { addSuffix: false })
+            : new Date(),
         }),
         icon: KeyIcon,
       }
