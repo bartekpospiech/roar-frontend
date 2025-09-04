@@ -11,6 +11,7 @@ import {
   ErrorAlertIcon,
   KeyDynamicBlIcon,
   KeyDynamicIcon,
+  KeyEmptyIcon,
   KeyNormalBlIcon,
   KeyNormalIcon,
   KeyQuartzBlIcon,
@@ -19,11 +20,13 @@ import {
   RefreshIcon,
 } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Alert, Box, Button, Flex, IconButton, Popover, Separator, Spinner, Stack, Text } from '@roar/ui'
+import { Alert, Box, Button, Flex, IconButton, Link, Popover, Separator, Spinner, Stack, Text, Tooltip } from '@roar/ui'
 import { formatDate, getIconKey } from '@roar/utils'
+import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 
 import { useGetLocalPDExtendedInfo, useInitiateLocalPDExtendedInfo, useLocalPD } from '@/hooks'
+import { queryKeys } from '@/hooks/keys'
 
 import { Views } from './key-box.schema'
 
@@ -33,6 +36,7 @@ export const KeyBox = (): JSX.Element => {
   const { mutate: initiateExtendedInfo, isPending: isInitiating } = useInitiateLocalPDExtendedInfo()
   const { data: extendedInfo, refetch: refetchExtendedInfo, isPending: isPendingExtended } = useGetLocalPDExtendedInfo()
   const [shouldFetchExtended, setShouldFetchExtended] = useState(false)
+  const queryClient = useQueryClient()
 
   useEffect(() => {
     if (!shouldFetchExtended) {
@@ -75,22 +79,32 @@ export const KeyBox = (): JSX.Element => {
   const iconKey1 = getIconKey(data?.key1?.type, data?.key1?.bluetoothSupported)
   const iconKey2 = getIconKey(data?.key2?.type, data?.key2?.bluetoothSupported)
 
+  const canGetExtendedInfo =
+    data?.key2?.status !== 'UNKNOWN_KEY' &&
+    (data?.key1?.type === 'CKEY' || data?.key1?.type === 'MASTER_CKEY' || data?.key1?.type === 'SUBMASTER_CKEY')
+  const isCkeyRightSlot =
+    data?.key2?.type === 'CKEY' || data?.key2?.type === 'MASTER_CKEY' || data?.key2?.type === 'SUBMASTER_CKEY'
+
   return (
     <Flex px={8} gap={6} data-testid={Views.KEY_BOX} alignItems="center">
-      <Flex alignItems="center" id={data?.key1?.uuid} pr={3}>
-        <IconButton
-          variant="plain"
-          size="md"
-          rounded="full"
-          loading={isPending}
-          icon={iconKey1 ? keyIconMap[iconKey1] : <CKeyIcon />}
-          aria-label={t(data?.key1?.type?.toLowerCase() || t('unknown_key'))}
-        />
-        <Text fontSize="sm" fontWeight="semibold" ml={3}>
-          {data?.key1?.marking}
-        </Text>
-      </Flex>
-      {Object.keys(data?.key2 || {}).length !== 0 && (
+      {Object.keys(data?.key1 || {}).length !== 0 ? (
+        <Flex alignItems="center" id={data?.key1?.uuid} pr={3}>
+          <IconButton
+            variant="plain"
+            size="md"
+            rounded="full"
+            loading={isPending}
+            icon={iconKey1 ? keyIconMap[iconKey1] : <KeyUnknownIcon w={10} h={10} mt={2} />}
+            aria-label={t(data?.key1?.type?.toLowerCase() || t('unknown_key'))}
+          />
+          <Text fontSize="sm" fontWeight="semibold" ml={3}>
+            {data?.key1?.status !== 'UNKNOWN_KEY' ? data?.key1?.marking : t('unknown')}
+          </Text>
+        </Flex>
+      ) : (
+        <EmptySlot isPending={isPending} label={t('no_key')} />
+      )}
+      {Object.keys(data?.key2 || {}).length !== 0 ? (
         <Flex alignItems="center" id={data?.key2?.uuid} pr={3}>
           <IconButton
             variant="plain"
@@ -100,10 +114,20 @@ export const KeyBox = (): JSX.Element => {
             icon={iconKey2 ? keyIconMap[iconKey2] : <KeyUnknownIcon w={10} h={10} mt={2} />}
             aria-label={t(data?.key2?.type?.toLowerCase() || t('unknown_key'))}
           />
-          <Text fontSize="sm" fontWeight="semibold" ml={3}>
-            {data?.key2?.status === 'SUCCESS' ? data?.key2?.marking : t('unknown')}
-          </Text>
+          {data?.key2?.uuid && !isCkeyRightSlot ? (
+            <Link focusRing="none" href={`/keys/${data?.key2?.uuid}`}>
+              <Text fontSize="sm" fontWeight="semibold" ml={3}>
+                {data?.key2?.status === 'SUCCESS' ? data?.key2?.marking : t('unknown')}
+              </Text>
+            </Link>
+          ) : (
+            <Text fontSize="sm" fontWeight="semibold" ml={3}>
+              {data?.key2?.status === 'SUCCESS' ? data?.key2?.marking : t('unknown')}
+            </Text>
+          )}
         </Flex>
+      ) : (
+        <EmptySlot isPending={isPending} label={t('no_key')} />
       )}
       <Popover
         buttonTrigger={
@@ -118,41 +142,73 @@ export const KeyBox = (): JSX.Element => {
         <Stack>
           <Box key={data?.key1?.uuid}>
             <Text fontSize="xs" color="blackAlpha.700">
-              {t('c_key')}
+              {t('c_key_slot')}
             </Text>
-            <Flex gap={8} direction="row">
-              <Flex py={4} px={2} minW="170px">
-                <IconButton
-                  variant="plain"
-                  size="md"
-                  rounded="full"
-                  loading={isPending}
-                  mr={3}
-                  icon={iconKey1 ? keyIconMap[iconKey1] : <CKeyIcon />}
-                  aria-label={t(data?.key1?.type?.toLowerCase() || '')}
-                />
-                <Flex direction="column">
+            {Object.keys(data?.key1 || {}).length !== 0 ? (
+              <Flex gap={8} direction="row">
+                <Flex py={4} px={2} minW="170px">
+                  <IconButton
+                    variant="plain"
+                    size="md"
+                    rounded="full"
+                    loading={isPending}
+                    mr={3}
+                    icon={iconKey1 ? keyIconMap[iconKey1] : <KeyUnknownIcon w={10} h={10} mt={1} />}
+                    aria-label={t(data?.key1?.type?.toLowerCase() || '')}
+                  />
+                  <Flex direction="column">
+                    <Text fontSize="sm" fontWeight="bold">
+                      {t('marking')}
+                    </Text>
+                    <Text fontSize="sm">
+                      {data?.key1?.status !== 'UNKNOWN_KEY' ? data?.key1?.marking : t('unknown_key')}
+                    </Text>
+                  </Flex>
+                </Flex>
+                <Flex direction="column" py={4} px={2}>
                   <Text fontSize="sm" fontWeight="bold">
-                    {t('marking')}
+                    {t('name')}
                   </Text>
-                  <Text fontSize="sm">{data?.key1?.marking}</Text>
+                  <Text fontSize="sm" lineClamp={1}>
+                    {data?.key1?.status !== 'UNKNOWN_KEY' ? data?.key1?.name : t('unknown_key')}
+                  </Text>
                 </Flex>
               </Flex>
-              <Flex direction="column" py={4} px={2}>
-                <Text fontSize="sm" fontWeight="bold">
-                  {t('name')}
-                </Text>
-                <Text fontSize="sm" lineClamp={1}>
-                  {data?.key1?.name}
-                </Text>
+            ) : (
+              <Flex gap={8} direction="row">
+                <Flex py={4} px={2} minW="170px">
+                  <IconButton
+                    variant="plain"
+                    size="md"
+                    rounded="full"
+                    loading={isPending}
+                    mr={3}
+                    icon={<KeyEmptyIcon w={10} h={10} mt={1} />}
+                    aria-label={t('no_key')}
+                  />
+                  <Flex direction="column">
+                    <Text fontSize="sm" fontWeight="bold">
+                      {t('marking')}
+                    </Text>
+                    <Text fontSize="sm">{t('no_key')}</Text>
+                  </Flex>
+                </Flex>
+                <Flex direction="column" py={4} px={2}>
+                  <Text fontSize="sm" fontWeight="bold">
+                    {t('name')}
+                  </Text>
+                  <Text fontSize="sm" lineClamp={1}>
+                    {t('no_key')}
+                  </Text>
+                </Flex>
               </Flex>
-            </Flex>
+            )}
           </Box>
           {Object.keys(data?.key2 || {}).length !== 0 && <Separator />}
-          {Object.keys(data?.key2 || {}).length !== 0 && (
+          {Object.keys(data?.key2 || {}).length !== 0 ? (
             <Box key={data?.key2?.uuid}>
               <Text fontSize="xs" color="blackAlpha.700">
-                {t('key')}
+                {t('key_slot')}
               </Text>
               {extendedInfo?.firmwareVersion !== extendedInfo?.expectedFirmwareVersion && (
                 <Alert
@@ -193,7 +249,7 @@ export const KeyBox = (): JSX.Element => {
                   </Flex>
                 )}
               </Flex>
-              {extendedInfo?.status === 'WAITING' && (
+              {(isInitiating || isPendingExtended) && (
                 <Flex py={2} justify="center">
                   <Spinner size="xs" />
                 </Flex>
@@ -244,23 +300,66 @@ export const KeyBox = (): JSX.Element => {
                   </Flex>
                 </Flex>
               )}
+              {canGetExtendedInfo ? (
+                <Box>
+                  <Button
+                    variant="outline"
+                    size="md"
+                    onClick={() => {
+                      refetchBasicInfo()
+                      initiateExtendedInfo(undefined, {
+                        onSuccess: () => setShouldFetchExtended(true),
+                      })
+                    }}
+                    loading={isInitiating || isPendingExtended}
+                  >
+                    <RefreshIcon fill="primary.light" color="transparent" /> {t('get_key_status')}
+                  </Button>
+                </Box>
+              ) : (
+                <Box>
+                  <Tooltip content={t('insert_c-key')} placement="bottom-start" showArrow>
+                    <Button variant="outline" size="md" disabled>
+                      <RefreshIcon fill="gray" color="transparent" /> {t('get_key_status')}
+                    </Button>
+                  </Tooltip>
+                </Box>
+              )}
             </Box>
-          )}
-          {Object.keys(data?.key2 || {}).length !== 0 && data?.key2?.status !== 'UNKNOWN_KEY' && (
-            <Box>
-              <Button
-                variant="outline"
-                size="md"
-                onClick={() => {
-                  initiateExtendedInfo(undefined, {
-                    onSuccess: () => setShouldFetchExtended(true),
-                  })
-                }}
-                loading={isInitiating || isPendingExtended}
-              >
-                <RefreshIcon fill="primary.light" color="transparent" /> {t('get_key_status')}
-              </Button>
-            </Box>
+          ) : (
+            <>
+              <Text fontSize="xs" color="blackAlpha.700">
+                {t('key_slot')}
+              </Text>
+              <Flex gap={8} direction="row">
+                <Flex py={4} px={2} minW="170px">
+                  <IconButton
+                    variant="plain"
+                    size="md"
+                    rounded="full"
+                    loading={isPending}
+                    mr={3}
+                    icon={<KeyEmptyIcon w={10} h={10} />}
+                    aria-label={t('no_key')}
+                  />
+                  <Flex direction="column">
+                    <Text fontSize="sm" fontWeight="bold">
+                      {t('marking')}
+                    </Text>
+                    <Text fontSize="sm">{t('no_key')}</Text>
+                  </Flex>
+                </Flex>
+
+                <Flex direction="column" py={4} px={2}>
+                  <Text fontSize="sm" fontWeight="bold">
+                    {t('name')}
+                  </Text>
+                  <Text fontSize="sm" lineClamp={1}>
+                    {t('no_key')}
+                  </Text>
+                </Flex>
+              </Flex>
+            </>
           )}
         </Stack>
       </Popover>
@@ -269,9 +368,28 @@ export const KeyBox = (): JSX.Element => {
         size="sm"
         aria-label={t('get_key_status')}
         icon={<RefreshIcon fill="primary.light" color="transparent" />}
-        onClick={() => refetchBasicInfo()}
+        onClick={() => {
+          queryClient.removeQueries({ queryKey: [queryKeys.LOCALPD_EXTENDED] })
+          refetchBasicInfo()
+        }}
         loading={isPending}
       />
     </Flex>
   )
 }
+
+const EmptySlot = ({ isPending, label }: { isPending: boolean; label: string }): JSX.Element => (
+  <Flex alignItems="center">
+    <IconButton
+      variant="plain"
+      size="md"
+      rounded="full"
+      loading={isPending}
+      icon={<KeyEmptyIcon w={10} h={10} mt={2} />}
+      aria-label={label}
+    />
+    <Text fontSize="sm" fontWeight="semibold" ml={3}>
+      {!isPending && label}
+    </Text>
+  </Flex>
+)
