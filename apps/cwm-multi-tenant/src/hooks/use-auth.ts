@@ -1,6 +1,7 @@
 import { exitAuthenticated, loginInit, loginStatus, logout } from '@roar/api'
 import { toaster } from '@roar/ui'
 import { cookieService, errorCodes } from '@roar/utils'
+import debounce from 'lodash.debounce'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
@@ -13,7 +14,7 @@ export const useLogin = () => {
     await loginInit({ pin: value })
       .then(data => {
         if (data) {
-          const loginStatusLoop = setInterval(
+          const debouncedRequestStatus = debounce(
             () =>
               loginStatus({ interactionRequestId: data.interactionRequestId })
                 .then(data => {
@@ -27,18 +28,18 @@ export const useLogin = () => {
                         closable: true,
                       },
                     })
-                    clearInterval(loginStatusLoop)
                     setLoading(false)
+                    return
                   }
                   if (data && data.state === 'AUTHENTICATED') {
-                    clearInterval(loginStatusLoop)
                     setLoading(false)
                     cookieService.set('AUTHENTICATED', data.state)
                     navigate('/dashboard')
+                    return
                   }
+                  debouncedRequestStatus()
                 })
                 .catch(() => {
-                  clearInterval(loginStatusLoop)
                   setLoading(false)
                   toaster.create({
                     description: errorCodes('CWM.500').description,
@@ -52,8 +53,10 @@ export const useLogin = () => {
                     },
                   })
                 }),
-            3000
+            2000
           )
+          debouncedRequestStatus()
+          debouncedRequestStatus.flush()
         }
       })
       .catch(() => {
