@@ -7,7 +7,6 @@ import mkcert from 'vite-plugin-mkcert'
 import tsconfigPaths from 'vite-tsconfig-paths'
 
 const versionEnv = fs.existsSync('../../.env.local') ? fs.readFileSync('../../.env.local', 'utf-8') : ''
-const mockApiUrl = fs.existsSync('../../.env.local') ? fs.readFileSync('../../.env.local', 'utf-8') : ''
 
 const match = versionEnv.match(/VITE_APP_VERSION="(.*)"/)
 const appVersion = match ? match[1] : 'Unknown version'
@@ -39,7 +38,6 @@ export default defineConfig(() => ({
     },
   },
   define: {
-    'import.meta.env.VITE_MOCK_API_URL': JSON.stringify(mockApiUrl),
     'import.meta.env.VITE_APP_VERSION': JSON.stringify(appVersion),
   },
   resolve: {

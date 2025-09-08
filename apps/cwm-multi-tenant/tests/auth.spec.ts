@@ -18,7 +18,7 @@ test('has title', async ({ page }) => {
 })
 
 test('navigates to login page', async ({ page }) => {
-  const response = await page.request.get('https://cwm-frontend3-gateway.cliqcwm.aa.st:8082/administrator/system-info')
+  const response = await page.request.get('/administrator/system-info')
 
   await page.goto('./')
   await expect(response).toBeOK()
