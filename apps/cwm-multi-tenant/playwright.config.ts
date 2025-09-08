@@ -9,8 +9,16 @@ export default defineConfig({
   reporter: 'html',
   timeout: 30 * 1000,
   use: {
-    baseURL: 'https://localhost:3000',
+    baseURL: 'https://localhost:3000/landlord',
     trace: 'retain-on-failure',
+    clientCertificates: [
+      {
+        origin: 'https://localhost:3000',
+        pfxPath: './certs/client.pfx',
+        passphrase: '123456',
+      },
+    ],
+    ignoreHTTPSErrors: true,
   },
   expect: {
     toHaveScreenshot: { maxDiffPixels: 99 },
