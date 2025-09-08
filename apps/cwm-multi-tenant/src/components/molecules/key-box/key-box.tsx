@@ -116,12 +116,12 @@ export const KeyBox = (): JSX.Element => {
           />
           {data?.key2?.uuid && !isCkeyRightSlot ? (
             <Link focusRing="none" href={`/keys/${data?.key2?.uuid}`}>
-              <Text fontSize="sm" fontWeight="semibold" ml={3}>
+              <Text fontSize="sm" fontWeight="semibold" ml={3} truncate lineClamp={1} maxW="140px">
                 {data?.key2?.status === 'SUCCESS' ? data?.key2?.marking : t('unknown')}
               </Text>
             </Link>
           ) : (
-            <Text fontSize="sm" fontWeight="semibold" ml={3}>
+            <Text fontSize="sm" fontWeight="semibold" ml={3} truncate lineClamp={1} maxW="140px">
               {data?.key2?.status === 'SUCCESS' ? data?.key2?.marking : t('unknown')}
             </Text>
           )}
@@ -161,7 +161,7 @@ export const KeyBox = (): JSX.Element => {
                     <Text fontSize="sm" fontWeight="bold">
                       {t('marking')}
                     </Text>
-                    <Text fontSize="sm">
+                    <Text fontSize="sm" truncate lineClamp={1} maxW="140px">
                       {data?.key1?.status !== 'UNKNOWN_KEY' ? data?.key1?.marking : t('unknown_key')}
                     </Text>
                   </Flex>
@@ -170,7 +170,7 @@ export const KeyBox = (): JSX.Element => {
                   <Text fontSize="sm" fontWeight="bold">
                     {t('name')}
                   </Text>
-                  <Text fontSize="sm" lineClamp={1}>
+                  <Text fontSize="sm" truncate lineClamp={1} maxW="140px">
                     {data?.key1?.status !== 'UNKNOWN_KEY' ? data?.key1?.name : t('unknown_key')}
                   </Text>
                 </Flex>
@@ -209,7 +209,7 @@ export const KeyBox = (): JSX.Element => {
                       <Text fontSize="sm" fontWeight="bold">
                         {t('marking')}
                       </Text>
-                      <Text fontSize="sm">
+                      <Text fontSize="sm" truncate lineClamp={1} maxW="140px">
                         {data?.key2?.status === 'SUCCESS' ? data?.key2?.marking : t('unknown_key')}
                       </Text>
                     </Flex>
@@ -219,7 +219,7 @@ export const KeyBox = (): JSX.Element => {
                       <Text fontSize="sm" fontWeight="bold">
                         {t('name')}
                       </Text>
-                      <Text fontSize="sm" lineClamp={1}>
+                      <Text fontSize="sm" truncate lineClamp={1} maxW="140px">
                         {data?.key2?.status === 'SUCCESS' ? data?.key2?.name : t('unknown_key')}
                       </Text>
                     </Flex>
