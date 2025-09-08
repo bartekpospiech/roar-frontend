@@ -4,14 +4,17 @@ import path from 'path'
 import react from '@vitejs/plugin-react-swc'
 import { defineConfig } from 'vite'
 import mkcert from 'vite-plugin-mkcert'
+import tsconfigPaths from 'vite-tsconfig-paths'
 
 const versionEnv = fs.existsSync('../../.env.local') ? fs.readFileSync('../../.env.local', 'utf-8') : ''
+const mockApiUrl = fs.existsSync('../../.env.local') ? fs.readFileSync('../../.env.local', 'utf-8') : ''
 
 const match = versionEnv.match(/VITE_APP_VERSION="(.*)"/)
 const appVersion = match ? match[1] : 'Unknown version'
 
 export default defineConfig(() => ({
   plugins: [
+    tsconfigPaths(),
     react(),
     mkcert(),
     {
@@ -36,7 +39,7 @@ export default defineConfig(() => ({
     },
   },
   define: {
-    'process.env': {},
+    'import.meta.env.VITE_MOCK_API_URL': JSON.stringify(mockApiUrl),
     'import.meta.env.VITE_APP_VERSION': JSON.stringify(appVersion),
   },
   resolve: {
