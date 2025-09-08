@@ -11,7 +11,6 @@ import {
   ErrorAlertIcon,
   KeyDynamicBlIcon,
   KeyDynamicIcon,
-  KeyEmptyIcon,
   KeyNormalBlIcon,
   KeyNormalIcon,
   KeyQuartzBlIcon,
@@ -25,6 +24,7 @@ import { formatDate, getIconKey } from '@roar/utils'
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 
+import { EmptySlotLocalPD } from '@/components/atoms'
 import { useGetLocalPDExtendedInfo, useInitiateLocalPDExtendedInfo, useLocalPD } from '@/hooks'
 import { queryKeys } from '@/hooks/keys'
 
@@ -102,7 +102,7 @@ export const KeyBox = (): JSX.Element => {
           </Text>
         </Flex>
       ) : (
-        <EmptySlot isPending={isPending} label={t('no_key')} />
+        <EmptySlotLocalPD isPending={isPending} />
       )}
       {Object.keys(data?.key2 || {}).length !== 0 ? (
         <Flex alignItems="center" id={data?.key2?.uuid} pr={3}>
@@ -127,7 +127,7 @@ export const KeyBox = (): JSX.Element => {
           )}
         </Flex>
       ) : (
-        <EmptySlot isPending={isPending} label={t('no_key')} />
+        <EmptySlotLocalPD isPending={isPending} />
       )}
       <Popover
         buttonTrigger={
@@ -138,9 +138,10 @@ export const KeyBox = (): JSX.Element => {
           </Box>
         }
         positioning={{ placement: 'bottom-end' }}
+        unmountOnExit={true}
       >
         <Stack>
-          <Box key={data?.key1?.uuid}>
+          <Box>
             <Text fontSize="xs" color="blackAlpha.700">
               {t('c_key_slot')}
             </Text>
@@ -175,192 +176,135 @@ export const KeyBox = (): JSX.Element => {
                 </Flex>
               </Flex>
             ) : (
-              <Flex gap={8} direction="row">
-                <Flex py={4} px={2} minW="170px">
-                  <IconButton
-                    variant="plain"
-                    size="md"
-                    rounded="full"
-                    loading={isPending}
-                    mr={3}
-                    icon={<KeyEmptyIcon w={10} h={10} mt={1} />}
-                    aria-label={t('no_key')}
-                  />
-                  <Flex direction="column">
-                    <Text fontSize="sm" fontWeight="bold">
-                      {t('marking')}
-                    </Text>
-                    <Text fontSize="sm">{t('no_key')}</Text>
-                  </Flex>
-                </Flex>
-                <Flex direction="column" py={4} px={2}>
-                  <Text fontSize="sm" fontWeight="bold">
-                    {t('name')}
-                  </Text>
-                  <Text fontSize="sm" lineClamp={1}>
-                    {t('no_key')}
-                  </Text>
-                </Flex>
-              </Flex>
+              <EmptySlotLocalPD isPending={isPending} variant="extended" />
             )}
           </Box>
-          {Object.keys(data?.key2 || {}).length !== 0 && <Separator />}
-          {Object.keys(data?.key2 || {}).length !== 0 ? (
-            <Box key={data?.key2?.uuid}>
-              <Text fontSize="xs" color="blackAlpha.700">
-                {t('key_slot')}
-              </Text>
-              {extendedInfo?.firmwareVersion !== extendedInfo?.expectedFirmwareVersion && (
-                <Alert
-                  title={t('expected_firmware_mismatch')}
-                  status="warning"
-                  my={2}
-                  icon={<ErrorAlertIcon fill="warning" w={6} h={6} />}
-                />
-              )}
-              <Flex gap={8} direction="row">
-                <Flex py={4} px={2} minW="170px">
-                  <IconButton
-                    variant="plain"
-                    size="md"
-                    rounded="full"
-                    loading={isPending}
-                    mr={3}
-                    icon={iconKey2 ? keyIconMap[iconKey2] : <KeyUnknownIcon w={10} h={10} />}
-                    aria-label={t(data?.key2?.type?.toLowerCase() || t('unknown_key'))}
+          <Separator />
+          <Box>
+            <Text fontSize="xs" color="blackAlpha.700">
+              {t('key_slot')}
+            </Text>
+            {Object.keys(data?.key2 || {}).length !== 0 ? (
+              <>
+                {extendedInfo?.firmwareVersion !== extendedInfo?.expectedFirmwareVersion && (
+                  <Alert
+                    title={t('expected_firmware_mismatch')}
+                    status="warning"
+                    my={2}
+                    icon={<ErrorAlertIcon fill="warning" w={6} h={6} />}
                   />
-                  <Flex direction="column">
-                    <Text fontSize="sm" fontWeight="bold">
-                      {t('marking')}
-                    </Text>
-                    <Text fontSize="sm">
-                      {data?.key2?.status === 'SUCCESS' ? data?.key2?.marking : t('unknown_key')}
-                    </Text>
+                )}
+                <Flex gap={8} direction="row">
+                  <Flex py={4} px={2} minW="170px">
+                    <IconButton
+                      variant="plain"
+                      size="md"
+                      rounded="full"
+                      loading={isPending}
+                      mr={3}
+                      icon={iconKey2 ? keyIconMap[iconKey2] : <KeyUnknownIcon w={10} h={10} />}
+                      aria-label={t(data?.key2?.type?.toLowerCase() || t('unknown_key'))}
+                    />
+                    <Flex direction="column">
+                      <Text fontSize="sm" fontWeight="bold">
+                        {t('marking')}
+                      </Text>
+                      <Text fontSize="sm">
+                        {data?.key2?.status === 'SUCCESS' ? data?.key2?.marking : t('unknown_key')}
+                      </Text>
+                    </Flex>
                   </Flex>
+                  {data?.key2?.name && (
+                    <Flex direction="column" py={4} px={2}>
+                      <Text fontSize="sm" fontWeight="bold">
+                        {t('name')}
+                      </Text>
+                      <Text fontSize="sm" lineClamp={1}>
+                        {data?.key2?.status === 'SUCCESS' ? data?.key2?.name : t('unknown_key')}
+                      </Text>
+                    </Flex>
+                  )}
                 </Flex>
-                {data?.key2?.name && (
-                  <Flex direction="column" py={4} px={2}>
-                    <Text fontSize="sm" fontWeight="bold">
-                      {t('name')}
-                    </Text>
-                    <Text fontSize="sm" lineClamp={1}>
-                      {data?.key2?.status === 'SUCCESS' ? data?.key2?.name : t('unknown_key')}
-                    </Text>
+                {extendedInfo?.status === 'WAITING' && (
+                  <Flex py={2} justify="center">
+                    <Spinner size="xs" />
                   </Flex>
                 )}
-              </Flex>
-              {(isInitiating || isPendingExtended) && (
-                <Flex py={2} justify="center">
-                  <Spinner size="xs" />
-                </Flex>
-              )}
-              {extendedInfo?.status === 'SUCCESS' && (
-                <Flex direction="column" mb={4}>
-                  <Flex gap={8} direction="row">
-                    {extendedInfo.batteryLevel && (
-                      <Flex py={4} px={2} minW="170px" alignItems="center" pl={4}>
-                        {batteryIconMap[extendedInfo?.batteryLevel]}
-                        <Flex direction="column" pl={1}>
-                          <Text fontSize="sm" fontWeight="bold">
-                            {t('battery_status')}
-                          </Text>
-                          <Text fontSize="sm">{t(`battery_level.${extendedInfo.batteryLevel?.toLowerCase()}`)}</Text>
+                {extendedInfo?.status === 'SUCCESS' && (
+                  <Flex direction="column" mb={4}>
+                    <Flex gap={8} direction="row">
+                      {extendedInfo.batteryLevel && (
+                        <Flex py={4} px={2} minW="170px" alignItems="center" pl={4}>
+                          {batteryIconMap[extendedInfo?.batteryLevel]}
+                          <Flex direction="column" pl={1}>
+                            <Text fontSize="sm" fontWeight="bold">
+                              {t('battery_status')}
+                            </Text>
+                            <Text fontSize="sm">{t(`battery_level.${extendedInfo.batteryLevel?.toLowerCase()}`)}</Text>
+                          </Flex>
                         </Flex>
-                      </Flex>
-                    )}
-
-                    {extendedInfo.timeInKey && (
-                      <Flex py={4} px={2} direction="column">
-                        <Text fontSize="sm" fontWeight="bold">
-                          {t('time_in_key')}
-                        </Text>
-                        <Text fontSize="sm">{formatDate(extendedInfo.timeInKey)}</Text>
-                      </Flex>
-                    )}
+                      )}
+                      {extendedInfo.timeInKey && (
+                        <Flex py={4} px={2} direction="column">
+                          <Text fontSize="sm" fontWeight="bold">
+                            {t('time_in_key')}
+                          </Text>
+                          <Text fontSize="sm">{formatDate(extendedInfo.timeInKey)}</Text>
+                        </Flex>
+                      )}
+                    </Flex>
+                    <Flex gap={8} direction="row">
+                      {extendedInfo.firmwareVersion && (
+                        <Flex py={4} pl={12} direction="column" minW="170px">
+                          <Text fontSize="sm" fontWeight="bold" pl={3}>
+                            {t('firmware')}
+                          </Text>
+                          <Text fontSize="sm" pl={3}>
+                            {extendedInfo.firmwareVersion}
+                          </Text>
+                        </Flex>
+                      )}
+                      {extendedInfo.expectedFirmwareVersion && (
+                        <Flex py={4} px={2} direction="column">
+                          <Text fontSize="sm" fontWeight="bold">
+                            {t('expected_firmware')}
+                          </Text>
+                          <Text fontSize="sm">{extendedInfo.expectedFirmwareVersion}</Text>
+                        </Flex>
+                      )}
+                    </Flex>
                   </Flex>
-                  <Flex gap={8} direction="row">
-                    {extendedInfo.firmwareVersion && (
-                      <Flex py={4} pl={12} direction="column" minW="170px">
-                        <Text fontSize="sm" fontWeight="bold" pl={3}>
-                          {t('firmware')}
-                        </Text>
-                        <Text fontSize="sm" pl={3}>
-                          {extendedInfo.firmwareVersion}
-                        </Text>
-                      </Flex>
-                    )}
-                    {extendedInfo.expectedFirmwareVersion && (
-                      <Flex py={4} px={2} direction="column">
-                        <Text fontSize="sm" fontWeight="bold">
-                          {t('expected_firmware')}
-                        </Text>
-                        <Text fontSize="sm">{extendedInfo.expectedFirmwareVersion}</Text>
-                      </Flex>
-                    )}
-                  </Flex>
-                </Flex>
-              )}
-              {canGetExtendedInfo ? (
-                <Box>
-                  <Button
-                    variant="outline"
-                    size="md"
-                    onClick={() => {
-                      refetchBasicInfo()
-                      initiateExtendedInfo(undefined, {
-                        onSuccess: () => setShouldFetchExtended(true),
-                      })
-                    }}
-                    loading={isInitiating || isPendingExtended}
-                  >
-                    <RefreshIcon fill="primary.light" color="transparent" /> {t('get_key_status')}
-                  </Button>
-                </Box>
-              ) : (
-                <Box>
-                  <Tooltip content={t('insert_c-key')} placement="bottom-start" showArrow>
-                    <Button variant="outline" size="md" disabled>
-                      <RefreshIcon fill="gray" color="transparent" /> {t('get_key_status')}
+                )}
+                {canGetExtendedInfo ? (
+                  <Box>
+                    <Button
+                      variant="outline"
+                      size="md"
+                      onClick={() => {
+                        refetchBasicInfo()
+                        initiateExtendedInfo(undefined, {
+                          onSuccess: () => setShouldFetchExtended(true),
+                        })
+                      }}
+                      loading={isInitiating || isPendingExtended}
+                    >
+                      <RefreshIcon fill="primary.light" color="transparent" /> {t('get_key_status')}
                     </Button>
-                  </Tooltip>
-                </Box>
-              )}
-            </Box>
-          ) : (
-            <>
-              <Text fontSize="xs" color="blackAlpha.700">
-                {t('key_slot')}
-              </Text>
-              <Flex gap={8} direction="row">
-                <Flex py={4} px={2} minW="170px">
-                  <IconButton
-                    variant="plain"
-                    size="md"
-                    rounded="full"
-                    loading={isPending}
-                    mr={3}
-                    icon={<KeyEmptyIcon w={10} h={10} />}
-                    aria-label={t('no_key')}
-                  />
-                  <Flex direction="column">
-                    <Text fontSize="sm" fontWeight="bold">
-                      {t('marking')}
-                    </Text>
-                    <Text fontSize="sm">{t('no_key')}</Text>
-                  </Flex>
-                </Flex>
-
-                <Flex direction="column" py={4} px={2}>
-                  <Text fontSize="sm" fontWeight="bold">
-                    {t('name')}
-                  </Text>
-                  <Text fontSize="sm" lineClamp={1}>
-                    {t('no_key')}
-                  </Text>
-                </Flex>
-              </Flex>
-            </>
-          )}
+                  </Box>
+                ) : (
+                  <Box>
+                    <Tooltip content={t('insert_c-key')} placement="bottom-start" showArrow>
+                      <Button variant="outline" size="md" disabled>
+                        <RefreshIcon fill="gray" color="transparent" /> {t('get_key_status')}
+                      </Button>
+                    </Tooltip>
+                  </Box>
+                )}
+              </>
+            ) : (
+              <EmptySlotLocalPD isPending={isPending} variant="extended" />
+            )}
+          </Box>
         </Stack>
       </Popover>
       <IconButton
@@ -377,19 +321,3 @@ export const KeyBox = (): JSX.Element => {
     </Flex>
   )
 }
-
-const EmptySlot = ({ isPending, label }: { isPending: boolean; label: string }): JSX.Element => (
-  <Flex alignItems="center">
-    <IconButton
-      variant="plain"
-      size="md"
-      rounded="full"
-      loading={isPending}
-      icon={<KeyEmptyIcon w={10} h={10} mt={2} />}
-      aria-label={label}
-    />
-    <Text fontSize="sm" fontWeight="semibold" ml={3}>
-      {!isPending && label}
-    </Text>
-  </Flex>
-)
