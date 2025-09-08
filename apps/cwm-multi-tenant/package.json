@@ -21,6 +21,7 @@
     "@roar/utils": "*",
     "@tanstack/react-query": "^5.67.1",
     "@tanstack/react-query-devtools": "^5.67.1",
+    "lodash.debounce": "^4.0.8",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-hook-form": "^7.54.2",
@@ -32,13 +33,16 @@
     "@playwright/test": "^1.50.1",
     "@roar/eslint-config": "*",
     "@roar/typescript-config": "*",
+    "@types/lodash.debounce": "^4.0.9",
     "@types/node": "^20.17.23",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
     "@vitejs/plugin-react-swc": "^3.8.0",
     "eslint": "^9.21.0",
+    "msw": "^2.11.1",
     "typescript": "^5.8.2",
     "vite": "^6.2.5",
-    "vite-plugin-mkcert": "^1.17.7"
+    "vite-plugin-mkcert": "^1.17.7",
+    "vite-tsconfig-paths": "^5.1.4"
   }
 }
