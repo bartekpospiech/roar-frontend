@@ -38,12 +38,12 @@
       "title": "Renew your license"
     },
     "license_expired_soft": {
-      "description": "Your CLIQ Web Manager license has expired. Please contact your CLIQ provider to renew your license to continue using the application",
+      "description": "Your CLIQ Web Manager license has expired. Please contact your CLIQ provider to renew your license to continue using the application.",
       "title": "Renew your license"
     },
     "license_incompatible": {
       "description": "Your CLIQ Web Manager license is incompatible with cylinder groups. Please contact your CLIQ provider to update your license to continue using the application.",
-      "title": "License incompatible"
+      "title": "Update your license"
     },
     "license_missing": {
       "description": "Please contact your CLIQ provider to get a license to start using CLIQ Web Manager.",
@@ -59,12 +59,12 @@
       "title": "Upcoming maintenance"
     },
     "system_locked": {
-      "description": "The system is locked and might currently be updated with a new factory extension",
+      "description": "The system is locked and might currently be updated with a new factory extension.",
       "title": "System locked for update"
     },
     "system_ready_to_unlock": {
-      "description": "The system is ready to unlock. You can now use your keys.",
-      "title": "System ready to unlock"
+      "description": "The system is locked for normal usage, unlock the system by going to the administrations menu.",
+      "title": "Unlock the system"
     },
     "title": "Notifications"
   },
