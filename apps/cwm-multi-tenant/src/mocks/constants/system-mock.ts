@@ -1,3 +1,5 @@
+import { addMonths } from 'date-fns'
+
 export const systemSessionMock = {
   administrator: {
     userAccount: {
@@ -45,11 +47,11 @@ export const systemSessionMock = {
 
 export const systemInfoMock = {
   aaCompanyCode: 19,
-  mksName: 'QATest286',
+  mksName: 'QA_Test',
   mksType: 'MULTI_TENANT',
   brandingCode: 266,
   remoteSystem: true,
   dcsIntegrationEnabled: true,
   cKeyMarking: 'MasterCKey',
-  cKeyCertificateExpirationDateTime: '2026-03-20T07:02:59.000Z',
+  cKeyCertificateExpirationDateTime: addMonths(new Date(), 6).toISOString(),
 }

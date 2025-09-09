@@ -1,6 +1,8 @@
 import { addMinutes, formatDistanceToNow } from 'date-fns'
 
-type NotificationType = {
+const maintenanceDateTime = addMinutes(new Date(), 30).toISOString()
+
+type Notification = {
   notifications: {
     code:
       | 'SYSTEM_IMPORT_FINISHED'
@@ -12,13 +14,11 @@ type NotificationType = {
       | 'LICENSE_INCOMPATIBLE'
       | 'SYSTEM_LOCK_SCHEDULED'
     severity: 'INFO' | 'WARN' | 'ERROR'
-    parameters?: { [key: string]: string }
+    parameters?: Record<string, string>
   }[]
 }
 
-const maintenanceDateTime = addMinutes(new Date(), 30).toISOString()
-
-export const notificationMock: NotificationType = {
+export const notificationMock: Notification = {
   notifications: [
     {
       code: 'SYSTEM_IMPORT_FINISHED',
@@ -52,7 +52,7 @@ export const notificationMock: NotificationType = {
   ],
 }
 
-export const partNotificationMock: NotificationType = {
+export const partNotificationMock: Notification = {
   notifications: [
     {
       code: 'SYSTEM_IMPORT_FINISHED',

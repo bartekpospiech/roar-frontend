@@ -51,7 +51,7 @@ test('has part notifications ', async ({ page, context }) => {
   await context.route('*/**/notifications', async route => route.fulfill({ json: partNotificationMock }))
 
   await page.goto('./landlord/dashboard/')
-  await expect(page.getByTestId('notification-card')).toHaveCount(partNotificationMock.notifications.length)
+  await expect(page.getByTestId('notification-card')).toHaveCount(partNotificationMock?.notifications?.length ?? 0)
 })
 
 test('notification type LICENSE_EXPIRED_SOFT renders properly', async ({ page }) => {
