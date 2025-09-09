@@ -63,8 +63,8 @@
       "title": "System locked for update"
     },
     "system_ready_to_unlock": {
-      "description": "The system is ready to unlock. You can now use your keys.",
-      "title": "System ready to unlock"
+      "description": "The system is locked for normal usage, unlock the system by going to the administrations menu.",
+      "title": "Unlock the system"
     },
     "title": "Notifications"
   },
