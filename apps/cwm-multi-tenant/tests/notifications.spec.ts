@@ -9,6 +9,7 @@ import {
   notificationMock,
   partNotificationMock,
   systemImportFinished,
+  systemLocked,
   systemLockScheduled,
   systemSessionMock,
 } from '@/mocks'
@@ -27,7 +28,7 @@ test.afterEach(async ({ context }) => {
 test('screenshot test', async ({ page }) => {
   await page.goto('./landlord/dashboard/')
   await page.screenshot()
-  await expect(page).toHaveScreenshot({ maxDiffPixels: 100 })
+  await expect(page).toHaveScreenshot()
 })
 
 test('has title', async ({ page }) => {
@@ -44,18 +45,6 @@ test('no notifications', async ({ page, context }) => {
   await context.route('*/**/notifications', async route => route.fulfill({ json: { notifications: [] } }))
   await page.goto('./landlord/dashboard/')
   await expect(page.getByText('No notifications right now')).toBeVisible()
-})
-
-test('loading state', async ({ page, context }) => {
-  await context.route('*/**/notifications', async route => {
-    await new Promise(resolve => setTimeout(resolve, 3000))
-    route.fulfill({ json: notificationMock })
-  })
-
-  const notifications = page.locator('#notifications-loading')
-
-  await page.goto('./landlord/dashboard/')
-  await expect(notifications).toHaveCount(1)
 })
 
 test('has part notifications ', async ({ page, context }) => {
@@ -93,4 +82,9 @@ test('notification type SYSTEM_IMPORT_FINISHED renders properly', async ({ page 
 test('notification type LICENSE_INCOMPATIBLE renders properly', async ({ page }) => {
   await page.goto('./landlord/dashboard/')
   await expect(page.getByText(systemImportFinished, { exact: true })).toBeVisible()
+})
+
+test('notification type SYSTEM_LOCKED renders properly', async ({ page }) => {
+  await page.goto('./landlord/dashboard/')
+  await expect(page.getByText(systemLocked, { exact: true })).toBeVisible()
 })

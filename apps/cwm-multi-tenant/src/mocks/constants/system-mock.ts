@@ -42,3 +42,14 @@ export const systemSessionMock = {
     KEY_UPDATE_HISTORY: 'VIEW',
   },
 }
+
+export const systemInfoMock = {
+  aaCompanyCode: 19,
+  mksName: 'QATest286',
+  mksType: 'MULTI_TENANT',
+  brandingCode: 266,
+  remoteSystem: true,
+  dcsIntegrationEnabled: true,
+  cKeyMarking: 'MasterCKey',
+  cKeyCertificateExpirationDateTime: '2026-03-20T07:02:59.000Z',
+}

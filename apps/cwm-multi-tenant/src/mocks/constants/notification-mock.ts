@@ -70,11 +70,11 @@ export const partNotificationMock: NotificationType = {
 }
 
 export const licenseExpiredSoft =
-  'Your CLIQ Web Manager license has expired. Please contact your CLIQ provider to renew your license to continue using the application'
+  'Your CLIQ Web Manager license has expired. Please contact your CLIQ provider to renew your license to continue using the application.'
 export const licenseExpiredHard =
   'Your CLIQ Web Manager license has expired. Your system will soon be locked. Please contact your CLIQ provider to renew your license.'
 export const systemLockScheduled = `The system will go down for maintenance in ${formatDistanceToNow(maintenanceDateTime)}. Please finish your work and log out.`
 export const systemImportFinished = 'A new extension has been imported and can be activated in extensions settings.'
-export const systemLocked = 'Your system is currently locked due to license issues.'
+export const systemLocked = 'The system is locked and might currently be updated with a new factory extension.'
 export const systemReadyToUnlock = 'Your system is ready to be unlocked. Please resolve any license issues to proceed.'
 export const licenseMissing = 'Please contact your CLIQ provider to get a license to start using CLIQ Web Manager.'

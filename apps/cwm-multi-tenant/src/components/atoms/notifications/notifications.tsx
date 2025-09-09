@@ -12,7 +12,7 @@ export const Notifications = () => {
   const { data, isLoading } = useNotifications()
 
   if (isLoading) {
-    return <Spinner size="xs" id="notifications-loading" />
+    return <Spinner size="xs" data-testid="notifications-loading" />
   }
 
   if (data?.notifications?.length === 0 || !data?.notifications) {

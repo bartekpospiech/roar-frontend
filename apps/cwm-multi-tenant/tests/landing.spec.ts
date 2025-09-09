@@ -14,7 +14,7 @@ test.afterEach(async ({ context }) => {
 })
 
 test('screenshot test', async ({ page }) => {
-  await page.goto('/landlord/dashboard/')
+  await page.goto('./landlord/dashboard/')
   await page.screenshot()
   await expect(page).toHaveScreenshot()
 })
