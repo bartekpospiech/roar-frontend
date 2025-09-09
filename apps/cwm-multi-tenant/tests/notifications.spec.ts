@@ -14,6 +14,8 @@ import {
   systemSessionMock,
 } from '@/mocks'
 
+const DASHBOARD_URL = './landlord/dashboard/'
+
 test.beforeEach(async ({ context }) => {
   await context.route('*/**/notifications', async route => route.fulfill({ json: notificationMock }))
   await context.route('*/**/session', async route => route.fulfill({ json: systemSessionMock }))
@@ -25,66 +27,66 @@ test.afterEach(async ({ context }) => {
   await context.clearCookies()
 })
 
-test('screenshot test', async ({ page }) => {
-  await page.goto('./landlord/dashboard/')
-  await page.screenshot()
-  await expect(page).toHaveScreenshot()
+test.describe('Notifications basic functionality', () => {
+  test('screenshot test', async ({ page }) => {
+    await page.goto(DASHBOARD_URL)
+    await page.screenshot()
+    await expect(page).toHaveScreenshot()
+  })
+
+  test('has title', async ({ page }) => {
+    await page.goto(DASHBOARD_URL)
+    await expect(page).toHaveTitle('CWM Multi-Tenant')
+  })
+
+  test('has notifications', async ({ page }) => {
+    await page.goto(DASHBOARD_URL)
+    await expect(page.getByText('Notification')).toBeVisible()
+  })
 })
 
-test('has title', async ({ page }) => {
-  await page.goto('./landlord/dashboard/')
-  await expect(page).toHaveTitle('CWM Multi-Tenant')
+test.describe('Notification states', () => {
+  test('no notifications', async ({ page, context }) => {
+    await context.route('*/**/notifications', async route => route.fulfill({ json: { notifications: [] } }))
+
+    await page.goto(DASHBOARD_URL)
+    await expect(page.getByText('No notifications right now')).toBeVisible()
+    await expect(page.getByTestId('notifications-empty-state')).toBeVisible()
+  })
+
+  test('has part notifications', async ({ page, context }) => {
+    await context.route('*/**/notifications', async route => route.fulfill({ json: partNotificationMock }))
+
+    await page.goto(DASHBOARD_URL)
+    await expect(page.getByTestId('notification-card')).toHaveCount(partNotificationMock?.notifications?.length ?? 0)
+  })
+
+  test('renders loading state', async ({ page, context }) => {
+    await context.route('*/**/notifications', async route => {
+      await new Promise(resolve => setTimeout(resolve, 3000))
+      route.fulfill({ json: notificationMock })
+    })
+
+    await page.goto(DASHBOARD_URL)
+    await expect(page.getByTestId('notification-loading')).toBeVisible()
+  })
 })
 
-test('has notifications', async ({ page }) => {
-  await page.goto('./landlord/dashboard/')
-  await expect(page.getByText('Notification')).toBeVisible()
-})
+test.describe('Notification types', () => {
+  const notificationTypes = [
+    { name: 'LICENSE_EXPIRED_SOFT', text: licenseExpiredSoft },
+    { name: 'LICENSE_EXPIRED_HARD', text: licenseExpiredHard },
+    { name: 'LICENSE_MISSING', text: licenseMissing },
+    { name: 'SYSTEM_LOCK_SCHEDULED', text: systemLockScheduled },
+    { name: 'SYSTEM_IMPORT_FINISHED', text: systemImportFinished },
+    { name: 'LICENSE_INCOMPATIBLE', text: systemImportFinished },
+    { name: 'SYSTEM_LOCKED', text: systemLocked },
+  ]
 
-test('no notifications', async ({ page, context }) => {
-  await context.route('*/**/notifications', async route => route.fulfill({ json: { notifications: [] } }))
-  await page.goto('./landlord/dashboard/')
-  await expect(page.getByText('No notifications right now')).toBeVisible()
-})
-
-test('has part notifications ', async ({ page, context }) => {
-  await context.route('*/**/notifications', async route => route.fulfill({ json: partNotificationMock }))
-
-  await page.goto('./landlord/dashboard/')
-  await expect(page.getByTestId('notification-card')).toHaveCount(partNotificationMock?.notifications?.length ?? 0)
-})
-
-test('notification type LICENSE_EXPIRED_SOFT renders properly', async ({ page }) => {
-  await page.goto('./landlord/dashboard/')
-  await expect(page.getByText(licenseExpiredSoft, { exact: true })).toBeVisible()
-})
-
-test('notification type LICENSE_EXPIRED_HARD renders properly', async ({ page }) => {
-  await page.goto('./landlord/dashboard/')
-  await expect(page.getByText(licenseExpiredHard, { exact: true })).toBeVisible()
-})
-
-test('notification type LICENSE_MISSING renders properly', async ({ page }) => {
-  await page.goto('./landlord/dashboard/')
-  await expect(page.getByText(licenseMissing, { exact: true })).toBeVisible()
-})
-
-test('notification type SYSTEM_LOCK_SCHEDULED renders properly', async ({ page }) => {
-  await page.goto('./landlord/dashboard/')
-  await expect(page.getByText(systemLockScheduled, { exact: true })).toBeVisible()
-})
-
-test('notification type SYSTEM_IMPORT_FINISHED renders properly', async ({ page }) => {
-  await page.goto('./landlord/dashboard/')
-  await expect(page.getByText(systemImportFinished, { exact: true })).toBeVisible()
-})
-
-test('notification type LICENSE_INCOMPATIBLE renders properly', async ({ page }) => {
-  await page.goto('./landlord/dashboard/')
-  await expect(page.getByText(systemImportFinished, { exact: true })).toBeVisible()
-})
-
-test('notification type SYSTEM_LOCKED renders properly', async ({ page }) => {
-  await page.goto('./landlord/dashboard/')
-  await expect(page.getByText(systemLocked, { exact: true })).toBeVisible()
+  for (const { name, text } of notificationTypes) {
+    test(`notification type ${name} renders properly`, async ({ page }) => {
+      await page.goto(DASHBOARD_URL)
+      await expect(page.getByText(text, { exact: true })).toBeVisible()
+    })
+  }
 })
