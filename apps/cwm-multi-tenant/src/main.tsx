@@ -5,9 +5,13 @@ import { createRoot } from 'react-dom/client'
 import { App } from '@/app/routes'
 
 const el = document.getElementById('root')
-const root = createRoot(el ?? document.createElement('div'))
-root.render(
-  <StrictMode>
-    <App />
-  </StrictMode>
-)
+if (el) {
+  const root = createRoot(el)
+  root.render(
+    <StrictMode>
+      <App />
+    </StrictMode>
+  )
+} else {
+  throw new Error('Could not find root element')
+}
