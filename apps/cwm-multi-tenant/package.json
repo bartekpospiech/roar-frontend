@@ -44,5 +44,10 @@
     "vite": "^6.2.5",
     "vite-plugin-mkcert": "^1.17.7",
     "vite-tsconfig-paths": "^5.1.4"
+  },
+  "msw": {
+    "workerDirectory": [
+      "./public/landlord"
+    ]
   }
 }
