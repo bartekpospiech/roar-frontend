@@ -11,13 +11,6 @@ export default defineConfig({
   use: {
     baseURL: 'https://localhost:3000/landlord',
     trace: 'retain-on-failure',
-    clientCertificates: [
-      {
-        origin: 'https://localhost:3000',
-        pfxPath: './certs/client.pfx',
-        passphrase: '123456',
-      },
-    ],
     ignoreHTTPSErrors: true,
   },
   expect: {

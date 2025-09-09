@@ -35,7 +35,7 @@ export const AuthLayout = (): JSX.Element => {
 
   return (
     <Show when={isLargerThanMd}>
-      <Flex h="screen" direction="column" bgColor="brand.100">
+      <Flex h="screen" direction="column" bgColor="brand.100" id="test">
         <Flex direction="row" flex="1">
           <Flex w={{ base: '2xl', '2xl': '3xl' }} h="full" p={4} direction="column" bgColor="white">
             <AuthorizationHeader />

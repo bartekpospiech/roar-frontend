@@ -15,7 +15,7 @@ export const NotificationCard = ({ code, severity, parameters }: NotificationCar
   const { t } = useTranslation()
 
   return (
-    <Box borderRadius="lg" borderWidth="1px" borderColor="colors.blackAlpha.300" p={6}>
+    <Box borderRadius="lg" borderWidth="1px" borderColor="colors.blackAlpha.300" p={6} data-testid="notification-card">
       {severity === 'WARN' ? (
         <Tag variant="error" size="md">
           <Flex alignItems="center" gap={2} color="white">

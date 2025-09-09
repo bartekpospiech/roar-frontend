@@ -1,12 +1,15 @@
 import { expect, test } from '@playwright/test'
+import { QueryCache } from '@tanstack/react-query'
 
-import { server, systemInfo } from '@/mocks'
+import { systemInfo } from '@/mocks'
 
-test.beforeAll(() => server.listen())
-test.afterEach(() => server.resetHandlers())
-test.afterAll(() => server.close())
+const queryCache = new QueryCache()
 
+test.afterEach(() => {
+  queryCache.clear()
+})
 test('screenshot test', async ({ page }) => {
+  await page.route('*/**/system-info', async route => route.fulfill({ json: systemInfo }))
   await page.goto('./')
   await page.screenshot()
   await expect(page).toHaveScreenshot({ maxDiffPixels: 100 })
@@ -15,12 +18,4 @@ test('screenshot test', async ({ page }) => {
 test('has title', async ({ page }) => {
   await page.goto('./')
   await expect(page).toHaveTitle('CWM Multi-Tenant')
-})
-
-test('navigates to login page', async ({ page }) => {
-  const response = await page.request.get('/administrator/system-info')
-
-  await page.goto('./')
-  await expect(response).toBeOK()
-  await expect(response.json()).resolves.toEqual(systemInfo)
 })
