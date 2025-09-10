@@ -7,6 +7,8 @@ export const systemInfoUrl = '/administrator/system-info'
 export const systemSessionUrl = () => `/administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/session`
 export const systemSettingsUrl = () =>
   `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/system-settings`
+export const notificationsUrl = () =>
+  `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/c-key/${cKeyMarking()}/notifications`
 
 //auth api urls
 export const loginInitUrl = () =>
@@ -28,6 +30,8 @@ export const keyUrl = ({ uuid }: { uuid: string }) =>
   `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/key/${uuid}`
 export const reportKeyFoundUrl = ({ uuid }: { uuid: string }) =>
   `/administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/key/${uuid}/report-found`
+export const reportKeyBrokenUrl = ({ uuid }: { uuid: string }) =>
+  `/administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/key/${uuid}/report-broken`
 
 //property api urls
 export const propertyListUrl = () =>

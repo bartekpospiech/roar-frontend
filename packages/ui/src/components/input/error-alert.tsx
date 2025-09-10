@@ -21,7 +21,7 @@ export const ErrorAlert = ({ children, ...rest }: ErrorAlertProps) => {
       color="red.700"
       {...rest}
     >
-      <ErrorAlertIcon color="error" />
+      <ErrorAlertIcon color="error" fill="error" />
       {children}
     </Flex>
   )

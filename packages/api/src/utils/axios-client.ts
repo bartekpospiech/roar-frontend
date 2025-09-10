@@ -1,6 +1,7 @@
 import axios, { AxiosError, AxiosRequestConfig } from 'axios'
 import { AxiosRequestHeaders, Methods } from '../types'
 import { refreshToken } from '../repository'
+import { refreshTokenUrl } from '../constants'
 
 const getApiBaseUrl = window.RUNTIME_CONFIG?.BASE_API_URL
 
@@ -12,35 +13,39 @@ const axiosInstance = axios.create({
   },
 })
 
+const isRefreshRequest = (config: AxiosRequestConfig) => config.url === refreshTokenUrl()
+let isRefreshing = false
+
 axiosInstance.interceptors.response.use(
-  axiosResponse => {
-    return axiosResponse
+  response => {
+    if (isRefreshRequest(response.config)) {
+      isRefreshing = false
+    }
+
+    return response
   },
   (error: AxiosError) => {
-    if (error.response?.status === 401) {
+    if (error.response?.status === 401 && !isRefreshRequest(error.response.config)) {
       refreshToken()
     }
-    if (error.response?.status === 403) {
-      refreshToken()
-    }
+
     return Promise.reject(error)
   }
 )
 
-axiosInstance.interceptors.request.use(
-  axiosRequest => {
-    return axiosRequest
-  },
-  (error: AxiosError) => {
-    if (error.response?.status === 401) {
-      refreshToken()
-    }
-    if (error.response?.status === 403) {
-      refreshToken()
-    }
-    return Promise.reject(error)
+axiosInstance.interceptors.request.use(config => {
+  if (isRefreshing) {
+    const controller = new AbortController()
+    config.signal = controller.signal
+    controller.abort()
   }
-)
+
+  if (isRefreshRequest(config)) {
+    isRefreshing = true
+  }
+
+  return config
+})
 
 export const request = async <RequestDataType, ResponseType>({
   url,

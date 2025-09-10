@@ -4,6 +4,12 @@
   "assigned_to": "Assigned to",
   "audit_trail": "Audit trail",
   "battery_status": "Battery status",
+  "battery_level": {
+    "critical": "Critical",
+    "low": "Low",
+    "normal": "Normal",
+    "excellent": "Excellent"
+  },
   "broken": "Broken",
   "c_key": "C-key",
   "c_key_master": "Master C-key",
@@ -70,6 +76,8 @@
   },
   "event": "Event",
   "events": "Events",
+  "expected_firmware": "Expected firmware",
+  "expected_firmware_mismatch": "The key has an unexpected firmware version",
   "filter": "Filter",
   "firmware": "Firmware",
   "first_name": "First name",
@@ -104,6 +112,8 @@
   "location": "Location",
   "lost": "Lost",
   "marking": "Marking",
+  "master_ckey": "Master C-Key",
+  "normal": "Normal key",
   "mechanical": "Mechanical",
   "name": "Name",
   "new_person": "New person",
@@ -117,10 +127,15 @@
   "quartz": "Quartz",
   "report": "Report",
   "report_key": "Report key",
+  "key_managed_by_tenant": "No options to report a key, because property is managed by Tenant",
   "report_key_broken": {
-    "dialog_description": "The status of the key will be set to broken.",
+    "dialog_description": "The status of the key will be set to broken. All pending jobs will be cancelled. Please make sure to collect the broken key if not already handed in.",
     "dialog_title": "Report broken",
-    "label": "Broken"
+    "label": "Broken",
+    "success_description": "Key was reported as broken",
+    "cannot_report_as_broken": "Provided key cannot be reported as broken",
+    "error_412_description": "The resource you are trying to edit has been modified by another user.",
+    "generic_error_description": "There was an error reporting key broken"
   },
   "report_key_found": {
     "dialog_description": "The key will be reported found. Pending jobs to unauthorise the key will be canceled.",
@@ -152,10 +167,13 @@
   "second_marking": "Second marking",
   "status": "Status",
   "summary": "Summary",
+  "submaster_ckey": "Submaster C-Key",
   "time_in_key": "Time in key",
   "time_settings": "Time Settings",
   "type": "Type",
   "unassigned": "Unassigned",
+  "unknown": "Unknown",
+  "unknown_key": "Unknown key",
   "update_history": "Update history",
   "validationErrors": {
     "adress_long": "Address is too long",

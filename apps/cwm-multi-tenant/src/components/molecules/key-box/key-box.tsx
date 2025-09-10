@@ -1,40 +1,75 @@
 import {
+  BatteryStatus0Icon,
+  BatteryStatus2Icon,
+  BatteryStatus3Icon,
+  BatteryStatus4Icon,
   ChevronDownIcon,
   CKeyBlIcon,
   CKeyIcon,
   CKeyMasterBlIcon,
   CKeyMasterIcon,
+  ErrorAlertIcon,
   KeyDynamicBlIcon,
   KeyDynamicIcon,
   KeyNormalBlIcon,
   KeyNormalIcon,
   KeyQuartzBlIcon,
   KeyQuartzIcon,
+  KeyUnknownIcon,
   RefreshIcon,
 } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Button, Flex, IconButton, Popover, Separator, Stack, Text } from '@roar/ui'
-import { getIconKey } from '@roar/utils'
+import { Alert, Box, Button, Flex, IconButton, Popover, Separator, Spinner, Stack, Text } from '@roar/ui'
+import { formatDate, getIconKey } from '@roar/utils'
+import { useEffect, useState } from 'react'
 
-import { useLocalPD } from '@/hooks'
+import { useGetLocalPDExtendedInfo, useInitiateLocalPDExtendedInfo, useLocalPD } from '@/hooks'
 
 import { Views } from './key-box.schema'
 
 export const KeyBox = (): JSX.Element => {
   const { t } = useTranslation('keys')
-  const { data, isPending, refetch } = useLocalPD()
+  const { data, isPending, refetch: refetchBasicInfo } = useLocalPD()
+  const { mutate: initiateExtendedInfo, isPending: isInitiating } = useInitiateLocalPDExtendedInfo()
+  const { data: extendedInfo, refetch: refetchExtendedInfo, isPending: isPendingExtended } = useGetLocalPDExtendedInfo()
+  const [shouldFetchExtended, setShouldFetchExtended] = useState(false)
 
-  const iconMap = {
+  useEffect(() => {
+    if (!shouldFetchExtended) {
+      return
+    }
+
+    const fetchExtended = async () => {
+      const { data } = await refetchExtendedInfo()
+      if (data?.status === 'WAITING') {
+        setTimeout(fetchExtended, 1000)
+      } else {
+        setShouldFetchExtended(false)
+        refetchBasicInfo()
+      }
+    }
+
+    fetchExtended()
+  }, [shouldFetchExtended, refetchExtendedInfo, refetchBasicInfo])
+
+  const keyIconMap = {
     CKey: <CKeyIcon color="transparent" />,
-    CKeyBl: <CKeyBlIcon color="transparent" />,
+    CKeyBl: <CKeyBlIcon color="transparent" mt={2} w={10} h={10} />,
     CKeyMaster: <CKeyMasterIcon color="transparent" />,
-    CKeyMasterBl: <CKeyMasterBlIcon color="transparent" />,
-    KeyDynamicBl: <KeyDynamicBlIcon color="transparent" />,
+    CKeyMasterBl: <CKeyMasterBlIcon color="transparent" mt={2} w={10} h={10} />,
+    KeyDynamicBl: <KeyDynamicBlIcon color="transparent" mt={2} w={10} h={10} />,
     KeyDynamic: <KeyDynamicIcon color="transparent" />,
-    KeyQuartzBl: <KeyQuartzBlIcon color="transparent" />,
+    KeyQuartzBl: <KeyQuartzBlIcon color="transparent" mt={2} w={10} h={10} />,
     KeyQuartz: <KeyQuartzIcon color="transparent" />,
-    KeyNormalBl: <KeyNormalBlIcon color="transparent" />,
+    KeyNormalBl: <KeyNormalBlIcon color="transparent" mt={2} w={10} h={10} />,
     KeyNormal: <KeyNormalIcon color="transparent" />,
+  }
+
+  const batteryIconMap = {
+    CRITICAL: <BatteryStatus0Icon mr={4} w="6" h="6" />,
+    LOW: <BatteryStatus2Icon mr={4} w="6" h="6" />,
+    NORMAL: <BatteryStatus3Icon mr={4} w="6" h="6" />,
+    EXCELLENT: <BatteryStatus4Icon mr={4} w="6" h="6" />,
   }
 
   const iconKey1 = getIconKey(data?.key1?.type, data?.key1?.bluetoothSupported)
@@ -48,8 +83,8 @@ export const KeyBox = (): JSX.Element => {
           size="md"
           rounded="full"
           loading={isPending}
-          icon={iconKey1 ? iconMap[iconKey1] : <CKeyIcon />}
-          aria-label={t(data?.key1?.type || '')}
+          icon={iconKey1 ? keyIconMap[iconKey1] : <CKeyIcon />}
+          aria-label={t(data?.key1?.type?.toLowerCase() || t('unknown_key'))}
         />
         <Text fontSize="sm" fontWeight="semibold" ml={3}>
           {data?.key1?.marking}
@@ -62,11 +97,11 @@ export const KeyBox = (): JSX.Element => {
             size="md"
             rounded="full"
             loading={isPending}
-            icon={iconKey2 ? iconMap[iconKey2] : <KeyNormalIcon />}
-            aria-label={t(data?.key2?.type || '')}
+            icon={iconKey2 ? keyIconMap[iconKey2] : <KeyUnknownIcon w={10} h={10} mt={2} />}
+            aria-label={t(data?.key2?.type?.toLowerCase() || t('unknown_key'))}
           />
           <Text fontSize="sm" fontWeight="semibold" ml={3}>
-            {data?.key2?.marking}
+            {data?.key2?.status === 'SUCCESS' ? data?.key2?.marking : t('unknown')}
           </Text>
         </Flex>
       )}
@@ -85,16 +120,16 @@ export const KeyBox = (): JSX.Element => {
             <Text fontSize="xs" color="blackAlpha.700">
               {t('c_key')}
             </Text>
-            <Flex gap={12} direction="row">
-              <Flex p={4} minW="170px">
+            <Flex gap={8} direction="row">
+              <Flex py={4} px={2} minW="170px">
                 <IconButton
                   variant="plain"
                   size="md"
                   rounded="full"
                   loading={isPending}
                   mr={3}
-                  icon={iconKey1 ? iconMap[iconKey1] : <CKeyIcon />}
-                  aria-label="Marking"
+                  icon={iconKey1 ? keyIconMap[iconKey1] : <CKeyIcon />}
+                  aria-label={t(data?.key1?.type?.toLowerCase() || '')}
                 />
                 <Flex direction="column">
                   <Text fontSize="sm" fontWeight="bold">
@@ -103,7 +138,7 @@ export const KeyBox = (): JSX.Element => {
                   <Text fontSize="sm">{data?.key1?.marking}</Text>
                 </Flex>
               </Flex>
-              <Flex direction="column" p={4}>
+              <Flex direction="column" py={4} px={2}>
                 <Text fontSize="sm" fontWeight="bold">
                   {t('name')}
                 </Text>
@@ -119,80 +154,114 @@ export const KeyBox = (): JSX.Element => {
               <Text fontSize="xs" color="blackAlpha.700">
                 {t('key')}
               </Text>
-              <Flex gap={12} direction="row">
-                <Flex p={4} minW="170px">
+              {extendedInfo?.firmwareVersion !== extendedInfo?.expectedFirmwareVersion && (
+                <Alert
+                  title={t('expected_firmware_mismatch')}
+                  status="warning"
+                  my={2}
+                  icon={<ErrorAlertIcon fill="warning" w={6} h={6} />}
+                />
+              )}
+              <Flex gap={8} direction="row">
+                <Flex py={4} px={2} minW="170px">
                   <IconButton
                     variant="plain"
                     size="md"
                     rounded="full"
                     loading={isPending}
                     mr={3}
-                    icon={iconKey2 ? iconMap[iconKey2] : <KeyNormalIcon />}
-                    aria-label="Marking"
+                    icon={iconKey2 ? keyIconMap[iconKey2] : <KeyUnknownIcon w={10} h={10} />}
+                    aria-label={t(data?.key2?.type?.toLowerCase() || t('unknown_key'))}
                   />
                   <Flex direction="column">
                     <Text fontSize="sm" fontWeight="bold">
                       {t('marking')}
                     </Text>
-                    <Text fontSize="sm">{data?.key2?.marking}</Text>
+                    <Text fontSize="sm">
+                      {data?.key2?.status === 'SUCCESS' ? data?.key2?.marking : t('unknown_key')}
+                    </Text>
                   </Flex>
                 </Flex>
-                <Flex direction="column" p={4}>
-                  <Text fontSize="sm" fontWeight="bold">
-                    {t('name')}
-                  </Text>
-                  <Text fontSize="sm" lineClamp={1}>
-                    {data?.key2?.name}
-                  </Text>
-                </Flex>
+                {data?.key2?.name && (
+                  <Flex direction="column" py={4} px={2}>
+                    <Text fontSize="sm" fontWeight="bold">
+                      {t('name')}
+                    </Text>
+                    <Text fontSize="sm" lineClamp={1}>
+                      {data?.key2?.status === 'SUCCESS' ? data?.key2?.name : t('unknown_key')}
+                    </Text>
+                  </Flex>
+                )}
               </Flex>
-              {/* {(key.batteryStatus || key.firmwareVersion || key.timeInKey) && (
+              {extendedInfo?.status === 'WAITING' && (
+                <Flex py={2} justify="center">
+                  <Spinner size="xs" />
+                </Flex>
+              )}
+              {extendedInfo?.status === 'SUCCESS' && (
                 <Flex direction="column" mb={4}>
-                  <Flex wrap="wrap" justifyContent="space-between">
-                    {key.batteryStatus && (
-                      <Flex p={4} alignItems="center" flex="1 1 50%">
-                        {key.batteryStatus >= 80 ? (
-                          <BatteryStatus3Icon color="success" mr={4} w="6" h="6" />
-                        ) : (
-                          <BatteryStatus1Icon color="warning" mr={4} w="6" h="6" />
-                        )}
-                        <Text fontSize="sm" fontWeight="bold">
-                          {t('battery_status')}
-                        </Text>
+                  <Flex gap={8} direction="row">
+                    {extendedInfo.batteryLevel && (
+                      <Flex py={4} px={2} minW="170px" alignItems="center" pl={4}>
+                        {batteryIconMap[extendedInfo?.batteryLevel]}
+                        <Flex direction="column" pl={1}>
+                          <Text fontSize="sm" fontWeight="bold">
+                            {t('battery_status')}
+                          </Text>
+                          <Text fontSize="sm">{t(`battery_level.${extendedInfo.batteryLevel?.toLowerCase()}`)}</Text>
+                        </Flex>
                       </Flex>
                     )}
-                    {key.firmwareVersion && (
-                      <Flex p={4} direction="column" align="center" flex="1 1 50%">
-                        <Text fontSize="sm" fontWeight="bold">
-                          {t('firmware')}
-                        </Text>
-                        <Text fontSize="sm">{key.firmwareVersion}</Text>
-                      </Flex>
-                    )}
-                    {key.timeInKey && (
-                      <Flex
-                        p={4}
-                        direction="column"
-                        align="baseline"
-                        flex="1 1 50%"
-                        ml={key.batteryStatus && key.firmwareVersion ? 12 : 0}
-                      >
+
+                    {extendedInfo.timeInKey && (
+                      <Flex py={4} px={2} direction="column">
                         <Text fontSize="sm" fontWeight="bold">
                           {t('time_in_key')}
                         </Text>
-                        <Text fontSize="sm">{key.timeInKey}</Text>
+                        <Text fontSize="sm">{formatDate(extendedInfo.timeInKey)}</Text>
+                      </Flex>
+                    )}
+                  </Flex>
+                  <Flex gap={8} direction="row">
+                    {extendedInfo.firmwareVersion && (
+                      <Flex py={4} pl={12} direction="column" minW="170px">
+                        <Text fontSize="sm" fontWeight="bold" pl={3}>
+                          {t('firmware')}
+                        </Text>
+                        <Text fontSize="sm" pl={3}>
+                          {extendedInfo.firmwareVersion}
+                        </Text>
+                      </Flex>
+                    )}
+                    {extendedInfo.expectedFirmwareVersion && (
+                      <Flex py={4} px={2} direction="column">
+                        <Text fontSize="sm" fontWeight="bold">
+                          {t('expected_firmware')}
+                        </Text>
+                        <Text fontSize="sm">{extendedInfo.expectedFirmwareVersion}</Text>
                       </Flex>
                     )}
                   </Flex>
                 </Flex>
-              )} */}
+              )}
             </Box>
           )}
-          <Box>
-            <Button variant="outline" size="md">
-              <RefreshIcon fill="primary.light" color="transparent" /> {t('get_key_status')}
-            </Button>
-          </Box>
+          {Object.keys(data?.key2 || {}).length !== 0 && data?.key2?.status !== 'UNKNOWN_KEY' && (
+            <Box>
+              <Button
+                variant="outline"
+                size="md"
+                onClick={() => {
+                  initiateExtendedInfo(undefined, {
+                    onSuccess: () => setShouldFetchExtended(true),
+                  })
+                }}
+                loading={isInitiating || isPendingExtended}
+              >
+                <RefreshIcon fill="primary.light" color="transparent" /> {t('get_key_status')}
+              </Button>
+            </Box>
+          )}
         </Stack>
       </Popover>
       <IconButton
@@ -200,7 +269,7 @@ export const KeyBox = (): JSX.Element => {
         size="sm"
         aria-label={t('get_key_status')}
         icon={<RefreshIcon fill="primary.light" color="transparent" />}
-        onClick={() => refetch()}
+        onClick={() => refetchBasicInfo()}
         loading={isPending}
       />
     </Flex>

@@ -12,8 +12,11 @@ dist
 dist-ssr
 *.local
 tests/**/
+certs/*
+/public/mockServiceWorker.js
 
 # Editor directories and files
+.prettierignore
 .vscode/*
 !.vscode/extensions.json
 .idea

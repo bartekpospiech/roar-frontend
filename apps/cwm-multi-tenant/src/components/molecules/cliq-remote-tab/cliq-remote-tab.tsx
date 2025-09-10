@@ -83,7 +83,13 @@ export const CLIQRemoteTab = ({ data }: CLIQRemoteTabProps): JSX.Element => {
           <Flex flex="3">
             <Stack gap={3}>
               <Text fontSize="sm">{data?.serverCaCertificate.subject}</Text>
-              {certAlert && <Alert status={certAlert.variant} title={certAlert.message} icon={<ErrorAlertIcon />} />}
+              {certAlert && (
+                <Alert
+                  status={certAlert.variant}
+                  title={certAlert.message}
+                  icon={<ErrorAlertIcon fill="error" w={6} h={6} />}
+                />
+              )}
             </Stack>
           </Flex>
         </Flex>

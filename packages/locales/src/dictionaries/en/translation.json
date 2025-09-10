@@ -6,6 +6,7 @@
   "accesses_and_devices": "Accesses and devices",
   "account_settings": "Account settings",
   "active_between_dates": "Active between dates",
+  "alert": "Alert",
   "all_selected": "All options selected",
   "always_active": "Always active",
   "approvals": "Approvals",
@@ -29,18 +30,56 @@
   "cylinder_side_b": "Cylinder side B",
   "cylinders": "Cylinders",
   "dashboard": "Dashboard",
+  "dashboard_notifications": {
+    "empty_heading": "No notifications right now",
+    "empty_text": "Things that needs attention will show up here",
+    "license_expired_hard": {
+      "description": "Your CLIQ Web Manager license has expired. Your system will soon be locked. Please contact your CLIQ provider to renew your license.",
+      "title": "Renew your license"
+    },
+    "license_expired_soft": {
+      "description": "Your CLIQ Web Manager license has expired. Please contact your CLIQ provider to renew your license to continue using the application.",
+      "title": "Renew your license"
+    },
+    "license_incompatible": {
+      "description": "Your CLIQ Web Manager license is incompatible with cylinder groups. Please contact your CLIQ provider to update your license to continue using the application.",
+      "title": "Update your license"
+    },
+    "license_missing": {
+      "description": "Please contact your CLIQ provider to get a license to start using CLIQ Web Manager.",
+      "title": "License missing"
+    },
+    "new": "New",
+    "system_import_finished": {
+      "description": "A new extension has been imported and can be activated in extensions settings.",
+      "title": "System extension available"
+    },
+    "system_lock_scheduled": {
+      "description": "The system will go down for maintenance in {{maintenanceDateTime}}. Please finish your work and log out.",
+      "title": "Upcoming maintenance"
+    },
+    "system_locked": {
+      "description": "The system is locked and might currently be updated with a new factory extension.",
+      "title": "System locked for update"
+    },
+    "system_ready_to_unlock": {
+      "description": "The system is locked for normal usage, unlock the system by going to the administrations menu.",
+      "title": "Unlock the system"
+    },
+    "title": "Notifications"
+  },
   "days": "days",
   "delete_person": "Delete person",
   "edit": "Edit",
   "email": "Email",
   "error": "Error",
   "error_codes": {
-    "incorrect_pin": "Incorrect PIN",
-    "incorrect_pin_description": "Incorrect PIN. Note that the c-key will be locked after 5 incorrect attempts.",
-    "pin_blocked": "PIN blocked",
-    "pin_blocked_description": "The PIN has been disabled. Use the PUK code to unlock the key (Settings -> C-key settings).",
-    "server_error": "Server error",
-    "generic_error_description": "An error occurred while processing your request. Please try login again."
+    "generic_error": "An error occurred while processing your request. Please try login again.",
+    "incorrect_pin": "Incorrect PIN. Note that the c-key will be locked after 5 incorrect attempts.",
+    "key_handed_out": "Key is handed out.",
+    "key_lost": "Key is lost.",
+    "key_manged_by_tenant": "Key belongs to property managed by tenant.",
+    "pin_blocked": "The PIN has been disabled. Use the PUK code to unlock the key (Settings -> C-key settings)."
   },
   "filter": "Filter",
   "firmware": "Firmware",
@@ -120,11 +159,5 @@
   "user_settings": "User Settings",
   "welcome_CWM": "Welcome to CLIQ Web Manager",
   "welcome_to": "Welcome to",
-  "work": "Work",
-  "dashboard_notifications": {
-    "title": "Notifications",
-    "empty_heading": "No notifications right now",
-    "empty_text": "Things that needs attention will show up here",
-    "new": "New"
-  }
+  "work": "Work"
 }

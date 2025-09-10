@@ -1,14 +1,13 @@
 import { loginInitUrl, loginStatusUrl, logoutUrl, refreshTokenUrl } from '../constants'
-import { request } from '../utils'
+import { exitAuthenticated, request } from '../utils'
 import { Methods } from '../types'
 
 import type { InteractionRequestId, LoginStatusResponse } from '../types'
+import { CanceledError } from 'axios'
 
 type LoginInitRequest = {
   pin: string
 }
-
-const basePath = window.RUNTIME_CONFIG?.BASE_APP_CONTEXT_PATH
 
 export const loginInit = async ({ pin }: LoginInitRequest): Promise<InteractionRequestId> =>
   await request<LoginInitRequest, InteractionRequestId>({
@@ -55,8 +54,9 @@ export const refreshToken = async () => {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
     },
   }).catch(error => {
-    sessionStorage.clear()
-    window.location.pathname = `/${basePath}/`
+    if (!(error instanceof CanceledError)) {
+      exitAuthenticated()
+    }
     return Promise.reject(error)
   })
 }

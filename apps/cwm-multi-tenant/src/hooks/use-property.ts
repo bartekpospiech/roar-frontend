@@ -6,6 +6,7 @@ import {
   fetchPropertyList,
   PropertyDetailsUpdateRequest,
   resendEmail,
+  shouldRetry,
 } from '@roar/api'
 import { useTranslation } from '@roar/locales'
 import { toaster } from '@roar/ui'
@@ -83,8 +84,8 @@ export const useEditProperty = ({
 }) => {
   const { t } = useTranslation('properties')
   const { mutate, isPending } = useMutation({
+    retry: shouldRetry(2),
     mutationFn: (data: PropertyDetailsUpdateRequest) => editProperty({ uuid, ifMatch, data }),
-    retry: 2,
     onSuccess: () => {
       toaster.create({
         description: t('editPropertyForm.success_description'),
@@ -121,6 +122,7 @@ export const useEditProperty = ({
 export const useResendEmail = ({ uuid }: { uuid: string }) => {
   const { t } = useTranslation(['properties', 'translation'])
   const { mutate, isPending } = useMutation({
+    retry: shouldRetry(2),
     mutationFn: (tenant_id: string) => resendEmail({ uuid, tenant_id }),
     onError: () => {
       toaster.create({
@@ -160,6 +162,7 @@ export const useActivateMobileManager = ({
 }) => {
   const { t } = useTranslation(['properties', 'translation'])
   const { mutate, isPending } = useMutation({
+    retry: shouldRetry(2),
     mutationFn: () => activateMobileManager({ uuid }),
     onError: (error: { status: number }) => {
       const { description } = getActivateMobileManagerError(error.status)
@@ -209,6 +212,7 @@ export const useDeactivateMobileManager = ({
 }) => {
   const { t } = useTranslation(['properties', 'translation'])
   const { mutate, isPending } = useMutation({
+    retry: shouldRetry(2),
     mutationFn: (tenant_id: string) => deactivateMobileManager({ uuid, tenant_id }),
     onError: (error: { status: number }) => {
       const { description } = getDeactivateMobileManagerError(error.status)

@@ -20,6 +20,7 @@ export const intiateLocalPDExtendedInfo = async (): Promise<KeyInLocalPdExtended
     headers: {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
     },
+    data: {},
   })
 
 export const fetchLocalPDExtendedInfo = async (): Promise<KeyInLocalPdExtendedInfo> =>

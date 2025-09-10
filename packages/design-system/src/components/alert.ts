@@ -7,11 +7,15 @@ export const alertSlotRecipe = defineSlotRecipe({
     root: {
       borderRadius: 'sm',
       padding: 2,
+      paddingBlock: 3,
+      paddingBlockStart: 3,
+      paddingBlockEnd: 3,
       borderLeftWidth: '3px',
       borderLeftRadius: 'md',
     },
     title: {
       color: '{colors.black}',
+      fontWeight: '400',
     },
     indicator: {
       h: 6,
