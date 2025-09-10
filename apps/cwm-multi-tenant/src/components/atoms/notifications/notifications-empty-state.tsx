@@ -6,7 +6,14 @@ export const NotificationsEmptyState = () => {
   const { t } = useTranslation()
 
   return (
-    <Flex direction="column" w="392px" bg="white" alignSelf="stretch" flexShrink={0}>
+    <Flex
+      direction="column"
+      w="392px"
+      bg="white"
+      alignSelf="stretch"
+      flexShrink={0}
+      data-testid="notifications-empty-state"
+    >
       <Flex px={4} borderBottom="1px solid {colors.blackAlpha.300}" align="center" justify="space-between" h="76px">
         <Heading color="brand.600" size="md">
           {t('dashboard_notifications.title')}

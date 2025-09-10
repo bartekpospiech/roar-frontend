@@ -1,0 +1,57 @@
+import { addMonths } from 'date-fns'
+
+export const systemSessionMock = {
+  administrator: {
+    userAccount: {
+      uuid: '9d6528d2-7b4e-40f3-a93e-54321d573c62',
+      displayName: 'MasterCKey',
+    },
+  },
+  permissions: {
+    CYLINDER: 'FULL',
+    KEY: 'FULL',
+    KEY_AUTHORISATION: 'FULL',
+    CYLINDER_AUTHORISATION: 'FULL',
+    PROGRAMMING: 'FULL',
+    EMPLOYEE: 'FULL',
+    VISITOR: 'FULL',
+    HAND_IN_HAND_OUT: 'FULL',
+    AUDIT_TRAIL: 'FULL',
+    APPROVAL: 'LIST',
+    REMOTE_PD: 'FULL',
+    SYSTEM_SETTING: 'FULL',
+    MAINTENANCE: 'FULL',
+    FIRMWARE: 'FULL',
+    IMPORT_EMPLOYEES: 'FULL',
+    SYSTEM_STATUS: 'VIEW',
+    STATISTICS: 'VIEW',
+    SCHEDULE_TEMPLATE: 'FULL',
+    RECEIPT_TEMPLATE: 'FULL',
+    CKEY: 'FULL',
+    ROLE: 'FULL',
+    DOMAIN: 'FULL',
+    ACCESS_PROFILE: 'FULL',
+    ACCESS_PROFILE_AUTHORISATION: 'FULL',
+    FLEXIBLE_REVALIDATION: 'FULL',
+    TEMPORARY_ACCESS_GROUP: 'FULL',
+    KEY_VALIDITY: 'FULL',
+    KEY_SCHEDULE_BY_TEMPLATE: 'FULL',
+    KEY_SCHEDULE: 'FULL',
+    AUTOMATIC_AUDIT_TRAIL: 'FULL',
+    KEY_HOLDER_DEACTIVATION: 'FULL',
+    LDAP_INTEGRATION: 'FULL',
+    CKEY_HAND_IN_HAND_OUT: 'FULL',
+    KEY_UPDATE_HISTORY: 'VIEW',
+  },
+}
+
+export const systemInfoMock = {
+  aaCompanyCode: 19,
+  mksName: 'QA_Test',
+  mksType: 'MULTI_TENANT',
+  brandingCode: 266,
+  remoteSystem: true,
+  dcsIntegrationEnabled: true,
+  cKeyMarking: 'MasterCKey',
+  cKeyCertificateExpirationDateTime: addMonths(new Date(), 6).toISOString(),
+}
