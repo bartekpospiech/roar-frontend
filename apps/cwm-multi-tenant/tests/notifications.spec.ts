@@ -72,6 +72,34 @@ test.describe('Notification states', () => {
   })
 })
 
+test.describe('Notification card elements', () => {
+  test('display badge on notification card when status is WARN', async ({ page }) => {
+    await page.goto(DASHBOARD_URL)
+
+    const warnNotification = notificationMock.notifications.find(n => n.severity === 'WARN')
+    if (warnNotification) {
+      const card = page.getByTestId('notification-card').filter({ hasText: systemImportFinished })
+      await expect(card).toBeVisible()
+      await expect(card.getByTestId('notification-badge')).toBeVisible()
+
+      await expect(card.getByText('Alert', { exact: true })).toBeVisible()
+    }
+  })
+
+  test('display icon on notification card when status is not WARN', async ({ page }) => {
+    await page.goto(DASHBOARD_URL)
+
+    const warnNotification = notificationMock.notifications.find(n => n.severity !== 'WARN')
+    if (warnNotification) {
+      const card = page.getByTestId('notification-card').filter({ hasText: systemLocked })
+      await expect(card).toBeVisible()
+      await expect(card.getByTestId('notification-icon')).toBeVisible()
+
+      await expect(card.getByText('Alert', { exact: true })).not.toBeVisible()
+    }
+  })
+})
+
 test.describe('Notification types', () => {
   const notificationTypes = [
     { name: 'LICENSE_EXPIRED_SOFT', text: licenseExpiredSoft },
