@@ -11,17 +11,10 @@ export default defineConfig({
   use: {
     baseURL: 'https://localhost:3000/landlord',
     trace: 'retain-on-failure',
-    clientCertificates: [
-      {
-        origin: 'https://localhost:3000',
-        pfxPath: './certs/client.pfx',
-        passphrase: '123456',
-      },
-    ],
     ignoreHTTPSErrors: true,
   },
   expect: {
-    toHaveScreenshot: { maxDiffPixels: 99 },
+    toHaveScreenshot: {},
   },
   projects: [
     {
@@ -33,8 +26,8 @@ export default defineConfig({
       use: { ...devices['Desktop Firefox'], viewport: { width: 1440, height: 900 } },
     },
     {
-      name: 'chromium-hidpi',
-      use: { ...devices['Desktop Chrome HiDPI'], viewport: { width: 2880, height: 1800 } },
+      name: 'chrome hdpi',
+      use: { ...devices['Desktop Chrome HiDPI'], viewport: { width: 3840, height: 2160 } },
     },
   ],
 })

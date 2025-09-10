@@ -7,7 +7,7 @@ const LandingPage = (): JSX.Element => {
   const { t } = useTranslation()
 
   return (
-    <Container py={10} px={4}>
+    <Container py={10} px={4} id="dashboard">
       <Flex h="full" gap="100px">
         <Box flexShrink={1}>
           <Heading size="3xl" color="primary.default" mt={10}>
