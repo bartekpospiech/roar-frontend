@@ -1,0 +1,105 @@
+@Library('cwm-jenkins-shared-lib@MCM-48637_blackduckContainer')
+import com.assaabloy.cliq.Constants
+import com.assaabloy.cliq.ErrorPatterns
+import com.assaabloy.cliq.AwsConstants
+
+def imageTag = "${AwsConstants.ECR_URI}/pipelines/blackduck-detect:10.7.0"
+
+pipeline {
+    agent { label 'linux_docker' }
+
+    options {
+        timestamps()
+        skipDefaultCheckout()
+        timeout(time: 24, unit: 'HOURS')
+        buildDiscarder(logRotator(numToKeepStr: '25'))
+    }
+
+    triggers {
+        cron('H H * * *')
+    }
+
+    parameters {
+        booleanParam(
+                name: 'fullWorkspaceClear',
+                defaultValue: false,
+                description: 'Clear workspace - remove all files and folders.')
+        booleanParam(
+                name: 'debugMode',
+                defaultValue: false,
+                description: 'Create zip with detailed diagnostic information about the scan.')
+        gitParameter(
+                name: 'branch',
+                branchFilter: 'origin.?/(.*)',
+                defaultValue: Constants.MAIN_BRANCH,
+                type: 'PT_BRANCH',
+                description: 'Branch to be used for build.',
+                selectedValue: 'DEFAULT',
+                useRepository: Constants.CWM_FRONTEND_REPOSITORY_URL,
+                sortMode: 'ASCENDING_SMART',
+                quickFilterEnabled: true,
+                listSize: '15')
+    }
+
+    stages {
+        stage("Git repository checkout") {
+            steps {
+                script {
+                    buildName "#${BUILD_NUMBER} ${branch}"
+                    utils.cleanFullWorkspace(params.fullWorkspaceClear)
+                    checkout(
+                            [$class           : 'GitSCM',
+                             branches         : [[name: "${params.branch}"]],
+                             extensions       : [
+                                     [$class: 'CloneOption', timeout: 30],
+                                     [$class: 'CleanBeforeCheckout', deleteUntrackedNestedRepositories: true]
+                             ],
+                             userRemoteConfigs: [[credentialsId: Constants.GIT_USER_CREDENTIALS_ID,
+                                                  url          : Constants.CWM_FRONTEND_REPOSITORY_URL]]])
+                }
+            }
+        }
+
+        stage("BlackDuck scan") {
+            steps {
+                script {
+                    ecrImage.downloadWhenMissing(imageTag)
+                    docker.image(imageTag).inside {
+                        catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
+                            blackduck_detect (
+                                    detectProperties: """
+                                    --detect.impact.analysis.enabled=false
+                                    --detect.tools=DETECTOR
+                                    --detect.included.detector.types=NPM
+                                    --detect.npm.include.dev.dependencies=true
+                                    --detect.npm.dependency.types.excluded=PEER
+                                    --detect.policy.check.fail.on.severities=BLOCKER
+                                    --detect.output.path=blackduck
+                                    --detect.detector.search.depth=3
+                                    --detect.excluded.directories.search.depth=5
+                                    --detect.project.name=cliq-cwm-frontend
+                                    --detect.timeout=600
+                                    ${params.branch == Constants.MAIN_BRANCH ? '' : '--detect.project.version.name=' + params.branch}
+                                    --detect.code.location.name=cwm-frontend-${params.branch}
+                                    --detect.excluded.directories=blackduck,.idea,.run,ci,node_modules,dist,coverage,.turbo,storybook-static,tests,public
+                                    --detect.diagnostic.extended=${params.debugMode}
+                                    """)
+                        }
+                    }
+                }
+            }
+            post {
+                always {
+                    archiveArtifacts artifacts: 'blackduck/runs/**', allowEmptyArchive: true
+                }
+
+                unstable {
+                    // Downgrade to failed if the unstable status is due to something else than policy violation
+                    findText regexp: ErrorPatterns.BLACKDUCK_POLICY_VIOLATION,
+                            alsoCheckConsoleOutput: true,
+                            succeedIfFound: true
+                }
+            }
+        }
+    }
+}
