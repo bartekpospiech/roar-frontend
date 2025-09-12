@@ -28,14 +28,14 @@ export const KeyListFilters = ({ status, type, setStatus, setType }: KeyListFilt
 
   const { setValue: setValueStatus, getItemProps: getStatusCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
     defaultValue: status,
-    onChange: (value: string[]) => {
+    onValueChange: (value: string[]) => {
       setStatus(value as string[])
     },
   })
 
   const { setValue: setValueType, getItemProps: getTypeCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
     defaultValue: type,
-    onChange: (value: string[]) => {
+    onValueChange: (value: string[]) => {
       setType(value as string[])
     },
   })

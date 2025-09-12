@@ -15,7 +15,6 @@ export const TableHeader = <TData extends RowData>({ getHeaderGroups }: TableHea
         {headerGroup.headers.map(header => (
           <Table.ColumnHeader
             key={header.id}
-            w={header.column.getSize()}
             colSpan={header.colSpan}
             borderBottomColor={header.column.getIsSorted() ? 'primary.light!important' : ''}
           >

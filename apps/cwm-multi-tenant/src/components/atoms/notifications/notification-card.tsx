@@ -17,7 +17,7 @@ export const NotificationCard = ({ code, severity, parameters }: NotificationCar
   return (
     <Box borderRadius="lg" borderWidth="1px" borderColor="colors.blackAlpha.300" p={6} data-testid="notification-card">
       {severity === 'WARN' ? (
-        <Tag variant="error" size="md" data-testid="notification-badge">
+        <Tag variant="subtle" size="md" bg="red.800" border="none" data-testid="notification-badge">
           <Flex alignItems="center" gap={2} color="white">
             <ErrorAlertIcon w={6} h={6} fill="white" />
             <Text fontSize="xs">{t('alert')}</Text>
