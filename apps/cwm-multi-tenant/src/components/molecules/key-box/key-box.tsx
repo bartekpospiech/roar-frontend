@@ -19,7 +19,7 @@ import {
   RefreshIcon,
 } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Alert, Box, Button, Flex, IconButton, Link, Popover, Separator, Spinner, Stack, Text, Tooltip } from '@roar/ui'
+import { Alert, Box, Button, Flex, IconButton, Link, Popover, Separator, Stack, Text, Tooltip } from '@roar/ui'
 import { formatDate, getIconKey } from '@roar/utils'
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
@@ -37,24 +37,6 @@ export const KeyBox = (): JSX.Element => {
   const { data: extendedInfo, refetch: refetchExtendedInfo, isPending: isPendingExtended } = useGetLocalPDExtendedInfo()
   const [shouldFetchExtended, setShouldFetchExtended] = useState(false)
   const queryClient = useQueryClient()
-
-  useEffect(() => {
-    if (!shouldFetchExtended) {
-      return
-    }
-
-    const fetchExtended = async () => {
-      const { data } = await refetchExtendedInfo()
-      if (data?.status === 'WAITING') {
-        setTimeout(fetchExtended, 1000)
-      } else {
-        setShouldFetchExtended(false)
-        refetchBasicInfo()
-      }
-    }
-
-    fetchExtended()
-  }, [shouldFetchExtended, refetchExtendedInfo, refetchBasicInfo])
 
   const keyIconMap = {
     CKey: <CKeyIcon color="transparent" />,
@@ -84,6 +66,29 @@ export const KeyBox = (): JSX.Element => {
     (data?.key1?.type === 'CKEY' || data?.key1?.type === 'MASTER_CKEY' || data?.key1?.type === 'SUBMASTER_CKEY')
   const isCkeyRightSlot =
     data?.key2?.type === 'CKEY' || data?.key2?.type === 'MASTER_CKEY' || data?.key2?.type === 'SUBMASTER_CKEY'
+
+  useEffect(() => {
+    if (!shouldFetchExtended) {
+      return
+    }
+    const fetchExtended = async () => {
+      const { data: basicData } = await refetchBasicInfo()
+      const ifCkey =
+        basicData?.key1?.type === 'CKEY' ||
+        basicData?.key1?.type === 'MASTER_CKEY' ||
+        basicData?.key1?.type === 'SUBMASTER_CKEY'
+      if (ifCkey) {
+        const { data } = await refetchExtendedInfo()
+        if (data?.status === 'WAITING') {
+          setTimeout(fetchExtended, 1000)
+        }
+      } else {
+        setShouldFetchExtended(false)
+        refetchBasicInfo()
+      }
+    }
+    fetchExtended()
+  }, [shouldFetchExtended, refetchExtendedInfo, refetchBasicInfo])
 
   return (
     <Flex px={8} gap={6} data-testid={Views.KEY_BOX} alignItems="center">
@@ -225,11 +230,6 @@ export const KeyBox = (): JSX.Element => {
                     </Flex>
                   )}
                 </Flex>
-                {extendedInfo?.status === 'WAITING' && (
-                  <Flex py={2} justify="center">
-                    <Spinner size="xs" />
-                  </Flex>
-                )}
                 {extendedInfo?.status === 'SUCCESS' && (
                   <Flex direction="column" mb={4}>
                     <Flex gap={8} direction="row">
@@ -286,7 +286,7 @@ export const KeyBox = (): JSX.Element => {
                           onSuccess: () => setShouldFetchExtended(true),
                         })
                       }}
-                      loading={isInitiating || isPendingExtended}
+                      loading={isInitiating || isPendingExtended || extendedInfo?.status === 'WAITING'}
                     >
                       <RefreshIcon fill="primary.light" color="transparent" /> {t('get_key_status')}
                     </Button>
