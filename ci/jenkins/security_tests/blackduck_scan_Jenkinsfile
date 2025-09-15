@@ -83,7 +83,7 @@ pipeline {
                                     --detect.excluded.directories.search.depth=5
                                     --detect.project.name=cliq-cwm-frontend
                                     --detect.timeout=600
-                                    ${params.branch == Constants.MAIN_BRANCH ? '' : '--detect.project.version.name=' + params.branch}
+                                    ${params.branch == Constants.MAIN_BRANCH ? '--detect.project.version.name=' + readMavenPom().getVersion() : '--detect.project.version.name=' + params.branch}
                                     --detect.code.location.name=cwm-frontend-${params.branch}
                                     --detect.excluded.directories=blackduck,.idea,.run,ci,node_modules,dist,coverage,.turbo,storybook-static,tests,public
                                     --detect.diagnostic.extended=${params.debugMode}
