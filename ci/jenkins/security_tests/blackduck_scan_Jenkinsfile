@@ -3,7 +3,7 @@ import com.assaabloy.cliq.Constants
 import com.assaabloy.cliq.ErrorPatterns
 import com.assaabloy.cliq.AwsConstants
 
-def imageTag = "${AwsConstants.ECR_URI}/pipelines/blackduck-detect:10.7.0"
+def imageTag = "${AwsConstants.ECR_URI}/pipelines/build-tools:java21-mvn3.9.9"
 
 pipeline {
     agent { label 'linux_docker' }
@@ -13,10 +13,6 @@ pipeline {
         skipDefaultCheckout()
         timeout(time: 24, unit: 'HOURS')
         buildDiscarder(logRotator(numToKeepStr: '25'))
-    }
-
-    environment {
-        DETECT_JAR = '/detect.jar'
     }
 
     triggers {
@@ -67,7 +63,7 @@ pipeline {
         stage("BlackDuck scan") {
             steps {
                 script {
-                    ecrImage.downloadWhenMissing(imageTag)
+                    dockerUtils.pullImageFromEcrWhenMissing(imageTag: imageTag)
                     docker.image(imageTag).inside {
                         catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
                             blackduck_detect(
@@ -85,7 +81,7 @@ pipeline {
                                     --detect.timeout=600
                                     ${params.branch == Constants.MAIN_BRANCH ? '--detect.project.version.name=' + readMavenPom().getVersion() : '--detect.project.version.name=' + params.branch}
                                     --detect.code.location.name=cwm-frontend-${params.branch}
-                                    --detect.excluded.directories=blackduck,.idea,.run,ci,node_modules,dist,coverage,.turbo,storybook-static,tests,public
+                                    --detect.excluded.directories=blackduck,.idea,.vscode,.run,ci,node_modules,dist,coverage,.turbo,storybook-static,tests,public
                                     --detect.diagnostic.extended=${params.debugMode}
                                     """)
                         }
