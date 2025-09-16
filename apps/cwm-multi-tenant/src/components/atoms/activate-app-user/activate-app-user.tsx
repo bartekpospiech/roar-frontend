@@ -30,7 +30,6 @@ export const ActivateAppUser = ({
   const { handleActivateMobileManager, isPending } = useActivateMobileManager({
     uuid,
     onSuccess: closeAndRevalidate,
-    onAlreadyActivated: closeAndRevalidate,
     onUnknownError: onRevalidate,
   })
 
