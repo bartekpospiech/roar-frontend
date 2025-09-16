@@ -152,12 +152,10 @@ export const useResendEmail = ({ uuid }: { uuid: string }) => {
 export const useActivateMobileManager = ({
   uuid,
   onSuccess,
-  onAlreadyActivated,
   onUnknownError,
 }: {
   uuid: string
   onSuccess: () => void
-  onAlreadyActivated: () => void
   onUnknownError: () => void
 }) => {
   const { t } = useTranslation(['properties', 'translation'])
@@ -165,7 +163,7 @@ export const useActivateMobileManager = ({
     retry: shouldRetry(2),
     mutationFn: () => activateMobileManager({ uuid }),
     onError: (error: { status: number }) => {
-      const { description } = getActivateMobileManagerError(error.status)
+      const { description } = getActivateMobileManagerError()
 
       toaster.create({
         description,
@@ -176,9 +174,7 @@ export const useActivateMobileManager = ({
         },
       })
 
-      if (error.status === 409) {
-        onAlreadyActivated()
-      } else {
+      if (error.status) {
         onUnknownError()
       }
     },
