@@ -38,16 +38,9 @@ export const getEditPropertyError = (code: number) => {
   }
 }
 
-export const getActivateMobileManagerError = (code: number) => {
-  switch (code) {
-    case 409:
-      return {
-        description: i18n.t('activateMobileManager.error_409_description', { ns: 'properties' }),
-      }
-    default:
-      return {
-        description: i18n.t('generic_error_description', { ns: 'properties' }),
-      }
+export const getActivateMobileManagerError = () => {
+  return {
+    description: i18n.t('generic_error_description', { ns: 'properties' }),
   }
 }
 
@@ -104,7 +97,7 @@ export const getReportKeyFoundError = (code: number) => {
 
 export const getReportKeyBrokenError = (code: number) => {
   switch (code) {
-    case 409:
+    case 404:
       return {
         description: i18n.t('report_key_broken.cannot_report_as_broken', { ns: 'keys' }),
       }
