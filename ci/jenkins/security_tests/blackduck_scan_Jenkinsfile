@@ -1,4 +1,4 @@
-@Library('cwm-jenkins-shared-lib@MCM-48637_blackduckContainer')
+@Library('cwm-jenkins-shared-lib@master')
 import com.assaabloy.cliq.Constants
 import com.assaabloy.cliq.ErrorPatterns
 import com.assaabloy.cliq.AwsConstants
