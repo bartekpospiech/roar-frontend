@@ -18,7 +18,7 @@ export const KeyBox = (): JSX.Element => {
   const { t } = useTranslation('keys')
   const { data, isPending, refetch: refetchBasicInfo } = useLocalPD()
   const { mutate: initiateExtendedInfo, isPending: isInitiating } = useInitiateLocalPDExtendedInfo()
-  const { data: extendedInfo, isPending: isPendingExtended } = useGetLocalPDExtendedInfo()
+  const { data: extendedInfo } = useGetLocalPDExtendedInfo()
 
   const iconKey1 = getIconKey(data?.key1?.type, data?.key1?.bluetoothSupported)
   const iconKey2 = getIconKey(data?.key2?.type, data?.key2?.bluetoothSupported)
@@ -126,7 +126,6 @@ export const KeyBox = (): JSX.Element => {
                     canGetExtendedInfo={canGetExtendedInfo}
                     onRefresh={handleRefresh}
                     isInitiating={isInitiating}
-                    isPendingExtended={isPendingExtended}
                   />
                 </Box>
               </>
