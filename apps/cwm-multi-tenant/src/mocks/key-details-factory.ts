@@ -1,6 +1,6 @@
 import { Factory } from 'fishery'
 
-import { keyDetailsMock } from './constants/index.js'
+import { keyDetailsMock } from './constants'
 
 class KeyDetailsFactory extends Factory<object> {
   dynamic() {
@@ -30,7 +30,7 @@ class KeyDetailsFactory extends Factory<object> {
     return this.params({
       assignedTo: {
         uuid: '9cc5c71a-6539-46b9-8a55-c9669e09fe58',
-        displayName: null!,
+        displayName: null,
         managedBy: 'TENANT',
         type: 'PROPERTY',
       },
@@ -49,19 +49,19 @@ class KeyDetailsFactory extends Factory<object> {
   }
   inStock() {
     return this.params({
-      assignedTo: null!,
+      assignedTo: null,
       status: 'IN_STOCK',
     })
   }
   broken() {
     return this.params({
-      assignedTo: null!,
+      assignedTo: null,
       status: 'BROKEN',
     })
   }
   lost() {
     return this.params({
-      assignedTo: null!,
+      assignedTo: null,
       status: 'LOST',
     })
   }
