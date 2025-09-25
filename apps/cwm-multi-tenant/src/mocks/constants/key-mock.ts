@@ -26,6 +26,8 @@ export const basicInfoMock: BasicInfoType = {
   },
 }
 
+export const extendedInfoMock = { status: 'EMPTY_SLOT' }
+
 export const keyDetailsMock = {
   uuid: 'dae1a397-d90e-4388-9f92-b43f4f732015',
   marking: 'ConKey15',
