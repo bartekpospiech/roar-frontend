@@ -2,7 +2,7 @@ import { LogoutIcon, UserIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Box, Button, Flex, IconButton, LanguagePicker, Popover, Separator, Spinner, Stack, Text } from '@roar/ui'
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 
 import { AppRoute } from '@/app/routes'
 import { KeyBox } from '@/components'
@@ -10,7 +10,7 @@ import { useLogout, useSystemSession } from '@/hooks'
 
 import { optionsLang } from './topbar.schema'
 
-export const Topbar = (): JSX.Element => {
+export const Topbar = (): React.JSX.Element => {
   const { i18n, t } = useTranslation('translation')
   const selectedLanguage = localStorage.getItem('i18nextLng')
   const [selectedOption, setSelectedOption] = useState(selectedLanguage || 'en')

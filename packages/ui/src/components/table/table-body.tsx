@@ -1,6 +1,6 @@
 import { TableBodyProps as ChakraTableBodyProps, Table } from '@chakra-ui/react'
 import { flexRender, RowData, RowModel } from '@tanstack/react-table'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 
 type TableBodyProps<TData> = {
   isNavigate?: boolean

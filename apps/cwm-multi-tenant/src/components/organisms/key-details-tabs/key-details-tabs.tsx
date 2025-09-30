@@ -6,7 +6,7 @@ import { useTabsNavigation } from '@/hooks'
 
 import { KeyDetailsTabsSchema } from './key-details-tabs.schema'
 
-export const KeyDetailsTabs = (): JSX.Element => {
+export const KeyDetailsTabs = (): React.JSX.Element => {
   const { t } = useTranslation('keys')
   const { currentTab, handleTabChange } = useTabsNavigation({ defaultValue: '0' })
 

@@ -6,14 +6,14 @@ import { Box, Button, Flex, Heading, Separator, Spinner, Stack, Tag, Text, Toolt
 import { formatLabel, variantMap } from '@roar/utils'
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { useBlocker, useParams } from 'react-router-dom'
+import { useBlocker, useParams } from 'react-router'
 
 import { ConfirmationModal, KeyEditForm, ReportKey, useKeyEditSchema } from '@/components'
 import { useEditKey, useSingleKey } from '@/hooks'
 
 import { iconStyle } from './key-information-tab.styles'
 
-export const KeyInformationTab = (): JSX.Element => {
+export const KeyInformationTab = (): React.JSX.Element => {
   const { uuid = '' } = useParams<{ uuid: string }>()
   const { data, isPending, etag, refetch } = useSingleKey({ uuid })
   const { t } = useTranslation(['keys', 'translation'])

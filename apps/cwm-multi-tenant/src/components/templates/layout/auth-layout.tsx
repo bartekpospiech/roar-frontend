@@ -1,13 +1,13 @@
 import { Box, Flex, Image, Show, Spinner, useMediaQuery } from '@roar/ui'
 import { useEffect } from 'react'
-import { Outlet } from 'react-router-dom'
+import { Outlet } from 'react-router'
 
 import { AuthorizationFooter, AuthorizationHeader } from '@/components'
 import { useSystemInfo } from '@/hooks'
 
 import loginImage from '/assets/login.svg'
 
-export const AuthLayout = (): JSX.Element => {
+export const AuthLayout = (): React.JSX.Element => {
   const { data, isError, isPending } = useSystemInfo()
   const [isLargerThanMd] = useMediaQuery(['(min-width: 1024px)'])
 

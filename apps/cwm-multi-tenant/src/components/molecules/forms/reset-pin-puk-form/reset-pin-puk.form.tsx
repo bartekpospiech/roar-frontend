@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 
 import { ResetPinPukFormInputs, ResetPinPukFormLabels, ResetPinPukFormValidationSchema } from './reset-pin-puk.schema'
 
-export const ResetPinPukForm = (): JSX.Element => {
+export const ResetPinPukForm = (): React.JSX.Element => {
   const { t } = useTranslation()
   const [isSubmitting, setIsSubmitting] = useState(false)
   const { open, onOpen, onClose } = useDisclosure()

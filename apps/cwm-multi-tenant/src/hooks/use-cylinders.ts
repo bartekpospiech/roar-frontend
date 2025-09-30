@@ -1,7 +1,7 @@
 import { fetchCylinder, fetchCylinderList } from '@roar/api'
 import { transformArrayToObject } from '@roar/utils'
 import { useQuery } from '@tanstack/react-query'
-import { useRecoilValue } from 'recoil'
+import { useAtomValue } from 'jotai'
 
 import { searchFormState } from '@/store'
 
@@ -20,7 +20,7 @@ export const useCylinders = ({
   sortOrderFilter: string
   statusFilter: string[]
 }) => {
-  const searchForm = useRecoilValue(searchFormState)
+  const searchForm = useAtomValue(searchFormState)
 
   const { data, error, isError, isSuccess, isPending } = useQuery({
     queryFn: () =>

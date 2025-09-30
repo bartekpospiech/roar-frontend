@@ -27,7 +27,7 @@ import { useGetLocalPDExtendedInfo, useInitiateLocalPDExtendedInfo, useLocalPD }
 
 import { Views } from './key-box.schema'
 
-export const KeyBox = (): JSX.Element => {
+export const KeyBox = (): React.JSX.Element => {
   const { t } = useTranslation('keys')
   const { data, isPending, refetch: refetchBasicInfo } = useLocalPD()
   const { mutate: initiateExtendedInfo, isPending: isInitiating } = useInitiateLocalPDExtendedInfo()

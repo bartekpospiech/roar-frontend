@@ -9,7 +9,7 @@ type AdministrationTabProps = {
   data: SystemSettings['administrationSettings']
 }
 
-export const AdministrationTab = ({ data }: AdministrationTabProps): JSX.Element => {
+export const AdministrationTab = ({ data }: AdministrationTabProps): React.JSX.Element => {
   const { t } = useTranslation('settings')
   const csv_delimiter = csvDelimiter.find(symbol => symbol.value === data?.globalExportDelimiter)?.label
   return (

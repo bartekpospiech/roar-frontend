@@ -20,7 +20,7 @@ export const SystemTab = ({
   remote,
   wallPDGeneration2Settings,
   administration,
-}: SystemTabProps): JSX.Element => {
+}: SystemTabProps): React.JSX.Element => {
   const { t } = useTranslation('settings')
 
   const languageLabel = userMessagingLanguage.find(lang => lang.value === administration?.defaultLanguage)?.label

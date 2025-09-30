@@ -1,6 +1,6 @@
 import { useTranslation } from '@roar/locales'
 import { Box, Flex, Image, Separator, Text } from '@roar/ui'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 
 import { basePath } from '@/constants'
 
@@ -8,7 +8,7 @@ import { footerLinksSchema } from './footer.schema'
 
 const APP_VERSION = import.meta.env.VITE_APP_VERSION || 'Unknown Version'
 
-export const Footer = (): JSX.Element => {
+export const Footer = (): React.JSX.Element => {
   const { t } = useTranslation()
   return (
     <Box mt="auto" w="full" h={16} bgColor="white" borderTop="1px" borderTopColor="blackAlpha.200" pl={8}>

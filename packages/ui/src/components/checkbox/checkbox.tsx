@@ -8,7 +8,7 @@ export type CheckboxProps = {
   isIndeterminate?: boolean
   isReadOnly?: boolean
   name?: string
-  label?: string | JSX.Element
+  label?: string | React.JSX.Element
   onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void
 } & Omit<CheckboxRootProps, 'children'>
 
@@ -20,7 +20,7 @@ export const Checkbox = ({
   name,
   onChange,
   ...ChakraCheckboxProps
-}: CheckboxProps): JSX.Element => (
+}: CheckboxProps): React.JSX.Element => (
   <ChakraCheckbox.Root
     name={name}
     checked={isChecked}

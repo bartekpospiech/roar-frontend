@@ -1,6 +1,6 @@
 import { BreadcrumbRootProps, Breadcrumb as ChakraBreadcrumb } from '@chakra-ui/react'
 import { ChevronRightIcon } from '@roar/icons'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 
 import { Flex } from '../flex/flex'
 
@@ -14,7 +14,7 @@ export const Breadcrumb = ({
   dashboardText = 'Dashboard',
   paths,
   separator = <ChevronRightIcon />,
-}: BreadcrumbProps): JSX.Element => (
+}: BreadcrumbProps): React.JSX.Element => (
   <ChakraBreadcrumb.Root size="sm">
     <ChakraBreadcrumb.List>
       <ChakraBreadcrumb.Item>

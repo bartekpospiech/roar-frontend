@@ -33,7 +33,7 @@ export const Modal = ({
   onSaveHandle,
   danger,
   ...ChakraModalProps
-}: ModalProps): JSX.Element => {
+}: ModalProps): React.JSX.Element => {
   return (
     <Dialog.Root
       size={size}

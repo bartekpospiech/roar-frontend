@@ -14,6 +14,7 @@ exports[`renders breadcrumb with paths and matches snapshot 1`] = `
       >
         <a
           class="chakra-breadcrumb__link css-6522i2"
+          data-discover="true"
           href="/dashboard"
         >
           Dashboard
@@ -42,6 +43,7 @@ exports[`renders breadcrumb with paths and matches snapshot 1`] = `
         >
           <a
             class="chakra-breadcrumb__link css-6522i2"
+            data-discover="true"
             href="/admin"
           >
             Admin
@@ -71,6 +73,7 @@ exports[`renders breadcrumb with paths and matches snapshot 1`] = `
         >
           <a
             class="chakra-breadcrumb__link css-6522i2"
+            data-discover="true"
             href="/admin/cylinders"
           >
             Cylinders
@@ -100,6 +103,7 @@ exports[`renders breadcrumb with paths and matches snapshot 1`] = `
         >
           <a
             class="chakra-breadcrumb__link css-6522i2"
+            data-discover="true"
             href="/admin/cylinders/29033"
           >
             29033

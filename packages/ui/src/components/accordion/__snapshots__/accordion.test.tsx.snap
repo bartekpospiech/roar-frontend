@@ -8,7 +8,7 @@ exports[`renders correctly and matches snapshot 1`] = `
     data-part="root"
     data-scope="accordion"
     dir="ltr"
-    id="accordion::r0:"
+    id="accordion:«r0»"
   >
     <div
       class="chakra-accordion__item css-u2xk17"
@@ -17,20 +17,20 @@ exports[`renders correctly and matches snapshot 1`] = `
       data-scope="accordion"
       data-state="closed"
       dir="ltr"
-      id="collapsible:accordion::r0::item:item-1"
+      id="collapsible:accordion:«r0»:item:item-1"
     >
       <button
-        aria-controls="accordion::r0::content:item-1"
+        aria-controls="accordion:«r0»:content:item-1"
         aria-disabled="false"
         aria-expanded="false"
         class="chakra-accordion__itemTrigger css-1axo36f"
         data-orientation="vertical"
-        data-ownedby="accordion::r0:"
+        data-ownedby="accordion:«r0»"
         data-part="item-trigger"
         data-scope="accordion"
         data-state="closed"
         dir="ltr"
-        id="accordion::r0::trigger:item-1"
+        id="accordion:«r0»:trigger:item-1"
         type="button"
       >
         <div
@@ -62,7 +62,7 @@ exports[`renders correctly and matches snapshot 1`] = `
         </div>
       </button>
       <div
-        aria-labelledby="accordion::r0::trigger:item-1"
+        aria-labelledby="accordion:«r0»:trigger:item-1"
         class="chakra-accordion__itemContent css-5can02"
         data-collapsible=""
         data-orientation="vertical"
@@ -71,7 +71,7 @@ exports[`renders correctly and matches snapshot 1`] = `
         data-state="closed"
         dir="ltr"
         hidden=""
-        id="accordion::r0::content:item-1"
+        id="accordion:«r0»:content:item-1"
         role="region"
         style="--height: 0px; --width: 0px;"
       >

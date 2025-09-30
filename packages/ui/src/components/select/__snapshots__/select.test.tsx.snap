@@ -15,8 +15,8 @@ exports[`renders correctly and matches snapshot 1`] = `
       data-part="label"
       data-scope="field"
       data-testid="select-label"
-      for="downshift-:rc:-input"
-      id="downshift-:rc:-label"
+      for="downshift-«ri»-input"
+      id="downshift-«ri»-label"
     >
       Select element
     </label>
@@ -27,21 +27,21 @@ exports[`renders correctly and matches snapshot 1`] = `
         class="chakra-field__root css-ejv6nc"
         data-part="root"
         data-scope="field"
-        id="field:::rd:"
+        id="field::«rk»"
         role="group"
       >
         <input
           aria-activedescendant=""
           aria-autocomplete="list"
-          aria-controls="downshift-:rc:-menu"
+          aria-controls="downshift-«ri»-menu"
           aria-expanded="false"
-          aria-labelledby="downshift-:rc:-label"
+          aria-labelledby="downshift-«ri»-label"
           autocomplete="off"
           class="chakra-input css-1tpi6ay"
           data-part="input"
           data-scope="field"
           data-testid="select-input"
-          id="downshift-:rc:-input"
+          id="downshift-«ri»-input"
           name="select"
           placeholder="Select placeholder"
           role="combobox"
@@ -49,11 +49,11 @@ exports[`renders correctly and matches snapshot 1`] = `
         />
       </div>
       <button
-        aria-controls="downshift-:rc:-menu"
+        aria-controls="downshift-«ri»-menu"
         aria-expanded="false"
         aria-label="toggle"
         class="chakra-button css-ahb73c"
-        id="downshift-:rc:-toggle-button"
+        id="downshift-«ri»-toggle-button"
         tabindex="-1"
         type="button"
       >
@@ -72,9 +72,9 @@ exports[`renders correctly and matches snapshot 1`] = `
       </button>
     </div>
     <ul
-      aria-labelledby="downshift-:rc:-label"
+      aria-labelledby="downshift-«ri»-label"
       class="css-16qr5px"
-      id="downshift-:rc:-menu"
+      id="downshift-«ri»-menu"
       role="listbox"
     />
   </div>

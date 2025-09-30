@@ -3,7 +3,7 @@ import { toaster } from '@roar/ui'
 import { cookieService, errorCodes } from '@roar/utils'
 import debounce from 'lodash.debounce'
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 
 export const useLogin = () => {
   const [loading, setLoading] = useState(false)

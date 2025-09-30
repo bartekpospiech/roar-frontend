@@ -18,7 +18,7 @@ export const DeactivateAppUser = ({
   disabled,
   propertyEmail,
   onRevalidate,
-}: DeactivateAppUser): JSX.Element => {
+}: DeactivateAppUser): React.JSX.Element => {
   const { t } = useTranslation(['properties', 'translation'])
   const [isOpen, setIsOpen] = useState(false)
 

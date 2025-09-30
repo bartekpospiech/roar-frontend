@@ -18,7 +18,7 @@ import {
   WallPDOfflineNotificationsForm,
 } from '@/components'
 
-export const NotificationsEdit = (): JSX.Element => {
+export const NotificationsEdit = (): React.JSX.Element => {
   const { open: remoteUpdateIsOpen, onOpen: onRemoteUpdateOpen, onClose: onRemoteUpdateClose } = useDisclosure()
   const { open: dataChangeIsOpen, onOpen: onDataChangeOpen, onClose: onDataChangeClose } = useDisclosure()
   const { open: wallPdOfflineIsOpen, onOpen: onWallPdOfflineOpen, onClose: onWallPdOfflineClose } = useDisclosure()

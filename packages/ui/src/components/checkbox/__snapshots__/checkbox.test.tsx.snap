@@ -8,14 +8,14 @@ exports[`renders correctly and matches snapshot 1`] = `
     data-scope="checkbox"
     data-state="unchecked"
     dir="ltr"
-    for="checkbox::r0::input"
-    id="checkbox::r0:"
+    for="checkbox:«r0»:input"
+    id="checkbox:«r0»"
   >
     <input
       aria-invalid="false"
-      aria-labelledby="checkbox::r0::label"
-      id="checkbox::r0::input"
-      style="border: 0px; height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap; word-wrap: normal;"
+      aria-labelledby="checkbox:«r0»:label"
+      id="checkbox:«r0»:input"
+      style="border: 0px; clip: rect(0px); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap; word-wrap: normal;"
       type="checkbox"
       value="on"
     />
@@ -26,7 +26,7 @@ exports[`renders correctly and matches snapshot 1`] = `
       data-scope="checkbox"
       data-state="unchecked"
       dir="ltr"
-      id="checkbox::r0::control"
+      id="checkbox:«r0»:control"
     >
       <svg
         class="css-xu2ueb"
@@ -40,7 +40,7 @@ exports[`renders correctly and matches snapshot 1`] = `
       data-scope="checkbox"
       data-state="unchecked"
       dir="ltr"
-      id="checkbox::r0::label"
+      id="checkbox:«r0»:label"
     >
       Checkbox Label
     </span>

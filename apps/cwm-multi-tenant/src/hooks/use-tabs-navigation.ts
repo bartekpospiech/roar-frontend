@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router'
 
 export const useTabsNavigation = ({ defaultValue }: { defaultValue: string }) => {
   const { hash } = useLocation()

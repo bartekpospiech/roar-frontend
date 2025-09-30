@@ -1,12 +1,12 @@
 import { ChakraProvider } from '@chakra-ui/react'
 import { system } from '@roar/design-system'
-import { RecoilRoot } from 'recoil'
+import { Provider as JotaiProvider } from 'jotai'
 
 import { Toaster } from './toast/toaster'
 
-export const Provider = ({ children }: { children: React.ReactNode }): JSX.Element => (
+export const Provider = ({ children }: { children: React.ReactNode }): React.JSX.Element => (
   <ChakraProvider value={system}>
-    <RecoilRoot>{children}</RecoilRoot>
+    <JotaiProvider>{children}</JotaiProvider>
     <Toaster />
   </ChakraProvider>
 )

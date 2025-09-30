@@ -1,7 +1,7 @@
 import { useTranslation } from '@roar/locales'
 import { Box, Button, Icon, Popover, Stack, Text } from '@roar/ui'
 import { createElement } from 'react'
-import { NavLink } from 'react-router-dom'
+import { NavLink } from 'react-router'
 
 import { ProtectedComponent } from '@/components'
 

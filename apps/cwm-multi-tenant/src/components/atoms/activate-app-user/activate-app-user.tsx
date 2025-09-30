@@ -18,7 +18,7 @@ export const ActivateAppUser = ({
   uuid,
   emailUnique,
   onRevalidate,
-}: ActivateAppUserProps): JSX.Element => {
+}: ActivateAppUserProps): React.JSX.Element => {
   const { t } = useTranslation(['properties', 'translation'])
   const [isOpen, setIsOpen] = useState(false)
 

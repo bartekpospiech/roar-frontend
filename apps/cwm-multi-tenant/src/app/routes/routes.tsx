@@ -1,6 +1,6 @@
 import { Provider } from '@roar/ui'
 import { lazy } from 'react'
-import { createBrowserRouter, createRoutesFromElements, Route, RouterProvider } from 'react-router-dom'
+import { createBrowserRouter, createRoutesFromElements, Route, RouterProvider } from 'react-router'
 
 import { AuthLayout, Layout } from '@/components'
 import { basePath } from '@/constants'
@@ -23,7 +23,7 @@ const PropertyList = lazy(() => import('../views/property-list'))
 const SystemSettings = lazy(() => import('../views/system-settings'))
 const NotFoundPage = lazy(() => import('../views/404-page/404-page'))
 
-export const App = (): JSX.Element => {
+export const App = (): React.JSX.Element => {
   const router = createBrowserRouter(
     createRoutesFromElements(
       <Route>

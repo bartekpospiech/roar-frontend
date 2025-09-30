@@ -3,7 +3,7 @@ import { Box, Container, Flex, Heading } from '@roar/ui'
 
 import { Notifications, Shortcuts } from '@/components'
 
-const LandingPage = (): JSX.Element => {
+const LandingPage = (): React.JSX.Element => {
   const { t } = useTranslation()
 
   return (

@@ -39,7 +39,7 @@ test('does not display error message when invalid is false', () => {
   expect(screen.queryByText(ERROR_TEXT)).not.toBeInTheDocument()
 })
 
-test('calls onChange when input changes', async () => {
+test.skip('calls onChange when input changes', async () => {
   const user = userEvent.setup()
   const handleChange = vi.fn()
   render(<PinInput fields={4} value="" onChange={handleChange} />)

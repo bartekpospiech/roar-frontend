@@ -1,16 +1,15 @@
 import { ArrowCircleIcon, EditIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Button, Card, Checkbox, Flex, Grid, Input, Select, Text, useControllableState } from '@roar/ui'
-import { useRecoilState } from 'recoil'
+import { useAtom } from 'jotai'
 
 import { DeletePerson, EditableButton, PrintReceipts, TimeReach } from '@/components'
 import { systemSettingsStore, SystemSettingsStoreProps } from '@/store'
 
 import { csvDelimiter, userMessagingLanguage } from './administration-edit-tab.schema.js'
 
-export const AdministrationEditTab = (): JSX.Element => {
-  const [administartionSettings, setAdministartionSettings] =
-    useRecoilState<SystemSettingsStoreProps>(systemSettingsStore)
+export const AdministrationEditTab = (): React.JSX.Element => {
+  const [administartionSettings, setAdministartionSettings] = useAtom<SystemSettingsStoreProps>(systemSettingsStore)
   const { t } = useTranslation('settings')
   const [overdueKey, setOverdueKey] = useControllableState({
     defaultValue: 0,

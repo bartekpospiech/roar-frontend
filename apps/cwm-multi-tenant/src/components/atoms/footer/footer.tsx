@@ -7,7 +7,7 @@ import PrivacyStatement from '@/app/views/privacy-statement'
 
 const APP_VERSION = import.meta.env.VITE_APP_VERSION || 'Unknown Version'
 
-export const AuthorizationFooter = (): JSX.Element => {
+export const AuthorizationFooter = (): React.JSX.Element => {
   const [isOpen, setIsOpen] = useState(false)
   const { t } = useTranslation('translation')
   return (

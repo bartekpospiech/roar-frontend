@@ -1,12 +1,12 @@
 import { useTranslation } from '@roar/locales'
 import { Card, Flex, Separator, useBreakpointValue, useControllableState } from '@roar/ui'
-import { useRecoilState } from 'recoil'
+import { useAtom } from 'jotai'
 
 import { RevalidationInterval, TimeReach, ValiditySettings } from '@/components'
 import { systemSettingsStore, SystemSettingsStoreProps } from '@/store'
 
-export const KeySettingsEditTab = (): JSX.Element => {
-  const [keySettings, setKeySettings] = useRecoilState<SystemSettingsStoreProps>(systemSettingsStore)
+export const KeySettingsEditTab = (): React.JSX.Element => {
+  const [keySettings, setKeySettings] = useAtom<SystemSettingsStoreProps>(systemSettingsStore)
   const { t } = useTranslation('settings')
   const orientation = useBreakpointValue<'horizontal' | 'vertical'>(
     { base: 'horizontal', lg: 'vertical' },

@@ -1,15 +1,10 @@
 import { useTranslation } from '@roar/locales'
 import { Button, Flex, Heading, Text } from '@roar/ui'
-import { useResetRecoilState } from 'recoil'
 
-import { systemSettingsStore } from '@/store'
-
-export const SystemSettingsEditHeader = ({ onCancel }: { onCancel: () => void }): JSX.Element => {
+export const SystemSettingsEditHeader = ({ onCancel }: { onCancel: () => void }): React.JSX.Element => {
   const { t } = useTranslation('settings')
-  const resetSystemSettings = useResetRecoilState(systemSettingsStore)
 
   const handleCancel = () => {
-    resetSystemSettings()
     onCancel()
   }
   return (

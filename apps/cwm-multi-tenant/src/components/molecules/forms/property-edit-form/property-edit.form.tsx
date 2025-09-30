@@ -7,7 +7,7 @@ import { Box, Button, Flex, Form, Heading, Input, Separator, Stack, Tag, Text, T
 import { formatLabel, variantMap } from '@roar/utils'
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { useBlocker } from 'react-router-dom'
+import { useBlocker } from 'react-router'
 
 import { ConfirmationModal } from '@/components'
 
@@ -21,7 +21,12 @@ type PropertyEditFormProps = {
   data: PropertyDetails
 }
 
-export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: PropertyEditFormProps): JSX.Element => {
+export const PropertyEditForm = ({
+  onEditExit,
+  onSubmit,
+  isPending,
+  data,
+}: PropertyEditFormProps): React.JSX.Element => {
   const { t } = useTranslation('properties')
   const { propertyInformationSchema } = usePropertyInformationSchema()
   const [isModalOpen, setModalOpen] = useState(false)

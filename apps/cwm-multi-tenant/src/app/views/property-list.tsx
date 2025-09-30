@@ -15,17 +15,17 @@ import {
   useTablePagination,
 } from '@roar/ui'
 import { formatLabel, propertySearchOptions, variantMap } from '@roar/utils'
+import { useAtomValue } from 'jotai'
 import { useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
-import { useRecoilValue } from 'recoil'
+import { useSearchParams } from 'react-router'
 
 import { EmptyState, PropertyListFilters, SearchForm } from '@/components'
 import { basePath } from '@/constants'
 import { useProperty } from '@/hooks'
 import { searchFormState } from '@/store'
 
-const PropertyList = (): JSX.Element => {
-  const searchForm = useRecoilValue(searchFormState)
+const PropertyList = (): React.JSX.Element => {
+  const searchForm = useAtomValue(searchFormState)
   const { t } = useTranslation('properties')
   const { open, onOpen, onClose } = useDisclosure()
   const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()

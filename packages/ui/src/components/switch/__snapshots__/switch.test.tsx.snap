@@ -9,13 +9,13 @@ exports[`renders correctly and matches snapshot 1`] = `
     data-state="unchecked"
     data-testid="switch-root"
     dir="ltr"
-    for="switch::r0::input"
-    id="switch::r0:"
+    for="switch:«r0»:input"
+    id="switch:«r0»"
   >
     <input
-      aria-labelledby="switch::r0::label"
-      id="switch::r0::input"
-      style="border: 0px; height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap; word-wrap: normal;"
+      aria-labelledby="switch:«r0»:label"
+      id="switch:«r0»:input"
+      style="border: 0px; clip: rect(0px); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap; word-wrap: normal;"
       type="checkbox"
       value="on"
     />
@@ -26,7 +26,7 @@ exports[`renders correctly and matches snapshot 1`] = `
       data-scope="switch"
       data-state="unchecked"
       dir="ltr"
-      id="switch::r0::control"
+      id="switch:«r0»:control"
     >
       <span
         aria-hidden="true"
@@ -35,7 +35,7 @@ exports[`renders correctly and matches snapshot 1`] = `
         data-scope="switch"
         data-state="unchecked"
         dir="ltr"
-        id="switch::r0::thumb"
+        id="switch:«r0»:thumb"
       />
     </span>
     <span
@@ -44,7 +44,7 @@ exports[`renders correctly and matches snapshot 1`] = `
       data-scope="switch"
       data-state="unchecked"
       dir="ltr"
-      id="switch::r0::label"
+      id="switch:«r0»:label"
     >
       Switch label
     </span>
