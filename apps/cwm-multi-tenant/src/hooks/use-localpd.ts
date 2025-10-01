@@ -1,28 +1,49 @@
 import { fetchLocalPDBasicInfo, fetchLocalPDExtendedInfo, intiateLocalPDExtendedInfo } from '@roar/api'
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import debounce from 'lodash.debounce'
 
-import { queryKeys } from './keys.js'
+import { mutationKeys, queryKeys } from './keys'
 
 export const useLocalPD = () => {
   const { data, error, status, isError, refetch, isSuccess, isPending } = useQuery({
     queryFn: fetchLocalPDBasicInfo,
     queryKey: [queryKeys.LOCALPD],
+    staleTime: 0,
   })
 
   return { data, error, status, isError, isSuccess, isPending, refetch }
 }
 
 export const useInitiateLocalPDExtendedInfo = () => {
-  const { mutate, isPending } = useMutation({
+  const queryClient = useQueryClient()
+  const { data, mutate, isPending } = useMutation({
     mutationFn: intiateLocalPDExtendedInfo,
+    mutationKey: [mutationKeys.LOCALPD_EXTENDED_INITIATE],
+    onSuccess(data) {
+      if (data && data.status === 'SUCCESS') {
+        queryClient.prefetchQuery({
+          queryKey: [queryKeys.LOCALPD_EXTENDED],
+          queryFn: fetchLocalPDExtendedInfo,
+        })
+      }
+    },
   })
-  return { mutate, isPending }
+
+  return { intiateLocalPDExtendedInfoStatus: data?.status, mutate, isPending }
 }
 
 export const useGetLocalPDExtendedInfo = () => {
+  const { data: basicInfo } = useLocalPD()
+  const { isPending: intiateLocalPDExtendedInfoStatus } = useInitiateLocalPDExtendedInfo()
   const { data, error, status, isError, refetch, isSuccess, isPending } = useQuery({
     queryFn: fetchLocalPDExtendedInfo,
     queryKey: [queryKeys.LOCALPD_EXTENDED],
+    enabled: intiateLocalPDExtendedInfoStatus && basicInfo?.key1?.status === 'SUCCESS',
   })
+
+  if (data?.status === 'WAITING' && basicInfo?.key1?.status === 'SUCCESS') {
+    debounce(() => refetch(), 1000)()
+  }
+
   return { data, error, status, isError, isSuccess, isPending, refetch }
 }

@@ -25,3 +25,19 @@ export const basicInfoMock: BasicInfoType = {
     bluetoothSupported: true,
   },
 }
+
+export const extendedInfoMock = { status: 'EMPTY_SLOT' }
+
+export const keyDetailsMock = {
+  uuid: 'dae1a397-d90e-4388-9f92-b43f4f732015',
+  marking: 'ConKey15',
+  name: 'ConnectKey15',
+  secondMarking: '',
+  assignedTo: null,
+  status: 'IN_STOCK',
+  type: 'DYNAMIC',
+  bluetoothSupported: true,
+  firmwareVersion: '16.3.6124',
+  currentLoalSize: 0,
+  maxLoalSize: 100,
+}

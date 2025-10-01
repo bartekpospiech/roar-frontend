@@ -1,6 +1,6 @@
 import { useTranslation } from '@roar/locales'
 import { Button, Flex, Form, PinInput } from '@roar/ui'
-import { FormEvent, useState } from 'react'
+import { FormEvent, useRef, useState } from 'react'
 
 import { useLogin } from '@/hooks'
 
@@ -14,6 +14,8 @@ export const PinInputForm = (): React.JSX.Element => {
     handleSubmit(value)
   }
 
+  const buttonRef = useRef<HTMLButtonElement>(null)
+
   return (
     <Form onSubmit={handleLogin} id="pin-input-form">
       <Flex direction="column" gap={10}>
@@ -24,8 +26,18 @@ export const PinInputForm = (): React.JSX.Element => {
           type="alphanumeric"
           value={value}
           onChange={setValue}
+          onValueComplete={() => buttonRef.current?.focus()}
         />
-        <Button variant="solid" size="md" w="100%" type="submit" disabled={value.length !== 6} loading={loading}>
+        <Button
+          variant="solid"
+          size="md"
+          w="100%"
+          type="submit"
+          disabled={value.length !== 6}
+          loading={loading}
+          ref={buttonRef}
+          form="pin-input-form"
+        >
           {t('continue')}
         </Button>
       </Flex>

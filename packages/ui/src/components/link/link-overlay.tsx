@@ -5,7 +5,6 @@ import { Link } from 'react-router'
 type LinkOverlayProps = {
   children: ReactNode
   isExternal?: boolean
-  as?: string
   href?: string
 } & LinkBoxProps
 
