@@ -8,8 +8,8 @@ type LinkProps = {
   children: ReactNode
 } & ChakraLinkProps
 
-export const Link = ({ href, children, ...ChakraLinkProps }: LinkProps): JSX.Element => (
-  <ChakraLink href={href} as={RouterLink} {...ChakraLinkProps}>
-    {children}
+export const Link = ({ href = '/', children, ...ChakraLinkProps }: LinkProps): JSX.Element => (
+  <ChakraLink asChild {...ChakraLinkProps}>
+    <RouterLink to={href}>{children}</RouterLink>
   </ChakraLink>
 )

@@ -15,4 +15,5 @@ export const queryKeys = {
 
 export const mutationKeys = {
   LOGIN: 'loginInit',
+  LOCALPD_EXTENDED_INITIATE: 'local-pd-extended-initiate',
 }

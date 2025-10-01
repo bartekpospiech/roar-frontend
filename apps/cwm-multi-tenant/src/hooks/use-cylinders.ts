@@ -5,7 +5,7 @@ import { useRecoilValue } from 'recoil'
 
 import { searchFormState } from '@/store'
 
-import { queryKeys } from './keys.js'
+import { queryKeys } from './keys'
 
 export const useCylinders = ({
   limit,
