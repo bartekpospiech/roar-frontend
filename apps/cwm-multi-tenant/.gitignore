@@ -12,6 +12,7 @@ dist
 dist-ssr
 *.local
 tests/**/
+!tests/pom/
 certs/*
 /public/mockServiceWorker.js
 

@@ -30,7 +30,6 @@ export const ActivateAppUser = ({
   const { handleActivateMobileManager, isPending } = useActivateMobileManager({
     uuid,
     onSuccess: closeAndRevalidate,
-    onAlreadyActivated: closeAndRevalidate,
     onUnknownError: onRevalidate,
   })
 
@@ -73,6 +72,7 @@ export const ActivateAppUser = ({
               type="email"
               label={t('email', { ns: 'translation' })}
               id="email_app_user"
+              data-testid="email_app_user"
               disabled
             />
             {!emailUnique && (

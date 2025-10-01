@@ -5,17 +5,11 @@ import { Link } from 'react-router-dom'
 type LinkOverlayProps = {
   children: ReactNode
   isExternal?: boolean
-  as?: string
   href?: string
 } & LinkBoxProps
 
-export const LinkOverlay = ({
-  as = 'article',
-  href = '/',
-  children,
-  ...LinkOverlayProps
-}: LinkOverlayProps): JSX.Element => (
-  <LinkBox as={as} {...LinkOverlayProps}>
+export const LinkOverlay = ({ href = '/', children, ...LinkOverlayProps }: LinkOverlayProps): JSX.Element => (
+  <LinkBox asChild {...LinkOverlayProps}>
     <Link to={href}>{children}</Link>
   </LinkBox>
 )
