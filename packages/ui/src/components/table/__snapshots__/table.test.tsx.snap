@@ -72,7 +72,7 @@ exports[`renders correctly and matches snapshot 1`] = `
             class="chakra-table__row css-cmovnv"
           >
             <th
-              class="chakra-table__columnHeader css-vg843z"
+              class="chakra-table__columnHeader css-6t2o57"
               colspan="1"
             >
               <div
@@ -100,7 +100,7 @@ exports[`renders correctly and matches snapshot 1`] = `
               </div>
             </th>
             <th
-              class="chakra-table__columnHeader css-1ilfvzr"
+              class="chakra-table__columnHeader css-11qwh0i"
               colspan="1"
             >
               <div
@@ -125,7 +125,7 @@ exports[`renders correctly and matches snapshot 1`] = `
               </div>
             </th>
             <th
-              class="chakra-table__columnHeader css-1ilfvzr"
+              class="chakra-table__columnHeader css-11qwh0i"
               colspan="1"
             >
               <div

@@ -62,7 +62,15 @@ export const Table = <TData extends RowData & { uuid: string }>({
   const [rowSelection, setRowSelection] = useState({})
   const [sorting, setSorting] = useState<SortingState>([{ id: defaultSortBy, desc: true }])
   const [density, setDensity] = useState<'sm' | 'md' | 'lg'>('md')
-  const [columnVisibility, setColumnVisibility] = useState({})
+  const [columnVisibility, setColumnVisibility] = useState(
+    columns.reduce(
+      (acc, column) => {
+        acc[column.id as string] = column.id === 'uuid' ? false : true
+        return acc
+      },
+      {} as Record<string, boolean>
+    )
+  )
   const { handleSearch } = useTableSort({ sorting })
   const { open, onOpen, onClose } = useDisclosure({
     defaultOpen: false,
