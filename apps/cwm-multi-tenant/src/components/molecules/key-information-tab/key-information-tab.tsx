@@ -13,7 +13,7 @@ import { useEditKey, useSingleKey } from '@/hooks'
 
 import { iconStyle } from './key-information-tab.styles'
 
-export const KeyInformationTab = (): React.JSX.Element => {
+export const KeyInformationTab = () => {
   const { uuid = '' } = useParams<{ uuid: string }>()
   const { data, isPending, etag, refetch } = useSingleKey({ uuid })
   const { t } = useTranslation(['keys', 'translation'])

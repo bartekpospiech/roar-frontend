@@ -5,7 +5,7 @@ import { useLocation } from 'react-router'
 
 import { SystemSettingsEditHeader, SystemSettingsHeader, SystemSettingsTabs } from '@/components'
 
-const SystemSettings = (): React.JSX.Element => {
+const SystemSettings = () => {
   const { pathname } = useLocation()
   const [settingsEditMode, setSettingsEditMode] = useState(false)
   return (

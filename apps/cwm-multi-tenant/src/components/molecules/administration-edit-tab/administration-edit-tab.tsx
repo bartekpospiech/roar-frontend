@@ -8,7 +8,7 @@ import { systemSettingsStore, SystemSettingsStoreProps } from '@/store'
 
 import { csvDelimiter, userMessagingLanguage } from './administration-edit-tab.schema.js'
 
-export const AdministrationEditTab = (): React.JSX.Element => {
+export const AdministrationEditTab = () => {
   const [administartionSettings, setAdministartionSettings] = useAtom<SystemSettingsStoreProps>(systemSettingsStore)
   const { t } = useTranslation('settings')
   const [overdueKey, setOverdueKey] = useControllableState({

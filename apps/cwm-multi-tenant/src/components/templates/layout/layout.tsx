@@ -4,7 +4,7 @@ import { Await, Outlet } from 'react-router'
 
 import { Footer, Navbar, Topbar } from '@/components'
 
-export const Layout = (): React.JSX.Element => {
+export const Layout = () => {
   return (
     <Flex bgColor="blackAlpha.100" justifyContent="center" height="100vh" overflow="hidden">
       <Flex bg="blackAlpha.100" flex="1" grow="1" maxW="full" overflow="hidden" w="full">

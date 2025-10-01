@@ -25,7 +25,7 @@ import { basePath } from '@/constants'
 import { useKeys } from '@/hooks'
 import { searchFormState } from '@/store'
 
-const KeyList = (): React.JSX.Element => {
+const KeyList = () => {
   const searchForm = useAtomValue(searchFormState)
   const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
   const { t } = useTranslation('keys')

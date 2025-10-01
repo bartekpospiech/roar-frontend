@@ -1,4 +1,4 @@
-export const App = (): React.JSX.Element => (
+export const App = () => (
   <div
     style={{ height: '100vh', textAlign: 'center', display: 'flex', justifyContent: 'center', alignItems: 'center' }}
   >

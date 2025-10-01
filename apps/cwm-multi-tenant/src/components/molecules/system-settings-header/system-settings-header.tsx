@@ -2,7 +2,7 @@ import { EditIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Button, Flex, Heading } from '@roar/ui'
 
-export const SystemSettingsHeader = ({ onEdit }: { onEdit: () => void }): React.JSX.Element => {
+export const SystemSettingsHeader = ({ onEdit }: { onEdit: () => void }) => {
   const { t } = useTranslation(['settings', 'translation'])
 
   return (

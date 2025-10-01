@@ -1,6 +1,6 @@
 import { Container, Heading, Link, Stack, Text } from '@roar/ui'
 
-const PrivacyStatement = (): React.JSX.Element => {
+const PrivacyStatement = () => {
   return (
     <Container mt={10}>
       <Stack gap={6}>

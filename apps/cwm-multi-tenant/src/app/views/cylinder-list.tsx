@@ -51,7 +51,7 @@ export const JobStatusIconMap: Record<string, React.JSX.Element | null> = {
   OVERFLOWED: <StatusOverflowIcon color="transparent" />,
 }
 
-const CylinderList = (): React.JSX.Element => {
+const CylinderList = () => {
   const searchForm = useAtomValue(searchFormState)
   const { t } = useTranslation('cylinders')
   const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()

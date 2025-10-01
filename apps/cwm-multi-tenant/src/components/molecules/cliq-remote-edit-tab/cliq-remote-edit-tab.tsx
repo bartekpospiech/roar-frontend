@@ -2,7 +2,7 @@ import { ErrorAlertIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Alert, Card, Flex, Stack, Text } from '@roar/ui'
 
-export const CLIQRemoteEditTab = (): React.JSX.Element => {
+export const CLIQRemoteEditTab = () => {
   const { t } = useTranslation('settings')
   return (
     <Card height="auto">

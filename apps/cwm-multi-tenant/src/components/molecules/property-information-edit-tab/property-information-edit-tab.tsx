@@ -9,7 +9,7 @@ type PropertyInformationEditTabProps = {
   onEditExit: () => void
 }
 
-export const PropertyInformationEditTab = ({ onEditExit }: PropertyInformationEditTabProps): React.JSX.Element => {
+export const PropertyInformationEditTab = ({ onEditExit }: PropertyInformationEditTabProps) => {
   const { uuid } = useParams<{ uuid: string }>()
   const { t } = useTranslation()
 

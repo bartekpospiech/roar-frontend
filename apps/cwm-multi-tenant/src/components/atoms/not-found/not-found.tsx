@@ -8,7 +8,7 @@ type NotFoundProps = {
   description?: string
 }
 
-export const NotFound = ({ title = 'not_found', description }: NotFoundProps): React.JSX.Element => {
+export const NotFound = ({ title = 'not_found', description }: NotFoundProps) => {
   const { t } = useTranslation()
   return (
     <Center>

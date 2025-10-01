@@ -8,7 +8,7 @@ import { footerLinksSchema } from './footer.schema'
 
 const APP_VERSION = import.meta.env.VITE_APP_VERSION || 'Unknown Version'
 
-export const Footer = (): React.JSX.Element => {
+export const Footer = () => {
   const { t } = useTranslation()
   return (
     <Box mt="auto" w="full" h={16} bgColor="white" borderTop="1px" borderTopColor="blackAlpha.200" pl={8}>

@@ -1,3 +1,3 @@
-export const WallPDOfflineNotificationsForm = (): React.JSX.Element => {
+export const WallPDOfflineNotificationsForm = () => {
   return <div>wallpd-offline-notifications.form</div>
 }

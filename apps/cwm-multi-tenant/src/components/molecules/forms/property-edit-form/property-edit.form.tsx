@@ -21,12 +21,7 @@ type PropertyEditFormProps = {
   data: PropertyDetails
 }
 
-export const PropertyEditForm = ({
-  onEditExit,
-  onSubmit,
-  isPending,
-  data,
-}: PropertyEditFormProps): React.JSX.Element => {
+export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: PropertyEditFormProps) => {
   const { t } = useTranslation('properties')
   const { propertyInformationSchema } = usePropertyInformationSchema()
   const [isModalOpen, setModalOpen] = useState(false)

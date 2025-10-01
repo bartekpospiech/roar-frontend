@@ -5,7 +5,7 @@ import { useAtom } from 'jotai'
 import { RevalidationInterval, TimeReach, ValiditySettings } from '@/components'
 import { systemSettingsStore, SystemSettingsStoreProps } from '@/store'
 
-export const KeySettingsEditTab = (): React.JSX.Element => {
+export const KeySettingsEditTab = () => {
   const [keySettings, setKeySettings] = useAtom<SystemSettingsStoreProps>(systemSettingsStore)
   const { t } = useTranslation('settings')
   const orientation = useBreakpointValue<'horizontal' | 'vertical'>(

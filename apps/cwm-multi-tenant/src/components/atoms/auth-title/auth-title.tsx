@@ -1,7 +1,7 @@
 import { useTranslation } from '@roar/locales'
 import { Heading, Stack, Text } from '@roar/ui'
 
-export const AuthTitle = (): React.JSX.Element => {
+export const AuthTitle = () => {
   const { t } = useTranslation()
   return (
     <Stack gap={4} pb={6} data-testid="auth-form.title">

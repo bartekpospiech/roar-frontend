@@ -22,7 +22,7 @@ import { buttonStyles } from './navbar-styles'
 import { Views } from './navbar.enum'
 import { navbarSchema } from './navbar.schema'
 
-export const Navbar = (): React.JSX.Element => {
+export const Navbar = () => {
   const { t } = useTranslation('translation')
   const [isLargeDesktop] = useMediaQuery(['(min-width: 1440px)'])
   const defferedIsLargeDesktop = useDeferredValue(isLargeDesktop)

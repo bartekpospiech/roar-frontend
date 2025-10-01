@@ -12,9 +12,7 @@ type PropertyInformationTabProps = {
   onEditEnter: () => void
 }
 
-export const PropertyInformationTab = ({
-  onEditEnter: onEditClick,
-}: PropertyInformationTabProps): React.JSX.Element => {
+export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInformationTabProps) => {
   const { uuid } = useParams<{ uuid: string }>()
   const { t } = useTranslation('properties')
 

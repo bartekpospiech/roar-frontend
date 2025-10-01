@@ -16,7 +16,7 @@ import { EmptySlotLocalPD } from './key-empty-slot'
 import { KeySlotDisplay } from './key-slot-display'
 import { RefreshButton } from './refresh-button'
 
-export const KeyBox = (): React.JSX.Element => {
+export const KeyBox = () => {
   const { t } = useTranslation('keys')
   const queryClient = useQueryClient()
   const { data, isPending, refetch: refetchBasicInfo } = useLocalPD()

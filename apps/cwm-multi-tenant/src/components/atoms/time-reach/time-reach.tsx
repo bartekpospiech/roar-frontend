@@ -8,7 +8,7 @@ type ValidityTimeProps = {
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void
 }
 
-export const TimeReach = ({ title, description, value, onChange }: ValidityTimeProps): React.JSX.Element => {
+export const TimeReach = ({ title, description, value, onChange }: ValidityTimeProps) => {
   const { t } = useTranslation('settings')
   return (
     <Flex direction="column">

@@ -10,7 +10,7 @@ type TabsProps = {
   }[]
 } & TabsRootProps
 
-export const Tabs = ({ tabs, children, ...props }: TabsProps): React.JSX.Element => {
+export const Tabs = ({ tabs, children, ...props }: TabsProps) => {
   return (
     <ChakraTabs.Root {...props}>
       <ChakraTabs.List>

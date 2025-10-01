@@ -4,7 +4,7 @@ import { Provider as JotaiProvider } from 'jotai'
 
 import { Toaster } from './toast/toaster'
 
-export const Provider = ({ children }: { children: React.ReactNode }): React.JSX.Element => (
+export const Provider = ({ children }: { children: React.ReactNode }) => (
   <ChakraProvider value={system}>
     <JotaiProvider>{children}</JotaiProvider>
     <Toaster />

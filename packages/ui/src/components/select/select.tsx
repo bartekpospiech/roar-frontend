@@ -34,7 +34,7 @@ export const Select = ({
   touched,
   onChange,
   label,
-}: SelectProps): React.JSX.Element => {
+}: SelectProps) => {
   const [items, setItems] = useControllableState({
     defaultValue: options,
   })

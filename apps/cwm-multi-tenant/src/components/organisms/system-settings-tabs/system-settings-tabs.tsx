@@ -15,7 +15,7 @@ import { useSystemSettings } from '@/hooks'
 
 import { systemSettingsTabsSchema } from './system-settings-tabs.schema'
 
-export const SystemSettingsTabs = ({ settingsEditMode }: { settingsEditMode: boolean }): React.JSX.Element => {
+export const SystemSettingsTabs = ({ settingsEditMode }: { settingsEditMode: boolean }) => {
   const { t } = useTranslation('settings')
   const { data, isPending } = useSystemSettings()
 

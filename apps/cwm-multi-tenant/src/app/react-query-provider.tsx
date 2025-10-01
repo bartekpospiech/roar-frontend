@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { PropsWithChildren } from 'react'
 
-const ReactQueryProvider = ({ children }: PropsWithChildren): React.JSX.Element => {
+const ReactQueryProvider = ({ children }: PropsWithChildren) => {
   const queryClient = new QueryClient()
 
   return (

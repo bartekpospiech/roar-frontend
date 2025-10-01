@@ -5,7 +5,7 @@ import { CylinderInformationTab, NotFound } from '@/components'
 
 import { CylinderDetailsTabsSchema } from './cylinder-details-tabs.schema'
 
-export const CylinderDetailsTabs = (): React.JSX.Element => {
+export const CylinderDetailsTabs = () => {
   const { t } = useTranslation('cylinders')
 
   return (

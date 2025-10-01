@@ -7,7 +7,7 @@ type LogoProps = {
   testid?: string
 }
 
-export const Logo = ({ href = '/', src, testid }: LogoProps): React.JSX.Element => (
+export const Logo = ({ href = '/', src, testid }: LogoProps) => (
   <LinkOverlay aria-label="Home" href={href}>
     <Image src={src} alt="CWM Logo" height={37} data-testid={testid} />
   </LinkOverlay>

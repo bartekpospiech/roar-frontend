@@ -5,7 +5,7 @@ type IconButtonProps = {
   icon: ReactElement
 } & ChakraIconButtonProps
 
-export const IconButton = ({ icon, ...ChakraIconButtonProps }: IconButtonProps): React.JSX.Element => (
+export const IconButton = ({ icon, ...ChakraIconButtonProps }: IconButtonProps) => (
   <ChakraIconButton colorScheme="{colors.brand}" {...ChakraIconButtonProps}>
     {icon}
   </ChakraIconButton>

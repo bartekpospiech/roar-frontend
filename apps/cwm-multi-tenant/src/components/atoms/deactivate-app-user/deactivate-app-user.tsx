@@ -12,13 +12,7 @@ type DeactivateAppUser = {
   onRevalidate: () => void
 }
 
-export const DeactivateAppUser = ({
-  uuid,
-  tenantId,
-  disabled,
-  propertyEmail,
-  onRevalidate,
-}: DeactivateAppUser): React.JSX.Element => {
+export const DeactivateAppUser = ({ uuid, tenantId, disabled, propertyEmail, onRevalidate }: DeactivateAppUser) => {
   const { t } = useTranslation(['properties', 'translation'])
   const [isOpen, setIsOpen] = useState(false)
 

@@ -8,12 +8,7 @@ type LinkOverlayProps = {
   href?: string
 } & LinkBoxProps
 
-export const LinkOverlay = ({
-  as = 'article',
-  href = '/',
-  children,
-  ...LinkOverlayProps
-}: LinkOverlayProps): React.JSX.Element => (
+export const LinkOverlay = ({ as = 'article', href = '/', children, ...LinkOverlayProps }: LinkOverlayProps) => (
   <LinkBox as={as} {...LinkOverlayProps}>
     <Link to={href}>{children}</Link>
   </LinkBox>

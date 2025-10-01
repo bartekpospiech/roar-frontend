@@ -23,7 +23,7 @@ const PropertyList = lazy(() => import('../views/property-list'))
 const SystemSettings = lazy(() => import('../views/system-settings'))
 const NotFoundPage = lazy(() => import('../views/404-page/404-page'))
 
-export const App = (): React.JSX.Element => {
+export const App = () => {
   const router = createBrowserRouter(
     createRoutesFromElements(
       <Route>

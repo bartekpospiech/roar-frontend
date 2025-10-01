@@ -15,7 +15,7 @@ import { useParams } from 'react-router'
 
 import { useSingleCylinder } from '@/hooks'
 
-export const CylinderInformationTab = (): React.JSX.Element => {
+export const CylinderInformationTab = () => {
   const { uuid } = useParams<{ uuid: string }>()
   const { t } = useTranslation(['cylinders', 'translation'])
   if (!uuid) {

@@ -10,7 +10,7 @@ import { useLogout, useSystemSession } from '@/hooks'
 
 import { optionsLang } from './topbar.schema'
 
-export const Topbar = (): React.JSX.Element => {
+export const Topbar = () => {
   const { i18n, t } = useTranslation('translation')
   const selectedLanguage = localStorage.getItem('i18nextLng')
   const [selectedOption, setSelectedOption] = useState(selectedLanguage || 'en')

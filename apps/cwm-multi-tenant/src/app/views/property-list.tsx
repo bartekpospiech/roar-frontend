@@ -24,7 +24,7 @@ import { basePath } from '@/constants'
 import { useProperty } from '@/hooks'
 import { searchFormState } from '@/store'
 
-const PropertyList = (): React.JSX.Element => {
+const PropertyList = () => {
   const searchForm = useAtomValue(searchFormState)
   const { t } = useTranslation('properties')
   const { open, onOpen, onClose } = useDisclosure()

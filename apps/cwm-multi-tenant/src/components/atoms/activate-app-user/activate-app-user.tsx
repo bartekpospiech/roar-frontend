@@ -12,13 +12,7 @@ type ActivateAppUserProps = {
   onRevalidate: () => void
 }
 
-export const ActivateAppUser = ({
-  disabled,
-  propertyEmail,
-  uuid,
-  emailUnique,
-  onRevalidate,
-}: ActivateAppUserProps): React.JSX.Element => {
+export const ActivateAppUser = ({ disabled, propertyEmail, uuid, emailUnique, onRevalidate }: ActivateAppUserProps) => {
   const { t } = useTranslation(['properties', 'translation'])
   const [isOpen, setIsOpen] = useState(false)
 

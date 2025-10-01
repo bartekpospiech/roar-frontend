@@ -14,7 +14,7 @@ export const Breadcrumb = ({
   dashboardText = 'Dashboard',
   paths,
   separator = <ChevronRightIcon />,
-}: BreadcrumbProps): React.JSX.Element => (
+}: BreadcrumbProps) => (
   <ChakraBreadcrumb.Root size="sm">
     <ChakraBreadcrumb.List>
       <ChakraBreadcrumb.Item>

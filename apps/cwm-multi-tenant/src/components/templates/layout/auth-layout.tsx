@@ -7,7 +7,7 @@ import { useSystemInfo } from '@/hooks'
 
 import loginImage from '/assets/login.svg'
 
-export const AuthLayout = (): React.JSX.Element => {
+export const AuthLayout = () => {
   const { data, isError, isPending } = useSystemInfo()
   const [isLargerThanMd] = useMediaQuery(['(min-width: 1024px)'])
 

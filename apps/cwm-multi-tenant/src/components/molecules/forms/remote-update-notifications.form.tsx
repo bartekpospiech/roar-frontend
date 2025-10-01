@@ -1,3 +1,3 @@
-export const RemoteUpdateNotificationsForm = (): React.JSX.Element => {
+export const RemoteUpdateNotificationsForm = () => {
   return <div>remote-update-notifications.form</div>
 }

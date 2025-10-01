@@ -21,7 +21,7 @@ export const RevalidationInterval = ({
   onHoursChange,
   onMinutesChange,
   value,
-}: RevalidationIntervalProps): React.JSX.Element => {
+}: RevalidationIntervalProps) => {
   const { t } = useTranslation('settings')
   return (
     <>
