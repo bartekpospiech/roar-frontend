@@ -7,7 +7,8 @@
   "scripts": {
     "lint": "eslint . --fix --max-warnings 0",
     "test": "vitest",
-    "test:precommit": "vitest run"
+    "test:precommit": "vitest run",
+    "test:snapshot": "vitest run -u"
   },
   "dependencies": {
     "@chakra-ui/react": "^3.27.0",
