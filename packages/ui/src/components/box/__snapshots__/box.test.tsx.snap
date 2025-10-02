@@ -2,9 +2,7 @@
 
 exports[`renders correctly and matches snapshot 1`] = `
 <DocumentFragment>
-  <div
-    class="css-0"
-  >
+  <div>
     Text
   </div>
 </DocumentFragment>

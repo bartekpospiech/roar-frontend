@@ -1,6 +1,3 @@
-import { atom } from 'recoil'
+import { atom } from 'jotai'
 
-export const searchFormState = atom<string[]>({
-  key: 'searchFormState',
-  default: [],
-})
+export const searchFormState = atom<string[]>([])

@@ -3,12 +3,12 @@
 exports[`matches snapshot 1`] = `
 <DocumentFragment>
   <button
-    class="chakra-tooltip__trigger css-0"
+    class="chakra-tooltip__trigger"
     data-part="trigger"
     data-scope="tooltip"
     data-state="closed"
     dir="ltr"
-    id="tooltip::r0::trigger"
+    id="tooltip:«r0»:trigger"
   >
     Trigger
   </button>

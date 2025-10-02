@@ -3,7 +3,7 @@ import { useTranslation } from '@roar/locales'
 import { toaster } from '@roar/ui'
 import { getEditKeyError, getReportKeyBrokenError, getReportKeyFoundError, transformArrayToObject } from '@roar/utils'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { useRecoilValue } from 'recoil'
+import { useAtomValue } from 'jotai'
 
 import { searchFormState } from '@/store'
 
@@ -24,7 +24,7 @@ export const useKeys = ({
   typeFilter: string[]
   statusFilter: string[]
 }) => {
-  const searchForm = useRecoilValue(searchFormState)
+  const searchForm = useAtomValue(searchFormState)
 
   const { data, error, isError, isSuccess, isPending } = useQuery({
     queryFn: () =>

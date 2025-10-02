@@ -14,7 +14,7 @@ type MenuLinkProps = {
   testId?: string
 } & MenuRootProps
 
-export const MenuLink = ({ children, options, testId, ...rest }: MenuLinkProps): JSX.Element => (
+export const MenuLink = ({ children, options, testId, ...rest }: MenuLinkProps) => (
   <ChakraMenu.Root {...rest}>
     <ChakraMenu.Trigger asChild data-test-id={testId}>
       {children}

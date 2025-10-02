@@ -7,7 +7,7 @@ exports[`renders correctly and matches snapshot 1`] = `
     data-testid="table"
   >
     <button
-      class="chakra-button css-lu1vp3"
+      class="chakra-button css-1aynn8"
       data-testid="table-customize-button"
       type="button"
     >
@@ -221,7 +221,7 @@ exports[`renders correctly and matches snapshot 1`] = `
   <button
     aria-expanded="false"
     aria-haspopup="dialog"
-    class="chakra-drawer__trigger css-0"
+    class="chakra-drawer__trigger"
     data-part="trigger"
     data-scope="dialog"
     data-state="closed"

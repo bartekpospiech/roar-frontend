@@ -7,14 +7,14 @@ exports[`matches snapshot 1`] = `
   >
     <button
       aria-haspopup="menu"
-      class="chakra-button chakra-menu__trigger css-1x021dv"
+      class="chakra-button chakra-menu__trigger css-6s4fju"
       data-part="trigger"
       data-scope="menu"
       data-state="closed"
       data-testid="picker-button"
-      data-uid=":r4:"
+      data-uid="«r4»"
       dir="ltr"
-      id="menu::r4::trigger"
+      id="menu:«r4»:trigger"
       type="button"
     >
       <svg

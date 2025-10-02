@@ -1,5 +1,5 @@
 {
-  "$schema": "https://turbo.build/schema.json",
+  "$schema": "https://turborepo.com/schema.json",
   "globalEnv": ["REACT_APP_BASE_API_URL", "ROBOTS_TAG_HEADER_VALUE", "DEPLOYMENT_ENV", "VITE_APP_VERSION"],
   "globalDependencies": ["**/.env.*", ".env.production", ".env"],
   "tasks": {
@@ -12,7 +12,7 @@
     },
     "dev": {
       "cache": false,
-      "persistent": false,
+      "persistent": true,
       "inputs": ["$TURBO_DEFAULT$", ".env.development.local", ".env.local", ".env.development", ".env"],
       "env": ["NODE_ENV=development"]
     },

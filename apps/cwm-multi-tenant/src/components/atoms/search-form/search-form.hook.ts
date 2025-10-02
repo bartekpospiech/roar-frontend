@@ -1,7 +1,7 @@
 import { useTranslation } from '@roar/locales'
+import { useAtom } from 'jotai'
 import { ChangeEvent, useEffect, useState } from 'react'
-import { useLocation } from 'react-router-dom'
-import { useRecoilState } from 'recoil'
+import { useLocation } from 'react-router'
 
 import { searchFormState } from '@/store'
 
@@ -20,7 +20,7 @@ export const useSearchForm = ({ options = [] }: useSearchFormProps) => {
 
   const [searchValue, setSearchValue] = useState<string>('')
   const [selectedAttribute, setSelectedAttribute] = useState<string>('')
-  const [searchForm, setSearchForm] = useRecoilState(searchFormState)
+  const [searchForm, setSearchForm] = useAtom(searchFormState)
 
   useEffect(() => {
     if (options && options.length > 0) {

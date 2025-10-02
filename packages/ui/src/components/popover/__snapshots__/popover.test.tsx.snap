@@ -3,15 +3,15 @@
 exports[`matches snapshot 1`] = `
 <DocumentFragment>
   <button
-    aria-controls="popover::r0::content"
+    aria-controls="popover:«r0»:content"
     aria-expanded="false"
     aria-haspopup="dialog"
-    class="chakra-popover__trigger css-0"
+    class="chakra-popover__trigger"
     data-part="trigger"
     data-scope="popover"
     data-state="closed"
     dir="ltr"
-    id="popover::r0::trigger"
+    id="popover:«r0»:trigger"
     type="button"
   >
     open

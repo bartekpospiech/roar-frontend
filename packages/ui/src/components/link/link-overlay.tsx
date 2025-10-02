@@ -1,6 +1,6 @@
 import { LinkBox, LinkBoxProps } from '@chakra-ui/react'
 import { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 
 type LinkOverlayProps = {
   children: ReactNode
@@ -8,8 +8,8 @@ type LinkOverlayProps = {
   href?: string
 } & LinkBoxProps
 
-export const LinkOverlay = ({ href = '/', children, ...LinkOverlayProps }: LinkOverlayProps): JSX.Element => (
-  <LinkBox asChild {...LinkOverlayProps}>
+export const LinkOverlay = ({ as = 'article', href = '/', children, ...LinkOverlayProps }: LinkOverlayProps) => (
+  <LinkBox as={as} {...LinkOverlayProps}>
     <Link to={href}>{children}</Link>
   </LinkBox>
 )

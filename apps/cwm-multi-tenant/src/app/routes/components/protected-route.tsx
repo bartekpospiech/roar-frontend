@@ -1,7 +1,7 @@
 import { Box, Spinner } from '@roar/ui'
 import { cookieService } from '@roar/utils'
 import { ReactNode, Suspense, useMemo } from 'react'
-import { Navigate } from 'react-router-dom'
+import { Navigate } from 'react-router'
 
 import { useSystemSession } from '@/hooks'
 

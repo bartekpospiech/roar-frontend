@@ -1,7 +1,7 @@
 import { useTranslation } from '@roar/locales'
 import { Box, Link, Text } from '@roar/ui'
 
-export const AuthFooter = (): JSX.Element => {
+export const AuthFooter = () => {
   const { t } = useTranslation()
   return (
     <Box mt={{ base: 6, xl: 12 }} data-testid="auth-form.footer">

@@ -1,6 +1,6 @@
 import { useTranslation } from '@roar/locales'
 import { Box, Spinner } from '@roar/ui'
-import { useParams } from 'react-router-dom'
+import { useParams } from 'react-router'
 
 import { PropertyEditForm } from '@/components'
 import { useEditProperty, useSingleProperty } from '@/hooks'
@@ -9,7 +9,7 @@ type PropertyInformationEditTabProps = {
   onEditExit: () => void
 }
 
-export const PropertyInformationEditTab = ({ onEditExit }: PropertyInformationEditTabProps): JSX.Element => {
+export const PropertyInformationEditTab = ({ onEditExit }: PropertyInformationEditTabProps) => {
   const { uuid } = useParams<{ uuid: string }>()
   const { t } = useTranslation()
 

@@ -4,7 +4,7 @@ import { Card, Checkbox, Flex, Stack, Text } from '@roar/ui'
 
 import { NotificationsEdit } from '../notifications-edit/notifications-edit'
 
-export const SystemEditTab = (): JSX.Element => {
+export const SystemEditTab = () => {
   const { t } = useTranslation('settings')
   return (
     <Card height="auto">
