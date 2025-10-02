@@ -1,7 +1,7 @@
-import { cylinderListUrl, cylinderUrl } from '../constants'
+import { cylinderListUrl, cylinderUrl, editCylinderUrl } from '../constants'
 
 import { request } from '../utils'
-import { CylinderDetails, Methods, SearchCylindersResponse } from '../types'
+import { CylinderDetails, CylinderDetailsUpdate, Methods, SearchCylindersResponse } from '../types'
 
 type CylinderListRequest = {
   limit: number
@@ -51,4 +51,24 @@ export const fetchCylinder = async ({ uuid }: { uuid: string }): Promise<Cylinde
     url: cylinderUrl({ uuid }),
     withCredentials: true,
     headers: { 'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token') },
+  })
+
+export const editCylinder = async ({
+  uuid,
+  data,
+  ifMatch,
+}: {
+  uuid: string
+  data: CylinderDetailsUpdate
+  ifMatch: string
+}) =>
+  await request<CylinderDetailsUpdate, unknown>({
+    method: Methods.patch,
+    url: editCylinderUrl({ uuid }),
+    withCredentials: true,
+    data,
+    headers: {
+      'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
+      'If-Match': ifMatch,
+    },
   })

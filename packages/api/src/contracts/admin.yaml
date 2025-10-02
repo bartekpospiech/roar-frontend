@@ -1856,6 +1856,82 @@ paths:
       security:
         - OpenId:
             - CYLINDER:VIEW
+    patch:
+      tags:
+        - cylinder
+      summary: Edit cylinder details
+      description: Allows partial updates to cylinder details. The currently logged-in administrator must have the CYLINDER:FULL permission.
+      operationId: administrator.cylinderDetails.edit
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/CylinderIdentifier'
+        - $ref: '#/components/parameters/IfMatchHeader'
+      requestBody:
+        description: Only editable cylinder parameters should be included.
+          Provide only the fields that have been modified, fields not included will remain unchanged.
+          To clear the value of an optional field, pass an empty string.
+        required: true
+        content:
+          application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json:
+            schema:
+              $ref: '#/components/schemas/CylinderDetailsUpdate'
+            examples:
+              Rename cylinder:
+                value:
+                  name: 'Main Entrance Cylinder'
+
+              Update location and length:
+                value:
+                  location: 'Server Room'
+                  lengthSideA: '35'
+                  lengthSideB: '45'
+
+              Clear location and lengthSideA:
+                value:
+                  location: ''
+                  lengthSideA: ''
+
+              Full update:
+                value:
+                  name: 'Updated Cylinder'
+                  location: 'Reception'
+                  lengthSideA: '30'
+                  lengthSideB: '50'
+                  plugA:
+                    domainUuid: '376fa87a-b9b8-4b06-b122-11887f35fb41'
+                  plugB:
+                    domainUuid: '376fa87a-b9b8-4b06-b122-11887f35fb41'
+      responses:
+        204:
+          description: Successful operation.
+          content:
+            'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json': {}
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          $ref: '#/components/responses/404'
+        406:
+          $ref: '#/components/responses/406'
+        412:
+          $ref: '#/components/responses/412'
+        422:
+          description: It indicates client-side business logic violations related to domain constraints.
+            -Providing a domainUuid that does not exist in the system
+            -Provided domain is not authorized
+            -Attempting  to change the domain of a cylinder that belongs to a cylinder group (domains for cylinders with groups are managed on group level)
+            -Assigning different domains to plugA and plugB
+            -Defining only plugA or only plugB for a double cylinder—both plugs must be present
+            -Defining plugB for a single cylinder—only plugA is allowed
+        428:
+          $ref: '#/components/responses/428_if_match_header_missing'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - OpenId:
+            - CYLINDER:FULL
 
   /administrator/operating-company/{operating_company_code}/system/{system_name}/property/{property_id}:
     get:
@@ -3264,7 +3340,7 @@ components:
         name:
           type: string
           minLength: 0
-          maxLength: 255
+          maxLength: 100
     CylinderGroup:
       type: object
       properties:
@@ -3276,7 +3352,7 @@ components:
         name:
           type: string
           minLength: 0
-          maxLength: 255
+          maxLength: 100
     KeyHolder:
       type: object
       properties:
@@ -4527,6 +4603,42 @@ components:
       allOf:
         - $ref: '#/components/schemas/Cylinder'
 
+    CylinderDetailsUpdate:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/CylinderUpdate'
+
+    CylinderUpdate:
+      title: 'Cylinder'
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+          pattern: "^[^\\s](?:.*[^\\s])?$"
+          description: 'Name can not start or end with whitespace'
+          example: 'New name for cylinder'
+        location:
+          type: string
+          minLength: 0
+          maxLength: 255
+        lengthSideA:
+          type: string
+          minLength: 0
+          maxLength: 255
+        lengthSideB:
+          type: string
+          minLength: 0
+          maxLength: 255
+        plugA:
+          $ref: '#/components/schemas/PlugUpdate'
+        plugB:
+          description:
+            For double cylinders, both plugA and plugB must be included together — neither can be modified independently.
+            For single cylinders, only plugA must be included; plugB must not be present in the request.
+          $ref: '#/components/schemas/PlugUpdate'
+
     Cylinder:
       title: 'Cylinder'
       type: object
@@ -4555,10 +4667,14 @@ components:
           type: integer
           nullable: true
         lengthSideA:
-          type: integer
+          type: string
+          minLength: 0
+          maxLength: 255
           nullable: true
         lengthSideB:
-          type: integer
+          type: string
+          minLength: 0
+          maxLength: 255
           nullable: true
         plugA:
           oneOf:
@@ -4579,6 +4695,16 @@ components:
         - lengthSideB
         - plugA
 
+    PlugUpdate:
+      type: object
+      properties:
+        domainUuid:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+      required:
+        - domainUuid
     MechanicalPlug:
       title: 'Mechanical Plug'
       type: object
@@ -4784,6 +4910,7 @@ components:
           CWM.05.008,
           CWM.05.009,
           CWM.05.010,
+          CWM.05.011,
         ]
       description: >
         CWM internal code meaning: <ul>
@@ -4840,6 +4967,7 @@ components:
         <li>CWM.05.008 - Invalid assignment: not sufficient memory on key.</li>
         <li>CWM.05.009 - The cylinder programming job is assigned to another key.</li>
         <li>CWM.05.010 - The specified cylinder does not exist or does not belong to the property.</li>
+        <li>CWM.05.011 - Invalid assignment: no active job found for cylinder plug.</li>
         </ul>
       example:
         code: CWM.01.001
