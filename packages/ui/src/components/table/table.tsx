@@ -125,10 +125,10 @@ export const Table = <TData extends RowData & { uuid: string }>({
             alignSelf="flex-end"
             size="sm"
             variant="solid"
-            bg="{colors.blackAlpha.200}"
-            color="{colors.brand.600}"
-            border="1px solid {colors.blackAlpha.400}"
-            _hover={{ bg: '{colors.blackAlpha.300}' }}
+            bg="blackAlpha.200"
+            color="brand.600"
+            border="1px solid blackAlpha.400"
+            _hover={{ bg: 'blackAlpha.300' }}
             data-testid="table-customize-button"
           >
             <CustomizeIcon flexShrink={0} fill="primary.light" color="transparent" />

@@ -3,7 +3,7 @@ import { useTranslation } from '@roar/locales'
 import './404-page.css'
 import { basePath } from '@/constants'
 
-const NotFoundPage = (): JSX.Element => {
+const NotFoundPage = () => {
   const { t } = useTranslation()
   return (
     <div className="container">

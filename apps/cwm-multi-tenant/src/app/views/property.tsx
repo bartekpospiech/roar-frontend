@@ -1,7 +1,7 @@
 import { useTranslation } from '@roar/locales'
 import { Breadcrumb, Container, Heading } from '@roar/ui'
 import { createBreadcrumbPaths } from '@roar/utils'
-import { useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router'
 
 import { PropertyDetailsTabs } from '@/components'
 

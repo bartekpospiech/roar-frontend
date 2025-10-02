@@ -48,17 +48,11 @@ export const checkboxRecipe = defineSlotRecipe({
         control: {
           boxSize: 6,
           _checked: {
-            bgColor: '{colors.brand.600}',
+            bg: '{colors.brand.600}',
             borderColor: '{colors.brand.600}',
             _hover: {
               bg: '{colors.brand.700}',
               borderColor: '{colors.brand.700}',
-            },
-          },
-          _indeterminate: {
-            _checked: {
-              bgColor: '{colors.brand.600}',
-              borderColor: '{colors.brand.600}',
             },
           },
         },

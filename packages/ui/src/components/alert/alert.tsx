@@ -3,7 +3,7 @@ import { AlertRootProps, Alert as ChakraAlert } from '@chakra-ui/react'
 interface AlertProps extends AlertRootProps {
   title: string
   description?: string
-  icon?: React.ReactNode | JSX.Element
+  icon?: React.ReactNode | React.JSX.Element
 }
 
 export const Alert = (props: AlertProps) => {

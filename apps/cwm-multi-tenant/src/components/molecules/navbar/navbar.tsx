@@ -11,7 +11,7 @@ import {
 import { useTranslation } from '@roar/locales'
 import { Box, Button, CloseButton, Flex, Separator, Stack, Tag, Text, useMediaQuery } from '@roar/ui'
 import { useDeferredValue, useEffect, useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import { NavLink } from 'react-router'
 
 import { AppRoute, requiredPermissions } from '@/app/routes'
 import { ProtectedComponent } from '@/components'
@@ -22,7 +22,7 @@ import { buttonStyles } from './navbar-styles'
 import { Views } from './navbar.enum'
 import { navbarSchema } from './navbar.schema'
 
-export const Navbar = (): JSX.Element => {
+export const Navbar = () => {
   const { t } = useTranslation('translation')
   const [isLargeDesktop] = useMediaQuery(['(min-width: 1440px)'])
   const defferedIsLargeDesktop = useDeferredValue(isLargeDesktop)

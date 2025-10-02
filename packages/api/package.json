@@ -13,9 +13,9 @@
     "@roar/eslint-config": "*",
     "@roar/typescript-config": "*",
     "@roar/utils": "*",
-    "axios": "^1.7.2",
-    "swagger-typescript-api": "^13.2.7",
-    "typescript": "^5.4.5"
+    "axios": "^1.12.2",
+    "swagger-typescript-api": "^13.2.13",
+    "typescript": "^5.9.2"
   },
   "publishConfig": {
     "registry": "https://sourcery.assaabloy.net/api/v4/projects/3877/packages/npm/"

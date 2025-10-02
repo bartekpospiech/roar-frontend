@@ -1,4 +1,4 @@
-import { useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router'
 
 export const useTableFilters = ({ type = [], status = [] }: { type?: string[]; status?: string[] }) => {
   const [, setSearchParams] = useSearchParams()

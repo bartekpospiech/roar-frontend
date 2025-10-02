@@ -7,7 +7,7 @@ import { useTabsNavigation } from '@/hooks'
 
 import { PropertyDetailsTabsSchema } from './property-details-tabs.schema'
 
-export const PropertyDetailsTabs = (): JSX.Element => {
+export const PropertyDetailsTabs = () => {
   const { t } = useTranslation('properties')
   const [propertyEditMode, setPropertyEditMode] = useState(false)
   const { currentTab, handleTabChange } = useTabsNavigation({ defaultValue: '0' })

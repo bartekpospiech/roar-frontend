@@ -1,4 +1,5 @@
 import onlyWarn from 'eslint-plugin-only-warn'
+import turboConfig from 'eslint-config-turbo/flat'
 import globals from 'globals'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -20,7 +21,8 @@ export default [
   {
     ignores: ['**/.*.mjs', '**/.*.js', '**/node_modules/', '**/dist/'],
   },
-  ...compat.extends('eslint:recommended', 'prettier', 'eslint-config-turbo'),
+  ...turboConfig,
+  ...compat.extends('eslint:recommended', 'prettier'),
   {
     plugins: {
       'only-warn': onlyWarn,

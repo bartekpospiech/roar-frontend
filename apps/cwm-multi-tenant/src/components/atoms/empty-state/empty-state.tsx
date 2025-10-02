@@ -3,8 +3,8 @@ import { Flex, Text } from '@roar/ui'
 type EmptyStateProps = {
   title: string
   description: string
-  image: JSX.Element
-  action?: JSX.Element
+  image: React.JSX.Element
+  action?: React.JSX.Element
 }
 
 export const EmptyState = ({ title, description, image, action }: EmptyStateProps) => {

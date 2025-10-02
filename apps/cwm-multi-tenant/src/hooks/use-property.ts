@@ -13,7 +13,7 @@ import { toaster } from '@roar/ui'
 import { getActivateMobileManagerError, getDeactivateMobileManagerError, getEditPropertyError } from '@roar/utils'
 import { transformArrayToObject } from '@roar/utils'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { useRecoilValue } from 'recoil'
+import { useAtomValue } from 'jotai'
 
 import { searchFormState } from '@/store'
 
@@ -32,7 +32,7 @@ export const useProperty = ({
   sortOrderFilter: string
   statusFilter: string[]
 }) => {
-  const searchForm = useRecoilValue(searchFormState)
+  const searchForm = useAtomValue(searchFormState)
 
   const { data, error, isError, isSuccess, isPending } = useQuery({
     queryFn: () =>

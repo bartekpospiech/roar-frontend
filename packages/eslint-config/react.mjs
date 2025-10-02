@@ -3,6 +3,7 @@ import onlyWarn from 'eslint-plugin-only-warn'
 import importPlugin from 'eslint-plugin-import'
 import prettier from 'eslint-plugin-prettier'
 import typescriptEslint from '@typescript-eslint/eslint-plugin'
+import turboConfig from 'eslint-config-turbo/flat'
 import globals from 'globals'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -24,10 +25,10 @@ export default [
   {
     ignores: ['**/.*.mjs', '**/.*.js', '**/node_modules/', '**/dist/'],
   },
+  ...turboConfig,
   ...compat.extends(
     'eslint:recommended',
     'prettier',
-    'eslint-config-turbo',
     'plugin:prettier/recommended',
     'plugin:@typescript-eslint/recommended'
   ),
@@ -61,7 +62,6 @@ export default [
       },
     },
     rules: {
-      indent: ['error', 2, { SwitchCase: 1 }],
       'linebreak-style': ['error', 'unix'],
       'import/order': [
         'error',

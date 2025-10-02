@@ -25,16 +25,16 @@ import {
   useTablePagination,
 } from '@roar/ui'
 import { cylinderSearchOptions, formatLabel, variantMap } from '@roar/utils'
+import { useAtomValue } from 'jotai'
 import { useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
-import { useRecoilValue } from 'recoil'
+import { useSearchParams } from 'react-router'
 
 import { CylinderListFilters, EmptyState, SearchForm } from '@/components'
 import { basePath } from '@/constants'
 import { useCylinders } from '@/hooks'
 import { searchFormState } from '@/store'
 
-export const JobStatusIconMap: Record<string, JSX.Element | null> = {
+export const JobStatusIconMap: Record<string, React.JSX.Element | null> = {
   CREATED: <CogWheelIcon fill="primary.light" color="transparent" />,
   STARTED: <CogWheelIcon fill="transparent" color="primary.light" />,
   DONE: <StatusFinishedIcon color="transparent" />,
@@ -47,8 +47,8 @@ export const JobStatusIconMap: Record<string, JSX.Element | null> = {
   OVERFLOWED: <StatusOverflowIcon color="transparent" />,
 }
 
-const CylinderList = (): JSX.Element => {
-  const searchForm = useRecoilValue(searchFormState)
+const CylinderList = () => {
+  const searchForm = useAtomValue(searchFormState)
   const { t } = useTranslation('cylinders')
   const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
   const { open, onOpen, onClose } = useDisclosure()

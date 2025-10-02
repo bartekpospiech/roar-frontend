@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 import { priorities } from './request-audit-trail.schema'
 
-export const RequestAuditTrail = (): JSX.Element => {
+export const RequestAuditTrail = () => {
   const { t } = useTranslation(['cylinders', 'translation'])
   const [isOpen, setIsOpen] = useState(false)
   const toggleModal = () => {

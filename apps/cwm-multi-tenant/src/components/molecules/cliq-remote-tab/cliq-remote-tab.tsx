@@ -8,7 +8,7 @@ type CLIQRemoteTabProps = {
   data: SystemSettings['remoteSettings']
 }
 
-export const CLIQRemoteTab = ({ data }: CLIQRemoteTabProps): JSX.Element => {
+export const CLIQRemoteTab = ({ data }: CLIQRemoteTabProps) => {
   const { t } = useTranslation('settings')
 
   const certStatusMap: Record<

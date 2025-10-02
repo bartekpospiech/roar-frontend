@@ -14,11 +14,11 @@ import {
   Text,
 } from '@roar/ui'
 import { formatLabel, variantMap } from '@roar/utils'
-import { useParams } from 'react-router-dom'
+import { useParams } from 'react-router'
 
 import { useSingleCylinder } from '@/hooks'
 
-export const CylinderInformationTab = (): JSX.Element => {
+export const CylinderInformationTab = () => {
   const { uuid } = useParams<{ uuid: string }>()
   const { t } = useTranslation(['cylinders', 'translation'])
   if (!uuid) {

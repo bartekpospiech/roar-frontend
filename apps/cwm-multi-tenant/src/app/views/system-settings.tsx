@@ -1,11 +1,11 @@
 import { Breadcrumb, Container } from '@roar/ui'
 import { createBreadcrumbPaths } from '@roar/utils'
 import { useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router'
 
 import { SystemSettingsEditHeader, SystemSettingsHeader, SystemSettingsTabs } from '@/components'
 
-const SystemSettings = (): JSX.Element => {
+const SystemSettings = () => {
   const { pathname } = useLocation()
   const [settingsEditMode, setSettingsEditMode] = useState(false)
   return (
