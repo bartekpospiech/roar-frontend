@@ -48,7 +48,7 @@ export const KeyBox = () => {
       <Popover
         buttonTrigger={
           <Box>
-            <Button variant="ghost">
+            <Button variant="ghost" data-testid="key-box-popover-button">
               <ChevronDownIcon fill="primary.light" mt={2} />
             </Button>
           </Box>
@@ -56,7 +56,7 @@ export const KeyBox = () => {
         positioning={{ placement: 'bottom-end' }}
         lazyLoad
       >
-        <Stack>
+        <Stack data-testid="key-box-popover">
           <Box>
             <Text fontSize="xs" color="blackAlpha.700">
               {t('c_key_slot')}
@@ -69,7 +69,7 @@ export const KeyBox = () => {
                     <Text fontSize="sm" fontWeight="bold">
                       {t('marking')}
                     </Text>
-                    <Text fontSize="sm" truncate lineClamp={1} maxW="140px">
+                    <Text fontSize="sm" truncate lineClamp={1} maxW="140px" data-testid="extended-slot1-marking">
                       {!isUnknownKey(data?.key1) ? data?.key1?.marking : t('unknown_key')}
                     </Text>
                   </Flex>
@@ -78,7 +78,7 @@ export const KeyBox = () => {
                   <Text fontSize="sm" fontWeight="bold">
                     {t('name')}
                   </Text>
-                  <Text fontSize="sm" truncate lineClamp={1} maxW="140px">
+                  <Text fontSize="sm" truncate lineClamp={1} maxW="140px" data-testid="extended-slot1-name">
                     {!isUnknownKey(data?.key1) ? data?.key1?.name : t('unknown_key')}
                   </Text>
                 </Flex>
@@ -100,6 +100,7 @@ export const KeyBox = () => {
                     status="warning"
                     my={2}
                     icon={<ErrorAlertIcon fill="warning" w={6} h={6} />}
+                    data-testid="firmware-mismatch-alert"
                   />
                 )}
                 <Flex gap={8} direction="row">
@@ -109,7 +110,7 @@ export const KeyBox = () => {
                       <Text fontSize="sm" fontWeight="bold">
                         {t('marking')}
                       </Text>
-                      <Text fontSize="sm" truncate lineClamp={1} maxW="140px">
+                      <Text fontSize="sm" truncate lineClamp={1} maxW="140px" data-testid="extended-slot2-marking">
                         {isSuccessKey(data?.key2) ? data?.key2?.marking : t('unknown_key')}
                       </Text>
                     </Flex>
@@ -119,7 +120,7 @@ export const KeyBox = () => {
                       <Text fontSize="sm" fontWeight="bold">
                         {t('name')}
                       </Text>
-                      <Text fontSize="sm" truncate lineClamp={1} maxW="140px">
+                      <Text fontSize="sm" truncate lineClamp={1} maxW="140px" data-testid="extended-slot2-name">
                         {isSuccessKey(data?.key2) ? data?.key2?.name : t('unknown_key')}
                       </Text>
                     </Flex>

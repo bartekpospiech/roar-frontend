@@ -3,7 +3,7 @@ import { test as base, expect } from '@playwright/test'
 import { basicInfoMock, cookieAuthenticated, extendedInfoMock, systemSessionFactory, systemSessionMock } from '@/mocks'
 import { propertyFactory } from '@/mocks/property-factory'
 
-import { PropertyDetails } from './pom/index.js'
+import { PropertyDetails } from './pom'
 
 const test = base.extend<{ propertyDetails: PropertyDetails }>({
   propertyDetails: async ({ page }, use) => {
