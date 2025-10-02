@@ -336,8 +336,16 @@ export interface Cylinder {
    * @maxLength 255
    */
   cylinderModel: string | null
-  lengthSideA: number | null
-  lengthSideB: number | null
+  /**
+   * @minLength 0
+   * @maxLength 255
+   */
+  lengthSideA: string | null
+  /**
+   * @minLength 0
+   * @maxLength 255
+   */
+  lengthSideB: string | null
   lineNumber: number | null
   /**
    * @minLength 0
@@ -361,10 +369,12 @@ export interface Cylinder {
 
 export type CylinderDetails = Cylinder
 
+export type CylinderDetailsUpdate = CylinderUpdate
+
 export interface CylinderGroup {
   /**
    * @minLength 0
-   * @maxLength 255
+   * @maxLength 100
    */
   name?: string
   /**
@@ -440,10 +450,40 @@ export enum CylinderType {
   MECHANICAL = 'MECHANICAL',
 }
 
-export interface Domain {
+/** Cylinder */
+export interface CylinderUpdate {
   /**
    * @minLength 0
    * @maxLength 255
+   */
+  lengthSideA?: string
+  /**
+   * @minLength 0
+   * @maxLength 255
+   */
+  lengthSideB?: string
+  /**
+   * @minLength 0
+   * @maxLength 255
+   */
+  location?: string
+  /**
+   * Name can not start or end with whitespace
+   * @minLength 1
+   * @maxLength 100
+   * @pattern ^[^\s](?:.*[^\s])?$
+   * @example "New name for cylinder"
+   */
+  name?: string
+  plugA?: PlugUpdate
+  /** For double cylinders, both plugA and plugB must be included together — neither can be modified independently. For single cylinders, only plugA must be included; plugB must not be present in the request. */
+  plugB?: PlugUpdate
+}
+
+export interface Domain {
+  /**
+   * @minLength 0
+   * @maxLength 100
    */
   name?: string
   /**
@@ -636,7 +676,7 @@ export interface EmployeeResult {
 }
 
 /**
- * CWM internal code meaning: <ul> <li>CWM.00.000 - Generic CWM error.</li> <li>CWM.01.000 - Generic login error.</li> <li>CWM.01.001 - An already started login attempt discovered for the same certificate.</li> <li>CWM.01.002 - Multiple pairing requests.</li> <li>CWM.01.003 - Communication with the key failed.</li> <li>CWM.02.000 - Generic local PD error.</li> <li>CWM.02.001 - The request timed out.</li> <li>CWM.02.002 - C-key is not in the C-key port, insert C-key used during login!</li> <li>CWM.02.003 - No key in the user key port.</li> <li>CWM.02.004 - C-key in C-key port belongs to another system, insert C-key used during login!</li> <li>CWM.02.005 - Key in the user key port belongs to a different system.</li> <li>CWM.02.006 - The battery level of the key in the user key port is critically low, the battery must be replaced.</li> <li>CWM.02.007 - The battery level of the key in the user key port is low.</li> <li>CWM.02.008 - Time and date is not set in the key, program time settings on this key to make sure the key works correctly.</li> <li>CWM.02.009 - The key in the first port of the programming device is not a C-key.</li> <li>CWM.03.000 - Generic programming error.</li> <li>CWM.03.001 - The C-key contained unknown tasks. Unrecognised tasks will be removed from the C-key.</li> <li>CWM.03.002 - Not all tasks were downloaded successfully, the tasks will be deleted from the C-key.</li> <li>CWM.03.003 - An error occurred when communicating with the programming device.</li> <li>CWM.03.004 - Wrong user key is inserted in the programming device.</li> <li>CWM.03.005 - Wrong c-key is inserted in the programming device.</li> <li>CWM.03.006 - Failed to read user key.</li> <li>CWM.03.007 - An error occurred when processing the result from programming device.</li> <li>CWM.03.008 - C-key programming failed because the C-key does not have room for all the tasks.</li> <li>CWM.03.009 - The key is missing in the programming device.</li> <li>CWM.03.010 - The programming was interrupted and could not be completed.</li> <li>CWM.03.011 - Out of memory</li> <li>CWM.03.012 - The programming was interrupted and could not be completed.</li> <li>CWM.03.013 - C-key not found. Make sure the key is properly inserted into the programming device.</li> <li>CWM.03.014 - Incorrect PIN. Note that the c-key will be locked after 5 incorrect attempts.</li> <li>CWM.03.015 - The PIN has been disabled. Use the PUK code to unlock the key (Settings -> C-key settings).</li> <li>CWM.03.016 - User key not found. Make sure the key is properly inserted into the programming device.</li> <li>CWM.03.017 - Incorrect PUK. Unlock failed. Note that the c-key will be permanently locked after 25 incorrect unlock attempts.</li> <li>CWM.04.000 - Generic job error.</li> <li>CWM.04.001 - Reading Audit trail from cylinder plug is disabled.</li> <li>CWM.04.002 - Cylinder plug has pending audit trail job.</li> <li>CWM.04.003 - Invalid job status. Only CREATED jobs can be cancelled.</li> <li>CWM.04.004 - Invalid job type.</li> <li>CWM.04.005 - Job not associated with the property.</li> <li>CWM.04.006 - Cylinder programming job assigned to a key.</li> <li>CWM.04.007 - Cancellation of key authorisation update job is unsupported.</li> <li>CWM.04.008 - Cancellation of key firmware upgrade job is unsupported.</li> <li>CWM.05.000 - Generic job assignment error.</li> <li>CWM.05.001 - Invalid assignment: Key does not exist.</li> <li>CWM.05.002 - Invalid assignment: Key is broken.</li> <li>CWM.05.003 - Invalid assignment: Key is blocked in cylinder.</li> <li>CWM.05.004 - Invalid assignment: job already assigned to another key.</li> <li>CWM.05.005 - Invalid assignment: no job can be assigned to the key.</li> <li>CWM.05.006 - Invalid assignment: no more than one READ_AUDIT_TRAIL job can be assigned to the key.</li> <li>CWM.05.007 - Invalid assignment: cylinder plug does not exist.</li> <li>CWM.05.008 - Invalid assignment: not sufficient memory on key.</li> <li>CWM.05.009 - The cylinder programming job is assigned to another key.</li> <li>CWM.05.010 - The specified cylinder does not exist or does not belong to the property.</li> </ul>
+ * CWM internal code meaning: <ul> <li>CWM.00.000 - Generic CWM error.</li> <li>CWM.01.000 - Generic login error.</li> <li>CWM.01.001 - An already started login attempt discovered for the same certificate.</li> <li>CWM.01.002 - Multiple pairing requests.</li> <li>CWM.01.003 - Communication with the key failed.</li> <li>CWM.02.000 - Generic local PD error.</li> <li>CWM.02.001 - The request timed out.</li> <li>CWM.02.002 - C-key is not in the C-key port, insert C-key used during login!</li> <li>CWM.02.003 - No key in the user key port.</li> <li>CWM.02.004 - C-key in C-key port belongs to another system, insert C-key used during login!</li> <li>CWM.02.005 - Key in the user key port belongs to a different system.</li> <li>CWM.02.006 - The battery level of the key in the user key port is critically low, the battery must be replaced.</li> <li>CWM.02.007 - The battery level of the key in the user key port is low.</li> <li>CWM.02.008 - Time and date is not set in the key, program time settings on this key to make sure the key works correctly.</li> <li>CWM.02.009 - The key in the first port of the programming device is not a C-key.</li> <li>CWM.03.000 - Generic programming error.</li> <li>CWM.03.001 - The C-key contained unknown tasks. Unrecognised tasks will be removed from the C-key.</li> <li>CWM.03.002 - Not all tasks were downloaded successfully, the tasks will be deleted from the C-key.</li> <li>CWM.03.003 - An error occurred when communicating with the programming device.</li> <li>CWM.03.004 - Wrong user key is inserted in the programming device.</li> <li>CWM.03.005 - Wrong c-key is inserted in the programming device.</li> <li>CWM.03.006 - Failed to read user key.</li> <li>CWM.03.007 - An error occurred when processing the result from programming device.</li> <li>CWM.03.008 - C-key programming failed because the C-key does not have room for all the tasks.</li> <li>CWM.03.009 - The key is missing in the programming device.</li> <li>CWM.03.010 - The programming was interrupted and could not be completed.</li> <li>CWM.03.011 - Out of memory</li> <li>CWM.03.012 - The programming was interrupted and could not be completed.</li> <li>CWM.03.013 - C-key not found. Make sure the key is properly inserted into the programming device.</li> <li>CWM.03.014 - Incorrect PIN. Note that the c-key will be locked after 5 incorrect attempts.</li> <li>CWM.03.015 - The PIN has been disabled. Use the PUK code to unlock the key (Settings -> C-key settings).</li> <li>CWM.03.016 - User key not found. Make sure the key is properly inserted into the programming device.</li> <li>CWM.03.017 - Incorrect PUK. Unlock failed. Note that the c-key will be permanently locked after 25 incorrect unlock attempts.</li> <li>CWM.04.000 - Generic job error.</li> <li>CWM.04.001 - Reading Audit trail from cylinder plug is disabled.</li> <li>CWM.04.002 - Cylinder plug has pending audit trail job.</li> <li>CWM.04.003 - Invalid job status. Only CREATED jobs can be cancelled.</li> <li>CWM.04.004 - Invalid job type.</li> <li>CWM.04.005 - Job not associated with the property.</li> <li>CWM.04.006 - Cylinder programming job assigned to a key.</li> <li>CWM.04.007 - Cancellation of key authorisation update job is unsupported.</li> <li>CWM.04.008 - Cancellation of key firmware upgrade job is unsupported.</li> <li>CWM.05.000 - Generic job assignment error.</li> <li>CWM.05.001 - Invalid assignment: Key does not exist.</li> <li>CWM.05.002 - Invalid assignment: Key is broken.</li> <li>CWM.05.003 - Invalid assignment: Key is blocked in cylinder.</li> <li>CWM.05.004 - Invalid assignment: job already assigned to another key.</li> <li>CWM.05.005 - Invalid assignment: no job can be assigned to the key.</li> <li>CWM.05.006 - Invalid assignment: no more than one READ_AUDIT_TRAIL job can be assigned to the key.</li> <li>CWM.05.007 - Invalid assignment: cylinder plug does not exist.</li> <li>CWM.05.008 - Invalid assignment: not sufficient memory on key.</li> <li>CWM.05.009 - The cylinder programming job is assigned to another key.</li> <li>CWM.05.010 - The specified cylinder does not exist or does not belong to the property.</li> <li>CWM.05.011 - Invalid assignment: no active job found for cylinder plug.</li> </ul>
  * @example {"code":"CWM.01.001"}
  */
 export enum ErrorCode {
@@ -693,6 +733,7 @@ export enum ErrorCode {
   CWM05008 = 'CWM.05.008',
   CWM05009 = 'CWM.05.009',
   CWM05010 = 'CWM.05.010',
+  CWM05011 = 'CWM.05.011',
 }
 
 /**
@@ -700,7 +741,7 @@ export enum ErrorCode {
  * @example {"code":"CWM.01.001","message":"An already started login attempt discovered for the same certificate."}
  */
 export interface ErrorResponse {
-  /** CWM internal code meaning: <ul> <li>CWM.00.000 - Generic CWM error.</li> <li>CWM.01.000 - Generic login error.</li> <li>CWM.01.001 - An already started login attempt discovered for the same certificate.</li> <li>CWM.01.002 - Multiple pairing requests.</li> <li>CWM.01.003 - Communication with the key failed.</li> <li>CWM.02.000 - Generic local PD error.</li> <li>CWM.02.001 - The request timed out.</li> <li>CWM.02.002 - C-key is not in the C-key port, insert C-key used during login!</li> <li>CWM.02.003 - No key in the user key port.</li> <li>CWM.02.004 - C-key in C-key port belongs to another system, insert C-key used during login!</li> <li>CWM.02.005 - Key in the user key port belongs to a different system.</li> <li>CWM.02.006 - The battery level of the key in the user key port is critically low, the battery must be replaced.</li> <li>CWM.02.007 - The battery level of the key in the user key port is low.</li> <li>CWM.02.008 - Time and date is not set in the key, program time settings on this key to make sure the key works correctly.</li> <li>CWM.02.009 - The key in the first port of the programming device is not a C-key.</li> <li>CWM.03.000 - Generic programming error.</li> <li>CWM.03.001 - The C-key contained unknown tasks. Unrecognised tasks will be removed from the C-key.</li> <li>CWM.03.002 - Not all tasks were downloaded successfully, the tasks will be deleted from the C-key.</li> <li>CWM.03.003 - An error occurred when communicating with the programming device.</li> <li>CWM.03.004 - Wrong user key is inserted in the programming device.</li> <li>CWM.03.005 - Wrong c-key is inserted in the programming device.</li> <li>CWM.03.006 - Failed to read user key.</li> <li>CWM.03.007 - An error occurred when processing the result from programming device.</li> <li>CWM.03.008 - C-key programming failed because the C-key does not have room for all the tasks.</li> <li>CWM.03.009 - The key is missing in the programming device.</li> <li>CWM.03.010 - The programming was interrupted and could not be completed.</li> <li>CWM.03.011 - Out of memory</li> <li>CWM.03.012 - The programming was interrupted and could not be completed.</li> <li>CWM.03.013 - C-key not found. Make sure the key is properly inserted into the programming device.</li> <li>CWM.03.014 - Incorrect PIN. Note that the c-key will be locked after 5 incorrect attempts.</li> <li>CWM.03.015 - The PIN has been disabled. Use the PUK code to unlock the key (Settings -> C-key settings).</li> <li>CWM.03.016 - User key not found. Make sure the key is properly inserted into the programming device.</li> <li>CWM.03.017 - Incorrect PUK. Unlock failed. Note that the c-key will be permanently locked after 25 incorrect unlock attempts.</li> <li>CWM.04.000 - Generic job error.</li> <li>CWM.04.001 - Reading Audit trail from cylinder plug is disabled.</li> <li>CWM.04.002 - Cylinder plug has pending audit trail job.</li> <li>CWM.04.003 - Invalid job status. Only CREATED jobs can be cancelled.</li> <li>CWM.04.004 - Invalid job type.</li> <li>CWM.04.005 - Job not associated with the property.</li> <li>CWM.04.006 - Cylinder programming job assigned to a key.</li> <li>CWM.04.007 - Cancellation of key authorisation update job is unsupported.</li> <li>CWM.04.008 - Cancellation of key firmware upgrade job is unsupported.</li> <li>CWM.05.000 - Generic job assignment error.</li> <li>CWM.05.001 - Invalid assignment: Key does not exist.</li> <li>CWM.05.002 - Invalid assignment: Key is broken.</li> <li>CWM.05.003 - Invalid assignment: Key is blocked in cylinder.</li> <li>CWM.05.004 - Invalid assignment: job already assigned to another key.</li> <li>CWM.05.005 - Invalid assignment: no job can be assigned to the key.</li> <li>CWM.05.006 - Invalid assignment: no more than one READ_AUDIT_TRAIL job can be assigned to the key.</li> <li>CWM.05.007 - Invalid assignment: cylinder plug does not exist.</li> <li>CWM.05.008 - Invalid assignment: not sufficient memory on key.</li> <li>CWM.05.009 - The cylinder programming job is assigned to another key.</li> <li>CWM.05.010 - The specified cylinder does not exist or does not belong to the property.</li> </ul> */
+  /** CWM internal code meaning: <ul> <li>CWM.00.000 - Generic CWM error.</li> <li>CWM.01.000 - Generic login error.</li> <li>CWM.01.001 - An already started login attempt discovered for the same certificate.</li> <li>CWM.01.002 - Multiple pairing requests.</li> <li>CWM.01.003 - Communication with the key failed.</li> <li>CWM.02.000 - Generic local PD error.</li> <li>CWM.02.001 - The request timed out.</li> <li>CWM.02.002 - C-key is not in the C-key port, insert C-key used during login!</li> <li>CWM.02.003 - No key in the user key port.</li> <li>CWM.02.004 - C-key in C-key port belongs to another system, insert C-key used during login!</li> <li>CWM.02.005 - Key in the user key port belongs to a different system.</li> <li>CWM.02.006 - The battery level of the key in the user key port is critically low, the battery must be replaced.</li> <li>CWM.02.007 - The battery level of the key in the user key port is low.</li> <li>CWM.02.008 - Time and date is not set in the key, program time settings on this key to make sure the key works correctly.</li> <li>CWM.02.009 - The key in the first port of the programming device is not a C-key.</li> <li>CWM.03.000 - Generic programming error.</li> <li>CWM.03.001 - The C-key contained unknown tasks. Unrecognised tasks will be removed from the C-key.</li> <li>CWM.03.002 - Not all tasks were downloaded successfully, the tasks will be deleted from the C-key.</li> <li>CWM.03.003 - An error occurred when communicating with the programming device.</li> <li>CWM.03.004 - Wrong user key is inserted in the programming device.</li> <li>CWM.03.005 - Wrong c-key is inserted in the programming device.</li> <li>CWM.03.006 - Failed to read user key.</li> <li>CWM.03.007 - An error occurred when processing the result from programming device.</li> <li>CWM.03.008 - C-key programming failed because the C-key does not have room for all the tasks.</li> <li>CWM.03.009 - The key is missing in the programming device.</li> <li>CWM.03.010 - The programming was interrupted and could not be completed.</li> <li>CWM.03.011 - Out of memory</li> <li>CWM.03.012 - The programming was interrupted and could not be completed.</li> <li>CWM.03.013 - C-key not found. Make sure the key is properly inserted into the programming device.</li> <li>CWM.03.014 - Incorrect PIN. Note that the c-key will be locked after 5 incorrect attempts.</li> <li>CWM.03.015 - The PIN has been disabled. Use the PUK code to unlock the key (Settings -> C-key settings).</li> <li>CWM.03.016 - User key not found. Make sure the key is properly inserted into the programming device.</li> <li>CWM.03.017 - Incorrect PUK. Unlock failed. Note that the c-key will be permanently locked after 25 incorrect unlock attempts.</li> <li>CWM.04.000 - Generic job error.</li> <li>CWM.04.001 - Reading Audit trail from cylinder plug is disabled.</li> <li>CWM.04.002 - Cylinder plug has pending audit trail job.</li> <li>CWM.04.003 - Invalid job status. Only CREATED jobs can be cancelled.</li> <li>CWM.04.004 - Invalid job type.</li> <li>CWM.04.005 - Job not associated with the property.</li> <li>CWM.04.006 - Cylinder programming job assigned to a key.</li> <li>CWM.04.007 - Cancellation of key authorisation update job is unsupported.</li> <li>CWM.04.008 - Cancellation of key firmware upgrade job is unsupported.</li> <li>CWM.05.000 - Generic job assignment error.</li> <li>CWM.05.001 - Invalid assignment: Key does not exist.</li> <li>CWM.05.002 - Invalid assignment: Key is broken.</li> <li>CWM.05.003 - Invalid assignment: Key is blocked in cylinder.</li> <li>CWM.05.004 - Invalid assignment: job already assigned to another key.</li> <li>CWM.05.005 - Invalid assignment: no job can be assigned to the key.</li> <li>CWM.05.006 - Invalid assignment: no more than one READ_AUDIT_TRAIL job can be assigned to the key.</li> <li>CWM.05.007 - Invalid assignment: cylinder plug does not exist.</li> <li>CWM.05.008 - Invalid assignment: not sufficient memory on key.</li> <li>CWM.05.009 - The cylinder programming job is assigned to another key.</li> <li>CWM.05.010 - The specified cylinder does not exist or does not belong to the property.</li> <li>CWM.05.011 - Invalid assignment: no active job found for cylinder plug.</li> </ul> */
   code?: ErrorCode
   message?: string
 }
@@ -1133,6 +1174,15 @@ export interface Permissions {
   TEMPORARY_ACCESS_GROUP?: PermissionLevel
   USER_ACCOUNT?: PermissionLevel
   VISITOR?: PermissionLevel
+}
+
+export interface PlugUpdate {
+  /**
+   * @format uuid
+   * @minLength 36
+   * @maxLength 36
+   */
+  domainUuid: string
 }
 
 /** @example {"uuid":"2ed16679-cb2b-4238-87d7-2c771508a35c","identifier":"property-1","email":"property-1@assaabloy.com","location":"Location 1","otherInformation":"Extra property info","rooms":"2+","managedBy":"ADMIN","status":"HANDED_OUT","address":{"street":"street 1","zipCode":"30-256","city":"Cracow"},"emailUnique":true,"tenant":{"uuid":"600dc99c-549a-4ed5-bcd3-99b816cc4121"}} */

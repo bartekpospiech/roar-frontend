@@ -1,6 +1,8 @@
-import { fetchCylinder, fetchCylinderList } from '@roar/api'
-import { transformArrayToObject } from '@roar/utils'
-import { useQuery } from '@tanstack/react-query'
+import { CylinderDetailsUpdate, editCylinder, fetchCylinder, fetchCylinderList, shouldRetry } from '@roar/api'
+import { useTranslation } from '@roar/locales'
+import { toaster } from '@roar/ui'
+import { getEditCylinderError, transformArrayToObject } from '@roar/utils'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { useAtomValue } from 'jotai'
 
 import { searchFormState } from '@/store'
@@ -48,4 +50,52 @@ export const useSingleCylinder = ({ uuid }: { uuid: string }) => {
   })
 
   return { data, error, status, isError, isSuccess, isPending }
+}
+
+export const useEditCylinder = ({
+  uuid,
+  ifMatch,
+  onSuccess,
+  onRevalidate,
+}: {
+  uuid: string
+  ifMatch: string
+  onSuccess: () => void
+  onRevalidate: () => void
+}) => {
+  const { t } = useTranslation('cylinders')
+  const { mutate, isPending } = useMutation({
+    mutationFn: (data: CylinderDetailsUpdate) => editCylinder({ uuid, ifMatch, data }),
+    retry: shouldRetry(2),
+    onSuccess: () => {
+      toaster.create({
+        description: t('edit_cylinder_form.success_description'),
+        type: 'success',
+        meta: {
+          closable: true,
+        },
+      })
+
+      onSuccess()
+    },
+    onError: (error: { status: number }) => {
+      const { description } = getEditCylinderError(error.status)
+
+      toaster.create({
+        description,
+        type: 'error',
+        meta: {
+          closable: true,
+        },
+      })
+
+      if (error.status === 412) {
+        onRevalidate()
+      }
+    },
+  })
+
+  const handleEditCylinder = (data: CylinderDetailsUpdate) => mutate(data)
+
+  return { handleEditCylinder, isPending }
 }

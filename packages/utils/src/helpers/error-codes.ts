@@ -111,3 +111,24 @@ export const getReportKeyBrokenError = (code: number) => {
       }
   }
 }
+
+export const getEditCylinderError = (code: number) => {
+  switch (code) {
+    case 404:
+      return {
+        description: i18n.t('edit_cylinder_form.error_404_description', { ns: 'cylinders' }),
+      }
+    case 412:
+      return {
+        description: i18n.t('edit_cylinder_form.error_412_description', { ns: 'cylinders' }),
+      }
+    case 428:
+      return {
+        description: i18n.t('edit_cylinder_form.error_428_description', { ns: 'cylinders' }),
+      }
+    default:
+      return {
+        description: i18n.t('edit_cylinder_form.generic_error_description', { ns: 'cylinders' }),
+      }
+  }
+}

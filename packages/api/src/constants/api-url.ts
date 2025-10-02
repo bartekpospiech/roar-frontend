@@ -52,6 +52,8 @@ export const cylinderListUrl = () =>
   `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/cylinder/search`
 export const cylinderUrl = ({ uuid }: { uuid: string }) =>
   `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/cylinder/${uuid}`
+export const editCylinderUrl = ({ uuid }: { uuid: string }) =>
+  `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/cylinder/${uuid}`
 
 //local-pd api urls
 export const localPdBasicInfoUrl = () =>

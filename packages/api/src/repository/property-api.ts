@@ -2,13 +2,7 @@ import { activateMobileManagerUrl, deactivateMobileManagerUrl, editPropertyUrl }
 import { propertyListUrl, propertyUrl, resendEmailUrl } from '../constants'
 
 import { request } from '../utils'
-import {
-  Methods,
-  PropertyDetails,
-  PropertyDetailsUpdateRequest,
-  PropertyResult,
-  SearchPropertyResponse,
-} from '../types'
+import { Methods, PropertyDetails, PropertyDetailsUpdateRequest, SearchPropertyResponse } from '../types'
 
 type PropertyListRequest = {
   limit: number

@@ -1,15 +1,18 @@
-import {
-  CylinderDoubleABIcon,
-  CylinderDoubleAIcon,
-  CylinderDoubleBIcon,
-  CylinderDoubleEMIcon,
-  CylinderDoubleMEIcon,
-  CylinderEIcon,
-  CylinderMIcon,
-  EditIcon,
-} from '@roar/icons'
+import { EditIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Button, Flex, Heading, Separator, Spinner, Stack, Tag, Text } from '@roar/ui'
+import {
+  Box,
+  Button,
+  CylinderIcon,
+  CylinderSideIcon,
+  Flex,
+  Heading,
+  Separator,
+  Spinner,
+  Stack,
+  Tag,
+  Text,
+} from '@roar/ui'
 import { formatLabel, variantMap } from '@roar/utils'
 import { useParams } from 'react-router'
 
@@ -31,20 +34,6 @@ export const CylinderInformationTab = () => {
     )
   }
 
-  let icon
-  if (data?.plugB) {
-    if (data.plugA.type === 'ELECTRONIC' && data.plugB.type === 'ELECTRONIC') {
-      icon = <CylinderDoubleABIcon color="transparent" w={16} h={16} />
-    } else if (data.plugA.type === 'ELECTRONIC' && data.plugB.type === 'MECHANICAL') {
-      icon = <CylinderDoubleEMIcon color="transparent" w={16} h={16} />
-    } else {
-      icon = <CylinderDoubleMEIcon color="transparent" w={16} h={16} />
-    }
-  } else if (data.plugA.type === 'ELECTRONIC') {
-    icon = <CylinderEIcon color="transparent" w={16} h={16} />
-  } else {
-    icon = <CylinderMIcon color="transparent" w={16} h={16} />
-  }
   const valueStatus = data.status
   const variant = variantMap[valueStatus]
 
@@ -52,7 +41,13 @@ export const CylinderInformationTab = () => {
     <Stack direction="row" gap={6} w="full" my={6} alignItems="stretch">
       <Flex direction="column" justifyContent="flex-start" alignItems="center">
         <Flex direction="initial" justifyContent="center" alignItems="center" mt="0px" zIndex={2}>
-          {icon}
+          <CylinderIcon
+            doubleCylinder={!!data?.plugB}
+            sideA={data?.plugA.type}
+            sideB={data?.plugB?.type}
+            w={16}
+            h={16}
+          />
         </Flex>
         <Flex
           direction="column"
@@ -94,7 +89,7 @@ export const CylinderInformationTab = () => {
                 {t('location')}
               </Heading>
               <Text fontSize="sm" mb={4}>
-                {data.location}
+                {data?.location !== '' ? data.location : ''}
               </Text>
               {data.plugA && 'group' in data.plugA && data.plugA.group?.name && (
                 <>
@@ -110,13 +105,7 @@ export const CylinderInformationTab = () => {
                 {t('cylinder_model')}
               </Heading>
               <Text fontSize="sm" mb={4}>
-                {data.cylinderModel || 'Cylinder model not specified'}
-              </Text>
-              <Heading fontSize="sm" mb={2}>
-                {t('length')}
-              </Heading>
-              <Text fontSize="sm" mb={4}>
-                {data.lengthSideA && data.lengthSideB ? data.lengthSideA + data.lengthSideB : 'Length not specified'}
+                {data.cylinderModel || t('model_not_specified')}
               </Text>
             </Flex>
             <Flex direction="column" flex="1">
@@ -128,9 +117,9 @@ export const CylinderInformationTab = () => {
                   {t('type')}
                 </Heading>
                 <Flex alignItems="center" mb={4}>
-                  <CylinderDoubleAIcon color="transparent" />
+                  <CylinderSideIcon side="LEFT" sideA={data.plugA.type} sideB={data.plugB?.type} />
                   <Text fontSize="sm" ml={2}>
-                    {t(data.plugA.type)}
+                    {t(data.plugA.type.toLowerCase())}
                   </Text>
                 </Flex>
                 <Heading fontSize="sm" mb={2}>
@@ -139,13 +128,13 @@ export const CylinderInformationTab = () => {
                 <Text fontSize="sm" mb={4}>
                   {'firmware' in data.plugA && data.plugA.firmware !== null
                     ? data.plugA.firmware
-                    : t('uknown', { ns: 'translation' })}
+                    : t('unknown', { ns: 'translation' })}
                 </Text>
                 <Heading fontSize="sm" mb={2}>
-                  {t('base_time_zone')}
+                  {t('length')}
                 </Heading>
                 <Text fontSize="sm" mb={4}>
-                  Europe/Warsaw
+                  {data.lengthSideA !== null ? data.lengthSideA : t('length_not_specified')}
                 </Text>
               </Box>
               <Heading fontSize="md" mb={2} p={3} bg="blackAlpha.200">
@@ -156,22 +145,24 @@ export const CylinderInformationTab = () => {
                   {t('type')}
                 </Heading>
                 <Flex alignItems="center" mb={4}>
-                  <CylinderDoubleBIcon color="transparent" />
+                  <CylinderSideIcon side="RIGHT" sideA={data.plugA.type} sideB={data.plugB?.type} />
                   <Text fontSize="sm" ml={2}>
-                    {t(data.plugB?.type)}
+                    {t(data.plugB?.type.toLowerCase())}
                   </Text>
                 </Flex>
                 <Heading fontSize="sm" mb={2}>
                   {t('firmware')}
                 </Heading>
                 <Text fontSize="sm" mb={4}>
-                  {'firmware' in data.plugB && data.plugB.firmware !== null ? data.plugB.firmware : t('uknown')}
+                  {'firmware' in data.plugB && data.plugB.firmware !== null
+                    ? data.plugB.firmware
+                    : t('unknown', { ns: 'translation' })}
                 </Text>
                 <Heading fontSize="sm" mb={2}>
-                  {t('base_time_zone')}
+                  {t('length')}
                 </Heading>
                 <Text fontSize="sm" mb={4}>
-                  Europe/Warsaw
+                  {data.lengthSideB !== null ? data.lengthSideB : t('length_not_specified')}
                 </Text>
               </Box>
             </Flex>
@@ -201,13 +192,13 @@ export const CylinderInformationTab = () => {
               <Text fontSize="sm" mb={4}>
                 {'firmware' in data.plugA && data.plugA.firmware !== null
                   ? data.plugA.firmware
-                  : t('uknown', { ns: 'translation' })}
+                  : t('unknown', { ns: 'translation' })}
               </Text>
               <Heading fontSize="sm" mb={2}>
                 {t('type')}
               </Heading>
               <Text fontSize="sm" mb={4}>
-                {t(data.plugA.type)}
+                {t(data.plugA.type.toLowerCase())}
               </Text>
             </Flex>
             <Flex direction="column" flex="1">
@@ -215,13 +206,13 @@ export const CylinderInformationTab = () => {
                 {t('cylinder_model')}
               </Heading>
               <Text fontSize="sm" mb={4}>
-                {data.cylinderModel || 'Cylinder model not specified'}
+                {data.cylinderModel || t('model_not_specified')}
               </Text>
               <Heading fontSize="sm" mb={2}>
                 {t('length')}
               </Heading>
               <Text fontSize="sm" mb={4}>
-                {data.lengthSideA || 'Length not specified'}
+                {data.lengthSideA || t('length_not_specified')}
               </Text>
             </Flex>
           </Stack>

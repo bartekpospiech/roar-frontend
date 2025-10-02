@@ -1,11 +1,6 @@
 import { CylinderResult } from '@roar/api'
 import {
   CogWheelIcon,
-  CylinderDoubleABIcon,
-  CylinderDoubleEMIcon,
-  CylinderDoubleMEIcon,
-  CylinderEIcon,
-  CylinderMIcon,
   RefreshIcon,
   StatusApprovalIcon,
   StatusCanceledIcon,
@@ -18,6 +13,7 @@ import {
   Breadcrumb,
   ColumnDef,
   Container,
+  CylinderIcon,
   Drawer,
   Heading,
   Image,
@@ -67,21 +63,6 @@ const CylinderList = () => {
         id: 'type',
         cell: ({ getValue }) => {
           const { doubleCylinder, typeSideA, typeSideB } = getValue() as CylinderResult
-
-          let icon
-          if (doubleCylinder) {
-            if (typeSideA === 'ELECTRONIC' && typeSideB === 'ELECTRONIC') {
-              icon = <CylinderDoubleABIcon color="transparent" />
-            } else if (typeSideA === 'ELECTRONIC' && typeSideB === 'MECHANICAL') {
-              icon = <CylinderDoubleEMIcon color="transparent" />
-            } else {
-              icon = <CylinderDoubleMEIcon color="transparent" />
-            }
-          } else if (typeSideA === 'ELECTRONIC') {
-            icon = <CylinderEIcon color="transparent" />
-          } else {
-            icon = <CylinderMIcon color="transparent" />
-          }
           return (
             <Box
               aria-label={doubleCylinder ? t('double_cylinder') : t('single_cylinder')}
@@ -90,7 +71,7 @@ const CylinderList = () => {
               alignItems="center"
               justifyContent="start"
             >
-              {icon}
+              <CylinderIcon doubleCylinder={doubleCylinder} sideA={typeSideA} sideB={typeSideB} w={8} h={8} />
             </Box>
           )
         },
