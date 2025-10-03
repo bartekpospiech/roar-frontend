@@ -27,7 +27,7 @@ export const RefreshButton = ({
         </Button>
       ) : (
         <Tooltip content={t('insert_c-key')} placement="bottom-start" showArrow>
-          <Button variant="outline" size="md" disabled>
+          <Button variant="outline" size="md" data-testid="get-key-status-button" disabled>
             <RefreshIcon fill="gray" color="transparent" /> {t('get_key_status')}
           </Button>
         </Tooltip>
