@@ -176,6 +176,19 @@ class LocalPdFactory extends Factory<object> {
       key2: null,
     })
   }
+  normalKeyTypeSlotTwo() {
+    return this.params({
+      status: 'SUCCESS',
+      key1: localPdBasicMock?.key1,
+      key2: {
+        status: 'SUCCESS',
+        type: 'NORMAL',
+        marking: 'Normal-001',
+        name: 'Normal Key',
+        uuid: '4b7a9b14-a422-4adf-a319-4593348178b4',
+      },
+    })
+  }
 }
 
 class ExtendedLocalPdFactory extends Factory<object> {
