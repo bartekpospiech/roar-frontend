@@ -26,45 +26,38 @@ export type LocalPdExtended = {
   expectedFirmwareVersion?: string | null
 }
 
-const makeKey = (overrides: Partial<LocalPdKey> = {}): LocalPdKey => ({
+export const localPdBasicMock: LocalPdBasic = {
   status: 'SUCCESS',
-  uuid: '00000000-0000-0000-0000-000000000000',
-  marking: 'Key',
-  name: 'Key',
-  type: 'CKEY',
-  bluetoothSupported: false,
-  ...overrides,
-})
-
-export const localPdBasicMock = {
-  status: 'SUCCESS',
-  key1: makeKey({
+  key1: {
     uuid: '4b7a9b14-a422-4adf-a319-4593348178b4',
     marking: 'MasterCKey',
     name: 'Master1',
     type: 'MASTER_CKEY',
     bluetoothSupported: false,
-  }),
-  key2: makeKey({
+    status: 'SUCCESS',
+  },
+  key2: {
     uuid: 'c931ac83-f912-4ed1-863c-cf54688dd8de',
     marking: 'SubMaster',
     name: 'SubMaster1',
     type: 'SUBMASTER_CKEY',
     bluetoothSupported: false,
-  }),
-} satisfies LocalPdBasic
+    status: 'SUCCESS',
+  },
+}
 
-export const localPdExtendedMock = {
+export const localPdExtendedMock: LocalPdExtended = {
   status: 'SUCCESS',
-  key2: makeKey({
+  key2: {
     uuid: 'c931ac83-f912-4ed1-863c-cf54688dd8de',
     marking: 'SubMaster',
     name: 'SubMaster1',
     type: 'SUBMASTER_CKEY',
     bluetoothSupported: false,
-  }),
+    status: 'SUCCESS',
+  },
   batteryLevel: 'EXCELLENT',
   timeInKey: '2025-10-04T23:58:20.000Z',
   firmwareVersion: '16.3.6124',
   expectedFirmwareVersion: '16.3.6124',
-} satisfies LocalPdExtended
+}
