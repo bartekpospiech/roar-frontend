@@ -12,7 +12,7 @@ export const KeySlotDisplay = ({
   isPending,
 }: {
   keyData: KeyData
-  iconKey: JSX.Element | null
+  iconKey: React.JSX.Element | null
   isPending: boolean
 }) => {
   if (!hasKeyData(keyData)) {

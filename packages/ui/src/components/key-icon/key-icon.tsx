@@ -29,7 +29,10 @@ export type IconVariant =
   | 'KeyNormalBl'
   | 'KeyNormal'
 
-export const getIconKey = (type: KeyType | undefined, bluetoothSupported: boolean | undefined): JSX.Element | null => {
+export const getIconKey = (
+  type: KeyType | undefined,
+  bluetoothSupported: boolean | undefined
+): React.JSX.Element | null => {
   if (!type) {
     return null
   }
@@ -37,42 +40,42 @@ export const getIconKey = (type: KeyType | undefined, bluetoothSupported: boolea
   switch (type) {
     case 'MASTER_CKEY':
       return bluetoothSupported ? (
-        <CKeyMasterBlIcon color="transparent" mt={2} w={10} h={10} />
+        <CKeyMasterBlIcon color="transparent" data-testid="c-key-master-bluetooth" mt={2} w={10} h={10} />
       ) : (
-        <CKeyMasterIcon color="transparent" w={8} h={8} />
+        <CKeyMasterIcon color="transparent" data-testid="c-key-master" w={8} h={8} />
       )
     case 'CKEY':
       return bluetoothSupported ? (
-        <CKeyBlIcon color="transparent" mt={2} w={10} h={10} />
+        <CKeyBlIcon color="transparent" data-testid="c-key-bluetooth" mt={2} w={10} h={10} />
       ) : (
-        <CKeyIcon color="transparent" />
+        <CKeyIcon color="transparent" data-testid="c-key" />
       )
     case 'SUBMASTER_CKEY':
       return bluetoothSupported ? (
-        <CKeyBlIcon color="transparent" mt={2} w={10} h={10} />
+        <CKeyBlIcon color="transparent" data-testid="sub-master-key-bluetooth" mt={2} w={10} h={10} />
       ) : (
-        <CKeyIcon color="transparent" />
+        <CKeyIcon color="transparent" data-testid="sub-master-key" />
       )
     case 'NORMAL':
       return bluetoothSupported ? (
-        <KeyNormalBlIcon color="transparent" mt={2} w={10} h={10} />
+        <KeyNormalBlIcon color="transparent" data-testid="normal-key-bluetooth" mt={2} w={10} h={10} />
       ) : (
-        <KeyNormalIcon color="transparent" />
+        <KeyNormalIcon color="transparent" data-testid="normal-key" />
       )
     case 'QUARTZ':
       return bluetoothSupported ? (
-        <KeyQuartzBlIcon color="transparent" mt={2} w={10} h={10} />
+        <KeyQuartzBlIcon color="transparent" data-testid="quartz-key-bluetooth" mt={2} w={10} h={10} />
       ) : (
-        <KeyQuartzIcon color="transparent" />
+        <KeyQuartzIcon color="transparent" data-testid="quartz-key" />
       )
     case 'DYNAMIC':
       return bluetoothSupported ? (
-        <KeyDynamicBlIcon color="transparent" mt={2} w={10} h={10} />
+        <KeyDynamicBlIcon color="transparent" data-testid="dynamic-key-bluetooth" mt={2} w={10} h={10} />
       ) : (
-        <KeyDynamicIcon color="transparent" />
+        <KeyDynamicIcon color="transparent" data-testid="dynamic-key" />
       )
     default:
-      return <KeyUnknownIcon w={10} h={10} mt={2} />
+      return <KeyUnknownIcon data-testid="unknown-key" w={10} h={10} mt={2} />
   }
 }
 
@@ -82,7 +85,7 @@ export const KeyIcon = ({
   keyType,
   size = 'md',
 }: {
-  iconKey: JSX.Element | null
+  iconKey: React.JSX.Element | null
   isPending: boolean
   keyType?: string
   size?: 'sm' | 'md'
@@ -91,6 +94,7 @@ export const KeyIcon = ({
 
   return (
     <IconButton
+      data-testid="key-icon"
       variant="plain"
       size={size}
       rounded="full"

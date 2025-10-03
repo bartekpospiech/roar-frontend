@@ -7,7 +7,7 @@ type EmptySlotProps = {
   variant?: 'basic' | 'extended'
 }
 
-export const EmptySlotLocalPD = ({ isPending, variant = 'basic' }: EmptySlotProps): JSX.Element => {
+export const EmptySlotLocalPD = ({ isPending, variant = 'basic' }: EmptySlotProps) => {
   const { t } = useTranslation('keys')
   if (variant === 'extended') {
     return (
@@ -26,14 +26,16 @@ export const EmptySlotLocalPD = ({ isPending, variant = 'basic' }: EmptySlotProp
             <Text fontSize="sm" fontWeight="bold">
               {t('marking')}
             </Text>
-            <Text fontSize="sm">{t('no_key')}</Text>
+            <Text fontSize="sm" data-testid="key-marking-no-key">
+              {t('no_key')}
+            </Text>
           </Flex>
         </Flex>
         <Flex direction="column" py={4} px={2}>
           <Text fontSize="sm" fontWeight="bold">
             {t('name')}
           </Text>
-          <Text fontSize="sm" lineClamp={1}>
+          <Text fontSize="sm" lineClamp={1} data-testid="key-name-no-key">
             {t('no_key')}
           </Text>
         </Flex>
@@ -52,7 +54,7 @@ export const EmptySlotLocalPD = ({ isPending, variant = 'basic' }: EmptySlotProp
         icon={<KeyEmptyIcon w={10} h={10} mt={2} />}
         aria-label={t('no_key')}
       />
-      <Text fontSize="sm" fontWeight="semibold" ml={3}>
+      <Text fontSize="sm" fontWeight="semibold" ml={3} data-testid="key-marking-no-key">
         {!isPending && t('no_key')}
       </Text>
     </>
