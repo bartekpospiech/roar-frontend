@@ -30,16 +30,27 @@ test.afterEach(async ({ context }) => {
 })
 
 test.describe('Local PD basic functionality', () => {
-  test('screenshot test', async ({ page, localPdDetails }) => {
+  test('screenshot test', async ({ localPdDetails }) => {
     await localPdDetails.goto()
-    await page.screenshot()
-    await expect(page).toHaveScreenshot()
+    await localPdDetails.container.screenshot()
+    await expect(localPdDetails.container).toHaveScreenshot()
   })
 
   test('should display local PD basic details', async ({ localPdDetails }) => {
     await localPdDetails.goto()
     await expect(localPdDetails.slot1title).toHaveText('MasterCKey')
     await expect(localPdDetails.slot2title).toHaveText('SubMaster')
+  })
+
+  test('should redirect to key details after click', async ({ localPdDetails, context, page }) => {
+    await context.route('*/**/basic-info', async route =>
+      route.fulfill({
+        json: localPdFactory.normalKeyTypeSlotTwo().build(),
+      })
+    )
+    await localPdDetails.goto()
+    await localPdDetails.slot2title.click()
+    await expect(page).toHaveURL('/landlord/keys/4b7a9b14-a422-4adf-a319-4593348178b4')
   })
 
   test('should display No Key when no key in slot two', async ({ localPdDetails, context }) => {
@@ -230,12 +241,12 @@ test.describe('Local PD key icon display', () => {
 })
 
 test.describe('Local PD extended info', () => {
-  test('screenshot test of extended info popover', async ({ page, localPdDetails }) => {
+  test('screenshot test of extended info popover', async ({ localPdDetails }) => {
     await localPdDetails.goto()
     await localPdDetails.keyBoxPopoverButton.click()
     await expect(localPdDetails.keyBoxPopover).toBeVisible()
-    await page.screenshot()
-    await expect(page).toHaveScreenshot()
+    await localPdDetails.keyBoxPopover.screenshot()
+    await expect(localPdDetails.keyBoxPopover).toHaveScreenshot()
   })
 
   test('should display local PD extended details', async ({ localPdDetails }) => {
@@ -269,6 +280,42 @@ test.describe('Local PD extended info', () => {
     await expect(localPdDetails.slot2Marking).toHaveText('Unknown key')
     await expect(localPdDetails.slot2Name).toBeVisible()
     await expect(localPdDetails.slot2Name).toHaveText('Unknown key')
+  })
+
+  test('should not be possible to click on get key status when UNKNOWN key is in slot two', async ({
+    localPdDetails,
+    context,
+  }) => {
+    await context.route('*/**/basic-info', async route =>
+      route.fulfill({
+        json: localPdFactory.unknownKeyInSlotTwo().build(),
+      })
+    )
+    await localPdDetails.goto()
+    await localPdDetails.keyBoxPopoverButton.click()
+    await expect(localPdDetails.keyBoxPopover).toBeVisible()
+    await expect(localPdDetails.slot2Marking).toBeVisible()
+    await expect(localPdDetails.slot2Marking).toHaveText('Unknown key')
+    await expect(localPdDetails.slot2Name).toBeVisible()
+    await expect(localPdDetails.slot2Name).toHaveText('Unknown key')
+    await expect(localPdDetails.getKeyStatusButton).toBeDisabled()
+  })
+
+  test('disabled get key status button should have have tooltip with ', async ({ localPdDetails, context }) => {
+    await context.route('*/**/basic-info', async route =>
+      route.fulfill({
+        json: localPdFactory.unknownKeyInSlotTwo().build(),
+      })
+    )
+    await localPdDetails.goto()
+    await localPdDetails.keyBoxPopoverButton.click()
+    await expect(localPdDetails.keyBoxPopover).toBeVisible()
+    await expect(localPdDetails.getKeyStatusButton).toBeDisabled()
+    await localPdDetails.getKeyStatusButton.hover()
+    await expect(localPdDetails.page.getByRole('tooltip')).toBeVisible()
+    await expect(localPdDetails.page.getByRole('tooltip')).toHaveText(
+      'Insert a C-key into the LocalPD to get the key status'
+    )
   })
   test('should display No Key when no key in slot two', async ({ localPdDetails, context }) => {
     await context.route('*/**/basic-info', async route =>
@@ -319,12 +366,12 @@ test.describe('Local PD extended info', () => {
     await expect(localPdDetails.slotNameEmpty.nth(1)).toHaveText('No key')
   })
 
-  test('screenshot test of extended info details', async ({ page, localPdDetails }) => {
+  test('screenshot test of extended info details', async ({ localPdDetails }) => {
     await localPdDetails.goto()
     await localPdDetails.keyBoxPopoverButton.click()
     await localPdDetails.getKeyStatusButton.click()
-    await page.screenshot()
-    await expect(page).toHaveScreenshot()
+    await localPdDetails.keyBoxPopover.screenshot()
+    await expect(localPdDetails.keyBoxPopover).toHaveScreenshot()
   })
 
   test('should fetch extended info when clicking get key status button', async ({ localPdDetails }) => {
