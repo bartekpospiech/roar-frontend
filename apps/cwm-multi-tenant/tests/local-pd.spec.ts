@@ -50,7 +50,7 @@ test.describe('Local PD basic functionality', () => {
     )
     await localPdDetails.goto()
     await localPdDetails.slot2title.click()
-    await expect(page).toHaveURL('https://localhost:3000/landlord/keys/4b7a9b14-a422-4adf-a319-4593348178b4')
+    await expect(page).toHaveURL('/landlord/keys/4b7a9b14-a422-4adf-a319-4593348178b4')
   })
 
   test('should display No Key when no key in slot two', async ({ localPdDetails, context }) => {
