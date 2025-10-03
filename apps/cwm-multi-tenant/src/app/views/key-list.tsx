@@ -16,17 +16,17 @@ import {
   useTablePagination,
 } from '@roar/ui'
 import { formatLabel, keySearchOptions, variantMap } from '@roar/utils'
+import { useAtomValue } from 'jotai'
 import { useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
-import { useRecoilValue } from 'recoil'
+import { useSearchParams } from 'react-router'
 
 import { EmptyState, KeyListFilters, SearchForm } from '@/components'
 import { basePath } from '@/constants'
 import { useKeys } from '@/hooks'
 import { searchFormState } from '@/store'
 
-const KeyList = (): JSX.Element => {
-  const searchForm = useRecoilValue(searchFormState)
+const KeyList = () => {
+  const searchForm = useAtomValue(searchFormState)
   const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
   const { t } = useTranslation('keys')
   const { open, onOpen, onClose } = useDisclosure()
@@ -91,7 +91,7 @@ const KeyList = (): JSX.Element => {
         ),
       },
       {
-        header: () => <RefreshCircleIcon fill="primary.light" color="transparent" p={0.5} />,
+        header: () => <RefreshCircleIcon fill="primary.light" color="transparent" h="6" w="6" />,
         accessorFn: row => row.pendingUpdate,
         cell: ({ getValue }) => (getValue() ? <CheckIcon color="green.600" /> : <XMarkIcon color="error" />),
         id: 'Pending Update',

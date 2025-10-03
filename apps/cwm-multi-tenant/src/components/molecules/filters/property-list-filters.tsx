@@ -19,7 +19,7 @@ export const PropertyListFilters = ({ status = [], setStatus }: PropertyListFilt
 
   const { setValue: setValueStatus, getItemProps: getStatusCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
     defaultValue: status,
-    onChange: (value: string[]) => {
+    onValueChange: (value: string[]) => {
       setStatus(value as string[])
     },
   })

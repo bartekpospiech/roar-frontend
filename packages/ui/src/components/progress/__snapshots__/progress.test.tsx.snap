@@ -10,7 +10,7 @@ exports[`matches snapshot 1`] = `
     data-scope="progress"
     data-state="indeterminate"
     dir="ltr"
-    id="progress-:r0:"
+    id="progress-«r0»"
   >
     <div
       aria-label="loading..."
@@ -23,7 +23,7 @@ exports[`matches snapshot 1`] = `
       data-scope="progress"
       data-state="indeterminate"
       dir="ltr"
-      id="progress-:r0:-track"
+      id="progress-«r0»-track"
       role="progressbar"
     >
       <div

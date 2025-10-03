@@ -4,7 +4,7 @@ import { FormEvent, useRef, useState } from 'react'
 
 import { useLogin } from '@/hooks'
 
-export const PinInputForm = (): JSX.Element => {
+export const PinInputForm = () => {
   const { t } = useTranslation()
   const { handleSubmit, loading } = useLogin()
   const [value, setValue] = useState('')

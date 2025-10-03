@@ -38,16 +38,9 @@ export const getEditPropertyError = (code: number) => {
   }
 }
 
-export const getActivateMobileManagerError = (code: number) => {
-  switch (code) {
-    case 409:
-      return {
-        description: i18n.t('activateMobileManager.error_409_description', { ns: 'properties' }),
-      }
-    default:
-      return {
-        description: i18n.t('generic_error_description', { ns: 'properties' }),
-      }
+export const getActivateMobileManagerError = () => {
+  return {
+    description: i18n.t('generic_error_description', { ns: 'properties' }),
   }
 }
 
@@ -104,7 +97,7 @@ export const getReportKeyFoundError = (code: number) => {
 
 export const getReportKeyBrokenError = (code: number) => {
   switch (code) {
-    case 409:
+    case 404:
       return {
         description: i18n.t('report_key_broken.cannot_report_as_broken', { ns: 'keys' }),
       }
@@ -115,6 +108,27 @@ export const getReportKeyBrokenError = (code: number) => {
     default:
       return {
         description: i18n.t('report_key_broken.generic_error_description', { ns: 'keys' }),
+      }
+  }
+}
+
+export const getEditCylinderError = (code: number) => {
+  switch (code) {
+    case 404:
+      return {
+        description: i18n.t('edit_cylinder_form.error_404_description', { ns: 'cylinders' }),
+      }
+    case 412:
+      return {
+        description: i18n.t('edit_cylinder_form.error_412_description', { ns: 'cylinders' }),
+      }
+    case 428:
+      return {
+        description: i18n.t('edit_cylinder_form.error_428_description', { ns: 'cylinders' }),
+      }
+    default:
+      return {
+        description: i18n.t('edit_cylinder_form.generic_error_description', { ns: 'cylinders' }),
       }
   }
 }

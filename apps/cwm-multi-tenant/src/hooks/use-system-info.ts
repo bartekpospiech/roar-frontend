@@ -1,7 +1,7 @@
 import { fetchSystemInfo, fetchSystemSession, fetchSystemSettings } from '@roar/api'
 import { useQuery } from '@tanstack/react-query'
+import { useAtom } from 'jotai'
 import { useEffect, useMemo } from 'react'
-import { useRecoilState } from 'recoil'
 
 import { administartorStore, permissionStore } from '@/store'
 
@@ -23,8 +23,8 @@ export const useSystemInfo = () => {
 }
 
 export const useSystemSession = () => {
-  const [permissions, setPermissions] = useRecoilState(permissionStore)
-  const [administrator, setAdministartor] = useRecoilState(administartorStore)
+  const [permissions, setPermissions] = useAtom(permissionStore)
+  const [administrator, setAdministartor] = useAtom(administartorStore)
   const { data, error, status, isError, isSuccess, isPending } = useQuery({
     queryFn: fetchSystemSession,
     queryKey: [queryKeys.GET_SYSTEM_SESSION],

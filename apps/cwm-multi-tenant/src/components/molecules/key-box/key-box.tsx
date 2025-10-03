@@ -2,22 +2,25 @@ import { KeyInLocalPd } from '@roar/api'
 import { ChevronDownIcon, ErrorAlertIcon, RefreshIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Alert, Box, Button, Flex, IconButton, Popover, Separator, Stack, Text } from '@roar/ui'
-import { getIconKey } from '@roar/utils'
+import { KeyIcon } from '@roar/ui'
+import { getIconKey } from '@roar/ui'
+import { useQueryClient } from '@tanstack/react-query'
 
 import { useGetLocalPDExtendedInfo, useInitiateLocalPDExtendedInfo, useLocalPD } from '@/hooks'
+import { queryKeys } from '@/hooks/keys'
 
 import { ExtendedKeyInfo } from './extended-key-info'
 import { hasKeyData, isCkeyType, isSuccessKey, isUnknownKey } from './key-box.helpers'
 import { Views } from './key-box.schema'
 import { EmptySlotLocalPD } from './key-empty-slot'
-import { KeyIcon } from './key-icon'
 import { KeySlotDisplay } from './key-slot-display'
 import { RefreshButton } from './refresh-button'
 
-export const KeyBox = (): JSX.Element => {
+export const KeyBox = () => {
   const { t } = useTranslation('keys')
+  const queryClient = useQueryClient()
   const { data, isPending, refetch: refetchBasicInfo } = useLocalPD()
-  const { mutate: initiateExtendedInfo, isPending: isInitiating } = useInitiateLocalPDExtendedInfo()
+  const { mutate: initiateExtendedInfo } = useInitiateLocalPDExtendedInfo()
   const { data: extendedInfo } = useGetLocalPDExtendedInfo()
 
   const iconKey1 = getIconKey(data?.key1?.type, data?.key1?.bluetoothSupported)
@@ -25,11 +28,13 @@ export const KeyBox = (): JSX.Element => {
 
   const canGetExtendedInfo = !isUnknownKey(data?.key2) && isCkeyType(data?.key1?.type || '')
 
-  const handleRefresh = () => {
+  const handleExtendedInfo = () => {
+    refetchBasicInfo()
     initiateExtendedInfo()
   }
 
   const handleQuickRefresh = () => {
+    queryClient.removeQueries({ queryKey: [queryKeys.LOCALPD_EXTENDED] })
     refetchBasicInfo()
   }
 
@@ -37,13 +42,13 @@ export const KeyBox = (): JSX.Element => {
 
   return (
     <Flex px={8} gap={6} data-testid={Views.KEY_BOX} alignItems="center">
-      <KeySlotDisplay keyData={data?.key1 as KeyInLocalPd} iconKey={iconKey1} isPending={isPending} slot="key1" />
-      <KeySlotDisplay keyData={data?.key2 as KeyInLocalPd} iconKey={iconKey2} isPending={isPending} slot="key2" />
+      <KeySlotDisplay keyData={data?.key1 as KeyInLocalPd} iconKey={iconKey1} isPending={isPending} />
+      <KeySlotDisplay keyData={data?.key2 as KeyInLocalPd} iconKey={iconKey2} isPending={isPending} />
 
       <Popover
         buttonTrigger={
           <Box>
-            <Button variant="ghost">
+            <Button variant="ghost" data-testid="key-box-popover-button">
               <ChevronDownIcon fill="primary.light" mt={2} />
             </Button>
           </Box>
@@ -51,7 +56,7 @@ export const KeyBox = (): JSX.Element => {
         positioning={{ placement: 'bottom-end' }}
         lazyLoad
       >
-        <Stack>
+        <Stack data-testid="key-box-popover">
           <Box>
             <Text fontSize="xs" color="blackAlpha.700">
               {t('c_key_slot')}
@@ -64,7 +69,7 @@ export const KeyBox = (): JSX.Element => {
                     <Text fontSize="sm" fontWeight="bold">
                       {t('marking')}
                     </Text>
-                    <Text fontSize="sm" truncate lineClamp={1} maxW="140px">
+                    <Text fontSize="sm" truncate lineClamp={1} maxW="140px" data-testid="extended-slot1-marking">
                       {!isUnknownKey(data?.key1) ? data?.key1?.marking : t('unknown_key')}
                     </Text>
                   </Flex>
@@ -73,7 +78,7 @@ export const KeyBox = (): JSX.Element => {
                   <Text fontSize="sm" fontWeight="bold">
                     {t('name')}
                   </Text>
-                  <Text fontSize="sm" truncate lineClamp={1} maxW="140px">
+                  <Text fontSize="sm" truncate lineClamp={1} maxW="140px" data-testid="extended-slot1-name">
                     {!isUnknownKey(data?.key1) ? data?.key1?.name : t('unknown_key')}
                   </Text>
                 </Flex>
@@ -95,6 +100,7 @@ export const KeyBox = (): JSX.Element => {
                     status="warning"
                     my={2}
                     icon={<ErrorAlertIcon fill="warning" w={6} h={6} />}
+                    data-testid="firmware-mismatch-alert"
                   />
                 )}
                 <Flex gap={8} direction="row">
@@ -104,7 +110,7 @@ export const KeyBox = (): JSX.Element => {
                       <Text fontSize="sm" fontWeight="bold">
                         {t('marking')}
                       </Text>
-                      <Text fontSize="sm" truncate lineClamp={1} maxW="140px">
+                      <Text fontSize="sm" truncate lineClamp={1} maxW="140px" data-testid="extended-slot2-marking">
                         {isSuccessKey(data?.key2) ? data?.key2?.marking : t('unknown_key')}
                       </Text>
                     </Flex>
@@ -114,7 +120,7 @@ export const KeyBox = (): JSX.Element => {
                       <Text fontSize="sm" fontWeight="bold">
                         {t('name')}
                       </Text>
-                      <Text fontSize="sm" truncate lineClamp={1} maxW="140px">
+                      <Text fontSize="sm" truncate lineClamp={1} maxW="140px" data-testid="extended-slot2-name">
                         {isSuccessKey(data?.key2) ? data?.key2?.name : t('unknown_key')}
                       </Text>
                     </Flex>
@@ -124,8 +130,8 @@ export const KeyBox = (): JSX.Element => {
                 <Box>
                   <RefreshButton
                     canGetExtendedInfo={canGetExtendedInfo}
-                    onRefresh={handleRefresh}
-                    isInitiating={isInitiating}
+                    onRefresh={handleExtendedInfo}
+                    isInitiating={extendedInfo?.status === 'WAITING'}
                   />
                 </Box>
               </>

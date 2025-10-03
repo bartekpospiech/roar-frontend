@@ -1,7 +1,7 @@
 import { useTranslation } from '@roar/locales'
 import { Box, Button, Icon, Popover, Stack, Text } from '@roar/ui'
-import { createElement } from 'react'
-import { NavLink } from 'react-router-dom'
+import { createElement, useEffect, useState } from 'react'
+import { NavLink, useLocation } from 'react-router'
 
 import { ProtectedComponent } from '@/components'
 
@@ -10,12 +10,20 @@ import { NavbarComponentProps } from './navbar.enum'
 
 export const NavbarPopoverItem = ({ name, icon, paths }: NavbarComponentProps) => {
   const { t } = useTranslation('translation')
+  const location = useLocation()
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    setOpen(false)
+  }, [location.pathname])
 
   return (
     <Popover
       size="sm"
       id={name}
       variant="dark"
+      open={open}
+      onOpenChange={(e: { open: boolean }) => setOpen(e.open)}
       buttonTrigger={
         <Box>
           <Button size="md" variant="ghost" {...buttonStyles}>
@@ -26,6 +34,7 @@ export const NavbarPopoverItem = ({ name, icon, paths }: NavbarComponentProps) =
         </Box>
       }
       positioning={{ placement: 'right-start' }}
+      lazyMount
     >
       <Stack background="blackAlpha.900" px={2}>
         {paths.map(item =>

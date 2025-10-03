@@ -26,7 +26,9 @@ export const ExtendedKeyInfo = ({ extendedInfo }: ExtendedKeyInfoProps) => {
               <Text fontSize="sm" fontWeight="bold">
                 {t('battery_status')}
               </Text>
-              <Text fontSize="sm">{t(`battery_level.${extendedInfo.batteryLevel?.toLowerCase()}`)}</Text>
+              <Text fontSize="sm" data-testid="key-battery-level">
+                {t(`battery_level.${extendedInfo.batteryLevel?.toLowerCase()}`)}
+              </Text>
             </Flex>
           </Flex>
         )}
@@ -35,7 +37,9 @@ export const ExtendedKeyInfo = ({ extendedInfo }: ExtendedKeyInfoProps) => {
             <Text fontSize="sm" fontWeight="bold">
               {t('time_in_key')}
             </Text>
-            <Text fontSize="sm">{formatDate(extendedInfo.timeInKey)}</Text>
+            <Text fontSize="sm" data-testid="time-in-key">
+              {formatDate(extendedInfo.timeInKey)}
+            </Text>
           </Flex>
         )}
       </Flex>
@@ -45,7 +49,7 @@ export const ExtendedKeyInfo = ({ extendedInfo }: ExtendedKeyInfoProps) => {
             <Text fontSize="sm" fontWeight="bold" pl={3}>
               {t('firmware')}
             </Text>
-            <Text fontSize="sm" pl={3}>
+            <Text fontSize="sm" pl={3} data-testid="firmware-version">
               {extendedInfo.firmwareVersion}
             </Text>
           </Flex>
@@ -55,7 +59,9 @@ export const ExtendedKeyInfo = ({ extendedInfo }: ExtendedKeyInfoProps) => {
             <Text fontSize="sm" fontWeight="bold">
               {t('expected_firmware')}
             </Text>
-            <Text fontSize="sm">{extendedInfo.expectedFirmwareVersion}</Text>
+            <Text fontSize="sm" data-testid="firmware-version-expected">
+              {extendedInfo.expectedFirmwareVersion}
+            </Text>
           </Flex>
         )}
       </Flex>

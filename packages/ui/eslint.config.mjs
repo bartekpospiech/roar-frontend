@@ -6,9 +6,6 @@ export default [
   {
     languageOptions: {
       parser,
-      ecmaVersion: 5,
-      sourceType: 'script',
-
       parserOptions: {
         project: './tsconfig.json',
       },

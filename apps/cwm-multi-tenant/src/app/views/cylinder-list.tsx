@@ -1,11 +1,6 @@
 import { CylinderResult } from '@roar/api'
 import {
   CogWheelIcon,
-  CylinderDoubleABIcon,
-  CylinderDoubleEMIcon,
-  CylinderDoubleMEIcon,
-  CylinderEIcon,
-  CylinderMIcon,
   RefreshIcon,
   StatusApprovalIcon,
   StatusCanceledIcon,
@@ -18,6 +13,7 @@ import {
   Breadcrumb,
   ColumnDef,
   Container,
+  CylinderIcon,
   Drawer,
   Heading,
   Image,
@@ -29,16 +25,16 @@ import {
   useTablePagination,
 } from '@roar/ui'
 import { cylinderSearchOptions, formatLabel, variantMap } from '@roar/utils'
+import { useAtomValue } from 'jotai'
 import { useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
-import { useRecoilValue } from 'recoil'
+import { useSearchParams } from 'react-router'
 
 import { CylinderListFilters, EmptyState, SearchForm } from '@/components'
 import { basePath } from '@/constants'
 import { useCylinders } from '@/hooks'
 import { searchFormState } from '@/store'
 
-export const JobStatusIconMap: Record<string, JSX.Element | null> = {
+export const JobStatusIconMap: Record<string, React.JSX.Element | null> = {
   CREATED: <CogWheelIcon fill="primary.light" color="transparent" />,
   STARTED: <CogWheelIcon fill="transparent" color="primary.light" />,
   DONE: <StatusFinishedIcon color="transparent" />,
@@ -51,8 +47,8 @@ export const JobStatusIconMap: Record<string, JSX.Element | null> = {
   OVERFLOWED: <StatusOverflowIcon color="transparent" />,
 }
 
-const CylinderList = (): JSX.Element => {
-  const searchForm = useRecoilValue(searchFormState)
+const CylinderList = () => {
+  const searchForm = useAtomValue(searchFormState)
   const { t } = useTranslation('cylinders')
   const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
   const { open, onOpen, onClose } = useDisclosure()
@@ -67,21 +63,6 @@ const CylinderList = (): JSX.Element => {
         id: 'type',
         cell: ({ getValue }) => {
           const { doubleCylinder, typeSideA, typeSideB } = getValue() as CylinderResult
-
-          let icon
-          if (doubleCylinder) {
-            if (typeSideA === 'ELECTRONIC' && typeSideB === 'ELECTRONIC') {
-              icon = <CylinderDoubleABIcon color="transparent" />
-            } else if (typeSideA === 'ELECTRONIC' && typeSideB === 'MECHANICAL') {
-              icon = <CylinderDoubleEMIcon color="transparent" />
-            } else {
-              icon = <CylinderDoubleMEIcon color="transparent" />
-            }
-          } else if (typeSideA === 'ELECTRONIC') {
-            icon = <CylinderEIcon color="transparent" />
-          } else {
-            icon = <CylinderMIcon color="transparent" />
-          }
           return (
             <Box
               aria-label={doubleCylinder ? t('double_cylinder') : t('single_cylinder')}
@@ -90,7 +71,7 @@ const CylinderList = (): JSX.Element => {
               alignItems="center"
               justifyContent="start"
             >
-              {icon}
+              <CylinderIcon doubleCylinder={doubleCylinder} sideA={typeSideA} sideB={typeSideB} w={8} h={8} />
             </Box>
           )
         },

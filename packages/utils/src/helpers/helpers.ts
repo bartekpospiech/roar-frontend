@@ -3,41 +3,6 @@ import i18n from '@roar/locales/src/i18n'
 
 import { formatDistanceToNow } from 'date-fns'
 
-export type KeyType = 'NORMAL' | 'QUARTZ' | 'DYNAMIC' | 'MASTER_CKEY' | 'SUBMASTER_CKEY' | 'CKEY'
-
-export type IconVariant =
-  | 'CKeyBl'
-  | 'CKey'
-  | 'CKeyMasterBl'
-  | 'CKeyMaster'
-  | 'KeyDynamicBl'
-  | 'KeyDynamic'
-  | 'KeyQuartzBl'
-  | 'KeyQuartz'
-  | 'KeyNormalBl'
-  | 'KeyNormal'
-
-export function getIconKey(type: KeyType | undefined, bluetoothSupported: boolean | undefined): IconVariant | null {
-  if (!type) return null
-
-  switch (type) {
-    case 'MASTER_CKEY':
-      return bluetoothSupported ? 'CKeyMasterBl' : 'CKeyMaster'
-    case 'CKEY':
-      return bluetoothSupported ? 'CKeyBl' : 'CKey'
-    case 'SUBMASTER_CKEY':
-      return bluetoothSupported ? 'CKeyBl' : 'CKey'
-    case 'NORMAL':
-      return bluetoothSupported ? 'KeyNormalBl' : 'KeyNormal'
-    case 'QUARTZ':
-      return bluetoothSupported ? 'KeyQuartzBl' : 'KeyQuartz'
-    case 'DYNAMIC':
-      return bluetoothSupported ? 'KeyDynamicBl' : 'KeyDynamic'
-    default:
-      return bluetoothSupported ? 'KeyNormalBl' : 'KeyNormal'
-  }
-}
-
 export const getNotificationDetails = (
   code: string,
   parameters?: {

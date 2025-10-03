@@ -13,7 +13,7 @@ import { toaster } from '@roar/ui'
 import { getActivateMobileManagerError, getDeactivateMobileManagerError, getEditPropertyError } from '@roar/utils'
 import { transformArrayToObject } from '@roar/utils'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { useRecoilValue } from 'recoil'
+import { useAtomValue } from 'jotai'
 
 import { searchFormState } from '@/store'
 
@@ -32,7 +32,7 @@ export const useProperty = ({
   sortOrderFilter: string
   statusFilter: string[]
 }) => {
-  const searchForm = useRecoilValue(searchFormState)
+  const searchForm = useAtomValue(searchFormState)
 
   const { data, error, isError, isSuccess, isPending } = useQuery({
     queryFn: () =>
@@ -152,12 +152,10 @@ export const useResendEmail = ({ uuid }: { uuid: string }) => {
 export const useActivateMobileManager = ({
   uuid,
   onSuccess,
-  onAlreadyActivated,
   onUnknownError,
 }: {
   uuid: string
   onSuccess: () => void
-  onAlreadyActivated: () => void
   onUnknownError: () => void
 }) => {
   const { t } = useTranslation(['properties', 'translation'])
@@ -165,7 +163,7 @@ export const useActivateMobileManager = ({
     retry: shouldRetry(2),
     mutationFn: () => activateMobileManager({ uuid }),
     onError: (error: { status: number }) => {
-      const { description } = getActivateMobileManagerError(error.status)
+      const { description } = getActivateMobileManagerError()
 
       toaster.create({
         description,
@@ -176,9 +174,7 @@ export const useActivateMobileManager = ({
         },
       })
 
-      if (error.status === 409) {
-        onAlreadyActivated()
-      } else {
+      if (error.status) {
         onUnknownError()
       }
     },

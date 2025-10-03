@@ -9,7 +9,7 @@ export const KeyMarkingText = ({ keyData }: { keyData: KeyData }) => {
   const { t } = useTranslation('keys')
 
   return (
-    <Text fontSize="sm" fontWeight="semibold" ml={3} truncate lineClamp={1} maxW="140px">
+    <Text fontSize="sm" fontWeight="semibold" ml={3} truncate lineClamp={1} maxW="140px" data-testid="key-marking-text">
       {isSuccessKey(keyData) ? keyData?.marking : t('unknown')}
     </Text>
   )

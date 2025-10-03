@@ -6,7 +6,7 @@ type ValiditySettingsProps = {
   onChange: (value: string) => void
 }
 
-export const ValiditySettings = ({ value, onChange }: ValiditySettingsProps): JSX.Element => {
+export const ValiditySettings = ({ value, onChange }: ValiditySettingsProps) => {
   const { t } = useTranslation('settings')
   return (
     <Flex direction="column" mt={8} gap={4}>

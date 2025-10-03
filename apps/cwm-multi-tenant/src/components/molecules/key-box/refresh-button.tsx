@@ -16,7 +16,13 @@ export const RefreshButton = ({
   return (
     <>
       {canGetExtendedInfo ? (
-        <Button variant="outline" size="md" onClick={onRefresh} loading={isInitiating}>
+        <Button
+          variant="outline"
+          size="md"
+          onClick={onRefresh}
+          loading={isInitiating}
+          data-testid="get-key-status-button"
+        >
           <RefreshIcon fill="primary.light" color="transparent" /> {t('get_key_status')}
         </Button>
       ) : (

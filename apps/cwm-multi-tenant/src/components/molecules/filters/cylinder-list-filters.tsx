@@ -13,7 +13,7 @@ export const CylinderListFilters = ({ status = [], setStatus }: CylinderListFilt
   const { t } = useTranslation(['cylinders', 'translation'])
   const { setValue: setValueStatus, getItemProps: getStatusCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
     defaultValue: status,
-    onChange: (value: string[]) => {
+    onValueChange: (value: string[]) => {
       setStatus(value as string[])
     },
   })

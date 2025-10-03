@@ -7,7 +7,7 @@ exports[`renders correctly and matches snapshot 1`] = `
     data-invalid=""
     data-part="root"
     data-scope="field"
-    id="field:::r3:"
+    id="field::«r3»"
     role="group"
   >
     <label
@@ -15,26 +15,26 @@ exports[`renders correctly and matches snapshot 1`] = `
       data-invalid=""
       data-part="label"
       data-scope="field"
-      for=":r3:"
-      id="field:::r3:::label"
+      for="«r3»"
+      id="field::«r3»::label"
     >
       Password
     </label>
     <input
-      aria-describedby="field:::r3:::error-text"
+      aria-describedby="field::«r3»::error-text"
       aria-invalid="true"
       class="chakra-input css-vzf4ku"
       data-invalid=""
       data-part="input"
       data-scope="field"
-      id=":r3:"
+      id="«r3»"
     />
     <span
       aria-live="polite"
       class="chakra-field__errorText css-qedqbr"
       data-part="error-text"
       data-scope="field"
-      id="field:::r3:::error-text"
+      id="field::«r3»::error-text"
     >
       Too short
     </span>

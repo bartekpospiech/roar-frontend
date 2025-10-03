@@ -1,6 +1,6 @@
 import { useControllableState } from '@chakra-ui/react'
 import { SortingState } from '@tanstack/react-table'
-import { useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router'
 
 type TableSortProps = {
   sorting: SortingState

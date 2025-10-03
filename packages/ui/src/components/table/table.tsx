@@ -62,7 +62,15 @@ export const Table = <TData extends RowData & { uuid: string }>({
   const [rowSelection, setRowSelection] = useState({})
   const [sorting, setSorting] = useState<SortingState>([{ id: defaultSortBy, desc: true }])
   const [density, setDensity] = useState<'sm' | 'md' | 'lg'>('md')
-  const [columnVisibility, setColumnVisibility] = useState({})
+  const [columnVisibility, setColumnVisibility] = useState(
+    columns.reduce(
+      (acc, column) => {
+        acc[column.id as string] = column.id === 'uuid' ? false : true
+        return acc
+      },
+      {} as Record<string, boolean>
+    )
+  )
   const { handleSearch } = useTableSort({ sorting })
   const { open, onOpen, onClose } = useDisclosure({
     defaultOpen: false,
@@ -117,10 +125,10 @@ export const Table = <TData extends RowData & { uuid: string }>({
             alignSelf="flex-end"
             size="sm"
             variant="solid"
-            bg="{colors.blackAlpha.200}"
-            color="{colors.brand.600}"
-            border="1px solid {colors.blackAlpha.400}"
-            _hover={{ bg: '{colors.blackAlpha.300}' }}
+            bg="blackAlpha.200"
+            color="brand.600"
+            border="1px solid blackAlpha.400"
+            _hover={{ bg: 'blackAlpha.300' }}
             data-testid="table-customize-button"
           >
             <CustomizeIcon flexShrink={0} fill="primary.light" color="transparent" />

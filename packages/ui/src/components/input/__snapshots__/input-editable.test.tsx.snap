@@ -7,16 +7,16 @@ exports[`renders correctly and matches snapshot 1`] = `
     data-part="root"
     data-scope="editable"
     dir="ltr"
-    id="editable::r1:"
+    id="editable:«r1»"
   >
     <span
       aria-label="edit"
-      class="chakra-editable__preview css-1sgchwc"
+      class="chakra-editable__preview css-1hhhe97"
       data-part="preview"
       data-placeholder-shown=""
       data-scope="editable"
       dir="ltr"
-      id="editable::r1::preview"
+      id="editable:«r1»:preview"
       tabindex="0"
     />
     <input
@@ -26,7 +26,7 @@ exports[`renders correctly and matches snapshot 1`] = `
       data-scope="editable"
       dir="ltr"
       hidden=""
-      id="editable::r1::input"
+      id="editable:«r1»:input"
       value=""
     />
   </div>

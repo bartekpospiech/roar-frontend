@@ -1,6 +1,6 @@
 import { TableBodyProps as ChakraTableBodyProps, Table } from '@chakra-ui/react'
 import { flexRender, RowData, RowModel } from '@tanstack/react-table'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 
 type TableBodyProps<TData> = {
   isNavigate?: boolean
@@ -30,7 +30,7 @@ export const TableBody = <TData extends RowData & { uuid: string }>({
           >
             {row.getVisibleCells().map(cell => {
               return (
-                <Table.Cell key={cell.id} w={cell.column.getSize()}>
+                <Table.Cell key={cell.id} w={cell.column.getSize() ?? 'auto'}>
                   {flexRender(cell.column.columnDef.cell, cell.getContext())}
                 </Table.Cell>
               )

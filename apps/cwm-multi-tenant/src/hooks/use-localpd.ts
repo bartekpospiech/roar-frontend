@@ -33,14 +33,15 @@ export const useInitiateLocalPDExtendedInfo = () => {
 }
 
 export const useGetLocalPDExtendedInfo = () => {
+  const { data: basicInfo } = useLocalPD()
   const { isPending: intiateLocalPDExtendedInfoStatus } = useInitiateLocalPDExtendedInfo()
   const { data, error, status, isError, refetch, isSuccess, isPending } = useQuery({
     queryFn: fetchLocalPDExtendedInfo,
     queryKey: [queryKeys.LOCALPD_EXTENDED],
-    enabled: intiateLocalPDExtendedInfoStatus,
+    enabled: intiateLocalPDExtendedInfoStatus && basicInfo?.key1?.status === 'SUCCESS',
   })
 
-  if (data?.status === 'WAITING') {
+  if (data?.status === 'WAITING' && basicInfo?.key1?.status === 'SUCCESS') {
     debounce(() => refetch(), 1000)()
   }
 
