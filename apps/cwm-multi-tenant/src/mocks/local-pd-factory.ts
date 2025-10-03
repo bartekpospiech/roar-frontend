@@ -46,6 +46,7 @@ class LocalPdFactory extends Factory<object> {
         type: 'CKEY',
         marking: 'CKey-001',
         name: 'CKey',
+        uuid: '4b7a9b14-a422-4adf-a319-4593348178b4',
       },
       key2: null,
     })
@@ -58,8 +59,22 @@ class LocalPdFactory extends Factory<object> {
         type: 'NORMAL',
         marking: 'Normal-001',
         name: 'Normal Key',
+        uuid: '4b7a9b14-a422-4adf-a319-4593348178b4',
       },
       key2: null,
+    })
+  }
+  normalKeyTypeSlotTwo() {
+    return this.params({
+      status: 'SUCCESS',
+      key1: localPdBasicMock?.key1,
+      key2: {
+        status: 'SUCCESS',
+        type: 'NORMAL',
+        marking: 'Normal-001',
+        name: 'Normal Key',
+        uuid: '4b7a9b14-a422-4adf-a319-4593348178b4',
+      },
     })
   }
   quartzKeyType() {
@@ -70,6 +85,7 @@ class LocalPdFactory extends Factory<object> {
         type: 'QUARTZ',
         marking: 'Quartz-001',
         name: 'Quartz Key',
+        uuid: '4b7a9b14-a422-4adf-a319-4593348178b4',
       },
       key2: null,
     })
@@ -82,6 +98,7 @@ class LocalPdFactory extends Factory<object> {
         type: 'DYNAMIC',
         marking: 'Dynamic-001',
         name: 'Dynamic Key',
+        uuid: '4b7a9b14-a422-4adf-a319-4593348178b4',
       },
       key2: null,
     })
