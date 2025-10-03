@@ -319,6 +319,14 @@ test.describe('Local PD extended info', () => {
     await expect(localPdDetails.slotNameEmpty.nth(1)).toHaveText('No key')
   })
 
+  test('screenshot test of extended info details', async ({ page, localPdDetails }) => {
+    await localPdDetails.goto()
+    await localPdDetails.keyBoxPopoverButton.click()
+    await localPdDetails.getKeyStatusButton.click()
+    await page.screenshot()
+    await expect(page).toHaveScreenshot()
+  })
+
   test('should fetch extended info when clicking get key status button', async ({ localPdDetails }) => {
     await localPdDetails.goto()
     await localPdDetails.keyBoxPopoverButton.click()
