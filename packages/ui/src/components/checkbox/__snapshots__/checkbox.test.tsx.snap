@@ -21,7 +21,7 @@ exports[`renders correctly and matches snapshot 1`] = `
     />
     <div
       aria-hidden="true"
-      class="chakra-checkbox__control css-g35e5w"
+      class="chakra-checkbox__control css-1rzfujc"
       data-part="control"
       data-scope="checkbox"
       data-state="unchecked"
