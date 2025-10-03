@@ -1,4 +1,4 @@
-import { fetchSystemInfo, fetchSystemSession, fetchSystemSettings } from '@roar/api'
+import { fetchSystemSession, fetchSystemSettings } from '@roar/api'
 import { useQuery } from '@tanstack/react-query'
 import { useAtom } from 'jotai'
 import { useEffect, useMemo } from 'react'
@@ -6,21 +6,6 @@ import { useEffect, useMemo } from 'react'
 import { administartorStore, permissionStore } from '@/store'
 
 import { queryKeys } from './keys'
-
-export const useSystemInfo = () => {
-  const { data, error, status, isError, isSuccess, isPending } = useQuery({
-    queryFn: fetchSystemInfo,
-    queryKey: [queryKeys.GET_SYSTEM_INFO],
-  })
-
-  if (data) {
-    sessionStorage.setItem('aaCompanyCode', data.aaCompanyCode.toString())
-    sessionStorage.setItem('mksName', data.mksName.toString())
-    sessionStorage.setItem('cKeyMarking', data.cKeyMarking.toString())
-  }
-
-  return { data, error, status, isError, isSuccess, isPending }
-}
 
 export const useSystemSession = () => {
   const [permissions, setPermissions] = useAtom(permissionStore)
@@ -32,7 +17,7 @@ export const useSystemSession = () => {
 
   useEffect(() => {
     if (isSuccess) {
-      setPermissions(data.permissions)
+      setPermissions(data.permissions as { [key: string]: 'NONE' | 'READ' | 'WRITE' })
       setAdministartor(data.administrator)
     }
   }, [data])
