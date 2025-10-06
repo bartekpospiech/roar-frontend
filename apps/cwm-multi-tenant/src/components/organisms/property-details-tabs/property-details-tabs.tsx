@@ -2,7 +2,7 @@ import { useTranslation } from '@roar/locales'
 import { Tabs } from '@roar/ui'
 import { useState } from 'react'
 
-import { NotFound, PropertyInformationEditTab, PropertyInformationTab } from '@/components'
+import { NotFound, PropertyCylindersTab, PropertyInformationEditTab, PropertyInformationTab } from '@/components'
 import { useTabsNavigation } from '@/hooks'
 
 import { PropertyDetailsTabsSchema } from './property-details-tabs.schema'
@@ -27,7 +27,7 @@ export const PropertyDetailsTabs = () => {
         <PropertyInformationTab onEditEnter={() => setPropertyEditMode(true)} />
       )}
       <NotFound />
-      <NotFound />
+      <PropertyCylindersTab />
     </Tabs>
   )
 }

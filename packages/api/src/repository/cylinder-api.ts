@@ -8,6 +8,7 @@ type CylinderListRequest = {
   page: number
   sortByFilter: string
   sortOrderFilter: string
+  propertyUuid?: string
   statusFilter: string[]
   searchForm?: Record<string, string>
 }
@@ -24,6 +25,7 @@ export const fetchCylinderList = async ({
   statusFilter,
   sortByFilter,
   sortOrderFilter,
+  propertyUuid,
   searchForm,
 }: CylinderListRequest): Promise<CylinderResponse> =>
   await request<unknown, CylinderResponse>({
@@ -37,6 +39,7 @@ export const fetchCylinderList = async ({
     },
     data: {
       statuses: statusFilter,
+      propertyUuid: propertyUuid,
       ...searchForm,
     },
     withCredentials: true,

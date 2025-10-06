@@ -1,5 +1,4 @@
 import { KeyResult } from '@roar/api'
-import { CheckIcon, KeyDynamicIcon, KeyNormalIcon, RefreshCircleIcon, XMarkIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import {
   Box,
@@ -10,12 +9,10 @@ import {
   Heading,
   Image,
   Table,
-  Tag,
-  Text,
   useDisclosure,
   useTablePagination,
 } from '@roar/ui'
-import { formatLabel, keySearchOptions, variantMap } from '@roar/utils'
+import { keySearchOptions } from '@roar/utils'
 import { useAtomValue } from 'jotai'
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router'
@@ -24,6 +21,14 @@ import { EmptyState, KeyListFilters, SearchForm } from '@/components'
 import { basePath } from '@/constants'
 import { useKeys } from '@/hooks'
 import { searchFormState } from '@/store'
+import {
+  keyKeyHolderColumn,
+  keyMarkingColumn,
+  keyNameColumn,
+  keyPendingUpdateColumn,
+  keyStatusColumn,
+  keyTypeColumn,
+} from '@/utils'
 
 const KeyList = () => {
   const searchForm = useAtomValue(searchFormState)
@@ -31,73 +36,15 @@ const KeyList = () => {
   const { t } = useTranslation('keys')
   const { open, onOpen, onClose } = useDisclosure()
   const keysColumns = useMemo<ColumnDef<KeyResult>[]>(
-    () => [
-      {
-        header: t('type'),
-        accessorKey: 'type',
-        id: 'type',
-        cell: ({ getValue }) => (
-          <>{getValue() === 'DYNAMIC' ? <KeyDynamicIcon color="brand.800" /> : <KeyNormalIcon color="brand.800" />}</>
-        ),
-        enableSorting: false,
-      },
-      {
-        header: t('marking'),
-        accessorKey: 'marking',
-        id: 'marking',
-        cell: ({ getValue }) => (
-          <Text lineClamp={1} fontSize="sm">
-            {getValue() as string}
-          </Text>
-        ),
-      },
-      {
-        header: t('name'),
-        accessorKey: 'name',
-        id: 'name',
-        cell: ({ getValue }) => (
-          <Text lineClamp={1} fontSize="sm" textOverflow="ellipsis" wordBreak="break-all">
-            {getValue() as string}
-          </Text>
-        ),
-      },
-      {
-        header: t('status'),
-        accessorKey: 'status',
-        id: 'status',
-        cell: ({ getValue }) => {
-          const value = getValue() as string
-          return (
-            <Tag size="sm" fontWeight="bold" minW={14} variant={variantMap[value] || 'gray'} w="max-content">
-              {formatLabel(value)}
-            </Tag>
-          )
-        },
-      },
-      {
-        header: t('key_holder'),
-        accessorKey: 'assignedTo',
-        id: 'assigned',
-        accessorFn: row =>
-          row.assignedTo
-            ? row.assignedTo?.employee
-              ? `${row.assignedTo?.firstName} ${row.assignedTo?.lastName}`
-              : `${row.assignedTo?.identifier}`
-            : '',
-        cell: ({ getValue }) => (
-          <Text lineClamp={1} fontSize="sm">
-            {getValue() as string}
-          </Text>
-        ),
-      },
-      {
-        header: () => <RefreshCircleIcon fill="primary.light" color="transparent" h="6" w="6" />,
-        accessorFn: row => row.pendingUpdate,
-        cell: ({ getValue }) => (getValue() ? <CheckIcon color="green.600" /> : <XMarkIcon color="error" />),
-        id: 'Pending Update',
-        enableSorting: false,
-      },
-    ],
+    () =>
+      [
+        keyTypeColumn,
+        keyMarkingColumn,
+        keyNameColumn,
+        keyStatusColumn,
+        keyKeyHolderColumn,
+        keyPendingUpdateColumn,
+      ] as ColumnDef<KeyResult>[],
     [t]
   )
 
@@ -159,6 +106,7 @@ const KeyList = () => {
                 isNavigate={true}
                 setLimit={handleSetLimit}
                 onPageChange={e => handleSetPage('page' in e ? e.page : page)}
+                path="/keys/"
               />
             )}
           </Box>

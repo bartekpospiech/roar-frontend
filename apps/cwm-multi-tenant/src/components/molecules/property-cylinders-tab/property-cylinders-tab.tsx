@@ -1,55 +1,64 @@
+import { CylinderResult } from '@roar/api'
 import { useTranslation } from '@roar/locales'
-import { ColumnDef, Table, Text } from '@roar/ui'
+import { ColumnDef, Table, useTablePagination } from '@roar/ui'
 import { useMemo } from 'react'
+import { useParams, useSearchParams } from 'react-router'
 
 import { NotFound } from '@/components'
-
-import { cylindersProperty } from './property-cylinders-dummy'
+import { useCylinders } from '@/hooks'
+import { cylinderLocationColumn, cylinderMarkingColumn, cylinderNameColumn, cylinderTypeColumn } from '@/utils'
 
 export const PropertyCylindersTab = () => {
   const { t } = useTranslation('properties')
+  const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const keysColumns = useMemo<ColumnDef<any, any>[]>(
-    () => [
-      {
-        header: 'Marking',
-        accessorKey: 'marking',
-        id: 'Marking',
-        cell: ({ getValue }) => (
-          <Text lineClamp={1} w={48} fontSize="sm" fontWeight="bold">
-            {getValue()}
-          </Text>
-        ),
-      },
-      {
-        header: 'Name',
-        accessorKey: 'name',
-        id: 'Name',
-        cell: ({ getValue }) => (
-          <Text lineClamp={1} w={60} fontSize="sm">
-            {getValue()}
-          </Text>
-        ),
-      },
-    ],
+  const { uuid: propertyUuid } = useParams<{ uuid: string }>()
+  const [searchParams] = useSearchParams()
+
+  const sortByFilter = searchParams.get('sort-by') || 'NAME'
+  const sortOrderFilter = searchParams.get('sort-order') || 'DESC'
+  const statusFilter = searchParams.getAll('status')
+
+  const { data, count, isPending } = useCylinders({
+    limit,
+    page,
+    sortByFilter,
+    sortOrderFilter,
+    statusFilter,
+    propertyUuid,
+  })
+
+  const keysColumns = useMemo<ColumnDef<CylinderResult>[]>(
+    () =>
+      [
+        cylinderTypeColumn,
+        cylinderMarkingColumn,
+        cylinderNameColumn,
+        cylinderLocationColumn,
+      ] as ColumnDef<CylinderResult>[],
     []
   )
+
   return (
     <>
-      {Array.isArray(cylindersProperty) && cylindersProperty.length > 0 ? (
+      {data?.cylinders.length === 0 ? (
+        <NotFound title={t('property_details.no_cylinders')} />
+      ) : (
         <Table
-          data={cylindersProperty}
+          isLoading={isPending}
+          data={data?.cylinders || []}
           columns={keysColumns}
           defaultSortBy="name"
-          page={1}
-          count={3}
-          pageSize={10}
-          limit="10"
+          page={page}
+          count={count}
+          pageSize={limit}
+          limit={limit.toString()}
           isCustomize={false}
+          isNavigate={true}
+          setLimit={handleSetLimit}
+          onPageChange={e => handleSetPage('page' in e ? e.page : page)}
+          path="/cylinders/"
         />
-      ) : (
-        <NotFound title={t('property_details.no_cylinders')} />
       )}
     </>
   )

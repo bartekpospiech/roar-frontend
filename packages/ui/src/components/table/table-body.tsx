@@ -3,6 +3,7 @@ import { flexRender, RowData, RowModel } from '@tanstack/react-table'
 import { useNavigate } from 'react-router'
 
 type TableBodyProps<TData> = {
+  path?: string
   isNavigate?: boolean
   getRowModel: () => RowModel<TData>
 } & ChakraTableBodyProps
@@ -10,6 +11,7 @@ type TableBodyProps<TData> = {
 export const TableBody = <TData extends RowData & { uuid: string }>({
   getRowModel,
   isNavigate = false,
+  path = '',
   ...ChakraTableBodyProps
 }: TableBodyProps<TData>) => {
   const navigate = useNavigate()
@@ -19,7 +21,7 @@ export const TableBody = <TData extends RowData & { uuid: string }>({
       {getRowModel().rows.map(row => {
         return (
           <Table.Row
-            onClick={() => (isNavigate ? navigate(row.original.uuid.toString()) : {})}
+            onClick={() => (isNavigate ? navigate(path + row.original.uuid.toString()) : {})}
             key={row.original.uuid}
             data-testid={`row-${row.original.uuid}`}
             bg={row.getIsSelected() ? 'brand.200' : 'white'}

@@ -9,12 +9,10 @@ import {
   Heading,
   Image,
   Table,
-  Tag,
-  Text,
   useDisclosure,
   useTablePagination,
 } from '@roar/ui'
-import { formatLabel, propertySearchOptions, variantMap } from '@roar/utils'
+import { propertySearchOptions } from '@roar/utils'
 import { useAtomValue } from 'jotai'
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router'
@@ -23,6 +21,13 @@ import { EmptyState, PropertyListFilters, SearchForm } from '@/components'
 import { basePath } from '@/constants'
 import { useProperty } from '@/hooks'
 import { searchFormState } from '@/store'
+import {
+  propertyIdentifierColumn,
+  propertyLocationColumn,
+  propertyStatusColumn,
+  propertyStreetColumn,
+  propertyZipCodeColumn,
+} from '@/utils'
 
 const PropertyList = () => {
   const searchForm = useAtomValue(searchFormState)
@@ -30,62 +35,14 @@ const PropertyList = () => {
   const { open, onOpen, onClose } = useDisclosure()
   const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
   const propertyColumns = useMemo<ColumnDef<PropertyResult>[]>(
-    () => [
-      {
-        header: t('identifier'),
-        accessorKey: 'identifier',
-        id: 'identifier',
-        cell: ({ getValue }) => (
-          <Text lineClamp={1} fontSize="sm">
-            {getValue() as string}
-          </Text>
-        ),
-      },
-      {
-        header: t('property_details.location'),
-        accessorKey: 'location',
-        id: 'location',
-        cell: ({ getValue }) => (
-          <Text lineClamp={1} fontSize="sm">
-            {getValue() as string}
-          </Text>
-        ),
-      },
-      {
-        header: t('property_details.street'),
-        accessorKey: 'address.street',
-        id: 'street',
-        cell: ({ getValue }) => (
-          <Text lineClamp={1} fontSize="sm">
-            {getValue() as string}
-          </Text>
-        ),
-      },
-      {
-        header: t('property_details.zip_code'),
-        accessorKey: 'address.zipCode',
-        id: 'zip_code',
-        cell: ({ getValue }) => (
-          <Text lineClamp={1} fontSize="sm">
-            {getValue() as string}
-          </Text>
-        ),
-      },
-      {
-        header: t('status'),
-        accessorKey: 'status',
-        id: 'status',
-        cell: ({ getValue }) => {
-          const value = getValue() as string
-          return (
-            <Tag size="sm" fontWeight="bold" variant={variantMap[value] || 'gray'} w="max-content">
-              {formatLabel(value)}
-            </Tag>
-          )
-        },
-        enableSorting: false,
-      },
-    ],
+    () =>
+      [
+        propertyIdentifierColumn,
+        propertyLocationColumn,
+        propertyStreetColumn,
+        propertyZipCodeColumn,
+        propertyStatusColumn,
+      ] as ColumnDef<PropertyResult>[],
     [t]
   )
 
@@ -141,6 +98,7 @@ const PropertyList = () => {
                 setLimit={handleSetLimit}
                 isNavigate={true}
                 onPageChange={e => handleSetPage('page' in e ? e.page : page)}
+                path="/properties/"
               />
             )}
           </Box>
