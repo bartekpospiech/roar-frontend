@@ -1,3 +1,4 @@
+import { fetchSystemInfoLoader } from '@roar/api'
 import { Provider } from '@roar/ui'
 import { lazy } from 'react'
 import { createBrowserRouter, createRoutesFromElements, Route, RouterProvider } from 'react-router'
@@ -28,7 +29,11 @@ export const App = () => {
     createRoutesFromElements(
       <Route>
         <Route path="/" element={<AuthLayout />}>
-          <Route path={AppRoute.AUTH.LOGIN} element={<PublicRoute component={<Login />} />} />
+          <Route
+            path={AppRoute.AUTH.LOGIN}
+            element={<PublicRoute component={<Login />} />}
+            loader={fetchSystemInfoLoader}
+          />
         </Route>
         <Route element={<Layout />}>
           <Route
