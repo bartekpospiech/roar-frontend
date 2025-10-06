@@ -1,5 +1,5 @@
 import { useTranslation } from '@roar/locales'
-import { Button, Flex, Form, PinInput } from '@roar/ui'
+import { Button, Flex, Form, PinInput, Tooltip } from '@roar/ui'
 import { FormEvent, useRef, useState } from 'react'
 
 import { useLogin } from '@/hooks'
@@ -15,6 +15,7 @@ export const PinInputForm = () => {
   }
 
   const buttonRef = useRef<HTMLButtonElement>(null)
+  const mksType = sessionStorage.getItem('mksType') || 'STANDARD'
 
   return (
     <Form onSubmit={handleLogin} id="pin-input-form">
@@ -28,18 +29,20 @@ export const PinInputForm = () => {
           onChange={setValue}
           onValueComplete={() => buttonRef.current?.focus()}
         />
-        <Button
-          variant="solid"
-          size="md"
-          w="100%"
-          type="submit"
-          disabled={value.length !== 6}
-          loading={loading}
-          ref={buttonRef}
-          form="pin-input-form"
-        >
-          {t('continue')}
-        </Button>
+        <Tooltip content={t('error_codes.invalid_mks_type')} disabled={mksType === 'MULTI_TENANT'}>
+          <Button
+            variant="solid"
+            size="md"
+            w="100%"
+            type="submit"
+            disabled={value.length !== 6 || mksType !== 'MULTI_TENANT'}
+            loading={loading}
+            ref={buttonRef}
+            form="pin-input-form"
+          >
+            {t('continue')}
+          </Button>
+        </Tooltip>
       </Flex>
     </Form>
   )

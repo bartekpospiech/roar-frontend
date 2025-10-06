@@ -79,7 +79,8 @@
     "key_handed_out": "Key is handed out.",
     "key_lost": "Key is lost.",
     "key_manged_by_tenant": "Key belongs to property managed by tenant.",
-    "pin_blocked": "The PIN has been disabled. Use the PUK code to unlock the key (Settings -> C-key settings)."
+    "pin_blocked": "The PIN has been disabled. Use the PUK code to unlock the key (Settings -> C-key settings).",
+    "invalid_mks_type": "Invalid MKS type."
   },
   "filter": "Filter",
   "firmware": "Firmware",

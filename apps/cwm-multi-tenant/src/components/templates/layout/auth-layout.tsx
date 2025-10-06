@@ -1,37 +1,12 @@
-import { Box, Flex, Image, Show, Spinner, useMediaQuery } from '@roar/ui'
-import { useEffect } from 'react'
+import { Flex, Image, Show, useMediaQuery } from '@roar/ui'
 import { Outlet } from 'react-router'
 
 import { AuthorizationFooter, AuthorizationHeader } from '@/components'
-import { useSystemInfo } from '@/hooks'
 
 import loginImage from '/assets/login.svg'
 
 export const AuthLayout = () => {
-  const { data, isError, isPending } = useSystemInfo()
   const [isLargerThanMd] = useMediaQuery(['(min-width: 1024px)'])
-
-  useEffect(() => {
-    if (data) {
-      localStorage.setItem('systemInfo', JSON.stringify(data))
-    }
-  }, [data])
-
-  if (isPending) {
-    return (
-      <Box mt={10} ml={10}>
-        <Spinner size="xs" />
-      </Box>
-    )
-  }
-
-  if (isError) {
-    return (
-      <Flex justifyContent="center" alignItems="center" h="screen">
-        Something went wrong, please try to use different browser.
-      </Flex>
-    )
-  }
 
   return (
     <Show when={isLargerThanMd}>
