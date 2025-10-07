@@ -1,17 +1,19 @@
 import { useTranslation } from '@roar/locales'
 import { Breadcrumb, Container, Heading } from '@roar/ui'
-import { createBreadcrumbPaths } from '@roar/utils'
-import { useLocation } from 'react-router'
 
 import { PropertyDetailsTabs } from '@/components'
 
 const Property = () => {
   const { t } = useTranslation('properties')
-  const { pathname } = useLocation()
 
   return (
     <Container p={4}>
-      <Breadcrumb paths={createBreadcrumbPaths(pathname)} />
+      <Breadcrumb
+        paths={[
+          { label: 'property list', link: 'properties' },
+          { label: 'property information', link: null },
+        ]}
+      />
       <Heading as="h1" fontSize="xl" mt={4}>
         {t('property-details')}
       </Heading>

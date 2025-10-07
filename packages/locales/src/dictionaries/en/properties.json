@@ -42,7 +42,7 @@
   "lost": "Lost",
   "managed_by": "Managed by",
   "no_saved_changes": "No changes to be saved",
-  "properties": "Properties",
+  "properties": "Property list",
   "property_details": {
     "activate": "Activate",
     "activate_app_user": "Activate app user",
@@ -72,7 +72,7 @@
     "who_administrating": "Who’s administrating",
     "zip_code": "Zip code"
   },
-  "property-details": "Property details",
+  "property-details": "Property information",
   "resend_email": "Resend email",
   "resend_email_error": "There was an error sending email.",
   "resend_email_loading_text": "Sending...",

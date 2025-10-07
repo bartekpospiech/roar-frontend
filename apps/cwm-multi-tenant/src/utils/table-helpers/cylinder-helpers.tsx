@@ -43,7 +43,6 @@ export const cylinderTypeColumn = {
       </Box>
     )
   },
-  size: 4,
   enableSorting: false,
 }
 
@@ -139,5 +138,4 @@ export const cylinderPendingUpdateColumn = {
   },
   id: 'pending_update',
   enableSorting: false,
-  size: 4,
 }

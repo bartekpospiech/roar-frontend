@@ -55,7 +55,7 @@ export const PropertyCylindersTab = () => {
           isLoading={isPending}
           data={data?.cylinders || []}
           columns={keysColumns}
-          defaultSortBy="name"
+          defaultSortBy="marking"
           page={page}
           count={count}
           pageSize={limit}
