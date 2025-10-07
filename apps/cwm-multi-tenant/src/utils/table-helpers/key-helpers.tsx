@@ -54,6 +54,7 @@ export const keyStatusColumn = {
       </Tag>
     )
   },
+  enableSorting: false,
 }
 
 export const keyKeyHolderColumn = {
