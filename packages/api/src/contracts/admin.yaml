@@ -129,12 +129,14 @@ paths:
                       accessToken: 'null'
                       refreshToken: 'null'
         400:
-          description: Empty or invalid interaction request id.
+          description: Empty interaction request id.
         401:
           description: Request without a valid C-Key certificate.
         404:
           description: Master Key System not found or C-Key not found.<br>
             404 is possible when interaction request id is not still valid (Login process is over/Login process is not yet initialized).
+        422:
+          description: Invalid interaction request id.
         415:
           $ref: '#/components/responses/415'
         500:
@@ -166,12 +168,14 @@ paths:
         204:
           description: Successful operation. Previously initialized login process has been canceled.
         400:
-          description: Empty or invalid interaction request id.
+          description: Empty interaction request id.
         401:
           description: Request without a valid C-Key certificate.
         404:
           description: Master Key System not found or C-Key not found.<br>
             404 is possible when interaction request id is not still valid (Login process is over/Login process is not yet initialized).
+        422:
+          description: Invalid interaction request id.
         415:
           $ref: '#/components/responses/415'
         503:
@@ -295,7 +299,7 @@ paths:
     post:
       tags:
         - key-holders
-      summary: Creates a new Employee
+      summary: ⚠️ This endpoint is not implemented. Creates a new Employee
       description: Creates a new Employee, in response it returns identifier of newly created entity.
         The logged user can create an Employee only in Domains that he is authorised to.
       operationId: administrator.createEmployee
@@ -365,7 +369,7 @@ paths:
     get:
       tags:
         - key-holders
-      summary: Get details information about the Employee
+      summary: ⚠️ This endpoint is not implemented. Get details information about the Employee
       description:
         Get Employee's details returns in response information about the Employee with given as path parameter uuid.
         The logged user can request for details of Employees that belong to Domains that are authorised Domains for the user.
@@ -463,7 +467,7 @@ paths:
     delete:
       tags:
         - key-holder
-      summary: Deletes the Employee
+      summary: ⚠️ This endpoint is not implemented. Deletes the Employee
       description: Deletes the Employee with given as path parameter uuid.
         The logged user can delete Employees that belong to Domains that are authorised Domains for the user.
       operationId: administrator.deleteEmployee
@@ -501,7 +505,7 @@ paths:
     post:
       tags:
         - key-holders
-      summary: Gets list of Employees according to search criteria
+      summary: ⚠️ This endpoint is not implemented. Gets list of Employees according to search criteria
       description: Allows to get list of Employees that fulfils search criteria. If no search criteria provided
         it returns first 10 Employees sorted by last name with ascending order.
       operationId: administrator.searchEmployees
@@ -590,7 +594,7 @@ paths:
     post:
       tags:
         - key-holders
-      summary: Creates a new Visitor
+      summary: ⚠️ This endpoint is not implemented. Creates a new Visitor
       description: Creates a new Visitor, in response it returns identifier of newly created entity.
         The logged user can create an Visitor only in Domains that he is authorised to.
       operationId: administrator.createVisitor
@@ -659,7 +663,7 @@ paths:
     get:
       tags:
         - key-holders
-      summary: Get details information about the Visitor
+      summary: ⚠️ This endpoint is not implemented. Get details information about the Visitor
       description:
         Get Visitor's details returns in response information about the Visitor with given as path parameter uuid.
         The logged user can request for details of Employees that belong to Domains that are authorised Domains for the user.
@@ -743,7 +747,7 @@ paths:
     delete:
       tags:
         - key-holder
-      summary: Deletes the Visitor
+      summary: ⚠️ This endpoint is not implemented. Deletes the Visitor
       description: Deletes the Visitor with given as path parameter uuid.
         The logged user can delete Visitor that belong to Domains that are authorised Domains for the user.
       operationId: administrator.deleteVisitor
@@ -788,12 +792,11 @@ paths:
         - $ref: '#/components/parameters/OperatingCompanyCode'
         - $ref: '#/components/parameters/SystemName'
         - $ref: '#/components/parameters/PropertyIdentifier'
-      requestBody:
-        content:
-          application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json: {}
       responses:
         201:
-          description: Activation code generated and email sent.
+          description: Activation code generated and email sent. This status may also indicate that the access already activated.'
+          content:
+            'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json': {}
           headers:
             Location:
               description: Location where to find newly created entity.
@@ -808,7 +811,7 @@ paths:
           description: Tenant with given uuid not found
             or MKS is not multi-tenant.
         409:
-          description: Tenant has already been activated.
+          description: Tenant has no email.
         415:
           $ref: '#/components/responses/415'
         503:
@@ -832,12 +835,11 @@ paths:
         - $ref: '#/components/parameters/SystemName'
         - $ref: '#/components/parameters/PropertyIdentifier'
         - $ref: '#/components/parameters/TenantIdentifier'
-      requestBody:
-        content:
-          application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json: {}
       responses:
         204:
           description: Email with activation code was sent.
+          content:
+            application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json: {}
         400:
           $ref: '#/components/responses/400'
         401:
@@ -845,6 +847,11 @@ paths:
         404:
           description: Tenant with given uuid not found
             or MKS is not multi-tenant.
+        409:
+          description: >
+            It may occur in the following cases:
+            -Tenant has no email
+            -Property has no activated CMM
         415:
           $ref: '#/components/responses/415'
         503:
@@ -868,12 +875,11 @@ paths:
         - $ref: '#/components/parameters/SystemName'
         - $ref: '#/components/parameters/PropertyIdentifier'
         - $ref: '#/components/parameters/TenantIdentifier'
-      requestBody:
-        content:
-          application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json: {}
       responses:
         204:
           description: Tenant has been deactivated.
+          content:
+            application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json: {}
         401:
           $ref: '#/components/responses/401'
         404:
@@ -881,7 +887,10 @@ paths:
         406:
           $ref: '#/components/responses/406'
         409:
-          description: Access to CLIQ Mobile Manager cannot be deactivated. Property is managed by Tenant or CLIQ Mobile Manager access was not activated.
+          description: >
+            Access to CLIQ Mobile Manager cannot be deactivated. It may occur in the following cases:
+            -Tenant has no email
+            -Property has no activated CMM
         503:
           $ref: '#/components/responses/503'
         default:
@@ -992,6 +1001,23 @@ paths:
                 value: { name: 'Dup' }
               marking started with 1.37 and key type is dynamic:
                 value: { marking: '1.37', types: ['DYNAMIC'] }
+              All search criteria:
+                value:
+                  {
+                    'marking': 'key marking',
+                    'name': 'key name',
+                    'types': ['DYNAMIC'],
+                    'assignedTo':
+                      {
+                        'uuid': '4e7e0172-61c0-4f19-b2b1-20fd0f4ed1fd',
+                        'identifier': 'identifier',
+                        'firstName': 'first name',
+                        'lastName': 'last name',
+                        'types': ['EMPLOYEE', 'VISITOR'],
+                      },
+                    'statuses': ['HANDED_OUT'],
+                    'cliqConnectKeys': ['CLIQ_CONNECT_KEY'],
+                  }
       responses:
         200:
           description: Successful operation.
@@ -1014,6 +1040,7 @@ paths:
                         status: 'HANDED_OUT'
                         secondMarking:
                         pendingUpdates: false
+                        bluetoothSupported: true
                       - uuid: '312aa87a-b9v8-4b06-2137-12327f35fb5a'
                         type: 'DYNAMIC'
                         marking: '3.15'
@@ -1022,6 +1049,7 @@ paths:
                         status: 'IN_STOCK'
                         secondMarking: '3.15-second'
                         pendingUpdates: false
+                        bluetoothSupported: false
                 No results:
                   value:
                     keys: []
@@ -1033,6 +1061,8 @@ paths:
           $ref: '#/components/responses/404'
         415:
           $ref: '#/components/responses/415'
+        422:
+          description: Body contains wrong search criteria. Unable to sort keys by assigned(keyholder) due to lack of permissions.
         503:
           $ref: '#/components/responses/503'
         default:
@@ -1040,6 +1070,7 @@ paths:
       security:
         - OpenId:
             - KEY:LIST
+
   /administrator/operating-company/{operating_company_code}/system/{system_name}/cylinder/search:
     post:
       tags:
@@ -1068,6 +1099,8 @@ paths:
                 value: { name: 'doom' }
               marking started with 2.37 and status IN_STOCK:
                 value: { marking: '2.37', statuses: ['IN_STOCK'] }
+              search for cylinders belonging to property (in multitenant systems):
+                value: { propertyUuid: '780c1c03-475f-4431-8ddd-35dbbdb93751' }
       responses:
         200:
           description: Successful operation.
@@ -1112,6 +1145,8 @@ paths:
           $ref: '#/components/responses/404'
         415:
           $ref: '#/components/responses/415'
+        422:
+          description: Body contains wrong search criteria. Requested property not found.
         503:
           $ref: '#/components/responses/503'
         default:
@@ -1643,7 +1678,9 @@ paths:
         406:
           $ref: '#/components/responses/406'
         409:
-          description: 'CWM.0602 - Key is handed out'
+          description: >
+            This error indicates a conflict with the current state of the URL resource. It may occur in the following cases:
+            -CWM.06.003
           headers:
             X-Error-Code:
               $ref: '#/components/headers/X-Error-Code'
@@ -1684,7 +1721,9 @@ paths:
         406:
           $ref: '#/components/responses/406'
         409:
-          description: 'CWM.0600 - Key belongs to property managed by tenant. CWM.0601 - Key is lost.'
+          description: >
+            This error indicates a conflict with the current state of the URL resource. It may occur in the following cases:
+            -CWM.06.001
           headers:
             X-Error-Code:
               $ref: '#/components/headers/X-Error-Code'
@@ -2091,9 +2130,6 @@ paths:
       parameters:
         - $ref: '#/components/parameters/OperatingCompanyCode'
         - $ref: '#/components/parameters/SystemName'
-      requestBody:
-        content:
-          application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json: {}
       tags:
         - local-pd
       responses:
@@ -2194,15 +2230,135 @@ components:
         type: integer
       example: 153
     X-Error-Code:
-      description: Code of XErrorCodeMessage
       schema:
         type: string
-      example: CWM.0030
+        enum: [
+            CWM.00.000,
+            CWM.00.001,
+            CWM.00.002
+            CWM.01.000,
+            CWM.01.001,
+            CWM.01.002,
+            CWM.01.003,
+            CWM.02.000,
+            CWM.02.001,
+            CWM.02.002,
+            CWM.02.003,
+            CWM.02.004,
+            CWM.02.005,
+            CWM.02.006,
+            CWM.02.007,
+            CWM.02.008,
+            CWM.02.009,
+            CWM.03.000,
+            CWM.03.001,
+            CWM.03.002,
+            CWM.03.003,
+            CWM.03.004,
+            CWM.03.005,
+            CWM.03.006,
+            CWM.03.007,
+            CWM.03.008,
+            CWM.03.009,
+            CWM.03.010,
+            CWM.03.011,
+            CWM.03.012,
+            CWM.03.013,
+            CWM.03.014,
+            CWM.03.015,
+            CWM.03.016,
+            CWM.03.017,
+            CWM.04.000,
+            CWM.04.001,
+            CWM.04.002,
+            CWM.04.003,
+            CWM.04.004,
+            CWM.05.000,
+            CWM.05.001,
+            CWM.05.002,
+            CWM.05.003,
+            CWM.05.004,
+            CWM.05.005,
+            CWM.05.006,
+            CWM.06.000,
+            CWM.06.001,
+            CWM.06.002,
+            CWM.06.003,
+            CWM.06.004,
+            CWM.07.000,
+            CWM.07.001,
+          ]
+      description: >
+        CWM internal code meaning: <ul>
+        <li>CWM.00.000 - Generic CWM error.</li>
+        <li>CWM.00.001 - Resource specified in the body request does not exist.</li>
+        <li>CWM.00.002 - Invalid datetime: format or domain-specific error.</li>
+
+        <li>CWM.01.000 - Generic login error.</li>
+        <li>CWM.01.001 - An already started login attempt discovered for the same certificate.</li>
+        <li>CWM.01.002 - Multiple pairing requests.</li>
+        <li>CWM.01.003 - Communication with the key failed.</li>
+
+        <li>CWM.02.000 - Generic local PD error.</li>
+        <li>CWM.02.001 - The request timed out.</li>
+        <li>CWM.02.002 - C-key is not in the C-key port, insert C-key used during login!</li>
+        <li>CWM.02.003 - No key in the user key port.</li>
+        <li>CWM.02.004 - C-key in C-key port belongs to another system, insert C-key used during login!</li>
+        <li>CWM.02.005 - Key in the user key port belongs to a different system.</li>
+        <li>CWM.02.006 - The battery level of the key in the user key port is critically low, the battery must be replaced.</li>
+        <li>CWM.02.007 - The battery level of the key in the user key port is low.</li>
+        <li>CWM.02.008 - Time and date is not set in the key, program time settings on this key to make sure the key works correctly.</li>
+        <li>CWM.02.009 - The key in the first port of the programming device is not a C-key.</li>
+
+        <li>CWM.03.000 - Generic programming error.</li>
+        <li>CWM.03.001 - The C-key contained unknown tasks. Unrecognised tasks will be removed from the C-key.</li>
+        <li>CWM.03.002 - Not all tasks were downloaded successfully, the tasks will be deleted from the C-key.</li>
+        <li>CWM.03.003 - An error occurred when communicating with the programming device.</li>
+        <li>CWM.03.004 - Wrong user key is inserted in the programming device.</li>
+        <li>CWM.03.005 - Wrong c-key is inserted in the programming device.</li>
+        <li>CWM.03.006 - Failed to read user key.</li>
+        <li>CWM.03.007 - An error occurred when processing the result from programming device.</li>
+        <li>CWM.03.008 - C-key programming failed because the C-key does not have room for all the tasks.</li>
+        <li>CWM.03.009 - The key is missing in the programming device.</li>
+        <li>CWM.03.010 - The programming was interrupted and could not be completed.</li>
+        <li>CWM.03.011 - Out of memory</li>
+        <li>CWM.03.012 - The programming was interrupted and could not be completed.</li>
+        <li>CWM.03.013 - C-key not found. Make sure the key is properly inserted into the programming device.</li>
+        <li>CWM.03.014 - Incorrect PIN. Note that the c-key will be locked after 5 incorrect attempts.</li>
+        <li>CWM.03.015 - The PIN has been disabled. Use the PUK code to unlock the key (Settings -> C-key settings).</li>
+        <li>CWM.03.016 - User key not found. Make sure the key is properly inserted into the programming device.</li>
+        <li>CWM.03.017 - Incorrect PUK. Unlock failed. Note that the c-key will be permanently locked after 25 incorrect unlock attempts.</li>
+
+        <li>CWM.04.000 - Generic job error.</li>
+        <li>CWM.04.001 - Reading Audit trail from cylinder plug is disabled.</li>
+        <li>CWM.04.002 - Cylinder plug has pending audit trail job.</li>
+        <li>CWM.04.003 - Invalid job status. Only CREATED jobs can be cancelled.</li>
+        <li>CWM.04.004 - Cylinder programming job assigned to a key.</li>
+
+        <li>CWM.05.000 - Generic job assignment error.</li>
+        <li>CWM.05.001 - Invalid assignment: Key is blocked in cylinder.</li>
+        <li>CWM.05.002 - Invalid assignment: no job can be assigned to the key.</li>
+        <li>CWM.05.003 - Invalid assignment: no more than one READ_AUDIT_TRAIL job can be assigned to the key.</li>
+        <li>CWM.05.004 - The cylinder programming job is assigned to another key.</li>
+        <li>CWM.05.005 - Invalid assignment: no active job found for cylinder plug.</li>
+        <li>CWM.05.006 - Invalid assignment: mechanical key cannot be used in combination with a blocking key.</li>
+
+        <li>CWM.06.000 - Generic key error.</li>
+        <li>CWM.06.001 - Key is lost.</li>
+        <li>CWM.06.002 - Key is broken.</li>
+        <li>CWM.06.003 - Key is handed out.</li>
+        <li>CWM.06.004 - The number of records in the request body exceeds the maximum limit supported by the key.</li>
+
+        <li>CWM.07.000 - Generic cylinder plug error.</li>
+        <li>CWM.07.001 - Wrong key cutting on cylinder plug.</li>
+        </ul>
+      example:
+        code: CWM.01.001
     X-Error-Message:
-      description: Description of XErrorCodeMessage
+      description: Description of X-Error-Code
       schema:
         type: string
-      example: Reading Audit trail from cylinder plug is disabled
+      example: Reading Audit trail from cylinder plug is disabled.
     ETag:
       description: Version of the requested resource.
       schema:
@@ -3158,7 +3314,12 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/CylinderStatus'
-
+        propertyUuid:
+          description: filter criteria for cylinder assigned property (in multitenant systems)
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
     SearchCylindersResponse:
       type: object
       properties:
@@ -3249,24 +3410,8 @@ components:
           minLength: 0
           maxLength: 100
           default: ''
-        assignedToIdentifier:
-          description: StartsWith criteria for Assigned Keyholder Identifier or Property Name
-          type: string
-          minLength: 0
-          maxLength: 255
-          default: ''
-        assignedToFirstName:
-          description: StartsWith criteria for assigned Keyholder First Name
-          type: string
-          minLength: 0
-          maxLength: 49
-          default: ''
-        assignedToLastName:
-          description: StartsWith criteria for assigned keyholder Last Name
-          type: string
-          minLength: 0
-          maxLength: 49
-          default: ''
+        assignedTo:
+          $ref: '#/components/schemas/AssignedToSearch'
         types:
           description: filter criteria for Key Type
           type: array
@@ -3277,11 +3422,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/CLIQConnectKey'
-        assigned:
-          description: filter criteria for Key Assigned
-          type: array
-          items:
-            $ref: '#/components/schemas/Assigned'
         statuses:
           description: filter criteria for Key Status
           type: array
@@ -3298,6 +3438,38 @@ components:
       required:
         - keys
 
+    AssignedToSearch:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+        identifier:
+          description: StartsWith criteria for Assigned Keyholder Identifier or Property Name
+          type: string
+          minLength: 0
+          maxLength: 255
+          default: ''
+        firstName:
+          description: StartsWith criteria for assigned Keyholder First Name
+          type: string
+          minLength: 0
+          maxLength: 49
+          default: ''
+        lastName:
+          description: StartsWith criteria for assigned Keyholder Last Name
+          type: string
+          minLength: 0
+          maxLength: 49
+          default: ''
+        types:
+          description: filter criteria for Key Holder types
+          type: array
+          items:
+            $ref: '#/components/schemas/AssignedToTypes'
+
     KeyType:
       type: string
       enum:
@@ -3310,7 +3482,7 @@ components:
       enum:
         - CLIQ_CONNECT_KEY
         - NON_CLIQ_CONNECT_KEY
-    Assigned:
+    AssignedToTypes:
       type: string
       enum:
         - VISITOR
@@ -3399,6 +3571,9 @@ components:
         pendingUpdate:
           type: boolean
           default: false
+        bluetoothSupported:
+          type: boolean
+          default: false
       required:
         - uuid
         - type
@@ -3408,6 +3583,7 @@ components:
         - status
         - secondMarking
         - pendingUpdate
+        - bluetoothSupported
 
     SystemInfo:
       type: object
@@ -4846,131 +5022,12 @@ components:
       description: Information about occurred errors with error code and detailed message.
       properties:
         code:
-          $ref: '#/components/schemas/ErrorCode'
+          $ref: '#/components/headers/X-Error-Code'
         message:
-          type: string
+          $ref: '#/components/headers/X-Error-Message'
       example:
         code: CWM.01.001
         message: An already started login attempt discovered for the same certificate.
-
-    ErrorCode:
-      type: string
-      enum:
-        [
-          CWM.00.000,
-          CWM.01.000,
-          CWM.01.001,
-          CWM.01.002,
-          CWM.01.003,
-          CWM.02.000,
-          CWM.02.001,
-          CWM.02.002,
-          CWM.02.003,
-          CWM.02.004,
-          CWM.02.005,
-          CWM.02.006,
-          CWM.02.007,
-          CWM.02.008,
-          CWM.02.009,
-          CWM.03.000,
-          CWM.03.001,
-          CWM.03.002,
-          CWM.03.003,
-          CWM.03.004,
-          CWM.03.005,
-          CWM.03.006,
-          CWM.03.007,
-          CWM.03.008,
-          CWM.03.009,
-          CWM.03.010,
-          CWM.03.011,
-          CWM.03.012,
-          CWM.03.013,
-          CWM.03.014,
-          CWM.03.015,
-          CWM.03.016,
-          CWM.03.017,
-          CWM.04.000,
-          CWM.04.001,
-          CWM.04.002,
-          CWM.04.003,
-          CWM.04.004,
-          CWM.04.005,
-          CWM.04.006,
-          CWM.04.007,
-          CWM.04.008,
-          CWM.05.000,
-          CWM.05.001,
-          CWM.05.002,
-          CWM.05.003,
-          CWM.05.004,
-          CWM.05.005,
-          CWM.05.006,
-          CWM.05.007,
-          CWM.05.008,
-          CWM.05.009,
-          CWM.05.010,
-          CWM.05.011,
-        ]
-      description: >
-        CWM internal code meaning: <ul>
-        <li>CWM.00.000 - Generic CWM error.</li>
-        <li>CWM.01.000 - Generic login error.</li>
-        <li>CWM.01.001 - An already started login attempt discovered for the same certificate.</li>
-        <li>CWM.01.002 - Multiple pairing requests.</li>
-        <li>CWM.01.003 - Communication with the key failed.</li>
-        <li>CWM.02.000 - Generic local PD error.</li>
-        <li>CWM.02.001 - The request timed out.</li>
-        <li>CWM.02.002 - C-key is not in the C-key port, insert C-key used during login!</li>
-        <li>CWM.02.003 - No key in the user key port.</li>
-        <li>CWM.02.004 - C-key in C-key port belongs to another system, insert C-key used during login!</li>
-        <li>CWM.02.005 - Key in the user key port belongs to a different system.</li>
-        <li>CWM.02.006 - The battery level of the key in the user key port is critically low, the battery must be replaced.</li>
-        <li>CWM.02.007 - The battery level of the key in the user key port is low.</li>
-        <li>CWM.02.008 - Time and date is not set in the key, program time settings on this key to make sure the key works correctly.</li>
-        <li>CWM.02.009 - The key in the first port of the programming device is not a C-key.</li>
-        <li>CWM.03.000 - Generic programming error.</li>
-        <li>CWM.03.001 - The C-key contained unknown tasks. Unrecognised tasks will be removed from the C-key.</li>
-        <li>CWM.03.002 - Not all tasks were downloaded successfully, the tasks will be deleted from the C-key.</li>
-        <li>CWM.03.003 - An error occurred when communicating with the programming device.</li>
-        <li>CWM.03.004 - Wrong user key is inserted in the programming device.</li>
-        <li>CWM.03.005 - Wrong c-key is inserted in the programming device.</li>
-        <li>CWM.03.006 - Failed to read user key.</li>
-        <li>CWM.03.007 - An error occurred when processing the result from programming device.</li>
-        <li>CWM.03.008 - C-key programming failed because the C-key does not have room for all the tasks.</li>
-        <li>CWM.03.009 - The key is missing in the programming device.</li>
-        <li>CWM.03.010 - The programming was interrupted and could not be completed.</li>
-        <li>CWM.03.011 - Out of memory</li>
-        <li>CWM.03.012 - The programming was interrupted and could not be completed.</li>
-        <li>CWM.03.013 - C-key not found. Make sure the key is properly inserted into the programming device.</li>
-        <li>CWM.03.014 - Incorrect PIN. Note that the c-key will be locked after 5 incorrect attempts.</li>
-        <li>CWM.03.015 - The PIN has been disabled. Use the PUK code to unlock the key (Settings -> C-key settings).</li>
-        <li>CWM.03.016 - User key not found. Make sure the key is properly inserted into the programming device.</li>
-        <li>CWM.03.017 - Incorrect PUK. Unlock failed. Note that the c-key will be permanently locked after 25 incorrect unlock attempts.</li>
-        <li>CWM.04.000 - Generic job error.</li>
-        <li>CWM.04.001 - Reading Audit trail from cylinder plug is disabled.</li>
-        <li>CWM.04.002 - Cylinder plug has pending audit trail job.</li>
-        <li>CWM.04.003 - Invalid job status. Only CREATED jobs can be cancelled.</li>
-        <li>CWM.04.004 - Invalid job type.</li>
-        <li>CWM.04.005 - Job not associated with the property.</li>
-        <li>CWM.04.006 - Cylinder programming job assigned to a key.</li>
-        <li>CWM.04.007 - Cancellation of key authorisation update job is unsupported.</li>
-        <li>CWM.04.008 - Cancellation of key firmware upgrade job is unsupported.</li>
-        <li>CWM.05.000 - Generic job assignment error.</li>
-        <li>CWM.05.001 - Invalid assignment: Key does not exist.</li>
-        <li>CWM.05.002 - Invalid assignment: Key is broken.</li>
-        <li>CWM.05.003 - Invalid assignment: Key is blocked in cylinder.</li>
-        <li>CWM.05.004 - Invalid assignment: job already assigned to another key.</li>
-        <li>CWM.05.005 - Invalid assignment: no job can be assigned to the key.</li>
-        <li>CWM.05.006 - Invalid assignment: no more than one READ_AUDIT_TRAIL job can be assigned to the key.</li>
-        <li>CWM.05.007 - Invalid assignment: cylinder plug does not exist.</li>
-        <li>CWM.05.008 - Invalid assignment: not sufficient memory on key.</li>
-        <li>CWM.05.009 - The cylinder programming job is assigned to another key.</li>
-        <li>CWM.05.010 - The specified cylinder does not exist or does not belong to the property.</li>
-        <li>CWM.05.011 - Invalid assignment: no active job found for cylinder plug.</li>
-        </ul>
-      example:
-        code: CWM.01.001
 
     LocalPdBasicInfo:
       type: object
