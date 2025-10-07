@@ -1,6 +1,6 @@
 import i18n from '@roar/locales/src/i18n'
 
-export const PropertyDetailsTabsSchema = (t: (typeof i18n)['t']) => [
+export const PropertyDetailsTabsSchema = (t: (typeof i18n)['t'], managedByTenant?: boolean) => [
   {
     title: t('property_details.information'),
     id: 1,
@@ -12,5 +12,7 @@ export const PropertyDetailsTabsSchema = (t: (typeof i18n)['t']) => [
   {
     title: t('cylinders'),
     id: 3,
+    disabled: managedByTenant,
+    tooltipText: t('property_details.cylinders_tab_tooltip', { ns: 'properties' }),
   },
 ]

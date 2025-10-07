@@ -1,12 +1,16 @@
 import { Tabs as ChakraTabs, TabsRootProps } from '@chakra-ui/react'
 import { ReactNode } from 'react'
 
+import { Tooltip } from '../tooltip/tooltip'
+
 type TabsProps = {
   children: ReactNode[]
   tabs: {
     title: string
     id: number | string
     totalItemsAmount?: number
+    disabled?: boolean
+    tooltipText?: string
   }[]
 } & TabsRootProps
 
@@ -15,10 +19,12 @@ export const Tabs = ({ tabs, children, ...props }: TabsProps) => {
     <ChakraTabs.Root {...props}>
       <ChakraTabs.List>
         {tabs.map((tab, index) => (
-          <ChakraTabs.Trigger key={tab.id} value={index.toString()} data-testid={'tabs-trigger-' + index}>
-            {tab.title}
-            {tab.totalItemsAmount ?? ''}
-          </ChakraTabs.Trigger>
+          <Tooltip key={tab.id} content={tab.tooltipText} disabled={!tab.disabled} positioning={{ placement: 'right' }}>
+            <ChakraTabs.Trigger value={index.toString()} data-testid={'tabs-trigger-' + index} disabled={tab.disabled}>
+              {tab.title}
+              {tab.totalItemsAmount ?? ''}
+            </ChakraTabs.Trigger>
+          </Tooltip>
         ))}
       </ChakraTabs.List>
       {children.map((child, index) => (

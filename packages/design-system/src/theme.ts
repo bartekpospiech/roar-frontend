@@ -23,7 +23,7 @@ import {
   toastRecipe,
   breadcrumbRecipe,
   radiomarkRecipe,
-} from './components/index.js'
+} from './components'
 import { semanticTokens } from './semantic-tokens'
 import { sizes } from './sizes'
 import { typography } from './typography'

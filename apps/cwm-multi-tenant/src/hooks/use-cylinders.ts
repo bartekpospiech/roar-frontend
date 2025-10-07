@@ -15,12 +15,14 @@ export const useCylinders = ({
   sortByFilter,
   sortOrderFilter,
   statusFilter,
+  propertyUuid,
 }: {
   limit: number
   page: number
   sortByFilter: string
   sortOrderFilter: string
   statusFilter: string[]
+  propertyUuid?: string
 }) => {
   const searchForm = useAtomValue(searchFormState)
 
@@ -32,9 +34,13 @@ export const useCylinders = ({
         sortByFilter,
         sortOrderFilter,
         statusFilter,
+        propertyUuid,
         searchForm: transformArrayToObject(searchForm),
       }),
-    queryKey: [queryKeys.CYLINDERS_LIST, [page, limit, sortByFilter, sortOrderFilter, statusFilter, searchForm]],
+    queryKey: [
+      queryKeys.CYLINDERS_LIST,
+      [page, limit, sortByFilter, sortOrderFilter, statusFilter, searchForm, propertyUuid],
+    ],
     enabled: !!page && !!limit && !!statusFilter && !!sortByFilter && !!sortOrderFilter,
   })
 

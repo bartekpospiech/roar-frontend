@@ -37,6 +37,7 @@ type TableProps<TData> = {
   limit?: string
   setLimit?: (limit: string | number) => void
   selectRowText?: string
+  path?: string
 } & ChakraTableProps
 
 export const Table = <TData extends RowData & { uuid: string }>({
@@ -57,6 +58,7 @@ export const Table = <TData extends RowData & { uuid: string }>({
   limit,
   setLimit,
   selectRowText,
+  path = '',
   ...ChakraTableProps
 }: TableProps<TData>) => {
   const [rowSelection, setRowSelection] = useState({})
@@ -138,7 +140,7 @@ export const Table = <TData extends RowData & { uuid: string }>({
         <Box shadow="md" border="1px solid" borderColor="blackAlpha.400" borderRadius={6} overflow="hidden">
           <ChakraTable.Root size={density} {...ChakraTableProps}>
             <TableHeader getHeaderGroups={getHeaderGroups} />
-            <TableBody isNavigate={isNavigate} getRowModel={getRowModel} />
+            <TableBody isNavigate={isNavigate} getRowModel={getRowModel} path={path} />
           </ChakraTable.Root>
           {paginationVisible && (
             <Pagination
