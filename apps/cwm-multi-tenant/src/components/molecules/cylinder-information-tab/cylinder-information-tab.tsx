@@ -18,7 +18,11 @@ import { useParams } from 'react-router'
 
 import { useSingleCylinder } from '@/hooks'
 
-export const CylinderInformationTab = () => {
+type CylinderInformationTabProps = {
+  onEnterClick: () => void
+}
+
+export const CylinderInformationTab = ({ onEnterClick: onEditClick }: CylinderInformationTabProps) => {
   const { uuid } = useParams<{ uuid: string }>()
   const { t } = useTranslation(['cylinders', 'translation'])
   if (!uuid) {
@@ -77,7 +81,7 @@ export const CylinderInformationTab = () => {
           <Heading color="brand.600" fontSize="md">
             {t('information')}
           </Heading>
-          <Button variant="outline" size="sm" px={5}>
+          <Button variant="outline" size="sm" px={5} onClick={onEditClick}>
             <EditIcon color="transparent" /> {t('edit', { ns: 'translation' })}
           </Button>
         </Flex>
@@ -134,7 +138,7 @@ export const CylinderInformationTab = () => {
                   {t('length')}
                 </Heading>
                 <Text fontSize="sm" mb={4}>
-                  {data.lengthSideA !== null ? data.lengthSideA : t('length_not_specified')}
+                  {data.lengthSideA || t('length_not_specified')}
                 </Text>
               </Box>
               <Heading fontSize="md" mb={2} p={3} bg="blackAlpha.200">
@@ -162,7 +166,7 @@ export const CylinderInformationTab = () => {
                   {t('length')}
                 </Heading>
                 <Text fontSize="sm" mb={4}>
-                  {data.lengthSideB !== null ? data.lengthSideB : t('length_not_specified')}
+                  {data.lengthSideB || t('length_not_specified')}
                 </Text>
               </Box>
             </Flex>

@@ -19,6 +19,12 @@ type CylinderResponse = SearchCylindersResponse & {
   }
 }
 
+type CylinderDetailsResponse = CylinderDetails & {
+  headers: {
+    etag: string
+  }
+}
+
 export const fetchCylinderList = async ({
   limit,
   page,
@@ -48,8 +54,8 @@ export const fetchCylinderList = async ({
     },
   })
 
-export const fetchCylinder = async ({ uuid }: { uuid: string }): Promise<CylinderDetails> =>
-  await request<string, CylinderDetails>({
+export const fetchCylinder = async ({ uuid }: { uuid: string }): Promise<CylinderDetailsResponse> =>
+  await request<string, CylinderDetailsResponse>({
     method: Methods.get,
     url: cylinderUrl({ uuid }),
     withCredentials: true,

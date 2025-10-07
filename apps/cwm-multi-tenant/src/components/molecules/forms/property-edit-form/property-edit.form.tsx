@@ -173,7 +173,7 @@ export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: Prop
         <Box bgColor="white" py={9} px={7} w="full" borderRadius="lg" height="auto" flex="1">
           <Flex alignItems="center" justifyContent="space-between" mb={6}>
             <Heading color="brand.600" fontSize="md">
-              {t('information')}
+              {t('property_details.information')}
             </Heading>
             <Flex gap={2}>
               <ConfirmationModal

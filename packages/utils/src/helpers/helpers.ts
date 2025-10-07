@@ -70,6 +70,7 @@ export const variantMap: Record<string, 'subtle' | 'gray' | 'warning' | 'danger'
   LOST: 'warning',
   BROKEN: 'danger',
   HANDED_OUT: 'subtle',
+  INSTALLED: 'subtle',
   IN_STOCK: 'gray',
 }
 
