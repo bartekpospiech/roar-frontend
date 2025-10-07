@@ -13,9 +13,9 @@ import { toaster } from '@roar/ui'
 import { getActivateMobileManagerError, getDeactivateMobileManagerError, getEditPropertyError } from '@roar/utils'
 import { transformArrayToObject } from '@roar/utils'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { useAtomValue } from 'jotai'
+import { useAtomValue, useSetAtom } from 'jotai'
 
-import { searchFormState } from '@/store'
+import { searchFormState, singleProperty } from '@/store'
 
 import { queryKeys } from './keys'
 
@@ -60,11 +60,17 @@ export const useSingleProperty = ({
   uuid: string
   refetchOnWindowFocus?: boolean
 }) => {
+  const setSingleProperty = useSetAtom(singleProperty)
   const { data, error, status, isError, isSuccess, isPending, refetch } = useQuery({
     queryFn: () => fetchProperty({ uuid }),
     queryKey: [queryKeys.PROPERTY, uuid],
     refetchOnWindowFocus,
+    enabled: !!uuid,
   })
+
+  if (data) {
+    setSingleProperty(data)
+  }
 
   const etag = data?.headers.etag
 

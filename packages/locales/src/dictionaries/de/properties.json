@@ -51,6 +51,7 @@
     "add_app_user_no_email": "E-Mail erforderlich, um CLIQ Mobile Manager zu aktivieren",
     "adress": "Adresse",
     "city": "Stadt",
+    "cylinders_tab_tooltip": "Zylinder können nicht angezeigt werden, da das Objekt vom Mieter verwaltet wird.",
     "deactivate": "Deaktivieren",
     "deactivate_app_user": "App-Benutzer deaktivieren",
     "deactivate_description": "Diese Aktion deaktiviert den CLIQ Mobile Manager-Benutzer:",

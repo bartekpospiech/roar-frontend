@@ -1,11 +1,13 @@
 import { CylinderResult } from '@roar/api'
 import { useTranslation } from '@roar/locales'
 import { ColumnDef, Table, useTablePagination } from '@roar/ui'
-import { useMemo } from 'react'
+import { useSetAtom } from 'jotai'
+import { useEffect, useMemo } from 'react'
 import { useParams, useSearchParams } from 'react-router'
 
 import { NotFound } from '@/components'
 import { useCylinders } from '@/hooks'
+import { searchFormState } from '@/store'
 import { cylinderLocationColumn, cylinderMarkingColumn, cylinderNameColumn, cylinderTypeColumn } from '@/utils'
 
 export const PropertyCylindersTab = () => {
@@ -14,6 +16,7 @@ export const PropertyCylindersTab = () => {
 
   const { uuid: propertyUuid } = useParams<{ uuid: string }>()
   const [searchParams] = useSearchParams()
+  const setFormState = useSetAtom(searchFormState)
 
   const sortByFilter = searchParams.get('sort-by') || 'NAME'
   const sortOrderFilter = searchParams.get('sort-order') || 'DESC'
@@ -38,6 +41,10 @@ export const PropertyCylindersTab = () => {
       ] as ColumnDef<CylinderResult>[],
     []
   )
+
+  useEffect(() => {
+    setFormState([])
+  }, [])
 
   return (
     <>
