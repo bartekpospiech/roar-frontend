@@ -99,26 +99,27 @@ const PrivacyStatement = () => {
           data controller, but you also have the right to lodge a complaint with the Data Protection Authority of your
           country: <br /> • If you are in the UK, you can refer your complaint to the Information Commissioner’s Office
           at{' '}
-          <Link href="https://ico.org.uk/" isExternal={true} color="primary.light">
+          <Link href="https://ico.org.uk/" isExternal color="primary.light" target="_blank">
             Information Commissioner's Office (ICO)
           </Link>
           <br />• If you are in Switzerland, you can refer your complaint to the Federal Data Protection and Information
           Commissioner at{' '}
-          <Link href="https://www.edoeb.admin.ch/en" isExternal={true} color="primary.light">
+          <Link href="https://www.edoeb.admin.ch/en" isExternal color="primary.light" target="_blank">
             Startseite (admin.ch){' '}
           </Link>
           <br />• If you are in another country within the EU, please refer to the list of regulators for contact
           details which can be found at{' '}
           <Link
             href="https://www.edpb.europa.eu/about-edpb/about-edpb/members_en"
-            isExternal={true}
+            isExternal
             color="primary.light"
+            target="_blank"
           >
             Our Members | European Data Protection Board (europa.eu).
           </Link>
           <br />
           Questions to ASSA ABLOY can be directed to{' '}
-          <Link href="mailto:gc.privacy@assaabloy.com" isExternal={true} color="primary.light">
+          <Link href="mailto:gc.privacy@assaabloy.com" isExternal color="primary.light">
             gc.privacy@assaabloy.com
           </Link>
           .

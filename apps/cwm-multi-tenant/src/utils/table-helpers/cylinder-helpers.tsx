@@ -98,7 +98,7 @@ export const cylinderStatusColumn = {
   cell: ({ getValue }: { getValue: () => string }) => {
     const value = getValue()
     return (
-      <Tag size="sm" fontWeight="bold" minW={14} variant={variantMap[value] || 'gray'}>
+      <Tag size="sm" fontWeight="bold" textAlign="center" minW={14} variant={variantMap[value] || 'gray'}>
         {formatLabel(value)}
       </Tag>
     )

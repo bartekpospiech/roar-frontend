@@ -49,13 +49,22 @@ export const useCylinders = ({
   return { data, error, isError, isSuccess, isPending, count }
 }
 
-export const useSingleCylinder = ({ uuid }: { uuid: string }) => {
-  const { data, error, status, isError, isSuccess, isPending } = useQuery({
+export const useSingleCylinder = ({
+  uuid,
+  refetchOnWindowFocus = true,
+}: {
+  uuid: string
+  refetchOnWindowFocus?: boolean
+}) => {
+  const { data, error, status, isError, isSuccess, isPending, refetch } = useQuery({
     queryFn: () => fetchCylinder({ uuid }),
     queryKey: [queryKeys.CYLINDER, uuid],
+    refetchOnWindowFocus,
   })
 
-  return { data, error, status, isError, isSuccess, isPending }
+  const etag = data?.headers.etag
+
+  return { data, error, status, isError, isSuccess, isPending, etag, refetch }
 }
 
 export const useEditCylinder = ({
