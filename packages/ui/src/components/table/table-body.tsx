@@ -31,11 +31,7 @@ export const TableBody = <TData extends RowData & { uuid: string }>({
             }}
           >
             {row.getVisibleCells().map(cell => {
-              return (
-                <Table.Cell key={cell.id} w={cell.column.getSize() ?? 'auto'}>
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                </Table.Cell>
-              )
+              return <Table.Cell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</Table.Cell>
             })}
           </Table.Row>
         )

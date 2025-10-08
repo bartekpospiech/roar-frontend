@@ -81,8 +81,6 @@ export const formatLabel = (label: string) =>
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ')
 
-export const createBreadcrumbPaths = (location: string) => location?.split('/').filter(Boolean)
-
 const keyFormatter = (key?: string) => {
   if (key === 'zipcode') {
     return 'zipCode'
@@ -124,4 +122,8 @@ export function formatDate(dateString: string) {
       hour12: false,
     })
     .replace(/\//g, '-')
+}
+
+export const capitalizeFirstLetter = (string: string) => {
+  return string.charAt(0).toUpperCase() + string.slice(1)
 }

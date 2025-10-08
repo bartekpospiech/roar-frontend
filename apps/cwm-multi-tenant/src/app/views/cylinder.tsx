@@ -1,19 +1,24 @@
 import { useTranslation } from '@roar/locales'
 import { Breadcrumb, Container, Heading } from '@roar/ui'
-import { createBreadcrumbPaths } from '@roar/utils'
-import { useLocation } from 'react-router'
+import { useAtomValue } from 'jotai'
 
 import { CylinderDetailsTabs } from '@/components'
+import { singleCylinder } from '@/store'
 
 const Cylinder = () => {
   const { t } = useTranslation('cylinders')
-  const { pathname } = useLocation()
+  const { marking } = useAtomValue(singleCylinder)
 
   return (
     <Container p={4}>
-      <Breadcrumb paths={createBreadcrumbPaths(pathname)} />
+      <Breadcrumb
+        paths={[
+          { label: 'cylinder list', link: 'cylinders' },
+          { label: 'cylinder information', link: null },
+        ]}
+      />
       <Heading as="h1" fontSize="xl" mt={4}>
-        {t('cylinder_details')}
+        {t('cylinder_details')} - {marking}
       </Heading>
       <CylinderDetailsTabs />
     </Container>

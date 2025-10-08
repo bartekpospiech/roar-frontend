@@ -1,4 +1,4 @@
-import { Table as ChakraTable, TableRootProps as ChakraTableProps, Skeleton, useDisclosure } from '@chakra-ui/react'
+import { Table as ChakraTable, TableRootProps as ChakraTableProps, useDisclosure } from '@chakra-ui/react'
 import { CustomizeIcon } from '@roar/icons'
 import { ColumnDef, getCoreRowModel, RowData, SortingState, useReactTable } from '@tanstack/react-table'
 import { useEffect, useState } from 'react'
@@ -9,11 +9,11 @@ import { Button } from '../button/button'
 import { Drawer } from '../drawer/drawer'
 import { Flex } from '../flex/flex'
 import { Pagination } from '../pagination/pagination'
-import { Stack } from '../stack/stack'
 
 import { TableBody } from './table-body'
 import { TableCustomize } from './table-customize'
 import { TableHeader } from './table-header'
+import { TableSkeleton } from './table-skeleton'
 
 type TableProps<TData> = {
   data: TData[]
@@ -105,15 +105,7 @@ export const Table = <TData extends RowData & { uuid: string }>({
   }, [sorting])
 
   if (isLoading) {
-    return (
-      <Stack data-testid="table-loading">
-        {Array.from({ length: Number(limit) }).map((_, index) => (
-          <Flex key={index} justify="space-between" align="center">
-            <Skeleton h={12} w="full" />
-          </Flex>
-        ))}
-      </Stack>
-    )
+    return <TableSkeleton limit={pageSize} customize={isCustomize} />
   }
 
   const paginationVisible = count > 10

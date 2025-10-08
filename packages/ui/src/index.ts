@@ -52,6 +52,7 @@ export * from './components/spinner/spinner'
 export * from './components/form/form'
 export * from './components/tabs/tabs'
 export * from './components/breadcrumb/breadcrumb'
+export * from './components/skeleton/skeleton'
 
 //hooks
 export * from './hooks/chakra.hooks'

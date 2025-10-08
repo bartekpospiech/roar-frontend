@@ -72,7 +72,7 @@ const PropertyList = () => {
   return (
     <>
       <Container p={4} fluid>
-        <Breadcrumb paths={['properties']} />
+        <Breadcrumb paths={[{ label: 'property list', link: 'properties' }]} />
         <Heading as="h1" fontSize="xl" mb={6} mt={4}>
           {t('properties')}
         </Heading>

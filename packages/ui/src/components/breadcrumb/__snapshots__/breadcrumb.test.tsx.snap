@@ -44,9 +44,9 @@ exports[`renders breadcrumb with paths and matches snapshot 1`] = `
           <a
             class="chakra-breadcrumb__link css-6522i2"
             data-discover="true"
-            href="/admin"
+            href="/keys"
           >
-            Admin
+            Key list
           </a>
         </li>
       </div>
@@ -71,43 +71,11 @@ exports[`renders breadcrumb with paths and matches snapshot 1`] = `
         <li
           class="chakra-breadcrumb__item css-18biwo"
         >
-          <a
+          <span
             class="chakra-breadcrumb__link css-6522i2"
-            data-discover="true"
-            href="/admin/cylinders"
           >
-            Cylinders
-          </a>
-        </li>
-      </div>
-      <div
-        class="css-70qvj9"
-      >
-        <svg
-          aria-hidden="true"
-          class="chakra-icon chakra-breadcrumb__separator css-tznm33"
-          fill="none"
-          focusable="false"
-          stroke="currentColor"
-          stroke-width="1.5"
-          viewBox="0 0 24 24"
-        >
-          <path
-            d="M8.25 4.5l7.5 7.5-7.5 7.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-        <li
-          class="chakra-breadcrumb__item css-18biwo"
-        >
-          <a
-            class="chakra-breadcrumb__link css-6522i2"
-            data-discover="true"
-            href="/admin/cylinders/29033"
-          >
-            29033
-          </a>
+            Key information
+          </span>
         </li>
       </div>
     </ol>

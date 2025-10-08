@@ -76,7 +76,7 @@ const CylinderList = () => {
   return (
     <>
       <Container p={4} fluid>
-        <Breadcrumb paths={['cylinders']} />
+        <Breadcrumb paths={[{ label: 'cylinder list', link: 'cylinders' }]} />
         <Heading as="h1" fontSize="xl" mb={6} mt={4}>
           {t('cylinder_list')}
         </Heading>
@@ -92,7 +92,7 @@ const CylinderList = () => {
             ) : (
               <Table
                 data={data?.cylinders || []}
-                defaultSortBy="name"
+                defaultSortBy="marking"
                 columns={keysColumns}
                 page={page}
                 count={count}

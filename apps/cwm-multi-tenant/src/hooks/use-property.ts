@@ -68,7 +68,7 @@ export const useSingleProperty = ({
     enabled: !!uuid,
   })
 
-  if (data) {
+  if (data && isSuccess) {
     setSingleProperty(data)
   }
 
