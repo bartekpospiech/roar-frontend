@@ -53,6 +53,7 @@ export const App = () => {
           <Route
             path={AppRoute.KEYS.KEY}
             element={<ProtectedRoute component={<Key />} requiredPermissions={requiredPermissions.KEY} />}
+            lazy={() => import('../views/key').then(module => ({ Component: module.default }))}
           />
           <Route
             path={AppRoute.CYLINDERS.CYLINDER_LIST}
@@ -63,6 +64,7 @@ export const App = () => {
           <Route
             path={AppRoute.CYLINDERS.CYLINDER}
             element={<ProtectedRoute component={<Cylinder />} requiredPermissions={requiredPermissions.CYLINDER} />}
+            lazy={() => import('../views/cylinder').then(module => ({ Component: module.default }))}
           />
           <Route
             path={AppRoute.PROPERTIES.PROPERTY_LIST}
@@ -73,6 +75,7 @@ export const App = () => {
           <Route
             path={AppRoute.PROPERTIES.PROPERTY}
             element={<ProtectedRoute component={<Property />} requiredPermissions={requiredPermissions.PROPERTY} />}
+            lazy={() => import('../views/property').then(module => ({ Component: module.default }))}
           />
           <Route path={AppRoute.PRIVACY_STATEMENT} element={<PublicRoute component={<PrivacyStatement />} />} />
         </Route>

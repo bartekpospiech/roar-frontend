@@ -63,7 +63,7 @@ export const CylinderEditForm = ({ onEditExit, onSubmit, isPending, data: cylind
 
   const blocker = useBlocker(
     ({ currentLocation, nextLocation }) =>
-      isDirty && (currentLocation.pathname !== nextLocation.pathname || currentLocation.hash !== nextLocation.hash)
+      isDirty && (currentLocation.pathname !== nextLocation.pathname || currentLocation.search !== nextLocation.search)
   )
 
   useEffect(() => {

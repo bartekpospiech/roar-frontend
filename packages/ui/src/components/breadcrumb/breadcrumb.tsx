@@ -1,11 +1,12 @@
 import { BreadcrumbRootProps, Breadcrumb as ChakraBreadcrumb } from '@chakra-ui/react'
 import { ChevronRightIcon } from '@roar/icons'
+import { capitalizeFirstLetter } from '@roar/utils'
 import { Link } from 'react-router'
 
 import { Flex } from '../flex/flex'
 
 type BreadcrumbProps = {
-  paths: string[]
+  paths: { label: string; link: string | null }[]
   dashboardText?: string
   separator?: React.ReactNode | string
 } & BreadcrumbRootProps
@@ -23,15 +24,17 @@ export const Breadcrumb = ({
         </ChakraBreadcrumb.Link>
       </ChakraBreadcrumb.Item>
       {paths.map((path, index) => (
-        <Flex key={path} align="center">
+        <Flex key={index} align="center">
           <ChakraBreadcrumb.Separator asChild mx={2}>
             {separator}
           </ChakraBreadcrumb.Separator>
           <ChakraBreadcrumb.Item>
             <ChakraBreadcrumb.Link asChild>
-              <Link to={`/${paths.slice(0, index + 1).join('/')}`}>
-                {path.charAt(0).toUpperCase() + path.slice(1).replace('-', ' ')}
-              </Link>
+              {path.link ? (
+                <Link to={`/${path.link}`}>{capitalizeFirstLetter(path.label)}</Link>
+              ) : (
+                <span>{capitalizeFirstLetter(path.label)}</span>
+              )}
             </ChakraBreadcrumb.Link>
           </ChakraBreadcrumb.Item>
         </Flex>

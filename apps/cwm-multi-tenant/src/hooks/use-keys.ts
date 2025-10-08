@@ -3,9 +3,9 @@ import { useTranslation } from '@roar/locales'
 import { toaster } from '@roar/ui'
 import { getEditKeyError, getReportKeyBrokenError, getReportKeyFoundError, transformArrayToObject } from '@roar/utils'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { useAtomValue } from 'jotai'
+import { useAtomValue, useSetAtom } from 'jotai'
 
-import { searchFormState } from '@/store'
+import { searchFormState, singleKey } from '@/store'
 
 import { queryKeys } from './keys'
 
@@ -47,11 +47,16 @@ export const useKeys = ({
 }
 
 export const useSingleKey = ({ uuid }: { uuid: string }) => {
+  const setSingleKey = useSetAtom(singleKey)
   const { data, error, status, isError, isSuccess, isPending, refetch } = useQuery({
     queryFn: () => fetchKey({ uuid }),
     queryKey: [queryKeys.KEY, uuid],
     refetchOnWindowFocus: false,
   })
+
+  if (data && isSuccess) {
+    setSingleKey(data)
+  }
 
   const etag = data?.headers.etag
 

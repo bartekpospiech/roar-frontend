@@ -8,7 +8,7 @@ import { useParams, useSearchParams } from 'react-router'
 import { NotFound } from '@/components'
 import { useCylinders } from '@/hooks'
 import { searchFormState } from '@/store'
-import { cylinderLocationColumn, cylinderMarkingColumn, cylinderNameColumn, cylinderTypeColumn } from '@/utils'
+import { cylinderLocationColumn, cylinderMarkingColumn, cylinderStatusColumn, cylinderTypeColumn } from '@/utils'
 
 export const PropertyCylindersTab = () => {
   const { t } = useTranslation('properties')
@@ -36,8 +36,8 @@ export const PropertyCylindersTab = () => {
       [
         cylinderTypeColumn,
         cylinderMarkingColumn,
-        cylinderNameColumn,
         cylinderLocationColumn,
+        cylinderStatusColumn,
       ] as ColumnDef<CylinderResult>[],
     []
   )
@@ -55,7 +55,7 @@ export const PropertyCylindersTab = () => {
           isLoading={isPending}
           data={data?.cylinders || []}
           columns={keysColumns}
-          defaultSortBy="name"
+          defaultSortBy="marking"
           page={page}
           count={count}
           pageSize={limit}

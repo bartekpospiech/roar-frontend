@@ -78,7 +78,7 @@ const KeyList = () => {
   return (
     <>
       <Container p={4} fluid>
-        <Breadcrumb paths={['keys']} />
+        <Breadcrumb paths={[{ label: 'key list', link: 'keys' }]} />
         <Heading as="h1" fontSize="xl" mb={6} mt={4}>
           {t('keys_list')}
         </Heading>

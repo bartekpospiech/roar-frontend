@@ -72,7 +72,7 @@ exports[`renders correctly and matches snapshot 1`] = `
             class="chakra-table__row css-cmovnv"
           >
             <th
-              class="chakra-table__columnHeader css-6t2o57"
+              class="chakra-table__columnHeader css-js6ql0"
               colspan="1"
             >
               <div
@@ -100,7 +100,7 @@ exports[`renders correctly and matches snapshot 1`] = `
               </div>
             </th>
             <th
-              class="chakra-table__columnHeader css-11qwh0i"
+              class="chakra-table__columnHeader css-1xwzs8f"
               colspan="1"
             >
               <div
@@ -125,7 +125,7 @@ exports[`renders correctly and matches snapshot 1`] = `
               </div>
             </th>
             <th
-              class="chakra-table__columnHeader css-11qwh0i"
+              class="chakra-table__columnHeader css-1xwzs8f"
               colspan="1"
             >
               <div
@@ -159,17 +159,17 @@ exports[`renders correctly and matches snapshot 1`] = `
             data-testid="row-2e975e86-9a5d-4d6b-99cb-405cb41d02dc"
           >
             <td
-              class="chakra-table__cell css-akz199"
+              class="chakra-table__cell css-4mv678"
             >
               tanner
             </td>
             <td
-              class="chakra-table__cell css-akz199"
+              class="chakra-table__cell css-4mv678"
             >
               linsley
             </td>
             <td
-              class="chakra-table__cell css-akz199"
+              class="chakra-table__cell css-4mv678"
             >
               24
             </td>
@@ -179,17 +179,17 @@ exports[`renders correctly and matches snapshot 1`] = `
             data-testid="row-cdb64c85-169c-4dfe-99fd-4fbe9cfac130"
           >
             <td
-              class="chakra-table__cell css-akz199"
+              class="chakra-table__cell css-4mv678"
             >
               tandy
             </td>
             <td
-              class="chakra-table__cell css-akz199"
+              class="chakra-table__cell css-4mv678"
             >
               miller
             </td>
             <td
-              class="chakra-table__cell css-akz199"
+              class="chakra-table__cell css-4mv678"
             >
               40
             </td>
@@ -199,17 +199,17 @@ exports[`renders correctly and matches snapshot 1`] = `
             data-testid="row-24c6fbf3-8868-460b-8a8e-8764150eda1d"
           >
             <td
-              class="chakra-table__cell css-akz199"
+              class="chakra-table__cell css-4mv678"
             >
               joe
             </td>
             <td
-              class="chakra-table__cell css-akz199"
+              class="chakra-table__cell css-4mv678"
             >
               dirte
             </td>
             <td
-              class="chakra-table__cell css-akz199"
+              class="chakra-table__cell css-4mv678"
             >
               45
             </td>
