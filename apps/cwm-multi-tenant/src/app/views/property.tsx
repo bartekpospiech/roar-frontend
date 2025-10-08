@@ -1,10 +1,13 @@
 import { useTranslation } from '@roar/locales'
 import { Breadcrumb, Container, Heading } from '@roar/ui'
+import { useAtomValue } from 'jotai'
 
 import { PropertyDetailsTabs } from '@/components'
+import { singleProperty } from '@/store'
 
 const Property = () => {
   const { t } = useTranslation('properties')
+  const { identifier } = useAtomValue(singleProperty)
 
   return (
     <Container p={4}>
@@ -15,7 +18,7 @@ const Property = () => {
         ]}
       />
       <Heading as="h1" fontSize="xl" mt={4}>
-        {t('property-details')}
+        {t('property-details')} - {identifier}
       </Heading>
       <PropertyDetailsTabs />
     </Container>
