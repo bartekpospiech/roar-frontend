@@ -196,19 +196,21 @@ export const CylinderEditForm = ({ onEditExit, onSubmit, isPending, data: cylind
                     {t('cylinder_model')}
                   </Heading>
                   <Text fontSize="sm" mb={4}>
-                    {cylinder.cylinderModel || t('model_not_specified')}
+                    {cylinder.cylinderModel || t('not_specified')}
                   </Text>
                 </>
               ) : (
                 <>
-                  <Heading fontSize="sm" mb={2}>
-                    {t('firmware')}
-                  </Heading>
-                  <Text fontSize="sm" mb={4}>
-                    {'firmware' in cylinder.plugA && cylinder.plugA.firmware !== null
-                      ? cylinder.plugA.firmware
-                      : t('unknown', { ns: 'translation' })}
-                  </Text>
+                  {cylinder.plugA.type !== 'MECHANICAL' && (
+                    <>
+                      <Heading fontSize="sm" mb={2}>
+                        {t('firmware')}
+                      </Heading>
+                      <Text fontSize="sm" mb={4}>
+                        {cylinder.plugA.firmware ? cylinder.plugA.firmware : t('unknown', { ns: 'translation' })}
+                      </Text>
+                    </>
+                  )}
                   <Heading fontSize="sm" mb={2}>
                     {t('type')}
                   </Heading>
@@ -234,14 +236,16 @@ export const CylinderEditForm = ({ onEditExit, onSubmit, isPending, data: cylind
                         {t(cylinder.plugA.type.toLowerCase())}
                       </Text>
                     </Flex>
-                    <Heading fontSize="sm" mb={2}>
-                      {t('firmware')}
-                    </Heading>
-                    <Text fontSize="sm" mb={4}>
-                      {'firmware' in cylinder.plugA && cylinder.plugA.firmware !== null
-                        ? cylinder.plugA.firmware
-                        : t('unknown', { ns: 'translation' })}
-                    </Text>
+                    {cylinder.plugA.type !== 'MECHANICAL' && (
+                      <>
+                        <Heading fontSize="sm" mb={2}>
+                          {t('firmware')}
+                        </Heading>
+                        <Text fontSize="sm" mb={4}>
+                          {cylinder.plugA.firmware ? cylinder.plugA.firmware : t('unknown', { ns: 'translation' })}
+                        </Text>
+                      </>
+                    )}
                     <Heading fontSize="sm" mb={2}>
                       {t(CylinderEditLabels.LENGTH)}
                     </Heading>
@@ -267,14 +271,16 @@ export const CylinderEditForm = ({ onEditExit, onSubmit, isPending, data: cylind
                         {t(cylinder.plugB?.type.toLowerCase())}
                       </Text>
                     </Flex>
-                    <Heading fontSize="sm" mb={2}>
-                      {t('firmware')}
-                    </Heading>
-                    <Text fontSize="sm" mb={4}>
-                      {'firmware' in cylinder.plugB && cylinder.plugB.firmware !== null
-                        ? cylinder.plugB.firmware
-                        : t('unknown', { ns: 'translation' })}
-                    </Text>
+                    {cylinder.plugB.type !== 'MECHANICAL' && (
+                      <>
+                        <Heading fontSize="sm" mb={2}>
+                          {t('firmware')}
+                        </Heading>
+                        <Text fontSize="sm" mb={4}>
+                          {cylinder.plugB.firmware ? cylinder.plugB.firmware : t('unknown', { ns: 'translation' })}
+                        </Text>
+                      </>
+                    )}
                     <Heading fontSize="sm" mb={2}>
                       {t(CylinderEditLabels.LENGTH)}
                     </Heading>
@@ -294,7 +300,7 @@ export const CylinderEditForm = ({ onEditExit, onSubmit, isPending, data: cylind
                     {t('cylinder_model')}
                   </Heading>
                   <Text fontSize="sm" mb={4}>
-                    {cylinder.cylinderModel || t('model_not_specified')}
+                    {cylinder.cylinderModel || t('not_specified')}
                   </Text>
                   <Heading fontSize="sm" mb={2}>
                     {t(CylinderEditLabels.LENGTH)}
