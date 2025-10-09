@@ -30,13 +30,15 @@ exports[`renders correctly and matches snapshot 1`] = `
     >
       <span
         aria-hidden="true"
-        class="chakra-switch__thumb css-1tekwoe"
+        class="chakra-switch__thumb css-pezhjh"
         data-part="thumb"
         data-scope="switch"
         data-state="unchecked"
         dir="ltr"
         id="switch:«r0»:thumb"
-      />
+      >
+        <span />
+      </span>
     </span>
     <span
       class="chakra-switch__label css-fybcb"

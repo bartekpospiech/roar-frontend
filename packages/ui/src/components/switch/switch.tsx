@@ -1,4 +1,5 @@
 import { Switch as ChakraSwitch } from '@chakra-ui/react'
+import { CheckIcon } from '@roar/icons'
 
 type SwitchProps = {
   checked: boolean
@@ -17,7 +18,11 @@ export const Switch = ({ checked, label, onCheckedChange, size = 'lg' }: SwitchP
   >
     <ChakraSwitch.HiddenInput />
     <ChakraSwitch.Control>
-      <ChakraSwitch.Thumb />
+      <ChakraSwitch.Thumb>
+        <ChakraSwitch.ThumbIndicator>
+          <CheckIcon w={3} h={3} color="primary.light" strokeWidth={3} />
+        </ChakraSwitch.ThumbIndicator>
+      </ChakraSwitch.Thumb>
     </ChakraSwitch.Control>
     <ChakraSwitch.Label>{label}</ChakraSwitch.Label>
   </ChakraSwitch.Root>

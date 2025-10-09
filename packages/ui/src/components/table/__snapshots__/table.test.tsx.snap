@@ -72,11 +72,11 @@ exports[`renders correctly and matches snapshot 1`] = `
             class="chakra-table__row css-cmovnv"
           >
             <th
-              class="chakra-table__columnHeader css-js6ql0"
+              class="chakra-table__columnHeader css-1kmk1q9"
               colspan="1"
             >
               <div
-                class="css-163s716"
+                class="css-18nml8y"
               >
                 First name
                 <svg
@@ -100,20 +100,20 @@ exports[`renders correctly and matches snapshot 1`] = `
               </div>
             </th>
             <th
-              class="chakra-table__columnHeader css-1xwzs8f"
+              class="chakra-table__columnHeader css-1xlg0su"
               colspan="1"
             >
               <div
-                class="css-163s716"
+                class="css-18nml8y"
               >
                 Last name
                 <svg
                   aria-hidden="true"
-                  class="chakra-icon css-1jkih8j"
+                  class="chakra-icon css-otywvx"
                   fill="none"
                   focusable="false"
                   stroke="currentColor"
-                  stroke-width="2"
+                  stroke-width="1.5"
                   viewBox="0 0 24 24"
                 >
                   <path
@@ -125,20 +125,20 @@ exports[`renders correctly and matches snapshot 1`] = `
               </div>
             </th>
             <th
-              class="chakra-table__columnHeader css-1xwzs8f"
+              class="chakra-table__columnHeader css-1xlg0su"
               colspan="1"
             >
               <div
-                class="css-163s716"
+                class="css-18nml8y"
               >
                 Age
                 <svg
                   aria-hidden="true"
-                  class="chakra-icon css-1jkih8j"
+                  class="chakra-icon css-otywvx"
                   fill="none"
                   focusable="false"
                   stroke="currentColor"
-                  stroke-width="2"
+                  stroke-width="1.5"
                   viewBox="0 0 24 24"
                 >
                   <path

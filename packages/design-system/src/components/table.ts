@@ -30,6 +30,8 @@ export const tableRecipe = defineSlotRecipe({
       borderBottom: '1px solid',
       borderColor: '{colors.blackAlpha.400}',
       lineHeight: 'normal',
+      fontWeight: 'bold',
+      bgColor: '{colors.blackAlpha.100}',
     },
   },
   variants: {
