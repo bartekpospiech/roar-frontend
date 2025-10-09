@@ -10,7 +10,7 @@ export const useCylinderInformationSchema = () => {
       .string()
       .trim()
       .min(1, t('edit_cylinder_form.min_string_error'))
-      .max(100, t('edit_cylinder_form.max_string_error'))
+      .max(100, t('edit_cylinder_form.max_100_string_error'))
       .optional(),
     lengthSideA: z.string().trim().max(255, t('edit_cylinder_form.max_string_error')).optional(),
     lengthSideB: z.string().trim().max(255, t('edit_cylinder_form.max_string_error')).optional(),

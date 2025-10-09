@@ -16,6 +16,8 @@ import {
 import { formatLabel, variantMap } from '@roar/utils'
 import { useParams } from 'react-router'
 
+import { requiredPermissions } from '@/app/routes'
+import { ProtectedComponent } from '@/components/atoms'
 import { useSingleCylinder } from '@/hooks'
 
 type CylinderInformationTabProps = {
@@ -81,9 +83,11 @@ export const CylinderInformationTab = ({ onEnterClick: onEditClick }: CylinderIn
           <Heading color="brand.600" fontSize="md">
             {t('information')}
           </Heading>
-          <Button variant="outline" size="sm" px={5} onClick={onEditClick}>
-            <EditIcon color="transparent" /> {t('edit', { ns: 'translation' })}
-          </Button>
+          <ProtectedComponent requiredPermissions={requiredPermissions.CYLINDER_EDIT}>
+            <Button variant="outline" size="sm" px={5} onClick={onEditClick}>
+              <EditIcon color="transparent" /> {t('edit', { ns: 'translation' })}
+            </Button>
+          </ProtectedComponent>
         </Flex>
         <Separator orientation="horizontal" borderColor="blackAlpha.300" mb={6} />
         {data?.plugB ? (
@@ -109,7 +113,7 @@ export const CylinderInformationTab = ({ onEnterClick: onEditClick }: CylinderIn
                 {t('cylinder_model')}
               </Heading>
               <Text fontSize="sm" mb={4}>
-                {data.cylinderModel || t('model_not_specified')}
+                {data.cylinderModel || t('not_specified')}
               </Text>
             </Flex>
             <Flex direction="column" flex="1">
@@ -126,19 +130,21 @@ export const CylinderInformationTab = ({ onEnterClick: onEditClick }: CylinderIn
                     {t(data.plugA.type.toLowerCase())}
                   </Text>
                 </Flex>
-                <Heading fontSize="sm" mb={2}>
-                  {t('firmware')}
-                </Heading>
-                <Text fontSize="sm" mb={4}>
-                  {'firmware' in data.plugA && data.plugA.firmware !== null
-                    ? data.plugA.firmware
-                    : t('unknown', { ns: 'translation' })}
-                </Text>
+                {data.plugA.type !== 'MECHANICAL' && (
+                  <>
+                    <Heading fontSize="sm" mb={2}>
+                      {t('firmware')}
+                    </Heading>
+                    <Text fontSize="sm" mb={4}>
+                      {data.plugA.firmware ? data.plugA.firmware : t('unknown', { ns: 'translation' })}
+                    </Text>
+                  </>
+                )}
                 <Heading fontSize="sm" mb={2}>
                   {t('length')}
                 </Heading>
                 <Text fontSize="sm" mb={4}>
-                  {data.lengthSideA || t('length_not_specified')}
+                  {data.lengthSideA || t('not_specified')}
                 </Text>
               </Box>
               <Heading fontSize="md" mb={2} p={3} bg="blackAlpha.200">
@@ -154,19 +160,21 @@ export const CylinderInformationTab = ({ onEnterClick: onEditClick }: CylinderIn
                     {t(data.plugB?.type.toLowerCase())}
                   </Text>
                 </Flex>
-                <Heading fontSize="sm" mb={2}>
-                  {t('firmware')}
-                </Heading>
-                <Text fontSize="sm" mb={4}>
-                  {'firmware' in data.plugB && data.plugB.firmware !== null
-                    ? data.plugB.firmware
-                    : t('unknown', { ns: 'translation' })}
-                </Text>
+                {data.plugB.type !== 'MECHANICAL' && (
+                  <>
+                    <Heading fontSize="sm" mb={2}>
+                      {t('firmware')}
+                    </Heading>
+                    <Text fontSize="sm" mb={4}>
+                      {data.plugB.firmware ? data.plugB.firmware : t('unknown', { ns: 'translation' })}
+                    </Text>
+                  </>
+                )}
                 <Heading fontSize="sm" mb={2}>
                   {t('length')}
                 </Heading>
                 <Text fontSize="sm" mb={4}>
-                  {data.lengthSideB || t('length_not_specified')}
+                  {data.lengthSideB || t('not_specified')}
                 </Text>
               </Box>
             </Flex>
@@ -190,14 +198,16 @@ export const CylinderInformationTab = ({ onEnterClick: onEditClick }: CylinderIn
                   </Text>
                 </>
               )}
-              <Heading fontSize="sm" mb={2}>
-                {t('firmware')}
-              </Heading>
-              <Text fontSize="sm" mb={4}>
-                {'firmware' in data.plugA && data.plugA.firmware !== null
-                  ? data.plugA.firmware
-                  : t('unknown', { ns: 'translation' })}
-              </Text>
+              {data.plugA.type !== 'MECHANICAL' && (
+                <>
+                  <Heading fontSize="sm" mb={2}>
+                    {t('firmware')}
+                  </Heading>
+                  <Text fontSize="sm" mb={4}>
+                    {data.plugA.firmware ? data.plugA.firmware : t('unknown', { ns: 'translation' })}
+                  </Text>
+                </>
+              )}
               <Heading fontSize="sm" mb={2}>
                 {t('type')}
               </Heading>
@@ -210,13 +220,13 @@ export const CylinderInformationTab = ({ onEnterClick: onEditClick }: CylinderIn
                 {t('cylinder_model')}
               </Heading>
               <Text fontSize="sm" mb={4}>
-                {data.cylinderModel || t('model_not_specified')}
+                {data.cylinderModel || t('not_specified')}
               </Text>
               <Heading fontSize="sm" mb={2}>
                 {t('length')}
               </Heading>
               <Text fontSize="sm" mb={4}>
-                {data.lengthSideA || t('length_not_specified')}
+                {data.lengthSideA || t('not_specified')}
               </Text>
             </Flex>
           </Stack>
