@@ -15,6 +15,7 @@ export const checkboxRecipe = defineSlotRecipe({
       ring: 0,
       borderRadius: 'sm',
       borderColor: '{colors.blackAlpha.600}',
+      cursor: 'pointer',
       _checked: {
         bg: '{colors.brand.600}',
         borderColor: '{colors.brand.600}',
@@ -22,9 +23,7 @@ export const checkboxRecipe = defineSlotRecipe({
           bg: '{colors.brand.700}',
           borderColor: '{colors.brand.700}',
         },
-      },
-      _indeterminate: {
-        _checked: {
+        '&[data-state=checked]': {
           bgColor: '{colors.brand.600}',
           borderColor: '{colors.brand.600}',
         },

@@ -55,7 +55,7 @@ export const TableCustomize = <T extends RowData>({ tableColumns, density, setDe
                   checked={column.getIsVisible()}
                   data-testid={`column-toggle-${column.id}`}
                   size="lg"
-                  onCheckedChange={column.getToggleVisibilityHandler()}
+                  onCheckedChange={checked => column.toggleVisibility(checked)}
                   label={column.columnDef.header?.toString()}
                 />
               </Flex>
