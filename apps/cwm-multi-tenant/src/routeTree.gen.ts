@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SystemSettingsRouteImport } from './routes/system-settings'
 import { Route as PropertiesRouteImport } from './routes/properties'
+import { Route as PrivacyStatementRouteImport } from './routes/privacy-statement'
 import { Route as KeysRouteImport } from './routes/keys'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as CylindersRouteImport } from './routes/cylinders'
@@ -27,6 +28,11 @@ const SystemSettingsRoute = SystemSettingsRouteImport.update({
 const PropertiesRoute = PropertiesRouteImport.update({
   id: '/properties',
   path: '/properties',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyStatementRoute = PrivacyStatementRouteImport.update({
+  id: '/privacy-statement',
+  path: '/privacy-statement',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KeysRoute = KeysRouteImport.update({
@@ -70,6 +76,7 @@ export interface FileRoutesByFullPath {
   '/cylinders': typeof CylindersRoute
   '/dashboard': typeof DashboardRoute
   '/keys': typeof KeysRoute
+  '/privacy-statement': typeof PrivacyStatementRoute
   '/properties': typeof PropertiesRoute
   '/system-settings': typeof SystemSettingsRoute
   '/cylinder/$uuid': typeof CylinderUuidRoute
@@ -81,6 +88,7 @@ export interface FileRoutesByTo {
   '/cylinders': typeof CylindersRoute
   '/dashboard': typeof DashboardRoute
   '/keys': typeof KeysRoute
+  '/privacy-statement': typeof PrivacyStatementRoute
   '/properties': typeof PropertiesRoute
   '/system-settings': typeof SystemSettingsRoute
   '/cylinder/$uuid': typeof CylinderUuidRoute
@@ -93,6 +101,7 @@ export interface FileRoutesById {
   '/cylinders': typeof CylindersRoute
   '/dashboard': typeof DashboardRoute
   '/keys': typeof KeysRoute
+  '/privacy-statement': typeof PrivacyStatementRoute
   '/properties': typeof PropertiesRoute
   '/system-settings': typeof SystemSettingsRoute
   '/cylinder/$uuid': typeof CylinderUuidRoute
@@ -106,6 +115,7 @@ export interface FileRouteTypes {
     | '/cylinders'
     | '/dashboard'
     | '/keys'
+    | '/privacy-statement'
     | '/properties'
     | '/system-settings'
     | '/cylinder/$uuid'
@@ -117,6 +127,7 @@ export interface FileRouteTypes {
     | '/cylinders'
     | '/dashboard'
     | '/keys'
+    | '/privacy-statement'
     | '/properties'
     | '/system-settings'
     | '/cylinder/$uuid'
@@ -128,6 +139,7 @@ export interface FileRouteTypes {
     | '/cylinders'
     | '/dashboard'
     | '/keys'
+    | '/privacy-statement'
     | '/properties'
     | '/system-settings'
     | '/cylinder/$uuid'
@@ -140,6 +152,7 @@ export interface RootRouteChildren {
   CylindersRoute: typeof CylindersRoute
   DashboardRoute: typeof DashboardRoute
   KeysRoute: typeof KeysRoute
+  PrivacyStatementRoute: typeof PrivacyStatementRoute
   PropertiesRoute: typeof PropertiesRoute
   SystemSettingsRoute: typeof SystemSettingsRoute
   CylinderUuidRoute: typeof CylinderUuidRoute
@@ -161,6 +174,13 @@ declare module '@tanstack/react-router' {
       path: '/properties'
       fullPath: '/properties'
       preLoaderRoute: typeof PropertiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-statement': {
+      id: '/privacy-statement'
+      path: '/privacy-statement'
+      fullPath: '/privacy-statement'
+      preLoaderRoute: typeof PrivacyStatementRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/keys': {
@@ -220,6 +240,7 @@ const rootRouteChildren: RootRouteChildren = {
   CylindersRoute: CylindersRoute,
   DashboardRoute: DashboardRoute,
   KeysRoute: KeysRoute,
+  PrivacyStatementRoute: PrivacyStatementRoute,
   PropertiesRoute: PropertiesRoute,
   SystemSettingsRoute: SystemSettingsRoute,
   CylinderUuidRoute: CylinderUuidRoute,

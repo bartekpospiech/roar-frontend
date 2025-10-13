@@ -29,7 +29,8 @@ export const NavbarItem = ({ name, icon, paths, isOpen, onToggle }: NavbarCompon
           )}
         </Button>
       </CollapsibleTrigger>
-      <CollapsibleContent>
+      <CollapsibleContent />
+      {isOpen && (
         <Stack gap={1} alignItems="stretch" ps="10" py="1">
           {paths.map(item =>
             'path' in item ? (
@@ -92,7 +93,7 @@ export const NavbarItem = ({ name, icon, paths, isOpen, onToggle }: NavbarCompon
             )
           )}
         </Stack>
-      </CollapsibleContent>
+      )}
     </CollapsibleRoot>
   )
 }

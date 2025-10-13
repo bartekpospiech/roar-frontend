@@ -40,4 +40,5 @@ export const Route = createFileRoute('/dashboard')({
       queryClient.prefetchQuery({ queryKey: [queryKeys.LOCALPD] }),
     ])
   },
+  shouldReload: () => false,
 })
