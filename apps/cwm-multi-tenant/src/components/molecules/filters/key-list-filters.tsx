@@ -9,6 +9,7 @@ type KeyListFiltersProps = {
   type: string[]
   setStatus: (status: string[]) => void
   setType: (type: string[]) => void
+  onFilterChange: () => void
 }
 
 const typeCheckboxes = [
@@ -23,27 +24,24 @@ const statusCheckboxes = [
   { value: 'HANDED_OUT', label: 'handed_out' },
 ]
 
-export const KeyListFilters = ({ status, type, setStatus, setType }: KeyListFiltersProps) => {
+export const KeyListFilters = ({ status, type, setStatus, setType, onFilterChange }: KeyListFiltersProps) => {
   const { t } = useTranslation(['keys', 'translation'])
 
-  const { setValue: setValueStatus, getItemProps: getStatusCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
+  const { getItemProps: getStatusCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
     defaultValue: status,
     onValueChange: (value: string[]) => {
-      setStatus(value as string[])
+      setStatus(value)
+      onFilterChange()
     },
   })
 
-  const { setValue: setValueType, getItemProps: getTypeCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
+  const { getItemProps: getTypeCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
     defaultValue: type,
     onValueChange: (value: string[]) => {
-      setType(value as string[])
+      setType(value)
+      onFilterChange()
     },
   })
-
-  useEffect(() => {
-    setValueStatus(status)
-    setValueType(type)
-  }, [status, setValueStatus, setValueType, type])
 
   const handleClearFilters = () => {
     setStatus([])

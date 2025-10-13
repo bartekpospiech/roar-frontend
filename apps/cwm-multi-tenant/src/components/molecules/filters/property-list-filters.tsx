@@ -7,6 +7,7 @@ import { useTableFilters } from '@/hooks'
 type PropertyListFiltersProps = {
   status?: string[]
   setStatus: (value: string[]) => void
+  onFilterChange: () => void
 }
 
 const statusCheckboxes = [
@@ -14,19 +15,16 @@ const statusCheckboxes = [
   { value: 'HANDED_OUT', label: 'handed_out' },
 ]
 
-export const PropertyListFilters = ({ status = [], setStatus }: PropertyListFiltersProps) => {
+export const PropertyListFilters = ({ status = [], setStatus, onFilterChange }: PropertyListFiltersProps) => {
   const { t } = useTranslation(['properties', 'translation'])
 
-  const { setValue: setValueStatus, getItemProps: getStatusCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
+  const { getItemProps: getStatusCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
     defaultValue: status,
     onValueChange: (value: string[]) => {
-      setStatus(value as string[])
+      setStatus(value)
+      onFilterChange()
     },
   })
-
-  useEffect(() => {
-    setValueStatus(status)
-  }, [status, setValueStatus])
 
   const handleClearFilters = () => {
     setStatus([])

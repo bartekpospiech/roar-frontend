@@ -81,24 +81,32 @@ export const formatLabel = (label: string) =>
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ')
 
-const keyFormatter = (key?: string) => {
+const keyFormatter = (key: string, value?: string) => {
   if (key === 'zipcode') {
-    return 'zipCode'
+    return {
+      zipCode: value || '',
+    }
   }
   if (key === 'keyholder') {
-    return 'assignedToIdentifier'
+    return {
+      handedOutTo: {
+        firstName: value || '',
+      },
+    }
   }
-  return key
+  return {
+    [key]: value || '',
+  }
 }
 
-export const transformArrayToObject = (arr: string[]): Record<string, string> =>
+export const transformArrayToObject = (arr: string[]) =>
   arr
     .map(item => {
       const [key, value] = item.split(':')
-      console.log(keyFormatter(key), key)
-      return { [String(keyFormatter(key))]: value || '' }
+      if (!key) return {}
+      return keyFormatter(key, value)
     })
-    .reduce((acc, curr) => ({ ...acc, ...curr }), {})
+    .reduce((acc, curr) => ({ ...acc, ...curr }) as object, {})
 
 export const selectedAttributeLabel = (attribute: string) => {
   if (attribute === 'keyholder') {

@@ -64,7 +64,7 @@ const CylinderList = () => {
     statusFilter,
   })
 
-  const [status, setStatus] = useState<string[]>([])
+  const [status, setStatus] = useState<string[]>(statusFilter)
 
   const searchFormOptions = {
     options: cylinderSearchOptions(t).map(option => ({
@@ -111,7 +111,7 @@ const CylinderList = () => {
         </Box>
       </Container>
       <Drawer header={t('filter')} open={open} onClose={onClose} id="cylinder_filters">
-        <CylinderListFilters status={status} setStatus={setStatus} />
+        <CylinderListFilters status={status} setStatus={setStatus} onFilterChange={() => handleSetPage(1)} />
       </Drawer>
     </>
   )

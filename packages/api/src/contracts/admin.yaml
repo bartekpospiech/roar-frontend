@@ -947,6 +947,7 @@ paths:
                     properties:
                       - uuid: '312aa87a-b9v8-4b06-b122-11127f35fb5a'
                         identifier: 1.3.57
+                        name: Property 1
                         location: Location 1
                         managedBY: 'ADMIN'
                         address:
@@ -1007,9 +1008,8 @@ paths:
                     'marking': 'key marking',
                     'name': 'key name',
                     'types': ['DYNAMIC'],
-                    'assignedTo':
+                    'handedOutTo':
                       {
-                        'uuid': '4e7e0172-61c0-4f19-b2b1-20fd0f4ed1fd',
                         'identifier': 'identifier',
                         'firstName': 'first name',
                         'lastName': 'last name',
@@ -1036,7 +1036,8 @@ paths:
                         type: 'DYNAMIC'
                         marking: '3.14'
                         name: 'key-1'
-                        assignedTo: { identifier: '123-123', firstName: 'Janusz', lastName: 'Brodka', employee: true }
+                        handedOutTo:
+                          { identifier: '123-123', firstName: 'Janusz', lastName: 'Brodka', type: 'EMPLOYEE' }
                         status: 'HANDED_OUT'
                         secondMarking:
                         pendingUpdates: false
@@ -1045,7 +1046,7 @@ paths:
                         type: 'DYNAMIC'
                         marking: '3.15'
                         name: 'key-0'
-                        assignedTo:
+                        handedOutTo:
                         status: 'IN_STOCK'
                         secondMarking: '3.15-second'
                         pendingUpdates: false
@@ -1062,7 +1063,7 @@ paths:
         415:
           $ref: '#/components/responses/415'
         422:
-          description: Body contains wrong search criteria. Unable to sort keys by assigned(keyholder) due to lack of permissions.
+          description: Body contains wrong search criteria. Unable to sort keys by HANDED_OUT(keyholder) due to lack of permissions.
         503:
           $ref: '#/components/responses/503'
         default:
@@ -1145,8 +1146,6 @@ paths:
           $ref: '#/components/responses/404'
         415:
           $ref: '#/components/responses/415'
-        422:
-          description: Body contains wrong search criteria. Requested property not found.
         503:
           $ref: '#/components/responses/503'
         default:
@@ -1183,12 +1182,12 @@ paths:
                       'secondMarking': null,
                       'status': 'HANDED_OUT',
                       'type': 'DYNAMIC',
-                      'assignedTo':
+                      'handedOutTo':
                         {
                           'uuid': '4e7e0172-61c0-4f19-b2b1-20fd0f4ed1fd',
                           'displayName': 'property-managed-by-admin-with-tenant',
                           'managedBy': 'ADMIN',
-                          'type': 'PROPERTY',
+                          'type': 'VISITOR',
                         },
                       'bluetoothSupported': false,
                       'firmwareVersion': '10.0.0',
@@ -1209,7 +1208,7 @@ paths:
                       'secondMarking': null,
                       'status': 'HANDED_OUT',
                       'type': 'DYNAMIC',
-                      'assignedTo':
+                      'handedOutTo':
                         {
                           'uuid': 'c830804a-8baf-4255-9efe-09d0965fceb6',
                           'displayName': 'property-managed-by-tenant',
@@ -1231,7 +1230,7 @@ paths:
                       'secondMarking': null,
                       'status': 'HANDED_OUT',
                       'type': 'DYNAMIC',
-                      'assignedTo':
+                      'handedOutTo':
                         {
                           'uuid': '7a01897d-5244-4548-84de-3c2986e93969',
                           'displayName': 'Landlord Employee',
@@ -1252,7 +1251,7 @@ paths:
                       'secondMarking': null,
                       'status': 'IN_STOCK',
                       'type': 'DYNAMIC',
-                      'assignedTo': null,
+                      'handedOutTo': null,
                       'bluetoothSupported': false,
                       'firmwareVersion': '10.0.0',
                       'pendingUpdates': [],
@@ -1268,7 +1267,7 @@ paths:
                       'secondMarking': null,
                       'status': 'HANDED_OUT',
                       'type': 'MECHANICAL',
-                      'assignedTo':
+                      'handedOutTo':
                         {
                           'uuid': '7a01897d-5244-4548-84de-3c2986e94959',
                           'displayName': 'Jan Nowak',
@@ -1284,7 +1283,7 @@ paths:
                       'secondMarking': 'NK-34',
                       'status': 'HANDED_OUT',
                       'type': 'NORMAL',
-                      'assignedTo':
+                      'handedOutTo':
                         {
                           'uuid': 'bfc1bc5b-ffee-4857-bdf6-0a232560c665',
                           'displayName': 'property-4-tenant',
@@ -1304,7 +1303,7 @@ paths:
                       'secondMarking': 'NK-34',
                       'status': 'HANDED_OUT',
                       'type': 'NORMAL',
-                      'assignedTo':
+                      'handedOutTo':
                         {
                           'uuid': 'bfc1bc5b-ffee-4857-bdf6-0a232560c665',
                           'displayName': 'property-4-tenant',
@@ -2230,130 +2229,9 @@ components:
         type: integer
       example: 153
     X-Error-Code:
+      description: CWM internal error code
       schema:
-        type: string
-        enum: [
-            CWM.00.000,
-            CWM.00.001,
-            CWM.00.002
-            CWM.01.000,
-            CWM.01.001,
-            CWM.01.002,
-            CWM.01.003,
-            CWM.02.000,
-            CWM.02.001,
-            CWM.02.002,
-            CWM.02.003,
-            CWM.02.004,
-            CWM.02.005,
-            CWM.02.006,
-            CWM.02.007,
-            CWM.02.008,
-            CWM.02.009,
-            CWM.03.000,
-            CWM.03.001,
-            CWM.03.002,
-            CWM.03.003,
-            CWM.03.004,
-            CWM.03.005,
-            CWM.03.006,
-            CWM.03.007,
-            CWM.03.008,
-            CWM.03.009,
-            CWM.03.010,
-            CWM.03.011,
-            CWM.03.012,
-            CWM.03.013,
-            CWM.03.014,
-            CWM.03.015,
-            CWM.03.016,
-            CWM.03.017,
-            CWM.04.000,
-            CWM.04.001,
-            CWM.04.002,
-            CWM.04.003,
-            CWM.04.004,
-            CWM.05.000,
-            CWM.05.001,
-            CWM.05.002,
-            CWM.05.003,
-            CWM.05.004,
-            CWM.05.005,
-            CWM.05.006,
-            CWM.06.000,
-            CWM.06.001,
-            CWM.06.002,
-            CWM.06.003,
-            CWM.06.004,
-            CWM.07.000,
-            CWM.07.001,
-          ]
-      description: >
-        CWM internal code meaning: <ul>
-        <li>CWM.00.000 - Generic CWM error.</li>
-        <li>CWM.00.001 - Resource specified in the body request does not exist.</li>
-        <li>CWM.00.002 - Invalid datetime: format or domain-specific error.</li>
-
-        <li>CWM.01.000 - Generic login error.</li>
-        <li>CWM.01.001 - An already started login attempt discovered for the same certificate.</li>
-        <li>CWM.01.002 - Multiple pairing requests.</li>
-        <li>CWM.01.003 - Communication with the key failed.</li>
-
-        <li>CWM.02.000 - Generic local PD error.</li>
-        <li>CWM.02.001 - The request timed out.</li>
-        <li>CWM.02.002 - C-key is not in the C-key port, insert C-key used during login!</li>
-        <li>CWM.02.003 - No key in the user key port.</li>
-        <li>CWM.02.004 - C-key in C-key port belongs to another system, insert C-key used during login!</li>
-        <li>CWM.02.005 - Key in the user key port belongs to a different system.</li>
-        <li>CWM.02.006 - The battery level of the key in the user key port is critically low, the battery must be replaced.</li>
-        <li>CWM.02.007 - The battery level of the key in the user key port is low.</li>
-        <li>CWM.02.008 - Time and date is not set in the key, program time settings on this key to make sure the key works correctly.</li>
-        <li>CWM.02.009 - The key in the first port of the programming device is not a C-key.</li>
-
-        <li>CWM.03.000 - Generic programming error.</li>
-        <li>CWM.03.001 - The C-key contained unknown tasks. Unrecognised tasks will be removed from the C-key.</li>
-        <li>CWM.03.002 - Not all tasks were downloaded successfully, the tasks will be deleted from the C-key.</li>
-        <li>CWM.03.003 - An error occurred when communicating with the programming device.</li>
-        <li>CWM.03.004 - Wrong user key is inserted in the programming device.</li>
-        <li>CWM.03.005 - Wrong c-key is inserted in the programming device.</li>
-        <li>CWM.03.006 - Failed to read user key.</li>
-        <li>CWM.03.007 - An error occurred when processing the result from programming device.</li>
-        <li>CWM.03.008 - C-key programming failed because the C-key does not have room for all the tasks.</li>
-        <li>CWM.03.009 - The key is missing in the programming device.</li>
-        <li>CWM.03.010 - The programming was interrupted and could not be completed.</li>
-        <li>CWM.03.011 - Out of memory</li>
-        <li>CWM.03.012 - The programming was interrupted and could not be completed.</li>
-        <li>CWM.03.013 - C-key not found. Make sure the key is properly inserted into the programming device.</li>
-        <li>CWM.03.014 - Incorrect PIN. Note that the c-key will be locked after 5 incorrect attempts.</li>
-        <li>CWM.03.015 - The PIN has been disabled. Use the PUK code to unlock the key (Settings -> C-key settings).</li>
-        <li>CWM.03.016 - User key not found. Make sure the key is properly inserted into the programming device.</li>
-        <li>CWM.03.017 - Incorrect PUK. Unlock failed. Note that the c-key will be permanently locked after 25 incorrect unlock attempts.</li>
-
-        <li>CWM.04.000 - Generic job error.</li>
-        <li>CWM.04.001 - Reading Audit trail from cylinder plug is disabled.</li>
-        <li>CWM.04.002 - Cylinder plug has pending audit trail job.</li>
-        <li>CWM.04.003 - Invalid job status. Only CREATED jobs can be cancelled.</li>
-        <li>CWM.04.004 - Cylinder programming job assigned to a key.</li>
-
-        <li>CWM.05.000 - Generic job assignment error.</li>
-        <li>CWM.05.001 - Invalid assignment: Key is blocked in cylinder.</li>
-        <li>CWM.05.002 - Invalid assignment: no job can be assigned to the key.</li>
-        <li>CWM.05.003 - Invalid assignment: no more than one READ_AUDIT_TRAIL job can be assigned to the key.</li>
-        <li>CWM.05.004 - The cylinder programming job is assigned to another key.</li>
-        <li>CWM.05.005 - Invalid assignment: no active job found for cylinder plug.</li>
-        <li>CWM.05.006 - Invalid assignment: mechanical key cannot be used in combination with a blocking key.</li>
-
-        <li>CWM.06.000 - Generic key error.</li>
-        <li>CWM.06.001 - Key is lost.</li>
-        <li>CWM.06.002 - Key is broken.</li>
-        <li>CWM.06.003 - Key is handed out.</li>
-        <li>CWM.06.004 - The number of records in the request body exceeds the maximum limit supported by the key.</li>
-
-        <li>CWM.07.000 - Generic cylinder plug error.</li>
-        <li>CWM.07.001 - Wrong key cutting on cylinder plug.</li>
-        </ul>
-      example:
-        code: CWM.01.001
+        $ref: '#/components/schemas/XErrorCode'
     X-Error-Message:
       description: Description of X-Error-Code
       schema:
@@ -2434,7 +2312,7 @@ components:
       required: false
       schema:
         type: string
-        enum: [IDENTIFIER, STREET, LOCATION, CITY, ZIP_CODE]
+        enum: [IDENTIFIER, NAME, STREET, LOCATION, CITY, ZIP_CODE]
         default: IDENTIFIER
     KeySortBy:
       name: sort-by
@@ -2443,7 +2321,7 @@ components:
       required: false
       schema:
         type: string
-        enum: [MARKING, NAME, STATUS, ASSIGNED, SECOND_MARKING, LINE_NUMBER]
+        enum: [MARKING, NAME, STATUS, HANDED_OUT, SECOND_MARKING, LINE_NUMBER]
         default: MARKING
     CylinderSortBy:
       name: sort-by
@@ -2520,6 +2398,130 @@ components:
       example: '1'
 
   schemas:
+    XErrorCode:
+      type: string
+      enum: [
+          CWM.00.000,
+          CWM.00.001,
+          CWM.00.002
+          CWM.01.000,
+          CWM.01.001,
+          CWM.01.002,
+          CWM.01.003,
+          CWM.02.000,
+          CWM.02.001,
+          CWM.02.002,
+          CWM.02.003,
+          CWM.02.004,
+          CWM.02.005,
+          CWM.02.006,
+          CWM.02.007,
+          CWM.02.008,
+          CWM.02.009,
+          CWM.03.000,
+          CWM.03.001,
+          CWM.03.002,
+          CWM.03.003,
+          CWM.03.004,
+          CWM.03.005,
+          CWM.03.006,
+          CWM.03.007,
+          CWM.03.008,
+          CWM.03.009,
+          CWM.03.010,
+          CWM.03.011,
+          CWM.03.012,
+          CWM.03.013,
+          CWM.03.014,
+          CWM.03.015,
+          CWM.03.016,
+          CWM.03.017,
+          CWM.04.000,
+          CWM.04.001,
+          CWM.04.002,
+          CWM.04.003,
+          CWM.04.004,
+          CWM.05.000,
+          CWM.05.001,
+          CWM.05.002,
+          CWM.05.003,
+          CWM.05.004,
+          CWM.05.005,
+          CWM.05.006,
+          CWM.06.000,
+          CWM.06.001,
+          CWM.06.002,
+          CWM.06.003,
+          CWM.06.004,
+          CWM.07.000,
+          CWM.07.001,
+        ]
+      example: CWM.01.001
+      description: >
+        CWM internal error code meaning:<ul> 
+        <li>CWM.00.000 - Generic CWM error.</li>
+        <li>CWM.00.001 - Resource specified in the body request does not exist.</li>
+        <li>CWM.00.002 - Invalid datetime: format or domain-specific error.</li>
+
+        <li>CWM.01.000 - Generic login error.</li>
+        <li>CWM.01.001 - An already started login attempt discovered for the same certificate.</li>
+        <li>CWM.01.002 - Multiple pairing requests.</li>
+        <li>CWM.01.003 - Communication with the key failed.</li>
+
+        <li>CWM.02.000 - Generic local PD error.</li>
+        <li>CWM.02.001 - The request timed out.</li>
+        <li>CWM.02.002 - C-key is not in the C-key port, insert C-key used during login!</li>
+        <li>CWM.02.003 - No key in the user key port.</li>
+        <li>CWM.02.004 - C-key in C-key port belongs to another system, insert C-key used during login!</li>
+        <li>CWM.02.005 - Key in the user key port belongs to a different system.</li>
+        <li>CWM.02.006 - The battery level of the key in the user key port is critically low, the battery must be replaced.</li>
+        <li>CWM.02.007 - The battery level of the key in the user key port is low.</li>
+        <li>CWM.02.008 - Time and date is not set in the key, program time settings on this key to make sure the key works correctly.</li>
+        <li>CWM.02.009 - The key in the first port of the programming device is not a C-key.</li>
+
+        <li>CWM.03.000 - Generic programming error.</li>
+        <li>CWM.03.001 - The C-key contained unknown tasks. Unrecognised tasks will be removed from the C-key.</li>
+        <li>CWM.03.002 - Not all tasks were downloaded successfully, the tasks will be deleted from the C-key.</li>
+        <li>CWM.03.003 - An error occurred when communicating with the programming device.</li>
+        <li>CWM.03.004 - Wrong user key is inserted in the programming device.</li>
+        <li>CWM.03.005 - Wrong c-key is inserted in the programming device.</li>
+        <li>CWM.03.006 - Failed to read user key.</li>
+        <li>CWM.03.007 - An error occurred when processing the result from programming device.</li>
+        <li>CWM.03.008 - C-key programming failed because the C-key does not have room for all the tasks.</li>
+        <li>CWM.03.009 - The key is missing in the programming device.</li>
+        <li>CWM.03.010 - The programming was interrupted and could not be completed.</li>
+        <li>CWM.03.011 - Out of memory</li>
+        <li>CWM.03.012 - The programming was interrupted and could not be completed.</li>
+        <li>CWM.03.013 - C-key not found. Make sure the key is properly inserted into the programming device.</li>
+        <li>CWM.03.014 - Incorrect PIN. Note that the c-key will be locked after 5 incorrect attempts.</li>
+        <li>CWM.03.015 - The PIN has been disabled. Use the PUK code to unlock the key (Settings -> C-key settings).</li>
+        <li>CWM.03.016 - User key not found. Make sure the key is properly inserted into the programming device.</li>
+        <li>CWM.03.017 - Incorrect PUK. Unlock failed. Note that the c-key will be permanently locked after 25 incorrect unlock attempts.</li>
+
+        <li>CWM.04.000 - Generic job error.</li>
+        <li>CWM.04.001 - Reading Audit trail from cylinder plug is disabled.</li>
+        <li>CWM.04.002 - Cylinder plug has pending audit trail job.</li>
+        <li>CWM.04.003 - Invalid job status. Only CREATED jobs can be cancelled.</li>
+        <li>CWM.04.004 - Cylinder programming job assigned to a key.</li>
+
+        <li>CWM.05.000 - Generic job assignment error.</li>
+        <li>CWM.05.001 - Invalid assignment: Key is blocked in cylinder.</li>
+        <li>CWM.05.002 - Invalid assignment: no job can be assigned to the key.</li>
+        <li>CWM.05.003 - Invalid assignment: no more than one READ_AUDIT_TRAIL job can be assigned to the key.</li>
+        <li>CWM.05.004 - The cylinder programming job is assigned to another key.</li>
+        <li>CWM.05.005 - Invalid assignment: no active job found for cylinder plug.</li>
+        <li>CWM.05.006 - Invalid assignment: mechanical key cannot be used in combination with a blocking key.</li>
+
+        <li>CWM.06.000 - Generic key error.</li>
+        <li>CWM.06.001 - Key is lost.</li>
+        <li>CWM.06.002 - Key is broken.</li>
+        <li>CWM.06.003 - Key is handed out.</li>
+        <li>CWM.06.004 - The number of records in the request body exceeds the maximum limit supported by the key.</li>
+
+        <li>CWM.07.000 - Generic cylinder plug error.</li>
+        <li>CWM.07.001 - Wrong key cutting on cylinder plug.</li>
+        </ul>
+
     VersionNumber:
       type: integer
       description: Used internally for optimistic locking if we add possibility to update an entity
@@ -3410,8 +3412,8 @@ components:
           minLength: 0
           maxLength: 100
           default: ''
-        assignedTo:
-          $ref: '#/components/schemas/AssignedToSearch'
+        handedOutTo:
+          $ref: '#/components/schemas/HandedOutToSearch'
         types:
           description: filter criteria for Key Type
           type: array
@@ -3438,28 +3440,23 @@ components:
       required:
         - keys
 
-    AssignedToSearch:
+    HandedOutToSearch:
       type: object
       properties:
-        uuid:
-          type: string
-          format: uuid
-          minLength: 36
-          maxLength: 36
         identifier:
-          description: StartsWith criteria for Assigned Keyholder Identifier or Property Name
+          description: StartsWith criteria for Keyholder Identifier or Property Name
           type: string
           minLength: 0
           maxLength: 255
           default: ''
         firstName:
-          description: StartsWith criteria for assigned Keyholder First Name
+          description: StartsWith criteria for Keyholder First Name
           type: string
           minLength: 0
           maxLength: 49
           default: ''
         lastName:
-          description: StartsWith criteria for assigned Keyholder Last Name
+          description: StartsWith criteria for Keyholder Last Name
           type: string
           minLength: 0
           maxLength: 49
@@ -3468,7 +3465,7 @@ components:
           description: filter criteria for Key Holder types
           type: array
           items:
-            $ref: '#/components/schemas/AssignedToTypes'
+            $ref: '#/components/schemas/KeyHolderSearchTypes'
 
     KeyType:
       type: string
@@ -3482,7 +3479,7 @@ components:
       enum:
         - CLIQ_CONNECT_KEY
         - NON_CLIQ_CONNECT_KEY
-    AssignedToTypes:
+    KeyHolderSearchTypes:
       type: string
       enum:
         - VISITOR
@@ -3540,8 +3537,8 @@ components:
           type: string
           minLength: 0
           maxLength: 49
-        employee:
-          type: boolean
+        type:
+          $ref: '#/components/schemas/KeyHolderType'
     KeyResult:
       type: object
       properties:
@@ -3560,7 +3557,7 @@ components:
           type: string
           minLength: 1
           maxLength: 100
-        assignedTo:
+        handedOutTo:
           $ref: '#/components/schemas/KeyHolder'
         status:
           $ref: '#/components/schemas/Status'
@@ -3579,7 +3576,7 @@ components:
         - type
         - marking
         - name
-        - assignedTo
+        - handedOutTo
         - status
         - secondMarking
         - pendingUpdate
@@ -4181,6 +4178,12 @@ components:
           minLength: 1
           maxLength: 256
           default: ''
+        name:
+          description: StartsWith criteria for Name
+          type: string
+          minLength: 1
+          maxLength: 49
+          default: ''
         location:
           description: StartsWith criteria for Location
           type: string
@@ -4231,6 +4234,10 @@ components:
           type: string
           minLength: 0
           maxLength: 256
+        name:
+          type: string
+          minLength: 1
+          maxLength: 49
         location:
           type: string
           minLength: 0
@@ -4244,6 +4251,7 @@ components:
       required:
         - uuid
         - identifier
+        - name
         - managedBy
         - address
         - status
@@ -4259,6 +4267,10 @@ components:
           type: string
           minLength: 1
           maxLength: 256
+        name:
+          type: string
+          minLength: 1
+          maxLength: 49
         email:
           type: string
           format: email
@@ -4294,6 +4306,7 @@ components:
       required:
         - uuid
         - identifier
+        - name
         - email
         - location
         - managedBy
@@ -4304,7 +4317,8 @@ components:
         - tenant
       example:
         uuid: 2ed16679-cb2b-4238-87d7-2c771508a35c
-        identifier: property-1
+        identifier: P.120
+        name: Apartment 1
         email: property-1@assaabloy.com
         location: Location 1
         otherInformation: Extra property info
@@ -4336,6 +4350,10 @@ components:
           format: email
           minLength: 0
           maxLength: 100
+        name:
+          type: string
+          minLength: 1
+          maxLength: 49
         location:
           type: string
           minLength: 0
@@ -4354,6 +4372,7 @@ components:
       example:
         email: property-1@assaabloy.com
         location: Location 1
+        name: Property 1
         otherInformation: Extra property info
         rooms: 2+
         address:
@@ -4390,7 +4409,6 @@ components:
       enum:
         - EMPLOYEE
         - VISITOR
-        - PROPERTY
     AdministratorSession:
       type: object
       properties:
@@ -4722,8 +4740,8 @@ components:
           type: string
           minLength: 0
           maxLength: 255
-        assignedTo:
-          $ref: '#/components/schemas/AssignedTo'
+        handedOutTo:
+          $ref: '#/components/schemas/HandedOutTo'
         status:
           $ref: '#/components/schemas/Status'
         type:
@@ -4733,7 +4751,7 @@ components:
         - marking
         - name
         - secondMarking
-        - assignedTo
+        - handedOutTo
         - status
         - type
 
@@ -4924,12 +4942,12 @@ components:
         - timeZoneOffset
         - pendingUpdates
 
-    AssignedTo:
+    HandedOutTo:
       oneOf:
-        - $ref: '#/components/schemas/AssignedToProperty'
-        - $ref: '#/components/schemas/AssignedToPerson'
+        - $ref: '#/components/schemas/HandedOutToProperty'
+        - $ref: '#/components/schemas/HandedOutToPerson'
 
-    AssignedToPerson:
+    HandedOutToPerson:
       type: object
       properties:
         displayName:
@@ -4944,9 +4962,9 @@ components:
         type:
           $ref: '#/components/schemas/KeyHolderType'
 
-    AssignedToProperty:
+    HandedOutToProperty:
       allOf:
-        - $ref: '#/components/schemas/AssignedToPerson'
+        - $ref: '#/components/schemas/HandedOutToPerson'
         - type: object
           properties:
             managedBy:

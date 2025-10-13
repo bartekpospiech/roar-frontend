@@ -7,20 +7,18 @@ import { useTableFilters } from '@/hooks'
 type CylinderListFiltersProps = {
   status?: string[]
   setStatus: (value: string[]) => void
+  onFilterChange: () => void
 }
 
-export const CylinderListFilters = ({ status = [], setStatus }: CylinderListFiltersProps) => {
+export const CylinderListFilters = ({ status = [], setStatus, onFilterChange }: CylinderListFiltersProps) => {
   const { t } = useTranslation(['cylinders', 'translation'])
-  const { setValue: setValueStatus, getItemProps: getStatusCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
+  const { getItemProps: getStatusCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
     defaultValue: status,
     onValueChange: (value: string[]) => {
-      setStatus(value as string[])
+      setStatus(value)
+      onFilterChange()
     },
   })
-
-  useEffect(() => {
-    setValueStatus(status)
-  }, [status, setValueStatus])
 
   const handleClearFilters = () => {
     setStatus([])

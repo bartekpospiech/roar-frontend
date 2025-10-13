@@ -38,6 +38,7 @@ export const fetchCylinderList = async ({
     method: Methods.post,
     url: cylinderListUrl(),
     params: {
+      'max-pages': 2000,
       'page-size': limit,
       page: page,
       'sort-by': sortByFilter,

@@ -64,7 +64,7 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
           zIndex={1}
         >
           <Heading fontSize="lg" mb={2}>
-            {data.identifier}
+            {data.name}
           </Heading>
           <Text fontSize="lg">{data.address.street}</Text>
           <Text fontSize="lg">{data.address.zipCode}</Text>
@@ -113,11 +113,9 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
         <Stack direction="row" gap={10}>
           <Flex direction="column" flex="1">
             <Heading fontSize="sm" mb={2}>
-              {t('property_details.location')}
+              {t('property_details.identifier')}
             </Heading>
-            <Text fontSize="md" mb={4}>
-              {data.location || 'No location'}
-            </Text>
+            <Text mb={4}>{data.identifier}</Text>
             <Heading fontSize="sm" mb={2}>
               {t('email')}
             </Heading>
@@ -147,6 +145,12 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
             </Text>
           </Flex>
           <Flex direction="column" flex="1">
+            <Heading fontSize="sm" mb={2}>
+              {t('property_details.location')}
+            </Heading>
+            <Text fontSize="md" mb={4}>
+              {data.location || 'No location'}
+            </Text>
             <Heading fontSize="sm" mb={2}>
               {t('property_details.other_information')}
             </Heading>

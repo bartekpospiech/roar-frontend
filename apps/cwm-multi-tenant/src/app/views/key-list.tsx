@@ -64,9 +64,9 @@ const KeyList = () => {
     statusFilter,
   })
 
-  const [status, setStatus] = useState<string[]>([])
+  const [status, setStatus] = useState<string[]>(statusFilter)
 
-  const [type, setType] = useState<string[]>([])
+  const [type, setType] = useState<string[]>(typeFilter)
 
   const searchFormOptions = {
     options: keySearchOptions(t).map(option => ({
@@ -113,7 +113,13 @@ const KeyList = () => {
         </Box>
       </Container>
       <Drawer header={t('filter')} open={open} onClose={onClose} id="key_filters">
-        <KeyListFilters status={status} type={type} setStatus={setStatus} setType={setType} />
+        <KeyListFilters
+          status={status}
+          type={type}
+          setStatus={setStatus}
+          setType={setType}
+          onFilterChange={() => handleSetPage(1)}
+        />
       </Drawer>
     </>
   )

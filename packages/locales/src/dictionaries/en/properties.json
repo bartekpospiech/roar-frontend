@@ -18,7 +18,8 @@
     "error_412_description": "The resource you are trying to edit has been modified by another user.",
     "error_422_description": "Attempt to change the email of an already activated tenant or attempt to remove the email of a property with an already created user account.",
     "invalid_email_error": "Invalid email",
-    "max_string_error": "Length cannot exceed 100 characters",
+    "max_string_error": "Length cannot exceed {{amount}} characters",
+    "name_required_error": "Name is required",
     "modal_description": "Changes made will not be saved.",
     "modal_keep_editing": "Keep editing",
     "modal_leave_page": "Leave page",
@@ -41,6 +42,7 @@
   "keys": "Keys",
   "lost": "Lost",
   "managed_by": "Managed by",
+  "name": "Name",
   "no_saved_changes": "No changes to be saved",
   "properties": "Property list",
   "property_details": {
@@ -63,6 +65,7 @@
     "identifier": "Identifier",
     "information": "Information",
     "location": "Location",
+    "name": "Name",
     "no_cylinders": "No viewable cylinders",
     "no_keys": "No viewable keys",
     "one_user": "One user per property",
@@ -82,6 +85,7 @@
     "city": "City",
     "identifier": "Identifier",
     "location": "Location",
+    "name": "Name",
     "street": "Street",
     "zip_code": "Zip Code"
   },
