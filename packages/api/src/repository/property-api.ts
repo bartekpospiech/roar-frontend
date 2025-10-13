@@ -37,6 +37,7 @@ export const fetchPropertyList = async ({
     method: Methods.post,
     url: propertyListUrl(),
     params: {
+      'max-pages': 2000,
       'page-size': limit,
       page: page,
       'sort-by': sortByFilter,

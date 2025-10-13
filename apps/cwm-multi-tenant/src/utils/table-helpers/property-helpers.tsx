@@ -13,6 +13,17 @@ export const propertyIdentifierColumn = {
   ),
 }
 
+export const propertyNameColumn = {
+  header: i18n.t('name', { ns: 'properties' }),
+  accessorKey: 'name',
+  id: 'name',
+  cell: ({ getValue }: { getValue: () => string }) => (
+    <Text lineClamp={1} fontSize="sm">
+      {getValue()}
+    </Text>
+  ),
+}
+
 export const propertyLocationColumn = {
   header: i18n.t('property_details.location', { ns: 'properties' }),
   accessorKey: 'location',

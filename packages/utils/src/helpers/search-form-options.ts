@@ -2,6 +2,7 @@ import i18n from '@roar/locales/src/i18n'
 
 export const propertySearchOptions = (t: (typeof i18n)['t']) => [
   { label: t('searchForm.identifier'), id: 'identifier', value: 'identifier' },
+  { label: t('searchForm.name'), id: 'name', value: 'name' },
   { label: t('searchForm.city'), id: 'city', value: 'city' },
   { label: t('searchForm.location'), id: 'location', value: 'location' },
   { label: t('searchForm.street'), id: 'street', value: 'street' },

@@ -24,6 +24,7 @@ import { searchFormState } from '@/store'
 import {
   propertyIdentifierColumn,
   propertyLocationColumn,
+  propertyNameColumn,
   propertyStatusColumn,
   propertyStreetColumn,
   propertyZipCodeColumn,
@@ -38,6 +39,7 @@ const PropertyList = () => {
     () =>
       [
         propertyIdentifierColumn,
+        propertyNameColumn,
         propertyLocationColumn,
         propertyStreetColumn,
         propertyZipCodeColumn,
@@ -60,7 +62,7 @@ const PropertyList = () => {
     statusFilter,
   })
 
-  const [status, setStatus] = useState<string[]>([])
+  const [status, setStatus] = useState<string[]>(statusFilter)
 
   const searchFormOptions = {
     options: propertySearchOptions(t).map(option => ({
@@ -105,7 +107,7 @@ const PropertyList = () => {
         </Box>
       </Container>
       <Drawer header={t('filter')} open={open} onClose={onClose} id="key_filters">
-        <PropertyListFilters status={status} setStatus={setStatus} />
+        <PropertyListFilters status={status} setStatus={setStatus} onFilterChange={() => handleSetPage(1)} />
       </Drawer>
     </>
   )

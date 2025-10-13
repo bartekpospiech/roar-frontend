@@ -39,67 +39,8 @@ export interface AfterRemoteUpdateNotificationSettings {
   includeMechanicalCylinders: boolean
 }
 
-export type AssignedTo = AssignedToProperty | AssignedToPerson
-
-export interface AssignedToPerson {
-  /**
-   * @minLength 0
-   * @maxLength 255
-   */
-  displayName?: string
-  type?: KeyHolderType
-  /**
-   * @format uuid
-   * @minLength 36
-   * @maxLength 36
-   */
-  uuid?: string
-}
-
-export type AssignedToProperty = AssignedToPerson & {
-  managedBy?: PropertyManagedBy
-}
-
-export interface AssignedToSearch {
-  /**
-   * StartsWith criteria for assigned Keyholder First Name
-   * @minLength 0
-   * @maxLength 49
-   * @default ""
-   */
-  firstName?: string
-  /**
-   * StartsWith criteria for Assigned Keyholder Identifier or Property Name
-   * @minLength 0
-   * @maxLength 255
-   * @default ""
-   */
-  identifier?: string
-  /**
-   * StartsWith criteria for assigned Keyholder Last Name
-   * @minLength 0
-   * @maxLength 49
-   * @default ""
-   */
-  lastName?: string
-  /** filter criteria for Key Holder types */
-  types?: AssignedToTypes[]
-  /**
-   * @format uuid
-   * @minLength 36
-   * @maxLength 36
-   */
-  uuid?: string
-}
-
-export enum AssignedToTypes {
-  VISITOR = 'VISITOR',
-  EMPLOYEE = 'EMPLOYEE',
-  UNASSIGNED = 'UNASSIGNED',
-}
-
 export interface BasicKey {
-  assignedTo: AssignedTo
+  handedOutTo: HandedOutTo
   /**
    * @minLength 0
    * @maxLength 255
@@ -724,16 +665,7 @@ export interface EmployeeResult {
  * @example {"code":"CWM.01.001","message":"An already started login attempt discovered for the same certificate."}
  */
 export interface ErrorResponse {
-  /**
-   * CWM internal code meaning: <ul> <li>CWM.00.000 - Generic CWM error.</li> <li>CWM.00.001 - Resource specified in the body request does not exist.</li> <li>CWM.00.002 - Invalid datetime: format or domain-specific error.</li>
-   * <li>CWM.01.000 - Generic login error.</li> <li>CWM.01.001 - An already started login attempt discovered for the same certificate.</li> <li>CWM.01.002 - Multiple pairing requests.</li> <li>CWM.01.003 - Communication with the key failed.</li>
-   * <li>CWM.02.000 - Generic local PD error.</li> <li>CWM.02.001 - The request timed out.</li> <li>CWM.02.002 - C-key is not in the C-key port, insert C-key used during login!</li> <li>CWM.02.003 - No key in the user key port.</li> <li>CWM.02.004 - C-key in C-key port belongs to another system, insert C-key used during login!</li> <li>CWM.02.005 - Key in the user key port belongs to a different system.</li> <li>CWM.02.006 - The battery level of the key in the user key port is critically low, the battery must be replaced.</li> <li>CWM.02.007 - The battery level of the key in the user key port is low.</li> <li>CWM.02.008 - Time and date is not set in the key, program time settings on this key to make sure the key works correctly.</li> <li>CWM.02.009 - The key in the first port of the programming device is not a C-key.</li>
-   * <li>CWM.03.000 - Generic programming error.</li> <li>CWM.03.001 - The C-key contained unknown tasks. Unrecognised tasks will be removed from the C-key.</li> <li>CWM.03.002 - Not all tasks were downloaded successfully, the tasks will be deleted from the C-key.</li> <li>CWM.03.003 - An error occurred when communicating with the programming device.</li> <li>CWM.03.004 - Wrong user key is inserted in the programming device.</li> <li>CWM.03.005 - Wrong c-key is inserted in the programming device.</li> <li>CWM.03.006 - Failed to read user key.</li> <li>CWM.03.007 - An error occurred when processing the result from programming device.</li> <li>CWM.03.008 - C-key programming failed because the C-key does not have room for all the tasks.</li> <li>CWM.03.009 - The key is missing in the programming device.</li> <li>CWM.03.010 - The programming was interrupted and could not be completed.</li> <li>CWM.03.011 - Out of memory</li> <li>CWM.03.012 - The programming was interrupted and could not be completed.</li> <li>CWM.03.013 - C-key not found. Make sure the key is properly inserted into the programming device.</li> <li>CWM.03.014 - Incorrect PIN. Note that the c-key will be locked after 5 incorrect attempts.</li> <li>CWM.03.015 - The PIN has been disabled. Use the PUK code to unlock the key (Settings -> C-key settings).</li> <li>CWM.03.016 - User key not found. Make sure the key is properly inserted into the programming device.</li> <li>CWM.03.017 - Incorrect PUK. Unlock failed. Note that the c-key will be permanently locked after 25 incorrect unlock attempts.</li>
-   * <li>CWM.04.000 - Generic job error.</li> <li>CWM.04.001 - Reading Audit trail from cylinder plug is disabled.</li> <li>CWM.04.002 - Cylinder plug has pending audit trail job.</li> <li>CWM.04.003 - Invalid job status. Only CREATED jobs can be cancelled.</li> <li>CWM.04.004 - Cylinder programming job assigned to a key.</li>
-   * <li>CWM.05.000 - Generic job assignment error.</li> <li>CWM.05.001 - Invalid assignment: Key is blocked in cylinder.</li> <li>CWM.05.002 - Invalid assignment: no job can be assigned to the key.</li> <li>CWM.05.003 - Invalid assignment: no more than one READ_AUDIT_TRAIL job can be assigned to the key.</li> <li>CWM.05.004 - The cylinder programming job is assigned to another key.</li> <li>CWM.05.005 - Invalid assignment: no active job found for cylinder plug.</li> <li>CWM.05.006 - Invalid assignment: mechanical key cannot be used in combination with a blocking key.</li>
-   * <li>CWM.06.000 - Generic key error.</li> <li>CWM.06.001 - Key is lost.</li> <li>CWM.06.002 - Key is broken.</li> <li>CWM.06.003 - Key is handed out.</li> <li>CWM.06.004 - The number of records in the request body exceeds the maximum limit supported by the key.</li>
-   * <li>CWM.07.000 - Generic cylinder plug error.</li> <li>CWM.07.001 - Wrong key cutting on cylinder plug.</li> </ul>
-   */
+  /** CWM internal error code */
   code?: XErrorCode
   /** Description of X-Error-Code */
   message?: XErrorMessage
@@ -742,6 +674,53 @@ export interface ErrorResponse {
 /** Notifications are first ordered by severity, with errors having the highest precedence. Within each severity level custom ordering is applied. */
 export interface GlobalNotifications {
   notifications?: Notification[]
+}
+
+export type HandedOutTo = HandedOutToProperty | HandedOutToPerson
+
+export interface HandedOutToPerson {
+  /**
+   * @minLength 0
+   * @maxLength 255
+   */
+  displayName?: string
+  type?: KeyHolderType
+  /**
+   * @format uuid
+   * @minLength 36
+   * @maxLength 36
+   */
+  uuid?: string
+}
+
+export type HandedOutToProperty = HandedOutToPerson & {
+  managedBy?: PropertyManagedBy
+}
+
+export interface HandedOutToSearch {
+  /**
+   * StartsWith criteria for Keyholder First Name
+   * @minLength 0
+   * @maxLength 49
+   * @default ""
+   */
+  firstName?: string
+  /**
+   * StartsWith criteria for Keyholder Identifier or Property Name
+   * @minLength 0
+   * @maxLength 255
+   * @default ""
+   */
+  identifier?: string
+  /**
+   * StartsWith criteria for Keyholder Last Name
+   * @minLength 0
+   * @maxLength 49
+   * @default ""
+   */
+  lastName?: string
+  /** filter criteria for Key Holder types */
+  types?: KeyHolderSearchTypes[]
 }
 
 /**
@@ -773,7 +752,6 @@ export enum JobStatus {
 export type KeyDetails = DynamicKey | BasicKey | CLIQKey
 
 export interface KeyHolder {
-  employee?: boolean
   /**
    * @minLength 0
    * @maxLength 49
@@ -789,6 +767,7 @@ export interface KeyHolder {
    * @maxLength 49
    */
   lastName?: string
+  type?: KeyHolderType
 }
 
 export interface KeyHolderNotificationSettings {
@@ -815,10 +794,15 @@ export interface KeyHolderNotificationSettings {
   zipCode: boolean
 }
 
+export enum KeyHolderSearchTypes {
+  VISITOR = 'VISITOR',
+  EMPLOYEE = 'EMPLOYEE',
+  UNASSIGNED = 'UNASSIGNED',
+}
+
 export enum KeyHolderType {
   EMPLOYEE = 'EMPLOYEE',
   VISITOR = 'VISITOR',
-  PROPERTY = 'PROPERTY',
 }
 
 /** @example {"status":"SUCCESS","uuid":"abcdef01-9563-4a25-9026-f9ffeefc0170","marking":"1.3.31","type":"DYNAMIC","bluetoothSupported":"false"} */
@@ -895,9 +879,9 @@ export interface KeyPendingUpdates {
 }
 
 export interface KeyResult {
-  assignedTo: KeyHolder
   /** @default false */
   bluetoothSupported: boolean
+  handedOutTo: KeyHolder
   /**
    * @minLength 1
    * @maxLength 255
@@ -1180,7 +1164,7 @@ export interface PlugUpdate {
   domainUuid: string
 }
 
-/** @example {"uuid":"2ed16679-cb2b-4238-87d7-2c771508a35c","identifier":"property-1","email":"property-1@assaabloy.com","location":"Location 1","otherInformation":"Extra property info","rooms":"2+","managedBy":"ADMIN","status":"HANDED_OUT","address":{"street":"street 1","zipCode":"30-256","city":"Cracow"},"emailUnique":true,"tenant":{"uuid":"600dc99c-549a-4ed5-bcd3-99b816cc4121"}} */
+/** @example {"uuid":"2ed16679-cb2b-4238-87d7-2c771508a35c","identifier":"P.120","name":"Apartment 1","email":"property-1@assaabloy.com","location":"Location 1","otherInformation":"Extra property info","rooms":"2+","managedBy":"ADMIN","status":"HANDED_OUT","address":{"street":"street 1","zipCode":"30-256","city":"Cracow"},"emailUnique":true,"tenant":{"uuid":"600dc99c-549a-4ed5-bcd3-99b816cc4121"}} */
 export interface PropertyDetails {
   address: Address
   /**
@@ -1202,6 +1186,11 @@ export interface PropertyDetails {
   location: string | null
   managedBy: PropertyManagedBy
   /**
+   * @minLength 1
+   * @maxLength 49
+   */
+  name: string
+  /**
    * @minLength 0
    * @maxLength 100
    */
@@ -1222,7 +1211,7 @@ export interface PropertyDetails {
   uuid: string
 }
 
-/** @example {"email":"property-1@assaabloy.com","location":"Location 1","otherInformation":"Extra property info","rooms":"2+","address":{"street":"street 1","zipCode":"30-256","city":"Cracow"}} */
+/** @example {"email":"property-1@assaabloy.com","location":"Location 1","name":"Property 1","otherInformation":"Extra property info","rooms":"2+","address":{"street":"street 1","zipCode":"30-256","city":"Cracow"}} */
 export interface PropertyDetailsUpdateRequest {
   address?: Address
   /**
@@ -1236,6 +1225,11 @@ export interface PropertyDetailsUpdateRequest {
    * @maxLength 100
    */
   location?: string
+  /**
+   * @minLength 1
+   * @maxLength 49
+   */
+  name?: string
   /**
    * @minLength 0
    * @maxLength 100
@@ -1266,6 +1260,11 @@ export interface PropertyResult {
    */
   location?: string
   managedBy: PropertyManagedBy
+  /**
+   * @minLength 1
+   * @maxLength 49
+   */
+  name: string
   status: PropertyStatus
   /**
    * @format uuid
@@ -1504,9 +1503,9 @@ export interface SearchEmployeeResponse {
 }
 
 export interface SearchKeysRequest {
-  assignedTo?: AssignedToSearch
   /** filter criteria for key is CLIQ Connect Support */
   cliqConnectKeys?: CLIQConnectKey[]
+  handedOutTo?: HandedOutToSearch
   /**
    * StartsWith criteria for Marking
    * @minLength 0
@@ -1553,6 +1552,13 @@ export interface SearchPropertyRequest {
    * @default ""
    */
   location?: string
+  /**
+   * StartsWith criteria for Name
+   * @minLength 1
+   * @maxLength 49
+   * @default ""
+   */
+  name?: string
   /** Filter criteria for Status */
   status?: PropertyStatus[]
   /**
@@ -2043,4 +2049,71 @@ export interface WallPdGoOfflineNotificationSettings {
    * @maxLength 20000
    */
   recipientEmail: string
+}
+
+/**
+ * CWM internal error code meaning:<ul>  <li>CWM.00.000 - Generic CWM error.</li> <li>CWM.00.001 - Resource specified in the body request does not exist.</li> <li>CWM.00.002 - Invalid datetime: format or domain-specific error.</li>
+ * <li>CWM.01.000 - Generic login error.</li> <li>CWM.01.001 - An already started login attempt discovered for the same certificate.</li> <li>CWM.01.002 - Multiple pairing requests.</li> <li>CWM.01.003 - Communication with the key failed.</li>
+ * <li>CWM.02.000 - Generic local PD error.</li> <li>CWM.02.001 - The request timed out.</li> <li>CWM.02.002 - C-key is not in the C-key port, insert C-key used during login!</li> <li>CWM.02.003 - No key in the user key port.</li> <li>CWM.02.004 - C-key in C-key port belongs to another system, insert C-key used during login!</li> <li>CWM.02.005 - Key in the user key port belongs to a different system.</li> <li>CWM.02.006 - The battery level of the key in the user key port is critically low, the battery must be replaced.</li> <li>CWM.02.007 - The battery level of the key in the user key port is low.</li> <li>CWM.02.008 - Time and date is not set in the key, program time settings on this key to make sure the key works correctly.</li> <li>CWM.02.009 - The key in the first port of the programming device is not a C-key.</li>
+ * <li>CWM.03.000 - Generic programming error.</li> <li>CWM.03.001 - The C-key contained unknown tasks. Unrecognised tasks will be removed from the C-key.</li> <li>CWM.03.002 - Not all tasks were downloaded successfully, the tasks will be deleted from the C-key.</li> <li>CWM.03.003 - An error occurred when communicating with the programming device.</li> <li>CWM.03.004 - Wrong user key is inserted in the programming device.</li> <li>CWM.03.005 - Wrong c-key is inserted in the programming device.</li> <li>CWM.03.006 - Failed to read user key.</li> <li>CWM.03.007 - An error occurred when processing the result from programming device.</li> <li>CWM.03.008 - C-key programming failed because the C-key does not have room for all the tasks.</li> <li>CWM.03.009 - The key is missing in the programming device.</li> <li>CWM.03.010 - The programming was interrupted and could not be completed.</li> <li>CWM.03.011 - Out of memory</li> <li>CWM.03.012 - The programming was interrupted and could not be completed.</li> <li>CWM.03.013 - C-key not found. Make sure the key is properly inserted into the programming device.</li> <li>CWM.03.014 - Incorrect PIN. Note that the c-key will be locked after 5 incorrect attempts.</li> <li>CWM.03.015 - The PIN has been disabled. Use the PUK code to unlock the key (Settings -> C-key settings).</li> <li>CWM.03.016 - User key not found. Make sure the key is properly inserted into the programming device.</li> <li>CWM.03.017 - Incorrect PUK. Unlock failed. Note that the c-key will be permanently locked after 25 incorrect unlock attempts.</li>
+ * <li>CWM.04.000 - Generic job error.</li> <li>CWM.04.001 - Reading Audit trail from cylinder plug is disabled.</li> <li>CWM.04.002 - Cylinder plug has pending audit trail job.</li> <li>CWM.04.003 - Invalid job status. Only CREATED jobs can be cancelled.</li> <li>CWM.04.004 - Cylinder programming job assigned to a key.</li>
+ * <li>CWM.05.000 - Generic job assignment error.</li> <li>CWM.05.001 - Invalid assignment: Key is blocked in cylinder.</li> <li>CWM.05.002 - Invalid assignment: no job can be assigned to the key.</li> <li>CWM.05.003 - Invalid assignment: no more than one READ_AUDIT_TRAIL job can be assigned to the key.</li> <li>CWM.05.004 - The cylinder programming job is assigned to another key.</li> <li>CWM.05.005 - Invalid assignment: no active job found for cylinder plug.</li> <li>CWM.05.006 - Invalid assignment: mechanical key cannot be used in combination with a blocking key.</li>
+ * <li>CWM.06.000 - Generic key error.</li> <li>CWM.06.001 - Key is lost.</li> <li>CWM.06.002 - Key is broken.</li> <li>CWM.06.003 - Key is handed out.</li> <li>CWM.06.004 - The number of records in the request body exceeds the maximum limit supported by the key.</li>
+ * <li>CWM.07.000 - Generic cylinder plug error.</li> <li>CWM.07.001 - Wrong key cutting on cylinder plug.</li> </ul>
+ * @example "CWM.01.001"
+ */
+export enum XErrorCode {
+  CWM00000 = 'CWM.00.000',
+  CWM00001 = 'CWM.00.001',
+  CWM00002CWM01000 = 'CWM.00.002 CWM.01.000',
+  CWM01001 = 'CWM.01.001',
+  CWM01002 = 'CWM.01.002',
+  CWM01003 = 'CWM.01.003',
+  CWM02000 = 'CWM.02.000',
+  CWM02001 = 'CWM.02.001',
+  CWM02002 = 'CWM.02.002',
+  CWM02003 = 'CWM.02.003',
+  CWM02004 = 'CWM.02.004',
+  CWM02005 = 'CWM.02.005',
+  CWM02006 = 'CWM.02.006',
+  CWM02007 = 'CWM.02.007',
+  CWM02008 = 'CWM.02.008',
+  CWM02009 = 'CWM.02.009',
+  CWM03000 = 'CWM.03.000',
+  CWM03001 = 'CWM.03.001',
+  CWM03002 = 'CWM.03.002',
+  CWM03003 = 'CWM.03.003',
+  CWM03004 = 'CWM.03.004',
+  CWM03005 = 'CWM.03.005',
+  CWM03006 = 'CWM.03.006',
+  CWM03007 = 'CWM.03.007',
+  CWM03008 = 'CWM.03.008',
+  CWM03009 = 'CWM.03.009',
+  CWM03010 = 'CWM.03.010',
+  CWM03011 = 'CWM.03.011',
+  CWM03012 = 'CWM.03.012',
+  CWM03013 = 'CWM.03.013',
+  CWM03014 = 'CWM.03.014',
+  CWM03015 = 'CWM.03.015',
+  CWM03016 = 'CWM.03.016',
+  CWM03017 = 'CWM.03.017',
+  CWM04000 = 'CWM.04.000',
+  CWM04001 = 'CWM.04.001',
+  CWM04002 = 'CWM.04.002',
+  CWM04003 = 'CWM.04.003',
+  CWM04004 = 'CWM.04.004',
+  CWM05000 = 'CWM.05.000',
+  CWM05001 = 'CWM.05.001',
+  CWM05002 = 'CWM.05.002',
+  CWM05003 = 'CWM.05.003',
+  CWM05004 = 'CWM.05.004',
+  CWM05005 = 'CWM.05.005',
+  CWM05006 = 'CWM.05.006',
+  CWM06000 = 'CWM.06.000',
+  CWM06001 = 'CWM.06.001',
+  CWM06002 = 'CWM.06.002',
+  CWM06003 = 'CWM.06.003',
+  CWM06004 = 'CWM.06.004',
+  CWM07000 = 'CWM.07.000',
+  CWM07001 = 'CWM.07.001',
 }

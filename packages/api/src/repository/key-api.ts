@@ -1,7 +1,7 @@
 import { keyListUrl, keyUrl, reportKeyBrokenUrl, reportKeyFoundUrl } from '../constants'
 
 import { request } from '../utils'
-import { DynamicKey, KeyDetails, KeyUpdate, Methods, SearchKeysResponse } from '../types'
+import { DynamicKey, KeyDetails, KeyUpdate, Methods, SearchKeysRequest, SearchKeysResponse } from '../types'
 
 type KeyListRequest = {
   limit: number
@@ -10,7 +10,7 @@ type KeyListRequest = {
   sortOrderFilter: string
   typeFilter: string[]
   statusFilter: string[]
-  searchForm?: Record<string, string>
+  searchForm?: SearchKeysRequest
 }
 
 type KeyDetailsResponse = KeyDetails &
@@ -39,6 +39,7 @@ export const fetchKeyList = async ({
     method: Methods.post,
     url: keyListUrl(),
     params: {
+      'max-pages': 2000,
       'page-size': limit,
       page: page,
       'sort-by': sortByFilter,

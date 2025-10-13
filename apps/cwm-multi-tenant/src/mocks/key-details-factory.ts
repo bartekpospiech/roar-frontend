@@ -17,7 +17,7 @@ class KeyDetailsFactory extends Factory<object> {
   }
   managedByAdmin() {
     return this.params({
-      assignedTo: {
+      handedOutTo: {
         uuid: '9cc5c71a-6539-46b9-8a55-c9669e09fe58',
         displayName: 'P.1',
         managedBy: 'ADMIN',
@@ -28,7 +28,7 @@ class KeyDetailsFactory extends Factory<object> {
   }
   managedByTenant() {
     return this.params({
-      assignedTo: {
+      handedOutTo: {
         uuid: '9cc5c71a-6539-46b9-8a55-c9669e09fe58',
         displayName: null,
         managedBy: 'TENANT',
@@ -39,7 +39,7 @@ class KeyDetailsFactory extends Factory<object> {
   }
   assignedToEmployee() {
     return this.params({
-      assignedTo: {
+      handedOutTo: {
         uuid: '34baf543-6654-44b9-8945-f40f3843567e',
         displayName: 'Foo Bar',
         type: 'EMPLOYEE',
@@ -49,19 +49,19 @@ class KeyDetailsFactory extends Factory<object> {
   }
   inStock() {
     return this.params({
-      assignedTo: null,
+      handedOutTo: null,
       status: 'IN_STOCK',
     })
   }
   broken() {
     return this.params({
-      assignedTo: null,
+      handedOutTo: null,
       status: 'BROKEN',
     })
   }
   lost() {
     return this.params({
-      assignedTo: null,
+      handedOutTo: null,
       status: 'LOST',
     })
   }

@@ -11,17 +11,47 @@ export const usePropertyInformationSchema = () => {
         .string()
         .trim()
         .email(t('editPropertyForm.invalid_email_error'))
-        .max(100, t('editPropertyForm.max_string_error'))
+        .max(100, t('editPropertyForm.max_string_error', { amount: 100 }))
         .optional(),
     ]),
-    location: z.string().trim().max(100, t('editPropertyForm.max_string_error')).optional(),
-    otherInformation: z.string().trim().max(100, t('editPropertyForm.max_string_error')).optional(),
-    rooms: z.string().trim().max(100, t('editPropertyForm.max_string_error')).optional(),
+    name: z
+      .string()
+      .trim()
+      .min(1, t('editPropertyForm.name_required_error'))
+      .max(49, t('editPropertyForm.max_string_error', { amount: 49 }))
+      .optional(),
+    location: z
+      .string()
+      .trim()
+      .max(100, t('editPropertyForm.max_string_error', { amount: 100 }))
+      .optional(),
+    otherInformation: z
+      .string()
+      .trim()
+      .max(100, t('editPropertyForm.max_string_error', { amount: 100 }))
+      .optional(),
+    rooms: z
+      .string()
+      .trim()
+      .max(100, t('editPropertyForm.max_string_error', { amount: 100 }))
+      .optional(),
     address: z
       .object({
-        street: z.string().trim().max(100, t('editPropertyForm.max_string_error')).optional(),
-        zipCode: z.string().trim().max(100, t('editPropertyForm.max_string_error')).optional(),
-        city: z.string().trim().max(100, t('editPropertyForm.max_string_error')).optional(),
+        street: z
+          .string()
+          .trim()
+          .max(100, t('editPropertyForm.max_string_error', { amount: 100 }))
+          .optional(),
+        zipCode: z
+          .string()
+          .trim()
+          .max(100, t('editPropertyForm.max_string_error', { amount: 100 }))
+          .optional(),
+        city: z
+          .string()
+          .trim()
+          .max(100, t('editPropertyForm.max_string_error', { amount: 100 }))
+          .optional(),
       })
       .optional(),
   })

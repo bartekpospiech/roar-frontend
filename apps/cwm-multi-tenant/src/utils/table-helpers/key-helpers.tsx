@@ -4,7 +4,7 @@ import { Tag, Text } from '@roar/ui'
 import { formatLabel, variantMap } from '@roar/utils'
 
 type AssignedTo = {
-  employee?: boolean
+  type?: 'VISITOR' | 'EMPLOYEE'
   firstName?: string
   lastName?: string
   identifier?: string
@@ -68,11 +68,11 @@ export const keyKeyHolderColumn = {
   header: i18n.t('key_holder', { ns: 'keys' }),
   accessorKey: 'assignedTo' as const,
   id: 'assigned' as const,
-  accessorFn: (row: { assignedTo?: AssignedTo }): string =>
-    row.assignedTo
-      ? row.assignedTo?.employee
-        ? `${row.assignedTo?.firstName} ${row.assignedTo?.lastName}`
-        : `${row.assignedTo?.identifier}`
+  accessorFn: (row: { handedOutTo?: AssignedTo }): string =>
+    row.handedOutTo
+      ? row.handedOutTo?.type === 'EMPLOYEE'
+        ? `${row.handedOutTo?.firstName} ${row.handedOutTo?.lastName}`
+        : `${row.handedOutTo?.firstName}`
       : '',
   cell: ({ getValue }: { getValue: () => string }) => (
     <Text lineClamp={1} fontSize="sm">

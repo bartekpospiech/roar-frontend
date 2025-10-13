@@ -53,7 +53,7 @@ export const KeyInformationTab = () => {
 
   const variant = variantMap[data?.status || 'IN_STOCK']
   const propertyManageByTenant =
-    data?.assignedTo && 'managedBy' in data.assignedTo && data.assignedTo.managedBy === 'TENANT'
+    data?.handedOutTo && 'managedBy' in data.handedOutTo && data.handedOutTo.managedBy === 'TENANT'
 
   const blocker = useBlocker(
     ({ currentLocation, nextLocation }) =>
@@ -204,7 +204,7 @@ export const KeyInformationTab = () => {
               {t('assigned_to')}
             </Heading>
             <Text fontSize="sm" mb={4}>
-              {data?.assignedTo ? data.assignedTo.displayName : t('unassigned')}
+              {data?.handedOutTo ? data.handedOutTo.displayName : t('unassigned')}
             </Text>
             <Heading fontSize="sm" mb={2}>
               {t('current_local_size')}

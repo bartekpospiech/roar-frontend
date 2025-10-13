@@ -28,7 +28,8 @@ export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: Prop
 
   const defaultValues = {
     address: data.address,
-    email: data.email ?? '',
+    name: data.name,
+    email: data.email,
     location: data.location ?? '',
     otherInformation: data.otherInformation ?? '',
   }
@@ -68,12 +69,14 @@ export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: Prop
     }
 
     const email = dirtyFields.email ? data.email : undefined
+    const name = dirtyFields.name ? data.name : undefined
     const location = dirtyFields.location ? data.location : undefined
     const otherInformation = dirtyFields.otherInformation ? data.otherInformation : undefined
 
     return {
       address,
       email,
+      name,
       location,
       otherInformation,
     }
@@ -123,14 +126,15 @@ export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: Prop
             zIndex={1}
           >
             <Heading fontSize="sm" mb={2}>
-              {t(PropertyEditLabels.IDENTIFIER)}
+              {t(PropertyEditLabels.NAME)}*
             </Heading>
             <Input
-              id={PropertyEditFields.IDENTIFIER}
+              id={PropertyEditFields.NAME}
               variant="outline"
               size="md"
-              disabled={true}
-              value={data.identifier}
+              {...register('name')}
+              touched={'name' in touchedFields}
+              error={errors.name && errors.name.message}
             />
             <Heading fontSize="sm" mb={2} mt={5}>
               {t(PropertyEditLabels.STREET)}
@@ -196,16 +200,9 @@ export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: Prop
           <Stack direction="row" gap={10}>
             <Flex direction="column" flex="1">
               <Heading fontSize="sm" mb={2}>
-                {t(PropertyEditLabels.LOCATION)}
+                {t(PropertyEditLabels.IDENTIFIER)}
               </Heading>
-              <Input
-                id={PropertyEditFields.LOCATION}
-                variant="outline"
-                size="md"
-                {...register('location')}
-                touched={'location' in touchedFields}
-                error={errors.location && errors.location.message}
-              />
+              <Input id={PropertyEditFields.IDENTIFIER} variant="outline" size="md" value={data.identifier} disabled />
               <Heading fontSize="sm" mb={2} mt={4}>
                 {t(PropertyEditLabels.EMAIL)}
               </Heading>
@@ -227,6 +224,17 @@ export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: Prop
             </Flex>
             <Flex direction="column" flex="1">
               <Heading fontSize="sm" mb={2}>
+                {t(PropertyEditLabels.LOCATION)}
+              </Heading>
+              <Input
+                id={PropertyEditFields.LOCATION}
+                variant="outline"
+                size="md"
+                {...register('location')}
+                touched={'location' in touchedFields}
+                error={errors.location && errors.location.message}
+              />
+              <Heading fontSize="sm" mb={2} mt={4}>
                 {t(PropertyEditLabels.OTHER_INFORMATION)}
               </Heading>
               <Input
