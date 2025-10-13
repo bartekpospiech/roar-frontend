@@ -1,8 +1,8 @@
 import { ChakraProvider } from '@chakra-ui/react'
 import { system } from '@roar/design-system'
+import { MemoryRouter } from '@tanstack/react-router'
 import { render } from '@testing-library/react'
 import { ReactNode } from 'react'
-import { MemoryRouter } from 'react-router'
 
 const Provider = ({ children }: { children: ReactNode }) => <ChakraProvider value={system}>{children}</ChakraProvider>
 

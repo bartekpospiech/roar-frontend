@@ -1,9 +1,9 @@
 import { exitAuthenticated, loginInit, loginStatus, logout } from '@roar/api'
 import { toaster } from '@roar/ui'
 import { cookieService, errorCodes } from '@roar/utils'
+import { useNavigate } from '@tanstack/react-router'
 import debounce from 'lodash.debounce'
 import { useState } from 'react'
-import { useNavigate } from 'react-router'
 
 export const useLogin = () => {
   const [loading, setLoading] = useState(false)
@@ -34,7 +34,7 @@ export const useLogin = () => {
                   if (data && data.state === 'AUTHENTICATED') {
                     setLoading(false)
                     cookieService.set('AUTHENTICATED', data.state)
-                    navigate('/dashboard')
+                    navigate({ to: '/dashboard' })
                     return
                   }
                   debouncedRequestStatus()
@@ -49,7 +49,7 @@ export const useLogin = () => {
                       closable: true,
                     },
                     onStatusChange: ({ status }: { status: string }) => {
-                      status === 'unmounted' && navigate(0)
+                      status === 'unmounted' && navigate({ to: '/', replace: true })
                     },
                   })
                 }),

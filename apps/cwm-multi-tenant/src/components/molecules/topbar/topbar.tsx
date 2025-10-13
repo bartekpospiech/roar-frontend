@@ -1,12 +1,12 @@
 import { LogoutIcon, UserIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Box, Button, Flex, IconButton, LanguagePicker, Popover, Separator, Spinner, Stack, Text } from '@roar/ui'
+import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
-import { Link } from 'react-router'
 
-import { AppRoute } from '@/app/routes'
 import { KeyBox } from '@/components'
 import { useLogout, useSystemSession } from '@/hooks'
+import { AppRoute } from '@/utils'
 
 import { optionsLang } from './topbar.schema'
 

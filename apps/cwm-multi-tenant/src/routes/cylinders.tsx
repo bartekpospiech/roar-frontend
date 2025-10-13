@@ -1,4 +1,4 @@
-import { PropertyResult } from '@roar/api'
+import { CylinderResult } from '@roar/api'
 import { useTranslation } from '@roar/locales'
 import {
   Box,
@@ -12,47 +12,51 @@ import {
   useDisclosure,
   useTablePagination,
 } from '@roar/ui'
-import { propertySearchOptions } from '@roar/utils'
+import { cylinderSearchOptions } from '@roar/utils'
+import { createFileRoute, useSearch } from '@tanstack/react-router'
 import { useAtomValue } from 'jotai'
 import { useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router'
 
-import { EmptyState, PropertyListFilters, SearchForm } from '@/components'
+import { CylinderListFilters, EmptyState, SearchForm } from '@/components'
 import { basePath } from '@/constants'
-import { useProperty } from '@/hooks'
+import { useCylinders } from '@/hooks'
 import { searchFormState } from '@/store'
 import {
-  propertyIdentifierColumn,
-  propertyLocationColumn,
-  propertyStatusColumn,
-  propertyStreetColumn,
-  propertyZipCodeColumn,
+  cylinderGroupColumn,
+  cylinderLocationColumn,
+  cylinderMarkingColumn,
+  cylinderNameColumn,
+  cylinderPendingUpdateColumn,
+  cylinderStatusColumn,
+  cylinderTypeColumn,
 } from '@/utils'
 
-const PropertyList = () => {
+const CylinderList = () => {
   const searchForm = useAtomValue(searchFormState)
-  const { t } = useTranslation('properties')
-  const { open, onOpen, onClose } = useDisclosure()
+  const { t } = useTranslation('cylinders')
   const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
-  const propertyColumns = useMemo<ColumnDef<PropertyResult>[]>(
+  const { open, onOpen, onClose } = useDisclosure()
+  const keysColumns = useMemo<ColumnDef<CylinderResult>[]>(
     () =>
       [
-        propertyIdentifierColumn,
-        propertyLocationColumn,
-        propertyStreetColumn,
-        propertyZipCodeColumn,
-        propertyStatusColumn,
-      ] as ColumnDef<PropertyResult>[],
+        cylinderTypeColumn,
+        cylinderMarkingColumn,
+        cylinderNameColumn,
+        cylinderLocationColumn,
+        cylinderGroupColumn,
+        cylinderStatusColumn,
+        cylinderPendingUpdateColumn,
+      ] as ColumnDef<CylinderResult>[],
     [t]
   )
 
-  const [searchParams] = useSearchParams()
+  const searchParams = useSearch({ from: '/cylinders' })
 
-  const sortByFilter = searchParams.get('sort-by') || 'IDENTIFIER'
+  const sortByFilter = searchParams.get('sort-by') || 'NAME'
   const sortOrderFilter = searchParams.get('sort-order') || 'DESC'
   const statusFilter = searchParams.getAll('status')
 
-  const { data, isPending, count } = useProperty({
+  const { data, count, isPending } = useCylinders({
     limit,
     page,
     sortByFilter,
@@ -63,7 +67,7 @@ const PropertyList = () => {
   const [status, setStatus] = useState<string[]>([])
 
   const searchFormOptions = {
-    options: propertySearchOptions(t).map(option => ({
+    options: cylinderSearchOptions(t).map(option => ({
       ...option,
       isDisabled: searchForm.some(tag => tag.includes(option.value)),
     })),
@@ -72,14 +76,14 @@ const PropertyList = () => {
   return (
     <>
       <Container p={4} fluid>
-        <Breadcrumb paths={[{ label: 'property list', link: 'properties' }]} />
+        <Breadcrumb paths={[{ label: 'cylinder list', link: 'cylinders' }]} />
         <Heading as="h1" fontSize="xl" mb={6} mt={4}>
-          {t('properties')}
+          {t('cylinder_list')}
         </Heading>
-        <Box bg="white" p={4} borderRadius="sm">
+        <Box bg="white" p={4} borderRadius={'sm'}>
           <SearchForm options={searchFormOptions.options} onFilterClick={onOpen} isDropdown isIcon isFilter />
           <Box mt={4}>
-            {data?.properties?.length === 0 ? (
+            {data?.cylinders.length === 0 ? (
               <EmptyState
                 title={t('empty_state.title')}
                 description={t('empty_state.description')}
@@ -87,28 +91,32 @@ const PropertyList = () => {
               />
             ) : (
               <Table
-                data={data?.properties || []}
-                defaultSortBy="identifier"
-                columns={propertyColumns}
+                data={data?.cylinders || []}
+                defaultSortBy="marking"
+                columns={keysColumns}
                 page={page}
                 count={count}
                 pageSize={limit}
                 limit={limit.toString()}
+                customizeHeader={t('customize_table')}
+                customizeString={t('customize')}
                 isLoading={isPending}
-                setLimit={handleSetLimit}
                 isNavigate={true}
+                setLimit={handleSetLimit}
                 onPageChange={e => handleSetPage('page' in e ? e.page : page)}
-                path="/properties/"
+                path="/cylinders/"
               />
             )}
           </Box>
         </Box>
       </Container>
-      <Drawer header={t('filter')} open={open} onClose={onClose} id="key_filters">
-        <PropertyListFilters status={status} setStatus={setStatus} />
+      <Drawer header={t('filter')} open={open} onClose={onClose} id="cylinder_filters">
+        <CylinderListFilters status={status} setStatus={setStatus} />
       </Drawer>
     </>
   )
 }
 
-export default PropertyList
+export const Route = createFileRoute('/cylinders')({
+  component: CylinderList,
+})

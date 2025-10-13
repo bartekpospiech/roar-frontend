@@ -1,7 +1,7 @@
 import { useTranslation } from '@roar/locales'
+import { useLocation } from '@tanstack/react-router'
 import { useAtom } from 'jotai'
 import { ChangeEvent, useEffect, useState } from 'react'
-import { useLocation } from 'react-router'
 
 import { searchFormState } from '@/store'
 

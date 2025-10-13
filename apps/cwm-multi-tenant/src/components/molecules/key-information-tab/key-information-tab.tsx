@@ -2,11 +2,11 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { KeyUpdate } from '@roar/api'
 import { EditIcon, KeyDynamicIcon, KeyNormalIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Button, Flex, Heading, Separator, Spinner, Stack, Tag, Text, Tooltip } from '@roar/ui'
+import { Box, Button, Flex, Heading, Separator, Stack, Tag, Text, Tooltip } from '@roar/ui'
 import { formatLabel, variantMap } from '@roar/utils'
+import { useBlocker, useParams } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { useBlocker, useParams } from 'react-router'
 
 import { ConfirmationModal, KeyEditForm, ReportKey, useKeyEditSchema } from '@/components'
 import { useEditKey, useSingleKey } from '@/hooks'
@@ -14,8 +14,8 @@ import { useEditKey, useSingleKey } from '@/hooks'
 import { iconStyle } from './key-information-tab.styles'
 
 export const KeyInformationTab = () => {
-  const { uuid = '' } = useParams<{ uuid: string }>()
-  const { data, isPending, etag, refetch } = useSingleKey({ uuid })
+  const { uuid } = useParams({ from: '/key/$uuid' })
+  const { data, etag, refetch } = useSingleKey({ uuid })
   const { t } = useTranslation(['keys', 'translation'])
   const { keyEditSchema } = useKeyEditSchema()
   const [keyEditMode, setKeyEditMode] = useState(false)
@@ -53,35 +53,32 @@ export const KeyInformationTab = () => {
 
   const variant = variantMap[data?.status || 'IN_STOCK']
   const propertyManageByTenant =
-    data?.assignedTo && 'managedBy' in data.assignedTo && data.assignedTo.managedBy === 'TENANT'
+    data.assignedTo && 'managedBy' in data.assignedTo && data.assignedTo.managedBy === 'TENANT'
 
-  const blocker = useBlocker(
-    ({ currentLocation, nextLocation }) =>
-      isDirty && (currentLocation.pathname !== nextLocation.pathname || currentLocation.search !== nextLocation.search)
-  )
+  const {
+    proceed,
+    reset: blockerReset,
+    status,
+  } = useBlocker({
+    shouldBlockFn: ({ current, next }) =>
+      (isDirty && current.pathname !== next.pathname) || current.search !== next.search,
+    withResolver: true,
+  })
 
   useEffect(() => {
-    blocker.state === 'blocked' && setModalOpen(true)
-  }, [blocker.state])
+    status === 'blocked' && setModalOpen(true)
+  }, [status])
 
   const handleLeavePage = () => {
-    if (blocker.state === 'blocked') {
-      blocker.proceed()
+    if (status === 'blocked') {
+      proceed()
     }
 
     setKeyEditMode(false)
     reset(defaultValues)
   }
 
-  const handleKeepEditing = () => blocker.state === 'blocked' && blocker.reset()
-
-  if (isPending || !data) {
-    return (
-      <Box mt={10} ml={10}>
-        <Spinner size="xs" />
-      </Box>
-    )
-  }
+  const handleKeepEditing = () => status === 'blocked' && blockerReset()
 
   return (
     <Stack direction="row" gap={6} w="full" my={6} alignItems="stretch">
@@ -204,13 +201,13 @@ export const KeyInformationTab = () => {
               {t('assigned_to')}
             </Heading>
             <Text fontSize="sm" mb={4}>
-              {data?.assignedTo ? data.assignedTo.displayName : t('unassigned')}
+              {data.assignedTo ? data.assignedTo.displayName : t('unassigned')}
             </Text>
             <Heading fontSize="sm" mb={2}>
               {t('current_local_size')}
             </Heading>
             <Text fontSize="sm" mb={4}>
-              {`${data?.currentLoalSize} / ${data?.maxLoalSize}`}
+              {`${data.currentLoalSize} / ${data?.maxLoalSize}`}
             </Text>
           </Flex>
         </Stack>

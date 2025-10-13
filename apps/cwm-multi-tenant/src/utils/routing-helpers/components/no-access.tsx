@@ -1,7 +1,7 @@
 import { HomeIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Flex, Heading, Text } from '@roar/ui'
-import { Link } from 'react-router'
+import { Link } from '@tanstack/react-router'
 
 export const NoAccess = () => {
   const { t } = useTranslation()

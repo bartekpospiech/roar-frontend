@@ -2,18 +2,20 @@ import { EditIcon, PropertyIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Box, Button, Flex, Heading, Separator, Spinner, Stack, Tag, Text } from '@roar/ui'
 import { formatLabel, variantMap } from '@roar/utils'
-import { useParams } from 'react-router'
+import { useParams } from '@tanstack/react-router'
 
-import { requiredPermissions } from '@/app/routes'
 import { ActivateAppUser, DeactivateAppUser, ProtectedComponent } from '@/components'
 import { useResendEmail, useSingleProperty } from '@/hooks'
+import { requiredPermissions } from '@/utils'
 
 type PropertyInformationTabProps = {
   onEditEnter: () => void
 }
 
 export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInformationTabProps) => {
-  const { uuid } = useParams<{ uuid: string }>()
+  const { uuid } = useParams({
+    from: '/property/$uuid',
+  })
   const { t } = useTranslation('properties')
 
   if (!uuid) {

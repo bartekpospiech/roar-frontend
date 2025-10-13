@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from 'react-router'
+import { useLocation, useNavigate } from '@tanstack/react-router'
 
 export const useTabsNavigation = ({ defaultValue }: { defaultValue: string }) => {
   const { search } = useLocation()

@@ -23,7 +23,7 @@ export const KeySlotDisplay = ({
     <Flex alignItems="center" id={keyData?.uuid} pr={3}>
       <KeyIcon iconKey={iconKey} isPending={isPending} keyType={keyData?.type} />
       {keyData?.uuid && !isCkeyType(keyData?.type || '') ? (
-        <Link focusRing="none" href={`/keys/${keyData?.uuid}`}>
+        <Link focusRing="none" href={`/key/${keyData?.uuid}`}>
           <KeyMarkingText keyData={keyData} />
         </Link>
       ) : (

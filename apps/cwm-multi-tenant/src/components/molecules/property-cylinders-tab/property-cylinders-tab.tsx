@@ -1,9 +1,9 @@
 import { CylinderResult } from '@roar/api'
 import { useTranslation } from '@roar/locales'
 import { ColumnDef, Table, useTablePagination } from '@roar/ui'
+import { useParams, useSearch } from '@tanstack/react-router'
 import { useSetAtom } from 'jotai'
 import { useEffect, useMemo } from 'react'
-import { useParams, useSearchParams } from 'react-router'
 
 import { NotFound } from '@/components'
 import { useCylinders } from '@/hooks'
@@ -14,8 +14,8 @@ export const PropertyCylindersTab = () => {
   const { t } = useTranslation('properties')
   const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
 
-  const { uuid: propertyUuid } = useParams<{ uuid: string }>()
-  const [searchParams] = useSearchParams()
+  const { uuid: propertyUuid } = useParams({ from: '/property/$uuid' })
+  const searchParams = useSearch({ from: '/property/$uuid' })
   const setFormState = useSetAtom(searchFormState)
 
   const sortByFilter = searchParams.get('sort-by') || 'NAME'

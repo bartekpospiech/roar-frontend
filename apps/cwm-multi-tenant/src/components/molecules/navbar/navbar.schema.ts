@@ -1,6 +1,6 @@
 import { SettingsIcon, SystemManagementIcon } from '@roar/icons'
 
-import { AppRoute, requiredPermissions } from '@/app/routes'
+import { AppRoute, requiredPermissions } from '@/utils'
 
 import { NavbarSchemaProps } from './navbar.enum'
 

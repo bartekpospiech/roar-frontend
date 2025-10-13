@@ -1,7 +1,7 @@
-import { useSearchParams } from 'react-router'
+import { useParams } from '@tanstack/react-router'
 
 export const useTableFilters = ({ type = [], status = [] }: { type?: string[]; status?: string[] }) => {
-  const [, setSearchParams] = useSearchParams()
+  const [, setSearchParams] = useParams()
 
   const createStatusParams = () => status.map(status => ({ status }))
 

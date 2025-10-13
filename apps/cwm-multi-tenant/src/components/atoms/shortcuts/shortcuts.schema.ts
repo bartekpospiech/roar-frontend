@@ -1,7 +1,7 @@
 import { CogWheelMenuIcon, KeyIcon, LockIcon, PropertyIcon } from '@roar/icons'
 import { FC } from 'react'
 
-import { AppRoute, requiredPermissions } from '@/app/routes'
+import { AppRoute, requiredPermissions } from '@/utils'
 
 type ShortcutsProps = {
   icon: FC<{ width?: number; height?: number }>
@@ -9,6 +9,7 @@ type ShortcutsProps = {
   label: string
   id: number | string
   requiredPermissions: string[]
+  search?: { [key: string]: string | number }
 }[]
 
 export const shortcuts: ShortcutsProps = [
@@ -18,6 +19,7 @@ export const shortcuts: ShortcutsProps = [
     id: crypto.randomUUID(),
     icon: KeyIcon,
     requiredPermissions: requiredPermissions.KEY_LIST,
+    search: { 'sort-by': 'MARKING', 'sort-order': 'ASC' },
   },
   {
     label: 'cylinders',

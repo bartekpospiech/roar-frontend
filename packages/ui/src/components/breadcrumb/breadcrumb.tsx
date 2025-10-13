@@ -1,7 +1,7 @@
 import { BreadcrumbRootProps, Breadcrumb as ChakraBreadcrumb } from '@chakra-ui/react'
 import { ChevronRightIcon } from '@roar/icons'
 import { capitalizeFirstLetter } from '@roar/utils'
-import { Link } from 'react-router'
+import { Link } from '@tanstack/react-router'
 
 import { Flex } from '../flex/flex'
 

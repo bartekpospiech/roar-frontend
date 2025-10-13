@@ -1,6 +1,6 @@
 import { useTranslation } from '@roar/locales'
 import { Box, Flex, Image, Separator, Text } from '@roar/ui'
-import { Link } from 'react-router'
+import { Link } from '@tanstack/react-router'
 
 import { basePath } from '@/constants'
 

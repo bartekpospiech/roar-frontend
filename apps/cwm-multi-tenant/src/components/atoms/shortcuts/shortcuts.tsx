@@ -15,7 +15,7 @@ export const Shortcuts = () => {
       <Flex direction="row" align="center" gap={6} wrap="wrap">
         {shortcuts.map(shortcut => (
           <ProtectedComponent key={shortcut.id} requiredPermissions={shortcut.requiredPermissions}>
-            <LinkOverlay href={shortcut.link}>
+            <LinkOverlay href={shortcut.link} search={shortcut.search}>
               <Box mt={4} bg="white" boxShadow="md" borderRadius="2xl" px={10} py={6} w={56} maxW={56}>
                 <Flex direction="column" align="center" justify="center">
                   <IconButton
