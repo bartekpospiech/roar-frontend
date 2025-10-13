@@ -148,13 +148,15 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
             <Heading fontSize="sm" mb={2}>
               {t('property_details.location')}
             </Heading>
-            <Text fontSize="md" mb={4}>
+            <Text fontSize="md" mb={4} wordBreak="break-all" overflowWrap="break-word">
               {data.location || 'No location'}
             </Text>
             <Heading fontSize="sm" mb={2}>
               {t('property_details.other_information')}
             </Heading>
-            <Text mb={4}>{data.otherInformation || 'No other information'}</Text>
+            <Text mb={4} wordBreak="break-all" overflowWrap="break-word">
+              {data.otherInformation || 'No other information'}
+            </Text>
           </Flex>
         </Stack>
       </Box>

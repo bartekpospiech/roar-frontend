@@ -67,7 +67,7 @@ export const CylinderInformationTab = ({ onEnterClick: onEditClick }: CylinderIn
           mt="-2.5rem"
           zIndex={1}
         >
-          <Heading fontSize="lg" mb={2}>
+          <Heading fontSize="lg" mb={2} wordBreak="break-all" overflowWrap="break-word">
             {data.name}
           </Heading>
           <Text fontSize="lg" mb={4}>
@@ -96,7 +96,7 @@ export const CylinderInformationTab = ({ onEnterClick: onEditClick }: CylinderIn
               <Heading fontSize="sm" mb={2}>
                 {t('location')}
               </Heading>
-              <Text fontSize="sm" mb={4}>
+              <Text fontSize="sm" mb={4} wordBreak="break-all" overflowWrap="break-word">
                 {data?.location !== '' ? data.location : ''}
               </Text>
               {data.plugA && 'group' in data.plugA && data.plugA.group?.name && (
@@ -143,7 +143,7 @@ export const CylinderInformationTab = ({ onEnterClick: onEditClick }: CylinderIn
                 <Heading fontSize="sm" mb={2}>
                   {t('length')}
                 </Heading>
-                <Text fontSize="sm" mb={4}>
+                <Text fontSize="sm" mb={4} wordBreak="break-all" overflowWrap="break-word">
                   {data.lengthSideA || t('not_specified')}
                 </Text>
               </Box>
@@ -173,7 +173,7 @@ export const CylinderInformationTab = ({ onEnterClick: onEditClick }: CylinderIn
                 <Heading fontSize="sm" mb={2}>
                   {t('length')}
                 </Heading>
-                <Text fontSize="sm" mb={4}>
+                <Text fontSize="sm" mb={4} wordBreak="break-all" overflowWrap="break-word">
                   {data.lengthSideB || t('not_specified')}
                 </Text>
               </Box>
@@ -185,7 +185,7 @@ export const CylinderInformationTab = ({ onEnterClick: onEditClick }: CylinderIn
               <Heading fontSize="sm" mb={2}>
                 {t('location')}
               </Heading>
-              <Text fontSize="sm" mb={4}>
+              <Text fontSize="sm" mb={4} wordBreak="break-all" overflowWrap="break-word">
                 {data.location}
               </Text>
               {'group' in data.plugA && data.plugA.group?.name && (
@@ -225,7 +225,7 @@ export const CylinderInformationTab = ({ onEnterClick: onEditClick }: CylinderIn
               <Heading fontSize="sm" mb={2}>
                 {t('length')}
               </Heading>
-              <Text fontSize="sm" mb={4}>
+              <Text fontSize="sm" mb={4} wordBreak="break-all" overflowWrap="break-word">
                 {data.lengthSideA || t('not_specified')}
               </Text>
             </Flex>
