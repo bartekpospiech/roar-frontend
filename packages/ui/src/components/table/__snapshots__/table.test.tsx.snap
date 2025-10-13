@@ -159,17 +159,17 @@ exports[`renders correctly and matches snapshot 1`] = `
             data-testid="row-2e975e86-9a5d-4d6b-99cb-405cb41d02dc"
           >
             <td
-              class="chakra-table__cell css-4mv678"
+              class="chakra-table__cell css-zng24a"
             >
               tanner
             </td>
             <td
-              class="chakra-table__cell css-4mv678"
+              class="chakra-table__cell css-zng24a"
             >
               linsley
             </td>
             <td
-              class="chakra-table__cell css-4mv678"
+              class="chakra-table__cell css-zng24a"
             >
               24
             </td>
@@ -179,17 +179,17 @@ exports[`renders correctly and matches snapshot 1`] = `
             data-testid="row-cdb64c85-169c-4dfe-99fd-4fbe9cfac130"
           >
             <td
-              class="chakra-table__cell css-4mv678"
+              class="chakra-table__cell css-zng24a"
             >
               tandy
             </td>
             <td
-              class="chakra-table__cell css-4mv678"
+              class="chakra-table__cell css-zng24a"
             >
               miller
             </td>
             <td
-              class="chakra-table__cell css-4mv678"
+              class="chakra-table__cell css-zng24a"
             >
               40
             </td>
@@ -199,17 +199,17 @@ exports[`renders correctly and matches snapshot 1`] = `
             data-testid="row-24c6fbf3-8868-460b-8a8e-8764150eda1d"
           >
             <td
-              class="chakra-table__cell css-4mv678"
+              class="chakra-table__cell css-zng24a"
             >
               joe
             </td>
             <td
-              class="chakra-table__cell css-4mv678"
+              class="chakra-table__cell css-zng24a"
             >
               dirte
             </td>
             <td
-              class="chakra-table__cell css-4mv678"
+              class="chakra-table__cell css-zng24a"
             >
               45
             </td>

@@ -31,7 +31,17 @@ export const TableBody = <TData extends RowData & { uuid: string }>({
             }}
           >
             {row.getVisibleCells().map(cell => {
-              return <Table.Cell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</Table.Cell>
+              return (
+                <Table.Cell
+                  key={cell.id}
+                  maxWidth="250px"
+                  overflow="hidden"
+                  textOverflow="ellipsis"
+                  whiteSpace="nowrap"
+                >
+                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                </Table.Cell>
+              )
             })}
           </Table.Row>
         )
