@@ -18,34 +18,14 @@ import { useAtomValue } from 'jotai'
 import { searchFormState } from '@/store'
 
 import { queryKeys } from './keys'
+import { useSearch } from '@tanstack/react-router'
 
-export const useProperty = ({
-  limit,
-  page,
-  sortByFilter,
-  sortOrderFilter,
-  statusFilter,
-}: {
-  limit: number
-  page: number
-  sortByFilter: string
-  sortOrderFilter: string
-  statusFilter: string[]
-}) => {
-  const searchForm = useAtomValue(searchFormState)
+export const useProperty = () => {
+  const params = useSearch({ from: '/properties' })
 
   const { data, error, isError, isSuccess, isPending } = useQuery({
-    queryFn: () =>
-      fetchPropertyList({
-        limit,
-        page,
-        sortByFilter,
-        sortOrderFilter,
-        statusFilter,
-        searchForm: transformArrayToObject(searchForm),
-      }),
-    queryKey: [queryKeys.PROPERTY_LIST, [page, limit, sortByFilter, sortOrderFilter, statusFilter, searchForm]],
-    enabled: !!page && !!limit && !!sortByFilter && !!sortOrderFilter && !!statusFilter,
+    queryFn: () => fetchPropertyList(params),
+    queryKey: [queryKeys.PROPERTY_LIST, params],
   })
 
   const count = data?.headers['x-total-count'] ?? 0

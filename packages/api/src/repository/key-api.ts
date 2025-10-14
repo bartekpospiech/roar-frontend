@@ -26,29 +26,17 @@ type KeyListResponse = SearchKeysResponse & {
   }
 }
 
-export const fetchKeyList = async ({
-  limit,
-  page,
-  typeFilter,
-  statusFilter,
-  sortByFilter,
-  sortOrderFilter,
-  searchForm,
-}: KeyListRequest): Promise<KeyListResponse> =>
+export const fetchKeyList = async ({ pageSize, page, sortBy, sortOrder, ...data }: any): Promise<KeyListResponse> =>
   await request<unknown, KeyListResponse>({
     method: Methods.post,
     url: keyListUrl(),
     params: {
-      'page-size': limit,
-      page: page,
-      'sort-by': sortByFilter,
-      'sort-order': sortOrderFilter,
+      'page-size': pageSize,
+      page,
+      'sort-by': sortBy,
+      'sort-order': sortOrder,
     },
-    data: {
-      types: typeFilter,
-      statuses: statusFilter,
-      ...searchForm,
-    },
+    data,
     withCredentials: true,
     headers: {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),

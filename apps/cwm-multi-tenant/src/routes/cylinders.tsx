@@ -30,11 +30,12 @@ import {
   cylinderStatusColumn,
   cylinderTypeColumn,
 } from '@/utils'
+import { cylinderListParamsSchema } from '@/utils/table-hooks/cylinder-list-params'
+import { useCylinderTable } from '@/utils/table-hooks/use-cylinders-table'
 
 const CylinderList = () => {
   const searchForm = useAtomValue(searchFormState)
   const { t } = useTranslation('cylinders')
-  const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
   const { open, onOpen, onClose } = useDisclosure()
   const keysColumns = useMemo<ColumnDef<CylinderResult>[]>(
     () =>
@@ -50,21 +51,20 @@ const CylinderList = () => {
     [t]
   )
 
-  const searchParams = useSearch({ from: '/cylinders' })
+  const { pageSize, page, sortBy, sortOrder, setTableState } = useCylinderTable()
 
-  const sortByFilter = searchParams.get('sort-by') || 'NAME'
-  const sortOrderFilter = searchParams.get('sort-order') || 'DESC'
-  const statusFilter = searchParams.getAll('status')
+  const { data, count, isPending } = useCylinders()
 
-  const { data, count, isPending } = useCylinders({
-    limit,
-    page,
-    sortByFilter,
-    sortOrderFilter,
-    statusFilter,
-  })
+  const sortingState = [{ id: sortBy.toLowerCase(), desc: sortOrder === 'DESC' }]
 
-  const [status, setStatus] = useState<string[]>([])
+  const columnIdToSortKey = (id: string) => {
+    switch (id) {
+      case 'marking':
+        return 'MARKING'
+      case 'name':
+        return 'NAME'
+    }
+  }
 
   const searchFormOptions = {
     options: cylinderSearchOptions(t).map(option => ({
@@ -91,19 +91,26 @@ const CylinderList = () => {
               />
             ) : (
               <Table
+                sorting={sortingState}
+                onSortingChange={sorting => {
+                  if (sorting.length !== 0) {
+                    const [{ id, desc }] = sorting
+                    setTableState({ sortBy: columnIdToSortKey(id), sortOrder: desc ? 'DESC' : 'ASC' })
+                  }
+                }}
                 data={data?.cylinders || []}
                 defaultSortBy="marking"
                 columns={keysColumns}
                 page={page}
                 count={count}
-                pageSize={limit}
-                limit={limit.toString()}
+                pageSize={pageSize}
+                limit={pageSize.toString()}
                 customizeHeader={t('customize_table')}
                 customizeString={t('customize')}
                 isLoading={isPending}
                 isNavigate={true}
-                setLimit={handleSetLimit}
-                onPageChange={e => handleSetPage('page' in e ? e.page : page)}
+                setLimit={limit => setTableState({ pageSize: limit })}
+                onPageChange={e => setTableState({ page: 'page' in e ? e.page : page })}
                 path="/cylinders/"
               />
             )}
@@ -111,7 +118,7 @@ const CylinderList = () => {
         </Box>
       </Container>
       <Drawer header={t('filter')} open={open} onClose={onClose} id="cylinder_filters">
-        <CylinderListFilters status={status} setStatus={setStatus} />
+        <CylinderListFilters />
       </Drawer>
     </>
   )
@@ -119,4 +126,5 @@ const CylinderList = () => {
 
 export const Route = createFileRoute('/cylinders')({
   component: CylinderList,
+  validateSearch: search => cylinderListParamsSchema.parse(search),
 })

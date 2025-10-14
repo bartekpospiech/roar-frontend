@@ -26,26 +26,22 @@ type PropertyDetailsResponse = PropertyDetails & {
 }
 
 export const fetchPropertyList = async ({
-  limit,
+  pageSize,
   page,
-  statusFilter,
-  sortByFilter,
-  sortOrderFilter,
-  searchForm,
-}: PropertyListRequest): Promise<PropertyListResponse> =>
+  sortBy,
+  sortOrder,
+  searchData,
+}: any): Promise<PropertyListResponse> =>
   await request<unknown, PropertyListResponse>({
     method: Methods.post,
     url: propertyListUrl(),
     params: {
-      'page-size': limit,
+      'page-size': pageSize,
       page: page,
-      'sort-by': sortByFilter,
-      'sort-order': sortOrderFilter,
+      'sort-by': sortBy,
+      'sort-order': sortOrder,
     },
-    data: {
-      status: statusFilter,
-      ...searchForm,
-    },
+    data: searchData,
     withCredentials: true,
     headers: {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),

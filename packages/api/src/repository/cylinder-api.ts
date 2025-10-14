@@ -26,28 +26,22 @@ type CylinderDetailsResponse = CylinderDetails & {
 }
 
 export const fetchCylinderList = async ({
-  limit,
+  pageSize,
   page,
-  statusFilter,
-  sortByFilter,
-  sortOrderFilter,
-  propertyUuid,
-  searchForm,
-}: CylinderListRequest): Promise<CylinderResponse> =>
+  sortBy,
+  sortOrder,
+  searchData,
+}: any): Promise<CylinderResponse> =>
   await request<unknown, CylinderResponse>({
     method: Methods.post,
     url: cylinderListUrl(),
     params: {
-      'page-size': limit,
+      'page-size': pageSize,
       page: page,
-      'sort-by': sortByFilter,
-      'sort-order': sortOrderFilter,
+      'sort-by': sortBy,
+      'sort-order': sortOrder,
     },
-    data: {
-      statuses: statusFilter,
-      propertyUuid: propertyUuid,
-      ...searchForm,
-    },
+    data: searchData,
     withCredentials: true,
     headers: {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),

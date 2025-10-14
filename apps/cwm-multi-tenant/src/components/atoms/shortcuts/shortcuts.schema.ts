@@ -19,7 +19,6 @@ export const shortcuts: ShortcutsProps = [
     id: crypto.randomUUID(),
     icon: KeyIcon,
     requiredPermissions: requiredPermissions.KEY_LIST,
-    search: { 'sort-by': 'MARKING', 'sort-order': 'ASC' },
   },
   {
     label: 'cylinders',

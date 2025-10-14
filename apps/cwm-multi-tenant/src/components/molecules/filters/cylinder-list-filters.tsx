@@ -3,34 +3,23 @@ import { Button, Checkbox, Flex, Text, useCheckboxGroup, UseCheckboxGroupProps }
 import { useEffect } from 'react'
 
 import { useTableFilters } from '@/hooks'
+import { useCylinderTable } from '@/utils/table-hooks/use-cylinders-table'
+import { CylinderListParams } from '@/utils/table-hooks/cylinder-list-params'
 
-type CylinderListFiltersProps = {
-  status?: string[]
-  setStatus: (value: string[]) => void
-}
-
-export const CylinderListFilters = ({ status = [], setStatus }: CylinderListFiltersProps) => {
+export const CylinderListFilters = () => {
   const { t } = useTranslation(['cylinders', 'translation'])
-  const { setValue: setValueStatus, getItemProps: getStatusCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
-    defaultValue: status,
-    onValueChange: (value: string[]) => {
-      setStatus(value as string[])
-    },
+
+  const {
+    searchData: { statuses },
+    setTableState,
+  } = useCylinderTable()
+
+  const { getItemProps: getStatusCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
+    defaultValue: statuses,
+    onValueChange: (value: CylinderListParams['statuses']) => setTableState({ statuses: value }),
   })
 
-  useEffect(() => {
-    setValueStatus(status)
-  }, [status, setValueStatus])
-
-  const handleClearFilters = () => {
-    setStatus([])
-  }
-
-  const { handleSearch } = useTableFilters({ status })
-
-  useEffect(() => {
-    handleSearch()
-  }, [status])
+  const handleClearFilters = () => setTableState({ statuses: [] })
 
   return (
     <Flex direction="column" h="full">

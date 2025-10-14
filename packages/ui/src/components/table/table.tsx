@@ -1,9 +1,8 @@
 import { Table as ChakraTable, TableRootProps as ChakraTableProps, useDisclosure } from '@chakra-ui/react'
 import { CustomizeIcon } from '@roar/icons'
 import { ColumnDef, getCoreRowModel, RowData, SortingState, useReactTable } from '@tanstack/react-table'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
-import { useTableSort } from '../../hooks/table.hooks'
 import { Box } from '../box/box'
 import { Button } from '../button/button'
 import { Drawer } from '../drawer/drawer'
@@ -35,9 +34,11 @@ type TableProps<TData> = {
   customizeHeader?: string
   onPageChange?: (details: { page: number; pageSize: number }) => void
   limit?: string
-  setLimit?: (limit: string | number) => void
+  setLimit?: (limit: number) => void
   selectRowText?: string
   path?: string
+  sorting: SortingState
+  onSortingChange: (sorting: SortingState) => void
 } & ChakraTableProps
 
 export const Table = <TData extends RowData & { uuid: string }>({
@@ -59,10 +60,11 @@ export const Table = <TData extends RowData & { uuid: string }>({
   setLimit,
   selectRowText,
   path = '',
+  sorting = [{ id: defaultSortBy, desc: true }],
+  onSortingChange,
   ...ChakraTableProps
 }: TableProps<TData>) => {
   const [rowSelection, setRowSelection] = useState({})
-  const [sorting, setSorting] = useState<SortingState>([{ id: defaultSortBy, desc: true }])
   const [density, setDensity] = useState<'sm' | 'md' | 'lg'>('md')
   const [columnVisibility, setColumnVisibility] = useState(
     columns.reduce(
@@ -73,7 +75,6 @@ export const Table = <TData extends RowData & { uuid: string }>({
       {} as Record<string, boolean>
     )
   )
-  const { handleSearch } = useTableSort({ sorting })
   const { open, onOpen, onClose } = useDisclosure({
     defaultOpen: false,
   })
@@ -90,7 +91,12 @@ export const Table = <TData extends RowData & { uuid: string }>({
     enableMultiRowSelection: isMultiRowSelection,
     onRowSelectionChange: setRowSelection,
     onColumnVisibilityChange: setColumnVisibility,
-    onSortingChange: setSorting,
+    onSortingChange: updaterOrValue => {
+      const next = typeof updaterOrValue === 'function' ? updaterOrValue(sorting) : updaterOrValue
+      if (next) {
+        onSortingChange(next)
+      }
+    },
     getCoreRowModel: getCoreRowModel(),
     debugTable: true,
     manualSorting: true,
@@ -99,10 +105,6 @@ export const Table = <TData extends RowData & { uuid: string }>({
       size: 4,
     },
   })
-
-  useEffect(() => {
-    handleSearch()
-  }, [sorting])
 
   if (isLoading) {
     return <TableSkeleton limit={pageSize} customize={isCustomize} />
@@ -142,7 +144,7 @@ export const Table = <TData extends RowData & { uuid: string }>({
               onPageChange={onPageChange}
               siblingCount={siblingCount}
               limit={limit}
-              setLimit={setLimit}
+              setLimit={limit => setLimit?.(typeof limit === 'string' ? parseInt(limit) : limit)}
               selectRowText={selectRowText}
             />
           )}

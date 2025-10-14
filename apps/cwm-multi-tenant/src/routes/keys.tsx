@@ -1,21 +1,10 @@
 import { KeyResult } from '@roar/api'
 import { useTranslation } from '@roar/locales'
-import {
-  Box,
-  Breadcrumb,
-  ColumnDef,
-  Container,
-  Drawer,
-  Heading,
-  Image,
-  Table,
-  useDisclosure,
-  useTablePagination,
-} from '@roar/ui'
+import { Box, Breadcrumb, ColumnDef, Container, Drawer, Heading, Image, Table, useDisclosure } from '@roar/ui'
 import { keySearchOptions } from '@roar/utils'
-import { createFileRoute, useSearch } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import { useAtomValue } from 'jotai'
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 
 import { EmptyState, KeyListFilters, SearchForm } from '@/components'
 import { basePath } from '@/constants'
@@ -29,10 +18,11 @@ import {
   keyStatusColumn,
   keyTypeColumn,
 } from '@/utils'
+import { keyListParamsSchema } from '@/utils/table-hooks/key-list-params'
+import { useKeysTable } from '@/utils/table-hooks/use-keys-table'
 
 const KeyList = () => {
   const searchForm = useAtomValue(searchFormState)
-  const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
   const { t } = useTranslation('keys')
   const { open, onOpen, onClose } = useDisclosure()
   const keysColumns = useMemo<ColumnDef<KeyResult>[]>(
@@ -48,31 +38,30 @@ const KeyList = () => {
     [t]
   )
 
-  const searchParams = useSearch({ from: '/keys' })
+  const { page, pageSize, sortBy, sortOrder, setTableState } = useKeysTable()
 
-  const sortByFilter = searchParams.get('sort-by') || 'MARKING'
-  const sortOrderFilter = searchParams.get('sort-order') || 'DESC'
-  const typeFilter = searchParams.getAll('type')
-  const statusFilter = searchParams.getAll('status')
-
-  const { data, count, isPending } = useKeys({
-    limit,
-    page,
-    sortByFilter,
-    sortOrderFilter,
-    typeFilter,
-    statusFilter,
-  })
-
-  const [status, setStatus] = useState<string[]>([])
-
-  const [type, setType] = useState<string[]>([])
+  const { data, count, isPending } = useKeys()
 
   const searchFormOptions = {
     options: keySearchOptions(t).map(option => ({
       ...option,
       isDisabled: searchForm.some(tag => tag.includes(option.value)),
     })),
+  }
+
+  const sortingState = [{ id: sortBy.toLowerCase(), desc: sortOrder === 'DESC' }]
+
+  const columnIdToSortKey = (id: string) => {
+    switch (id) {
+      case 'marking':
+        return 'MARKING'
+      case 'name':
+        return 'NAME'
+      case 'status':
+        return 'STATUS'
+      case 'assigned':
+        return 'HANDED_OUT'
+    }
   }
 
   return (
@@ -93,19 +82,26 @@ const KeyList = () => {
               />
             ) : (
               <Table
+                sorting={sortingState}
+                onSortingChange={sorting => {
+                  if (sorting.length !== 0) {
+                    const [{ id, desc }] = sorting
+                    setTableState({ sortBy: columnIdToSortKey(id), sortOrder: desc ? 'DESC' : 'ASC' })
+                  }
+                }}
                 data={data?.keys || []}
                 defaultSortBy="marking"
                 columns={keysColumns}
                 page={page}
                 count={count}
-                pageSize={limit}
-                limit={limit.toString()}
+                pageSize={pageSize}
+                limit={pageSize.toString()}
                 customizeHeader={t('customize_table')}
                 customizeString={t('customize')}
                 isLoading={isPending}
                 isNavigate={true}
-                setLimit={handleSetLimit}
-                onPageChange={e => handleSetPage('page' in e ? e.page : page)}
+                setLimit={limit => setTableState({ pageSize: limit })}
+                onPageChange={e => setTableState({ page: 'page' in e ? e.page : page })}
                 path="/keys/"
               />
             )}
@@ -113,7 +109,7 @@ const KeyList = () => {
         </Box>
       </Container>
       <Drawer header={t('filter')} open={open} onClose={onClose} id="key_filters">
-        <KeyListFilters status={status} type={type} setStatus={setStatus} setType={setType} />
+        <KeyListFilters />
       </Drawer>
     </>
   )
@@ -121,4 +117,5 @@ const KeyList = () => {
 
 export const Route = createFileRoute('/keys')({
   component: KeyList,
+  validateSearch: search => keyListParamsSchema.parse(search),
 })

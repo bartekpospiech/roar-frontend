@@ -1,15 +1,8 @@
 import { useTranslation } from '@roar/locales'
 import { Button, Checkbox, Flex, Text, useCheckboxGroup, UseCheckboxGroupProps } from '@roar/ui'
-import { useEffect } from 'react'
 
-import { useTableFilters } from '@/hooks'
-
-type KeyListFiltersProps = {
-  status: string[]
-  type: string[]
-  setStatus: (status: string[]) => void
-  setType: (type: string[]) => void
-}
+import { KeyListParams } from '@/utils/table-hooks/key-list-params'
+import { useKeysTable } from '@/utils/table-hooks/use-keys-table'
 
 const typeCheckboxes = [
   { value: 'DYNAMIC', label: 'dynamic' },
@@ -23,38 +16,25 @@ const statusCheckboxes = [
   { value: 'HANDED_OUT', label: 'handed_out' },
 ]
 
-export const KeyListFilters = ({ status, type, setStatus, setType }: KeyListFiltersProps) => {
+export const KeyListFilters = () => {
   const { t } = useTranslation(['keys', 'translation'])
 
-  const { setValue: setValueStatus, getItemProps: getStatusCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
-    defaultValue: status,
-    onValueChange: (value: string[]) => {
-      setStatus(value as string[])
-    },
+  const {
+    searchData: { statuses, types },
+    setTableState,
+  } = useKeysTable()
+
+  const { getItemProps: getStatusCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
+    defaultValue: statuses,
+    onValueChange: (value: KeyListParams['statuses']) => setTableState({ statuses: value }),
   })
 
-  const { setValue: setValueType, getItemProps: getTypeCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
-    defaultValue: type,
-    onValueChange: (value: string[]) => {
-      setType(value as string[])
-    },
+  const { getItemProps: getTypeCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
+    defaultValue: types,
+    onValueChange: (value: KeyListParams['types']) => setTableState({ types: value }),
   })
 
-  useEffect(() => {
-    setValueStatus(status)
-    setValueType(type)
-  }, [status, setValueStatus, setValueType, type])
-
-  const handleClearFilters = () => {
-    setStatus([])
-    setType([])
-  }
-
-  const { handleSearch } = useTableFilters({ type, status })
-
-  useEffect(() => {
-    handleSearch()
-  }, [type, status])
+  const handleClearFilters = () => setTableState({ statuses: [], types: [] })
 
   return (
     <Flex direction="column" h="full">

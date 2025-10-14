@@ -8,40 +8,15 @@ import { useAtomValue } from 'jotai'
 import { searchFormState } from '@/store'
 
 import { queryKeys } from './keys'
+import { useCylinderTable } from '@/utils/table-hooks/use-cylinders-table'
 
-export const useCylinders = ({
-  limit,
-  page,
-  sortByFilter,
-  sortOrderFilter,
-  statusFilter,
-  propertyUuid,
-}: {
-  limit: number
-  page: number
-  sortByFilter: string
-  sortOrderFilter: string
-  statusFilter: string[]
-  propertyUuid?: string
-}) => {
+export const useCylinders = () => {
   const searchForm = useAtomValue(searchFormState)
+  const params = useCylinderTable()
 
   const { data, error, isError, isSuccess, isPending } = useQuery({
-    queryFn: () =>
-      fetchCylinderList({
-        limit,
-        page,
-        sortByFilter,
-        sortOrderFilter,
-        statusFilter,
-        propertyUuid,
-        searchForm: transformArrayToObject(searchForm),
-      }),
-    queryKey: [
-      queryKeys.CYLINDERS_LIST,
-      [page, limit, sortByFilter, sortOrderFilter, statusFilter, searchForm, propertyUuid],
-    ],
-    enabled: !!page && !!limit && !!statusFilter && !!sortByFilter && !!sortOrderFilter,
+    queryFn: () => fetchCylinderList(params),
+    queryKey: [queryKeys.CYLINDERS_LIST, params],
   })
 
   const count = data?.headers['x-total-count'] ?? 0
