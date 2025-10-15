@@ -1,7 +1,6 @@
 import { useTranslation } from '@roar/locales'
 import { Button, Checkbox, Flex, Text, useCheckboxGroup, UseCheckboxGroupProps } from '@roar/ui'
 
-import { KeyListParams } from '@/utils/table-hooks/key-list-params'
 import { useKeysTable } from '@/utils/table-hooks/use-keys-table'
 
 const typeCheckboxes = [
@@ -20,21 +19,25 @@ export const KeyListFilters = () => {
   const { t } = useTranslation(['keys', 'translation'])
 
   const {
-    searchData: { statuses, types },
-    setTableState,
+    data: { statuses, types },
+    setStatusesFilter,
+    setTypesFilter,
   } = useKeysTable()
 
   const { getItemProps: getStatusCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
     defaultValue: statuses,
-    onValueChange: (value: KeyListParams['statuses']) => setTableState({ statuses: value }),
+    onValueChange: setStatusesFilter,
   })
 
   const { getItemProps: getTypeCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
     defaultValue: types,
-    onValueChange: (value: KeyListParams['types']) => setTableState({ types: value }),
+    onValueChange: setTypesFilter,
   })
 
-  const handleClearFilters = () => setTableState({ statuses: [], types: [] })
+  const handleClearFilters = () => {
+    setStatusesFilter([])
+    setTypesFilter([])
+  }
 
   return (
     <Flex direction="column" h="full">

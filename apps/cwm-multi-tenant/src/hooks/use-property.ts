@@ -6,26 +6,20 @@ import {
   fetchPropertyList,
   PropertyDetailsUpdateRequest,
   resendEmail,
+  SearchProperty,
   shouldRetry,
 } from '@roar/api'
 import { useTranslation } from '@roar/locales'
 import { toaster } from '@roar/ui'
 import { getActivateMobileManagerError, getDeactivateMobileManagerError, getEditPropertyError } from '@roar/utils'
-import { transformArrayToObject } from '@roar/utils'
 import { useMutation, useQuery, useSuspenseQuery } from '@tanstack/react-query'
-import { useAtomValue } from 'jotai'
-
-import { searchFormState } from '@/store'
 
 import { queryKeys } from './keys'
-import { useSearch } from '@tanstack/react-router'
 
-export const useProperty = () => {
-  const params = useSearch({ from: '/properties' })
-
+export const useProperty = ({ params, data: searchData }: SearchProperty) => {
   const { data, error, isError, isSuccess, isPending } = useQuery({
-    queryFn: () => fetchPropertyList(params),
-    queryKey: [queryKeys.PROPERTY_LIST, params],
+    queryFn: () => fetchPropertyList({ params, data: searchData }),
+    queryKey: [queryKeys.PROPERTY_LIST, params, searchData],
   })
 
   const count = data?.headers['x-total-count'] ?? 0

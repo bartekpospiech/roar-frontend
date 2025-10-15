@@ -1,7 +1,7 @@
-import { KeyResult } from '@roar/api'
+import { KeyResult, searchKeysSchema } from '@roar/api'
 import { useTranslation } from '@roar/locales'
 import { Box, Breadcrumb, ColumnDef, Container, Drawer, Heading, Image, Table, useDisclosure } from '@roar/ui'
-import { keySearchOptions } from '@roar/utils'
+import { KeyColumn, keySearchOptions } from '@roar/utils'
 import { createFileRoute } from '@tanstack/react-router'
 import { useAtomValue } from 'jotai'
 import { useMemo } from 'react'
@@ -18,7 +18,6 @@ import {
   keyStatusColumn,
   keyTypeColumn,
 } from '@/utils'
-import { keyListParamsSchema } from '@/utils/table-hooks/key-list-params'
 import { useKeysTable } from '@/utils/table-hooks/use-keys-table'
 
 const KeyList = () => {
@@ -38,9 +37,17 @@ const KeyList = () => {
     [t]
   )
 
-  const { page, pageSize, sortBy, sortOrder, setTableState } = useKeysTable()
+  const {
+    params: { pageSize, page, sortBy, sortOrder },
+    data: searchData,
+    setPageSize,
+    setPage,
+    setSort,
+    setSearch,
+    activeSearch,
+  } = useKeysTable()
 
-  const { data, count, isPending } = useKeys()
+  const { data, count, isPending } = useKeys({ params: { pageSize, page, sortBy, sortOrder }, data: searchData })
 
   const searchFormOptions = {
     options: keySearchOptions(t).map(option => ({
@@ -49,20 +56,7 @@ const KeyList = () => {
     })),
   }
 
-  const sortingState = [{ id: sortBy.toLowerCase(), desc: sortOrder === 'DESC' }]
-
-  const columnIdToSortKey = (id: string) => {
-    switch (id) {
-      case 'marking':
-        return 'MARKING'
-      case 'name':
-        return 'NAME'
-      case 'status':
-        return 'STATUS'
-      case 'assigned':
-        return 'HANDED_OUT'
-    }
-  }
+  const sortingState = sortOrder === null ? [] : [{ id: sortBy, desc: sortOrder === 'DESC' }]
 
   return (
     <>
@@ -72,7 +66,15 @@ const KeyList = () => {
           {t('keys_list')}
         </Heading>
         <Box bg="white" p={4} borderRadius={'sm'}>
-          <SearchForm options={searchFormOptions.options} onFilterClick={onOpen} isDropdown isIcon isFilter />
+          <SearchForm
+            options={searchFormOptions.options}
+            onFilterClick={onOpen}
+            isDropdown
+            isIcon
+            isFilter
+            onSearchChange={setSearch}
+            activeSearch={activeSearch}
+          />
           <Box mt={4}>
             {data?.keys.length === 0 ? (
               <EmptyState
@@ -86,7 +88,9 @@ const KeyList = () => {
                 onSortingChange={sorting => {
                   if (sorting.length !== 0) {
                     const [{ id, desc }] = sorting
-                    setTableState({ sortBy: columnIdToSortKey(id), sortOrder: desc ? 'DESC' : 'ASC' })
+                    setSort(desc ? 'DESC' : 'ASC', id as KeyColumn)
+                  } else {
+                    setSort(null, KeyColumn.MARKING)
                   }
                 }}
                 data={data?.keys || []}
@@ -100,8 +104,8 @@ const KeyList = () => {
                 customizeString={t('customize')}
                 isLoading={isPending}
                 isNavigate={true}
-                setLimit={limit => setTableState({ pageSize: limit })}
-                onPageChange={e => setTableState({ page: 'page' in e ? e.page : page })}
+                setLimit={setPageSize}
+                onPageChange={e => setPage('page' in e ? e.page : page)}
                 path="/keys/"
               />
             )}
@@ -117,5 +121,5 @@ const KeyList = () => {
 
 export const Route = createFileRoute('/keys')({
   component: KeyList,
-  validateSearch: search => keyListParamsSchema.parse(search),
+  validateSearch: search => searchKeysSchema.parse(search),
 })

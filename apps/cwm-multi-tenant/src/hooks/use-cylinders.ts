@@ -1,22 +1,22 @@
-import { CylinderDetailsUpdate, editCylinder, fetchCylinder, fetchCylinderList, shouldRetry } from '@roar/api'
+import {
+  CylinderDetailsUpdate,
+  editCylinder,
+  fetchCylinder,
+  fetchCylinderList,
+  SearchCylinders,
+  shouldRetry,
+} from '@roar/api'
 import { useTranslation } from '@roar/locales'
 import { toaster } from '@roar/ui'
-import { getEditCylinderError, transformArrayToObject } from '@roar/utils'
+import { getEditCylinderError } from '@roar/utils'
 import { useMutation, useQuery, useSuspenseQuery } from '@tanstack/react-query'
-import { useAtomValue } from 'jotai'
-
-import { searchFormState } from '@/store'
 
 import { queryKeys } from './keys'
-import { useCylinderTable } from '@/utils/table-hooks/use-cylinders-table'
 
-export const useCylinders = () => {
-  const searchForm = useAtomValue(searchFormState)
-  const params = useCylinderTable()
-
+export const useCylinders = ({ params, data: searchData }: SearchCylinders) => {
   const { data, error, isError, isSuccess, isPending } = useQuery({
-    queryFn: () => fetchCylinderList(params),
-    queryKey: [queryKeys.CYLINDERS_LIST, params],
+    queryFn: () => fetchCylinderList({ params, data: searchData }),
+    queryKey: [queryKeys.CYLINDERS_LIST, params, searchData],
   })
 
   const count = data?.headers['x-total-count'] ?? 0

@@ -1,7 +1,7 @@
 import { CheckIcon, KeyDynamicIcon, KeyNormalIcon, RefreshCircleIcon, XMarkIcon } from '@roar/icons'
 import i18n from '@roar/locales/src/i18n'
 import { Tag, Text } from '@roar/ui'
-import { formatLabel, variantMap } from '@roar/utils'
+import { formatLabel, KeyColumn, variantMap } from '@roar/utils'
 
 type AssignedTo = {
   employee?: boolean
@@ -13,7 +13,7 @@ type AssignedTo = {
 export const keyTypeColumn = {
   header: i18n.t('type', { ns: 'keys' }),
   accessorKey: 'type',
-  id: 'type',
+  id: KeyColumn.TYPE,
   cell: ({ getValue }: { getValue: () => string }) => (
     <>{getValue() === 'DYNAMIC' ? <KeyDynamicIcon color="brand.800" /> : <KeyNormalIcon color="brand.800" />}</>
   ),
@@ -23,7 +23,7 @@ export const keyTypeColumn = {
 export const keyMarkingColumn = {
   header: i18n.t('marking', { ns: 'keys' }),
   accessorKey: 'marking',
-  id: 'marking',
+  id: KeyColumn.MARKING,
   cell: ({ getValue }: { getValue: () => string }) => (
     <Text lineClamp={1} fontSize="sm">
       {getValue()}
@@ -34,7 +34,7 @@ export const keyMarkingColumn = {
 export const keyNameColumn = {
   header: i18n.t('name', { ns: 'keys' }),
   accessorKey: 'name',
-  id: 'name',
+  id: KeyColumn.NAME,
   cell: ({ getValue }: { getValue: () => string }) => (
     <Text lineClamp={1} fontSize="sm" textOverflow="ellipsis" wordBreak="break-all">
       {getValue()}
@@ -45,7 +45,7 @@ export const keyNameColumn = {
 export const keyStatusColumn = {
   header: i18n.t('status', { ns: 'keys' }),
   accessorKey: 'status',
-  id: 'status',
+  id: KeyColumn.STATUS,
   cell: ({ getValue }: { getValue: () => string }) => {
     const value = getValue()
     return (
@@ -67,7 +67,7 @@ export const keyStatusColumn = {
 export const keyKeyHolderColumn = {
   header: i18n.t('key_holder', { ns: 'keys' }),
   accessorKey: 'assignedTo' as const,
-  id: 'assigned' as const,
+  id: KeyColumn.HANDED_OUT,
   accessorFn: (row: { assignedTo?: AssignedTo }): string =>
     row.assignedTo
       ? row.assignedTo?.employee
@@ -86,6 +86,6 @@ export const keyPendingUpdateColumn = {
   accessorFn: (row: { pendingUpdate: string }) => row.pendingUpdate,
   cell: ({ getValue }: { getValue: () => string }) =>
     getValue() ? <CheckIcon color="green.600" /> : <XMarkIcon color="error" />,
-  id: 'Pending Update',
+  id: KeyColumn.PENDING_UPDATE,
   enableSorting: false,
 }

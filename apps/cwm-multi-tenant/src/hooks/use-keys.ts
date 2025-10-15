@@ -1,18 +1,24 @@
-import { editKey, fetchKey, fetchKeyList, KeyUpdate, reportKeyBroken, reportKeyFound, shouldRetry } from '@roar/api'
+import {
+  editKey,
+  fetchKey,
+  fetchKeyList,
+  KeyUpdate,
+  reportKeyBroken,
+  reportKeyFound,
+  SearchKeys,
+  shouldRetry,
+} from '@roar/api'
 import { useTranslation } from '@roar/locales'
 import { toaster } from '@roar/ui'
 import { getEditKeyError, getReportKeyBrokenError, getReportKeyFoundError } from '@roar/utils'
 import { useMutation, useQuery, useSuspenseQuery } from '@tanstack/react-query'
-import { useSearch } from '@tanstack/react-router'
 
 import { queryKeys } from './keys'
 
-export const useKeys = () => {
-  const params = useSearch({ from: '/keys' })
-
+export const useKeys = ({ params, data: searchData }: SearchKeys) => {
   const { data, error, isError, isSuccess, isPending } = useQuery({
-    queryFn: () => fetchKeyList(params),
-    queryKey: [queryKeys.KEYS_LIST, params],
+    queryFn: () => fetchKeyList({ params, data: searchData }),
+    queryKey: [queryKeys.KEYS_LIST, params, searchData],
   })
 
   const count = data?.headers['x-total-count'] ?? 0

@@ -2,16 +2,7 @@ import { keyListUrl, keyUrl, reportKeyBrokenUrl, reportKeyFoundUrl } from '../co
 
 import { request } from '../utils'
 import { DynamicKey, KeyDetails, KeyUpdate, Methods, SearchKeysResponse } from '../types'
-
-type KeyListRequest = {
-  limit: number
-  page: number
-  sortByFilter: string
-  sortOrderFilter: string
-  typeFilter: string[]
-  statusFilter: string[]
-  searchForm?: Record<string, string>
-}
+import { SearchKeys } from '../schemas'
 
 type KeyDetailsResponse = KeyDetails &
   DynamicKey & {
@@ -26,15 +17,18 @@ type KeyListResponse = SearchKeysResponse & {
   }
 }
 
-export const fetchKeyList = async ({ pageSize, page, sortBy, sortOrder, ...data }: any): Promise<KeyListResponse> =>
+export const fetchKeyList = async ({
+  params: { pageSize, sortBy, sortOrder, page },
+  data,
+}: SearchKeys): Promise<KeyListResponse> =>
   await request<unknown, KeyListResponse>({
     method: Methods.post,
     url: keyListUrl(),
     params: {
       'page-size': pageSize,
-      page,
       'sort-by': sortBy,
       'sort-order': sortOrder,
+      page,
     },
     data,
     withCredentials: true,

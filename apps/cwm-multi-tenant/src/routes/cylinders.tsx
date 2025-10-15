@@ -1,26 +1,13 @@
-import { CylinderResult } from '@roar/api'
+import { CylinderResult, searchCylindersSchema } from '@roar/api'
 import { useTranslation } from '@roar/locales'
-import {
-  Box,
-  Breadcrumb,
-  ColumnDef,
-  Container,
-  Drawer,
-  Heading,
-  Image,
-  Table,
-  useDisclosure,
-  useTablePagination,
-} from '@roar/ui'
-import { cylinderSearchOptions } from '@roar/utils'
-import { createFileRoute, useSearch } from '@tanstack/react-router'
-import { useAtomValue } from 'jotai'
-import { useMemo, useState } from 'react'
+import { Box, Breadcrumb, ColumnDef, Container, Drawer, Heading, Image, Table, useDisclosure } from '@roar/ui'
+import { CylinderColumn, cylinderSearchOptions } from '@roar/utils'
+import { createFileRoute } from '@tanstack/react-router'
+import { useMemo } from 'react'
 
 import { CylinderListFilters, EmptyState, SearchForm } from '@/components'
 import { basePath } from '@/constants'
 import { useCylinders } from '@/hooks'
-import { searchFormState } from '@/store'
 import {
   cylinderGroupColumn,
   cylinderLocationColumn,
@@ -30,11 +17,9 @@ import {
   cylinderStatusColumn,
   cylinderTypeColumn,
 } from '@/utils'
-import { cylinderListParamsSchema } from '@/utils/table-hooks/cylinder-list-params'
 import { useCylinderTable } from '@/utils/table-hooks/use-cylinders-table'
 
 const CylinderList = () => {
-  const searchForm = useAtomValue(searchFormState)
   const { t } = useTranslation('cylinders')
   const { open, onOpen, onClose } = useDisclosure()
   const keysColumns = useMemo<ColumnDef<CylinderResult>[]>(
@@ -51,25 +36,24 @@ const CylinderList = () => {
     [t]
   )
 
-  const { pageSize, page, sortBy, sortOrder, setTableState } = useCylinderTable()
+  const {
+    params: { pageSize, page, sortBy, sortOrder },
+    data: searchData,
+    setPageSize,
+    setPage,
+    setSort,
+    setSearch,
+    activeSearch,
+  } = useCylinderTable()
 
-  const { data, count, isPending } = useCylinders()
+  const { data, count, isPending } = useCylinders({ params: { pageSize, page, sortBy, sortOrder }, data: searchData })
 
-  const sortingState = [{ id: sortBy.toLowerCase(), desc: sortOrder === 'DESC' }]
-
-  const columnIdToSortKey = (id: string) => {
-    switch (id) {
-      case 'marking':
-        return 'MARKING'
-      case 'name':
-        return 'NAME'
-    }
-  }
+  const sortingState = sortOrder === null ? [] : [{ id: sortBy, desc: sortOrder === 'DESC' }]
 
   const searchFormOptions = {
     options: cylinderSearchOptions(t).map(option => ({
       ...option,
-      isDisabled: searchForm.some(tag => tag.includes(option.value)),
+      isDisabled: activeSearch.some(t => t.key.includes(option.value)),
     })),
   }
 
@@ -81,7 +65,15 @@ const CylinderList = () => {
           {t('cylinder_list')}
         </Heading>
         <Box bg="white" p={4} borderRadius={'sm'}>
-          <SearchForm options={searchFormOptions.options} onFilterClick={onOpen} isDropdown isIcon isFilter />
+          <SearchForm
+            options={searchFormOptions.options}
+            onFilterClick={onOpen}
+            isDropdown
+            isIcon
+            isFilter
+            onSearchChange={setSearch}
+            activeSearch={activeSearch}
+          />
           <Box mt={4}>
             {data?.cylinders.length === 0 ? (
               <EmptyState
@@ -95,7 +87,9 @@ const CylinderList = () => {
                 onSortingChange={sorting => {
                   if (sorting.length !== 0) {
                     const [{ id, desc }] = sorting
-                    setTableState({ sortBy: columnIdToSortKey(id), sortOrder: desc ? 'DESC' : 'ASC' })
+                    setSort(desc ? 'DESC' : 'ASC', id as CylinderColumn)
+                  } else {
+                    setSort(null, CylinderColumn.MARKING)
                   }
                 }}
                 data={data?.cylinders || []}
@@ -109,8 +103,8 @@ const CylinderList = () => {
                 customizeString={t('customize')}
                 isLoading={isPending}
                 isNavigate={true}
-                setLimit={limit => setTableState({ pageSize: limit })}
-                onPageChange={e => setTableState({ page: 'page' in e ? e.page : page })}
+                setLimit={setPageSize}
+                onPageChange={e => setPage('page' in e ? e.page : page)}
                 path="/cylinders/"
               />
             )}
@@ -126,5 +120,5 @@ const CylinderList = () => {
 
 export const Route = createFileRoute('/cylinders')({
   component: CylinderList,
-  validateSearch: search => cylinderListParamsSchema.parse(search),
+  validateSearch: search => searchCylindersSchema.parse(search),
 })
