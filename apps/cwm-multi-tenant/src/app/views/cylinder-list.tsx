@@ -33,21 +33,21 @@ import {
 
 const CylinderList = () => {
   const searchForm = useAtomValue(searchFormState)
-  const { t } = useTranslation('cylinders')
+  const { t, i18n } = useTranslation('cylinders')
   const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
   const { open, onOpen, onClose } = useDisclosure()
   const keysColumns = useMemo<ColumnDef<CylinderResult>[]>(
     () =>
       [
-        cylinderTypeColumn,
-        cylinderMarkingColumn,
-        cylinderNameColumn,
-        cylinderLocationColumn,
-        cylinderGroupColumn,
-        cylinderStatusColumn,
-        cylinderPendingUpdateColumn,
+        cylinderTypeColumn(t),
+        cylinderMarkingColumn(t),
+        cylinderNameColumn(t),
+        cylinderLocationColumn(t),
+        cylinderGroupColumn(t),
+        cylinderStatusColumn(t),
+        cylinderPendingUpdateColumn(t),
       ] as ColumnDef<CylinderResult>[],
-    [t]
+    [i18n.language]
   )
 
   const [searchParams] = useSearchParams()
