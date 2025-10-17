@@ -38,6 +38,7 @@ export const TableBody = <TData extends RowData & { uuid: string }>({
                   overflow="hidden"
                   textOverflow="ellipsis"
                   whiteSpace="nowrap"
+                  color={isNavigate ? 'brand.600' : 'inherit'}
                 >
                   {flexRender(cell.column.columnDef.cell, cell.getContext())}
                 </Table.Cell>
