@@ -40,11 +40,11 @@ export const PropertyCylindersTab = () => {
   const keysColumns = useMemo<ColumnDef<CylinderResult>[]>(
     () =>
       [
-        cylinderTypeColumn({ t }),
-        cylinderMarkingColumn({ t }),
-        cylinderNameColumn({ t }),
-        cylinderLocationColumn({ t }),
-        cylinderStatusColumn({ t }),
+        cylinderTypeColumn(t),
+        cylinderMarkingColumn(t),
+        cylinderNameColumn(t),
+        cylinderLocationColumn(t),
+        cylinderStatusColumn(t),
       ] as ColumnDef<CylinderResult>[],
     [i18n.language]
   )

@@ -39,13 +39,13 @@ const CylinderList = () => {
   const keysColumns = useMemo<ColumnDef<CylinderResult>[]>(
     () =>
       [
-        cylinderTypeColumn({ t }),
-        cylinderMarkingColumn({ t }),
-        cylinderNameColumn({ t }),
-        cylinderLocationColumn({ t }),
-        cylinderGroupColumn({ t }),
-        cylinderStatusColumn({ t }),
-        cylinderPendingUpdateColumn({ t }),
+        cylinderTypeColumn(t),
+        cylinderMarkingColumn(t),
+        cylinderNameColumn(t),
+        cylinderLocationColumn(t),
+        cylinderGroupColumn(t),
+        cylinderStatusColumn(t),
+        cylinderPendingUpdateColumn(t),
       ] as ColumnDef<CylinderResult>[],
     [i18n.language]
   )

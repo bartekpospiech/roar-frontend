@@ -18,7 +18,7 @@ type CylinderTypeRow = {
   typeSideB: string
 }
 
-export const cylinderTypeColumn = ({ t }: { t: (key: string, options?: { ns?: string }) => string }) => ({
+export const cylinderTypeColumn = (t: typeof i18n.t) => ({
   header: t('type', { ns: 'cylinders' }),
   accessorFn: (row: CylinderTypeRow): CylinderTypeData => {
     const { doubleCylinder, typeSideA, typeSideB } = row
@@ -46,7 +46,7 @@ export const cylinderTypeColumn = ({ t }: { t: (key: string, options?: { ns?: st
   enableSorting: false,
 })
 
-export const cylinderMarkingColumn = ({ t }: { t: (key: string, options?: { ns?: string }) => string }) => ({
+export const cylinderMarkingColumn = (t: typeof i18n.t) => ({
   header: t('marking', { ns: 'cylinders' }),
   accessorKey: 'marking',
   id: 'marking',
@@ -57,7 +57,7 @@ export const cylinderMarkingColumn = ({ t }: { t: (key: string, options?: { ns?:
   ),
 })
 
-export const cylinderNameColumn = ({ t }: { t: (key: string, options?: { ns?: string }) => string }) => ({
+export const cylinderNameColumn = (t: typeof i18n.t) => ({
   header: t('name', { ns: 'cylinders' }),
   accessorKey: 'name',
   id: 'name',
@@ -68,7 +68,7 @@ export const cylinderNameColumn = ({ t }: { t: (key: string, options?: { ns?: st
   ),
 })
 
-export const cylinderLocationColumn = ({ t }: { t: (key: string, options?: { ns?: string }) => string }) => ({
+export const cylinderLocationColumn = (t: typeof i18n.t) => ({
   header: t('location', { ns: 'cylinders' }),
   accessorKey: 'location',
   id: 'location',
@@ -79,7 +79,7 @@ export const cylinderLocationColumn = ({ t }: { t: (key: string, options?: { ns?
   ),
 })
 
-export const cylinderGroupColumn = ({ t }: { t: (key: string, options?: { ns?: string }) => string }) => ({
+export const cylinderGroupColumn = (t: typeof i18n.t) => ({
   header: t('group', { ns: 'cylinders' }),
   accessorKey: 'group',
   id: 'group',
@@ -90,7 +90,7 @@ export const cylinderGroupColumn = ({ t }: { t: (key: string, options?: { ns?: s
   ),
 })
 
-export const cylinderStatusColumn = ({ t }: { t: (key: string, options?: { ns?: string }) => string }) => ({
+export const cylinderStatusColumn = (t: typeof i18n.t) => ({
   header: t('status', { ns: 'cylinders' }),
   accessorKey: 'status',
   id: 'status',
@@ -105,7 +105,7 @@ export const cylinderStatusColumn = ({ t }: { t: (key: string, options?: { ns?: 
   enableSorting: false,
 })
 
-export const cylinderPendingUpdateColumn = ({ t }: { t: (key: string, options?: { ns?: string }) => string }) => ({
+export const cylinderPendingUpdateColumn = (t: typeof i18n.t) => ({
   header: () => (
     <CogWheelIcon
       fill="primary.light"
