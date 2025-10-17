@@ -17,7 +17,7 @@ import {
 } from '@/utils'
 
 export const PropertyCylindersTab = () => {
-  const { t } = useTranslation('properties')
+  const { t, i18n } = useTranslation(['cylinders'])
   const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
 
   const { uuid: propertyUuid } = useParams<{ uuid: string }>()
@@ -40,13 +40,13 @@ export const PropertyCylindersTab = () => {
   const keysColumns = useMemo<ColumnDef<CylinderResult>[]>(
     () =>
       [
-        cylinderTypeColumn,
-        cylinderMarkingColumn,
-        cylinderNameColumn,
-        cylinderLocationColumn,
-        cylinderStatusColumn,
+        cylinderTypeColumn({ t }),
+        cylinderMarkingColumn({ t }),
+        cylinderNameColumn({ t }),
+        cylinderLocationColumn({ t }),
+        cylinderStatusColumn({ t }),
       ] as ColumnDef<CylinderResult>[],
-    []
+    [i18n.language]
   )
 
   useEffect(() => {

@@ -2,7 +2,7 @@ import { CylinderResult } from '@roar/api'
 import { CogWheelIcon } from '@roar/icons'
 import i18n from '@roar/locales/src/i18n'
 import { Box, CylinderIcon, Tag, Text, Tooltip } from '@roar/ui'
-import { formatLabel, variantMap } from '@roar/utils'
+import { variantMap } from '@roar/utils'
 
 import { JobStatusIconMap } from './mappers'
 
@@ -18,8 +18,8 @@ type CylinderTypeRow = {
   typeSideB: string
 }
 
-export const cylinderTypeColumn = {
-  header: i18n.t('type', { ns: 'cylinders' }),
+export const cylinderTypeColumn = ({ t }: { t: (key: string, options?: { ns?: string }) => string }) => ({
+  header: t('type', { ns: 'cylinders' }),
   accessorFn: (row: CylinderTypeRow): CylinderTypeData => {
     const { doubleCylinder, typeSideA, typeSideB } = row
     return { doubleCylinder, typeSideA, typeSideB }
@@ -44,10 +44,10 @@ export const cylinderTypeColumn = {
     )
   },
   enableSorting: false,
-}
+})
 
-export const cylinderMarkingColumn = {
-  header: i18n.t('marking', { ns: 'cylinders' }),
+export const cylinderMarkingColumn = ({ t }: { t: (key: string, options?: { ns?: string }) => string }) => ({
+  header: t('marking', { ns: 'cylinders' }),
   accessorKey: 'marking',
   id: 'marking',
   cell: ({ getValue }: { getValue: () => string }) => (
@@ -55,10 +55,10 @@ export const cylinderMarkingColumn = {
       {getValue()}
     </Text>
   ),
-}
+})
 
-export const cylinderNameColumn = {
-  header: i18n.t('name', { ns: 'cylinders' }),
+export const cylinderNameColumn = ({ t }: { t: (key: string, options?: { ns?: string }) => string }) => ({
+  header: t('name', { ns: 'cylinders' }),
   accessorKey: 'name',
   id: 'name',
   cell: ({ getValue }: { getValue: () => string }) => (
@@ -66,10 +66,10 @@ export const cylinderNameColumn = {
       {getValue()}
     </Text>
   ),
-}
+})
 
-export const cylinderLocationColumn = {
-  header: i18n.t('location', { ns: 'cylinders' }),
+export const cylinderLocationColumn = ({ t }: { t: (key: string, options?: { ns?: string }) => string }) => ({
+  header: t('location', { ns: 'cylinders' }),
   accessorKey: 'location',
   id: 'location',
   cell: ({ getValue }: { getValue: () => string }) => (
@@ -77,10 +77,10 @@ export const cylinderLocationColumn = {
       {getValue()}
     </Text>
   ),
-}
+})
 
-export const cylinderGroupColumn = {
-  header: i18n.t('group', { ns: 'cylinders' }),
+export const cylinderGroupColumn = ({ t }: { t: (key: string, options?: { ns?: string }) => string }) => ({
+  header: t('group', { ns: 'cylinders' }),
   accessorKey: 'group',
   id: 'group',
   cell: ({ getValue }: { getValue: () => string }) => (
@@ -88,24 +88,24 @@ export const cylinderGroupColumn = {
       {getValue()}
     </Text>
   ),
-}
+})
 
-export const cylinderStatusColumn = {
-  header: i18n.t('status', { ns: 'cylinders' }),
+export const cylinderStatusColumn = ({ t }: { t: (key: string, options?: { ns?: string }) => string }) => ({
+  header: t('status', { ns: 'cylinders' }),
   accessorKey: 'status',
   id: 'status',
   cell: ({ getValue }: { getValue: () => string }) => {
     const value = getValue()
     return (
       <Tag size="sm" fontWeight="bold" textAlign="center" minW={14} variant={variantMap[value] || 'gray'}>
-        {formatLabel(value)}
+        {t(value)}
       </Tag>
     )
   },
   enableSorting: false,
-}
+})
 
-export const cylinderPendingUpdateColumn = {
+export const cylinderPendingUpdateColumn = ({ t }: { t: (key: string, options?: { ns?: string }) => string }) => ({
   header: () => (
     <CogWheelIcon
       fill="primary.light"
@@ -127,7 +127,7 @@ export const cylinderPendingUpdateColumn = {
     return (
       <Tooltip
         showArrow
-        content={(i18n.t(`job-status.${value}`), { ns: 'cylinders' })}
+        content={(t(`job-status.${value}`), { ns: 'cylinders' })}
         positioning={{ offset: { mainAxis: 0, crossAxis: 6 } }}
         placement="bottom-start"
         fontSize="sm"
@@ -138,4 +138,4 @@ export const cylinderPendingUpdateColumn = {
   },
   id: 'pending_update',
   enableSorting: false,
-}
+})
