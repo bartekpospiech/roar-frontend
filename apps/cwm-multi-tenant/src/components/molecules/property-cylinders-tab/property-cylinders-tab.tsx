@@ -17,7 +17,7 @@ import {
 } from '@/utils'
 
 export const PropertyCylindersTab = () => {
-  const { t, i18n } = useTranslation(['cylinders'])
+  const { t, i18n } = useTranslation(['properties'])
   const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
 
   const { uuid: propertyUuid } = useParams<{ uuid: string }>()
