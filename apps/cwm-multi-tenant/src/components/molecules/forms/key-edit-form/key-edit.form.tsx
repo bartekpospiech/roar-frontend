@@ -16,7 +16,7 @@ export const KeyEditForm = ({ errors, register, touchedFields }: KeyEditFormProp
   return (
     <Flex direction="column" alignItems="flex-start" py={3}>
       <Heading fontSize="sm" mb={2}>
-        {t(KeyEditFields.NAME)}
+        {t(KeyEditFields.NAME)}*
       </Heading>
       <Input
         id="name"

@@ -56,7 +56,6 @@ export const CylinderEditForm = ({ onEditExit, onSubmit, isPending, data: cylind
   } = useForm<CylinderDetailsUpdate>({
     defaultValues,
     resolver: zodResolver(cylinderInformationSchema),
-    mode: 'onBlur',
     shouldUnregister: false,
     shouldFocusError: true,
   })
