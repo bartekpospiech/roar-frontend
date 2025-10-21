@@ -19,7 +19,7 @@
     "error_422_description": "Attempt to change the email of an already activated tenant or attempt to remove the email of a property with an already created user account.",
     "invalid_email_error": "Invalid email",
     "max_string_error": "Length cannot exceed {{amount}} characters",
-    "name_required_error": "Name is required",
+    "name_required_error": "Property name cannot be empty",
     "modal_description": "Changes made will not be saved.",
     "modal_keep_editing": "Keep editing",
     "modal_leave_page": "Leave page",
