@@ -56,7 +56,7 @@ export const PropertyCylindersTab = () => {
   return (
     <>
       {data?.cylinders.length === 0 ? (
-        <NotFound title={t('property_details.no_cylinders')} />
+        <NotFound title={t('property_details.no_cylinders', { ns: 'properties' })} />
       ) : (
         <Table
           isLoading={isPending}
