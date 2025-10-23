@@ -34,6 +34,7 @@ export const ConfirmationModal = ({
         cancel={t('modal_keep_editing')}
         save={t('modal_leave_page')}
         saveDisabled={false}
+        data-testid="confirmation-modal"
       >
         <Flex direction="column">
           <Text mb={5}>{t('confirmation_modal_description')}</Text>
