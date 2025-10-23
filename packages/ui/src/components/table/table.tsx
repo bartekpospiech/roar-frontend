@@ -129,7 +129,7 @@ export const Table = <TData extends RowData & { uuid: string }>({
             {customizeString}
           </Button>
         )}
-        <Box shadow="md" border="1px solid" borderColor="blackAlpha.400" borderRadius={6} overflow="hidden">
+        <Box shadow="md" border="1px solid" borderColor="blackAlpha.400" borderRadius={6} overflow="auto">
           <ChakraTable.Root size={density} {...ChakraTableProps}>
             <TableHeader getHeaderGroups={getHeaderGroups} />
             <TableBody isNavigate={isNavigate} getRowModel={getRowModel} path={path} />

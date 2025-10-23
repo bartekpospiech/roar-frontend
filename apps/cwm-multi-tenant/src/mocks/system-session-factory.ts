@@ -19,6 +19,13 @@ class SystemSessionFactory extends Factory<object> {
       },
     })
   }
+  cylinder(permission: Permission) {
+    return this.params({
+      permissions: {
+        CYLINDER: permission,
+      },
+    })
+  }
 }
 
 export const systemSessionFactory = SystemSessionFactory.define(() => systemSessionMock)
