@@ -56,7 +56,6 @@ export const CylinderEditForm = ({ onEditExit, onSubmit, isPending, data: cylind
   } = useForm<CylinderDetailsUpdate>({
     defaultValues,
     resolver: zodResolver(cylinderInformationSchema),
-    mode: 'onBlur',
     shouldUnregister: false,
     shouldFocusError: true,
   })
@@ -134,6 +133,7 @@ export const CylinderEditForm = ({ onEditExit, onSubmit, isPending, data: cylind
               {...register('name')}
               touched={'name' in touchedFields}
               error={errors.name && errors.name.message}
+              data-testid="cylinder-name-input"
             />
             <Text fontSize="lg" my={4} textAlign="center">
               {cylinder.marking}
@@ -158,7 +158,15 @@ export const CylinderEditForm = ({ onEditExit, onSubmit, isPending, data: cylind
               />
               <Tooltip content={t('no_saved_changes')} placement="bottom" disabled={isDirty}>
                 <Box>
-                  <Button variant="solid" type="submit" size="sm" px={5} loading={isPending} disabled={!isDirty}>
+                  <Button
+                    variant="solid"
+                    type="submit"
+                    size="sm"
+                    px={5}
+                    loading={isPending}
+                    disabled={!isDirty}
+                    data-testid="edit-save-button"
+                  >
                     {t('save')}
                   </Button>
                 </Box>
@@ -178,11 +186,11 @@ export const CylinderEditForm = ({ onEditExit, onSubmit, isPending, data: cylind
                 {...register('location')}
                 touched={'location' in touchedFields}
                 error={errors.location && errors.location.message}
-                mb={2}
+                data-testid="cylinder-location-input"
               />
               {cylinder.plugA && 'group' in cylinder.plugA && cylinder.plugA.group?.name && (
                 <>
-                  <Heading fontSize="sm" mb={2}>
+                  <Heading fontSize="sm" my={2}>
                     {t('group')}
                   </Heading>
                   <Text fontSize="sm" mb={4}>
@@ -256,6 +264,7 @@ export const CylinderEditForm = ({ onEditExit, onSubmit, isPending, data: cylind
                       {...register('lengthSideA')}
                       touched={'lengthSideA' in touchedFields}
                       error={errors.lengthSideA && errors.lengthSideA.message}
+                      data-testid="cylinder-length-side-a-input"
                     />
                   </Box>
                   <Heading fontSize="md" mb={2} p={3} bg="blackAlpha.200">
@@ -291,6 +300,7 @@ export const CylinderEditForm = ({ onEditExit, onSubmit, isPending, data: cylind
                       {...register('lengthSideB')}
                       touched={'lengthSideB' in touchedFields}
                       error={errors.lengthSideB && errors.lengthSideB.message}
+                      data-testid="cylinder-length-side-b-input"
                     />
                   </Box>
                 </>
@@ -312,6 +322,7 @@ export const CylinderEditForm = ({ onEditExit, onSubmit, isPending, data: cylind
                     {...register('lengthSideA')}
                     touched={'lengthSideA' in touchedFields}
                     error={errors.lengthSideA && errors.lengthSideA.message}
+                    data-testid="cylinder-length-side-a-input"
                   />
                 </>
               )}

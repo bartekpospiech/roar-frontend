@@ -84,7 +84,7 @@ export const CylinderInformationTab = ({ onEnterClick: onEditClick }: CylinderIn
             {t('information')}
           </Heading>
           <ProtectedComponent requiredPermissions={requiredPermissions.CYLINDER_EDIT}>
-            <Button variant="outline" size="sm" px={5} onClick={onEditClick}>
+            <Button variant="outline" size="sm" px={5} onClick={onEditClick} data-testid="edit-cylinder-button">
               <EditIcon color="transparent" /> {t('edit', { ns: 'translation' })}
             </Button>
           </ProtectedComponent>
