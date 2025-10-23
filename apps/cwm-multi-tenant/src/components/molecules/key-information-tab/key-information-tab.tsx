@@ -1,8 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { KeyUpdate } from '@roar/api'
-import { EditIcon, KeyDynamicIcon, KeyNormalIcon } from '@roar/icons'
+import { EditIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Button, Flex, Heading, Separator, Spinner, Stack, Tag, Text, Tooltip } from '@roar/ui'
+import { Box, Button, Flex, Heading, KeyIcon, Separator, Spinner, Stack, Tag, Text, Tooltip } from '@roar/ui'
 import { formatLabel, variantMap } from '@roar/utils'
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
@@ -10,8 +10,6 @@ import { useBlocker, useParams } from 'react-router'
 
 import { ConfirmationModal, KeyEditForm, ReportKey, useKeyEditSchema } from '@/components'
 import { useEditKey, useSingleKey } from '@/hooks'
-
-import { iconStyle } from './key-information-tab.styles'
 
 export const KeyInformationTab = () => {
   const { uuid = '' } = useParams<{ uuid: string }>()
@@ -87,7 +85,7 @@ export const KeyInformationTab = () => {
     <Stack direction="row" gap={6} w="full" my={6} alignItems="stretch">
       <Flex direction="column" justifyContent="flex-start" alignItems="center">
         <Flex direction="initial" justifyContent="center" alignItems="center" p={4} mt="0px" zIndex={2}>
-          {data?.type === 'DYNAMIC' ? <KeyDynamicIcon {...iconStyle} /> : <KeyNormalIcon {...iconStyle} />}
+          <KeyIcon type={data.type} bluetoothSupported={data?.bluetoothSupported} size={14} />
         </Flex>
         <Flex
           direction="column"

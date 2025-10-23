@@ -36,7 +36,7 @@ const CylinderList = () => {
   const { t, i18n } = useTranslation('cylinders')
   const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
   const { open, onOpen, onClose } = useDisclosure()
-  const keysColumns = useMemo<ColumnDef<CylinderResult>[]>(
+  const cylinderColumns = useMemo<ColumnDef<CylinderResult>[]>(
     () =>
       [
         cylinderTypeColumn(t),
@@ -93,7 +93,7 @@ const CylinderList = () => {
               <Table
                 data={data?.cylinders || []}
                 defaultSortBy="marking"
-                columns={keysColumns}
+                columns={cylinderColumns}
                 page={page}
                 count={count}
                 pageSize={limit}

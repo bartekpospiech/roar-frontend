@@ -1,9 +1,7 @@
-import { KeyInLocalPd } from '@roar/api'
 import { ChevronDownIcon, ErrorAlertIcon, RefreshIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Alert, Box, Button, Flex, IconButton, Popover, Separator, Stack, Text } from '@roar/ui'
 import { KeyIcon } from '@roar/ui'
-import { getIconKey } from '@roar/ui'
 import { useQueryClient } from '@tanstack/react-query'
 
 import { useGetLocalPDExtendedInfo, useInitiateLocalPDExtendedInfo, useLocalPD } from '@/hooks'
@@ -23,9 +21,6 @@ export const KeyBox = () => {
   const { mutate: initiateExtendedInfo } = useInitiateLocalPDExtendedInfo()
   const { data: extendedInfo } = useGetLocalPDExtendedInfo()
 
-  const iconKey1 = getIconKey(data?.key1?.type, data?.key1?.bluetoothSupported)
-  const iconKey2 = getIconKey(data?.key2?.type, data?.key2?.bluetoothSupported)
-
   const canGetExtendedInfo = !isUnknownKey(data?.key2) && isCkeyType(data?.key1?.type || '')
 
   const handleExtendedInfo = () => {
@@ -42,8 +37,8 @@ export const KeyBox = () => {
 
   return (
     <Flex px={8} gap={6} data-testid={Views.KEY_BOX} alignItems="center">
-      <KeySlotDisplay keyData={data?.key1 as KeyInLocalPd} iconKey={iconKey1} isPending={isPending} />
-      <KeySlotDisplay keyData={data?.key2 as KeyInLocalPd} iconKey={iconKey2} isPending={isPending} />
+      <KeySlotDisplay keyData={data?.key1} isPending={isPending} />
+      <KeySlotDisplay keyData={data?.key2} isPending={isPending} />
 
       <Popover
         buttonTrigger={
@@ -64,7 +59,9 @@ export const KeyBox = () => {
             {hasKeyData(data?.key1) ? (
               <Flex gap={8} direction="row">
                 <Flex py={4} px={2} minW="170px">
-                  <KeyIcon iconKey={iconKey1} isPending={isPending} keyType={data?.key1?.type} />
+                  <Box mt={data?.key1?.bluetoothSupported ? 2 : 0}>
+                    <KeyIcon type={data?.key1?.type} bluetoothSupported={data?.key1?.bluetoothSupported} />
+                  </Box>
                   <Flex direction="column" ml={3}>
                     <Text fontSize="sm" fontWeight="bold">
                       {t('marking')}
@@ -105,7 +102,7 @@ export const KeyBox = () => {
                 )}
                 <Flex gap={8} direction="row">
                   <Flex py={4} px={2} minW="170px">
-                    <KeyIcon iconKey={iconKey2} isPending={isPending} keyType={data?.key2?.type} />
+                    <KeyIcon type={data?.key2?.type} bluetoothSupported={data?.key2?.bluetoothSupported} />
                     <Flex direction="column" ml={3}>
                       <Text fontSize="sm" fontWeight="bold">
                         {t('marking')}

@@ -1,7 +1,7 @@
 import { Icon, IconProps } from '@roar/ui'
 
 export const KeyNormalBlIcon = (props: IconProps) => (
-  <Icon w={8} h={8} {...props}>
+  <Icon w={10} h={10} {...props}>
     <svg fill="none" viewBox="0 0 30 33" strokeWidth="1" stroke="currentColor">
       <circle cx="12" cy="12.5" r="11.5" fill="#F1F7F9" stroke="#00A0D0" />
       <path

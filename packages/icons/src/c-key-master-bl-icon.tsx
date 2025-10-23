@@ -2,7 +2,7 @@ import { Icon } from '@roar/ui'
 import type { IconProps } from '@roar/ui'
 
 export const CKeyMasterBlIcon = (props: IconProps) => (
-  <Icon w={8} h={8} {...props}>
+  <Icon w={10} h={10} {...props}>
     <svg fill="none" viewBox="0 0 30 32" strokeWidth="1" stroke="currentColor">
       <circle cx="12" cy="12" r="11.5" fill="#F9F1F1" stroke="#BA1A1A" />
       <path
