@@ -1,7 +1,7 @@
 import { Icon, IconProps } from '@roar/ui'
 
 export const KeyDynamicBlIcon = (props: IconProps) => (
-  <Icon w={8} h={8} {...props}>
+  <Icon w={10} h={10} {...props}>
     <svg fill="none" viewBox="0 0 30 32" strokeWidth="1" stroke="currentColor">
       <path
         d="M20.9482 4.86426L23.1582 14.5459L16.9658 22.3115H7.03418L0.84082 14.5459L3.05078 4.86426L12 0.553711L20.9482 4.86426Z"

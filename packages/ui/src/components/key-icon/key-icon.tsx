@@ -1,3 +1,4 @@
+import { IconProps } from '@chakra-ui/react'
 import {
   CKeyBlIcon,
   CKeyIcon,
@@ -11,96 +12,72 @@ import {
   KeyQuartzIcon,
   KeyUnknownIcon,
 } from '@roar/icons'
-import { useTranslation } from '@roar/locales'
 
-import { IconButton } from '@roar/ui'
+import type { KeyType } from '@roar/api'
 
-export type KeyType = 'NORMAL' | 'QUARTZ' | 'DYNAMIC' | 'MASTER_CKEY' | 'SUBMASTER_CKEY' | 'CKEY'
+export type KeyIconType = 'NORMAL' | 'QUARTZ' | 'DYNAMIC' | 'MASTER_CKEY' | 'SUBMASTER_CKEY' | 'CKEY' | KeyType
 
-export type IconVariant =
-  | 'CKeyBl'
-  | 'CKey'
-  | 'CKeyMasterBl'
-  | 'CKeyMaster'
-  | 'KeyDynamicBl'
-  | 'KeyDynamic'
-  | 'KeyQuartzBl'
-  | 'KeyQuartz'
-  | 'KeyNormalBl'
-  | 'KeyNormal'
+type KeyIconProps = {
+  type?: KeyIconType
+  bluetoothSupported?: boolean
+  size?: number
+} & IconProps
 
-export const getIconKey = (
-  type: KeyType | undefined,
-  bluetoothSupported: boolean | undefined
-): React.JSX.Element | null => {
-  if (!type) {
-    return null
+export const KeyIcon = ({ type, bluetoothSupported, size }: KeyIconProps) => {
+  const baseSize = size ? size + (bluetoothSupported ? 2 : 0) : undefined
+
+  const commonProps = {
+    color: 'transparent',
+    ...(baseSize && { w: baseSize, h: baseSize }),
+    ...(bluetoothSupported && { mt: 1 }),
   }
 
-  switch (type) {
-    case 'MASTER_CKEY':
-      return bluetoothSupported ? (
-        <CKeyMasterBlIcon color="transparent" data-testid="c-key-master-bluetooth" mt={2} w={10} h={10} />
-      ) : (
-        <CKeyMasterIcon color="transparent" data-testid="c-key-master" w={8} h={8} />
-      )
-    case 'CKEY':
-      return bluetoothSupported ? (
-        <CKeyBlIcon color="transparent" data-testid="c-key-bluetooth" mt={2} w={10} h={10} />
-      ) : (
-        <CKeyIcon color="transparent" data-testid="c-key" />
-      )
-    case 'SUBMASTER_CKEY':
-      return bluetoothSupported ? (
-        <CKeyBlIcon color="transparent" data-testid="sub-master-key-bluetooth" mt={2} w={10} h={10} />
-      ) : (
-        <CKeyIcon color="transparent" data-testid="sub-master-key" />
-      )
-    case 'NORMAL':
-      return bluetoothSupported ? (
-        <KeyNormalBlIcon color="transparent" data-testid="normal-key-bluetooth" mt={2} w={10} h={10} />
-      ) : (
-        <KeyNormalIcon color="transparent" data-testid="normal-key" />
-      )
-    case 'QUARTZ':
-      return bluetoothSupported ? (
-        <KeyQuartzBlIcon color="transparent" data-testid="quartz-key-bluetooth" mt={2} w={10} h={10} />
-      ) : (
-        <KeyQuartzIcon color="transparent" data-testid="quartz-key" />
-      )
-    case 'DYNAMIC':
-      return bluetoothSupported ? (
-        <KeyDynamicBlIcon color="transparent" data-testid="dynamic-key-bluetooth" mt={2} w={10} h={10} />
-      ) : (
-        <KeyDynamicIcon color="transparent" data-testid="dynamic-key" />
-      )
-    default:
-      return <KeyUnknownIcon data-testid="unknown-key" w={10} h={10} mt={2} />
+  const renderIcon = () => {
+    switch (type) {
+      case 'MASTER_CKEY':
+        return bluetoothSupported ? (
+          <CKeyMasterBlIcon data-testid="c-key-master-bluetooth" aria-label="Master C-Key Bluetooth" {...commonProps} />
+        ) : (
+          <CKeyMasterIcon data-testid="c-key-master" aria-label="Master C-Key" {...commonProps} />
+        )
+      case 'CKEY':
+        return bluetoothSupported ? (
+          <CKeyBlIcon data-testid="c-key-bluetooth" aria-label="C-Key Bluetooth" {...commonProps} />
+        ) : (
+          <CKeyIcon data-testid="c-key" aria-label="C-Key" {...commonProps} />
+        )
+      case 'SUBMASTER_CKEY':
+        return bluetoothSupported ? (
+          <CKeyBlIcon data-testid="sub-master-key-bluetooth" aria-label="Submaster C-Key Bluetooth" {...commonProps} />
+        ) : (
+          <CKeyIcon data-testid="sub-master-key" aria-label="Submaster C-Key" {...commonProps} />
+        )
+      case 'NORMAL':
+        return bluetoothSupported ? (
+          <KeyNormalBlIcon data-testid="normal-key-bluetooth" aria-label="Normal Key Bluetooth" {...commonProps} />
+        ) : (
+          <KeyNormalIcon data-testid="normal-key" aria-label="Normal Key" {...commonProps} />
+        )
+      case 'QUARTZ':
+        return bluetoothSupported ? (
+          <KeyQuartzBlIcon data-testid="quartz-key-bluetooth" aria-label="Quartz Key Bluetooth" {...commonProps} />
+        ) : (
+          <KeyQuartzIcon data-testid="quartz-key" aria-label="Quartz Key" {...commonProps} />
+        )
+      case 'DYNAMIC':
+        return bluetoothSupported ? (
+          <KeyDynamicBlIcon data-testid="dynamic-key-bluetooth" aria-label="Dynamic Key Bluetooth" {...commonProps} />
+        ) : (
+          <KeyDynamicIcon data-testid="dynamic-key" aria-label="Dynamic Key" {...commonProps} />
+        )
+      case 'MECHANICAL':
+        return <KeyUnknownIcon data-testid="mechanical-key" aria-label="Mechanical Key" {...commonProps} />
+      default:
+        return <KeyUnknownIcon data-testid="unknown-key" aria-label="Unknown Key" {...commonProps} />
+    }
   }
-}
 
-export const KeyIcon = ({
-  iconKey,
-  isPending,
-  keyType,
-  size = 'md',
-}: {
-  iconKey: React.JSX.Element | null
-  isPending: boolean
-  keyType?: string
-  size?: 'sm' | 'md'
-}) => {
-  const { t } = useTranslation('keys')
+  const icon = renderIcon()
 
-  return (
-    <IconButton
-      data-testid="key-icon"
-      variant="plain"
-      size={size}
-      rounded="full"
-      loading={isPending}
-      icon={iconKey ? iconKey : <KeyUnknownIcon w={10} h={10} mt={2} />}
-      aria-label={t(keyType?.toLowerCase() || t('unknown_key'))}
-    />
-  )
+  return icon
 }

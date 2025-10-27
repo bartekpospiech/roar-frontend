@@ -30,7 +30,7 @@ export const Shortcuts = () => {
                         <shortcut.icon />
                       </Icon>
                     }
-                    aria-label={t('key')}
+                    aria-label={t(shortcut.label)}
                   />
 
                   <Text fontSize="md" lineHeight="taller" mt={4} fontWeight="semibold" lineClamp={1}>

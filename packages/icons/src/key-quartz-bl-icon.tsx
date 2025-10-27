@@ -1,7 +1,7 @@
 import { Icon, IconProps } from '@roar/ui'
 
 export const KeyQuartzBlIcon = (props: IconProps) => (
-  <Icon w={8} h={8} {...props}>
+  <Icon w={10} h={10} {...props}>
     <svg fill="none" viewBox="0 0 30 32" strokeWidth="1" stroke="currentColor">
       <rect x="0.5" y="0.5" width="23" height="23" fill="#F1F7F9" stroke="#00A0D0" />
       <path
