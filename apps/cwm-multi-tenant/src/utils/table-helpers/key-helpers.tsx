@@ -1,6 +1,6 @@
-import { CheckIcon, KeyDynamicIcon, KeyNormalIcon, RefreshCircleIcon, XMarkIcon } from '@roar/icons'
+import { CheckIcon, RefreshCircleIcon, XMarkIcon } from '@roar/icons'
 import i18n from '@roar/locales/src/i18n'
-import { Tag, Text } from '@roar/ui'
+import { KeyIcon, KeyIconType, Tag, Text } from '@roar/ui'
 import { formatLabel, variantMap } from '@roar/utils'
 
 type AssignedTo = {
@@ -10,13 +10,27 @@ type AssignedTo = {
   identifier?: string
 }
 
+type KeyTypeData = {
+  type: KeyIconType
+  bluetoothSupported: boolean
+}
+
+type KeyTypeRow = {
+  type: KeyIconType
+  bluetoothSupported: boolean
+}
+
 export const keyTypeColumn = {
   header: i18n.t('type', { ns: 'keys' }),
-  accessorKey: 'type',
+  accessorFn: (row: KeyTypeRow): KeyTypeData => {
+    const { type, bluetoothSupported } = row
+    return { type, bluetoothSupported }
+  },
   id: 'type',
-  cell: ({ getValue }: { getValue: () => string }) => (
-    <>{getValue() === 'DYNAMIC' ? <KeyDynamicIcon color="brand.800" /> : <KeyNormalIcon color="brand.800" />}</>
-  ),
+  cell: ({ getValue }: { getValue: () => KeyTypeData }) => {
+    const { type, bluetoothSupported } = getValue()
+    return <KeyIcon type={type} bluetoothSupported={bluetoothSupported} />
+  },
   enableSorting: false,
 }
 
