@@ -1,5 +1,7 @@
-export const keyholderDetailsMock = {
-  uuid: crypto.randomUUID(),
+import { Keyholder } from '@roar/api'
+
+export const keyholderMock: Keyholder = {
+  uuid: 'c0f066c1-3f4e-44fa-870c-171f710e553a',
   identifier: '123456',
   firstName: 'David',
   lastName: 'Burton',

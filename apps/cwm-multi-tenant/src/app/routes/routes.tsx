@@ -58,7 +58,7 @@ export const App = () => {
           />
           <Route
             path={AppRoute.KEYHOLDER_DETAILS}
-            element={<ProtectedRoute component={<Keyholder />} requiredPermissions={requiredPermissions.PROPERTY} />}
+            element={<ProtectedRoute component={<Keyholder />} requiredPermissions={requiredPermissions.EMPLOYEE} />}
             lazy={() => import('../views/keyholder').then(module => ({ Component: module.default }))}
           />
           <Route

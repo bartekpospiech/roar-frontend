@@ -1,14 +1,16 @@
-export const keyholderDetailsTabsSchema = () => [
+import i18n from '@roar/locales/src/i18n'
+
+export const keyholderDetailsTabsSchema = (t: (typeof i18n)['t']) => [
   {
-    title: 'Information',
+    title: t('information'),
     id: 1,
   },
   {
-    title: 'Keys',
+    title: t('keys'),
     id: 2,
   },
   {
-    title: 'Events',
+    title: t('events'),
     id: 3,
   },
 ]

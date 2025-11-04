@@ -11,6 +11,7 @@ export const queryKeys = {
   LOCALPD: 'local-pd',
   LOCALPD_EXTENDED: 'local-pd-extended',
   NOTIFICATIONS: 'notifications',
+  KEYHOLDER: 'keyholder',
 }
 
 export const mutationKeys = {

@@ -1,8 +1,12 @@
 import { Breadcrumb, Container, Heading } from '@roar/ui'
+import { useAtomValue } from 'jotai'
 
 import { KeyholderDetailsTabs } from '@/components'
+import { singleKeyholder } from '@/store/keyholder.store'
 
 const KeyHolder = () => {
+  const { identifier, firstName, lastName } = useAtomValue(singleKeyholder)
+
   return (
     <Container p={4}>
       <Breadcrumb
@@ -12,7 +16,7 @@ const KeyHolder = () => {
         ]}
       />
       <Heading as="h1" fontSize="xl" mt={4}>
-        123456 - David Burton
+        {identifier} - {firstName} {lastName}
       </Heading>
       <KeyholderDetailsTabs />
     </Container>

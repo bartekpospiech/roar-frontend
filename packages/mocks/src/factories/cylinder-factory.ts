@@ -1,6 +1,6 @@
 import { Factory } from 'fishery'
 
-import { cylinderDetailsMock } from './constants/index.js'
+import { cylinderDetailsMock } from '../constants'
 
 class CylinderFactory extends Factory<object> {
   single() {

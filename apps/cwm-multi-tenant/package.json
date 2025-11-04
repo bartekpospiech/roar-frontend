@@ -19,6 +19,7 @@
     "@roar/locales": "*",
     "@roar/ui": "*",
     "@roar/utils": "*",
+    "@roar/mocks": "*",
     "@tanstack/react-query": "^5.90.2",
     "@tanstack/react-query-devtools": "^5.90.2",
     "date-fns": "^4.1.0",

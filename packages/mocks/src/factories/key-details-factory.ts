@@ -1,6 +1,6 @@
 import { Factory } from 'fishery'
 
-import { keyDetailsMock } from './constants'
+import { keyDetailsMock } from '../constants'
 
 class KeyDetailsFactory extends Factory<object> {
   dynamic() {
