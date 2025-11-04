@@ -5,9 +5,7 @@ import { createRoot } from 'react-dom/client'
 import { App } from '@/app/routes'
 
 const enableMocking = async () => {
-  if (!import.meta.env.DEV) {
-    return
-  }
+  return
   const { worker } = await import('@roar/mocks/src/msw/browser')
   return worker.start({
     serviceWorker: {
