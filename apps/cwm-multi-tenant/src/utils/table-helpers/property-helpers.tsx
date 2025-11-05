@@ -1,11 +1,11 @@
 import i18n from '@roar/locales/src/i18n'
 import { Tag, Text } from '@roar/ui'
-import { formatLabel, variantMap } from '@roar/utils'
+import { formatLabel, PropertyColumn, variantMap } from '@roar/utils'
 
 export const propertyIdentifierColumn = {
   header: i18n.t('identifier', { ns: 'properties' }),
   accessorKey: 'identifier',
-  id: 'identifier',
+  id: PropertyColumn.IDENTIFIER,
   cell: ({ getValue }: { getValue: () => string }) => (
     <Text lineClamp={1} fontSize="sm">
       {getValue()}
@@ -27,7 +27,7 @@ export const propertyNameColumn = {
 export const propertyLocationColumn = {
   header: i18n.t('property_details.location', { ns: 'properties' }),
   accessorKey: 'location',
-  id: 'location',
+  id: PropertyColumn.LOCATION,
   cell: ({ getValue }: { getValue: () => string }) => (
     <Text lineClamp={1} fontSize="sm">
       {getValue()}
@@ -38,7 +38,7 @@ export const propertyLocationColumn = {
 export const propertyStreetColumn = {
   header: i18n.t('property_details.street', { ns: 'properties' }),
   accessorKey: 'address.street',
-  id: 'street',
+  id: PropertyColumn.STREET,
   cell: ({ getValue }: { getValue: () => string }) => (
     <Text lineClamp={1} fontSize="sm">
       {getValue()}
@@ -49,7 +49,7 @@ export const propertyStreetColumn = {
 export const propertyZipCodeColumn = {
   header: i18n.t('property_details.zip_code', { ns: 'properties' }),
   accessorKey: 'address.zipCode',
-  id: 'zip_code',
+  id: PropertyColumn.ZIP_CODE,
   cell: ({ getValue }: { getValue: () => string }) => (
     <Text lineClamp={1} fontSize="sm">
       {getValue()}
@@ -60,7 +60,7 @@ export const propertyZipCodeColumn = {
 export const propertyStatusColumn = {
   header: i18n.t('status', { ns: 'properties' }),
   accessorKey: 'status',
-  id: 'status',
+  id: PropertyColumn.STATUS,
   cell: ({ getValue }: { getValue: () => string }) => {
     const value = getValue() as string
     return (

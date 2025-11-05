@@ -1,21 +1,10 @@
-import { PropertyResult } from '@roar/api'
+import { PropertyResult, searchPropertySchema } from '@roar/api'
 import { useTranslation } from '@roar/locales'
-import {
-  Box,
-  Breadcrumb,
-  ColumnDef,
-  Container,
-  Drawer,
-  Heading,
-  Image,
-  Table,
-  useDisclosure,
-  useTablePagination,
-} from '@roar/ui'
-import { propertySearchOptions } from '@roar/utils'
-import { createFileRoute, useSearch } from '@tanstack/react-router'
+import { Box, Breadcrumb, ColumnDef, Container, Drawer, Heading, Image, Table, useDisclosure } from '@roar/ui'
+import { PropertyColumn, propertySearchOptions } from '@roar/utils'
+import { createFileRoute } from '@tanstack/react-router'
 import { useAtomValue } from 'jotai'
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 
 import { EmptyState, PropertyListFilters, SearchForm } from '@/components'
 import { basePath } from '@/constants'
@@ -29,12 +18,12 @@ import {
   propertyStreetColumn,
   propertyZipCodeColumn,
 } from '@/utils'
+import { usePropertyTable } from '@/utils/table-hooks/use-property-table'
 
 const PropertyList = () => {
   const searchForm = useAtomValue(searchFormState)
   const { t } = useTranslation('properties')
   const { open, onOpen, onClose } = useDisclosure()
-  const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
   const propertyColumns = useMemo<ColumnDef<PropertyResult>[]>(
     () =>
       [
@@ -48,21 +37,17 @@ const PropertyList = () => {
     [t]
   )
 
-  const searchParams = useSearch({ from: '/properties' })
+  const {
+    params: { pageSize, page, sortBy, sortOrder },
+    data: searchData,
+    setPageSize,
+    setPage,
+    setSort,
+    setSearch,
+    activeSearch,
+  } = usePropertyTable()
 
-  const sortByFilter = searchParams.get('sort-by') || 'IDENTIFIER'
-  const sortOrderFilter = searchParams.get('sort-order') || 'DESC'
-  const statusFilter = searchParams.getAll('status')
-
-  const { data, isPending, count } = useProperty({
-    limit,
-    page,
-    sortByFilter,
-    sortOrderFilter,
-    statusFilter,
-  })
-
-  const [status, setStatus] = useState<string[]>(statusFilter)
+  const { data, isPending, count } = useProperty({ params: { pageSize, page, sortBy, sortOrder }, data: searchData })
 
   const searchFormOptions = {
     options: propertySearchOptions(t).map(option => ({
@@ -70,6 +55,8 @@ const PropertyList = () => {
       isDisabled: searchForm.some(tag => tag.includes(option.value)),
     })),
   }
+
+  const sortingState = sortOrder === null ? [] : [{ id: sortBy, desc: sortOrder === 'DESC' }]
 
   return (
     <>
@@ -79,7 +66,15 @@ const PropertyList = () => {
           {t('properties')}
         </Heading>
         <Box bg="white" p={4} borderRadius="sm">
-          <SearchForm options={searchFormOptions.options} onFilterClick={onOpen} isDropdown isIcon isFilter />
+          <SearchForm
+            options={searchFormOptions.options}
+            onFilterClick={onOpen}
+            isDropdown
+            isIcon
+            isFilter
+            onSearchChange={setSearch}
+            activeSearch={activeSearch}
+          />
           <Box mt={4}>
             {data?.properties?.length === 0 ? (
               <EmptyState
@@ -89,17 +84,26 @@ const PropertyList = () => {
               />
             ) : (
               <Table
+                sorting={sortingState}
+                onSortingChange={sorting => {
+                  if (sorting.length !== 0) {
+                    const [{ id, desc }] = sorting
+                    setSort(desc ? 'DESC' : 'ASC', id as PropertyColumn)
+                  } else {
+                    setSort(null, PropertyColumn.IDENTIFIER)
+                  }
+                }}
                 data={data?.properties || []}
                 defaultSortBy="identifier"
                 columns={propertyColumns}
                 page={page}
                 count={count}
-                pageSize={limit}
-                limit={limit.toString()}
+                pageSize={pageSize}
+                limit={pageSize.toString()}
                 isLoading={isPending}
-                setLimit={handleSetLimit}
                 isNavigate={true}
-                onPageChange={e => handleSetPage('page' in e ? e.page : page)}
+                setLimit={setPageSize}
+                onPageChange={e => setPage('page' in e ? e.page : page)}
                 path="/properties/"
               />
             )}
@@ -107,7 +111,7 @@ const PropertyList = () => {
         </Box>
       </Container>
       <Drawer header={t('filter')} open={open} onClose={onClose} id="key_filters">
-        <PropertyListFilters status={status} setStatus={setStatus} onFilterChange={() => handleSetPage(1)} />
+        <PropertyListFilters />
       </Drawer>
     </>
   )
@@ -115,4 +119,5 @@ const PropertyList = () => {
 
 export const Route = createFileRoute('/properties')({
   component: PropertyList,
+  validateSearch: search => searchPropertySchema.parse(search),
 })

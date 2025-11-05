@@ -1,34 +1,22 @@
 import { useTranslation } from '@roar/locales'
 import { Button, Checkbox, Flex, Text, useCheckboxGroup, UseCheckboxGroupProps } from '@roar/ui'
-import { useEffect } from 'react'
 
-import { useTableFilters } from '@/hooks'
+import { useCylinderTable } from '@/utils/table-hooks/use-cylinders-table'
 
-type CylinderListFiltersProps = {
-  status?: string[]
-  setStatus: (value: string[]) => void
-  onFilterChange: () => void
-}
-
-export const CylinderListFilters = ({ status = [], setStatus, onFilterChange }: CylinderListFiltersProps) => {
+export const CylinderListFilters = () => {
   const { t } = useTranslation(['cylinders', 'translation'])
+
+  const {
+    data: { statuses },
+    setStatusesFilter,
+  } = useCylinderTable()
+
   const { getItemProps: getStatusCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
-    defaultValue: status,
-    onValueChange: (value: string[]) => {
-      setStatus(value)
-      onFilterChange()
-    },
+    defaultValue: statuses,
+    onValueChange: setStatusesFilter,
   })
 
-  const handleClearFilters = () => {
-    setStatus([])
-  }
-
-  const { handleSearch } = useTableFilters({ status })
-
-  useEffect(() => {
-    handleSearch()
-  }, [status])
+  const handleClearFilters = () => setStatusesFilter([])
 
   return (
     <Flex direction="column" h="full">

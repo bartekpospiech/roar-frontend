@@ -18,21 +18,30 @@ type SearchFormProps = {
   }[]
   titleMenuList?: string
   onFilterClick?: () => void
+  onSearchChange: (search: { key: string; value: string }[]) => void
+  activeSearch: { key: string; value: string }[]
 }
 
-export const SearchForm = ({ isIcon, options = [], isFilter = false, isDropdown, onFilterClick }: SearchFormProps) => {
+export const SearchForm = ({
+  isIcon,
+  options = [],
+  isFilter = false,
+  isDropdown,
+  onFilterClick,
+  onSearchChange,
+  activeSearch,
+}: SearchFormProps) => {
   const { t } = useTranslation()
   const {
     searchValue,
     setSearchValue,
-    searchForm,
     selectedAttribute,
     handleSearch,
     handleSearchValue,
     handleAttributeChange,
     handleClearTag,
     handleClearAllTags,
-  } = useSearchForm({ options })
+  } = useSearchForm({ options, onSearchChange, activeSearch })
 
   const searchFormDisabled = useMemo(() => options.find(option => option.isDisabled === false), [options])
 
@@ -108,15 +117,15 @@ export const SearchForm = ({ isIcon, options = [], isFilter = false, isDropdown,
       </Stack>
 
       <Wrap mt={6} gap={2} align="center" position="relative" zIndex={1}>
-        {searchForm.length > 0 && <Text>{t('searches')}: </Text>}
-        {searchForm.map(tag => (
-          <Box key={tag}>
-            <Tag closable onClose={() => handleClearTag(tag)}>
-              {tag}
+        {activeSearch.length > 0 && <Text>{t('searches')}: </Text>}
+        {activeSearch.map(t => (
+          <Box key={t.key}>
+            <Tag closable onClose={() => handleClearTag(t.key)}>
+              {t.key}: {t.value}
             </Tag>
           </Box>
         ))}
-        {searchForm.length > 0 && (
+        {activeSearch.length > 0 && (
           <Button onClick={handleClearAllTags} variant="link">
             <Text>{t('clear_all')}</Text>
           </Button>

@@ -1,40 +1,27 @@
 import { useTranslation } from '@roar/locales'
 import { Button, Checkbox, Flex, Text, useCheckboxGroup, UseCheckboxGroupProps } from '@roar/ui'
-import { useEffect } from 'react'
 
-import { useTableFilters } from '@/hooks'
-
-type PropertyListFiltersProps = {
-  status?: string[]
-  setStatus: (value: string[]) => void
-  onFilterChange: () => void
-}
+import { usePropertyTable } from '@/utils/table-hooks/use-property-table'
 
 const statusCheckboxes = [
   { value: 'IN_STOCK', label: 'in_stock' },
   { value: 'HANDED_OUT', label: 'handed_out' },
 ]
 
-export const PropertyListFilters = ({ status = [], setStatus, onFilterChange }: PropertyListFiltersProps) => {
+export const PropertyListFilters = () => {
   const { t } = useTranslation(['properties', 'translation'])
+
+  const {
+    data: { status },
+    setStatusFilter,
+  } = usePropertyTable()
 
   const { getItemProps: getStatusCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
     defaultValue: status,
-    onValueChange: (value: string[]) => {
-      setStatus(value)
-      onFilterChange()
-    },
+    onValueChange: setStatusFilter,
   })
 
-  const handleClearFilters = () => {
-    setStatus([])
-  }
-
-  const { handleSearch } = useTableFilters({ status })
-
-  useEffect(() => {
-    handleSearch()
-  }, [status])
+  const handleClearFilters = () => setStatusFilter([])
 
   return (
     <Flex direction="column" h="full">

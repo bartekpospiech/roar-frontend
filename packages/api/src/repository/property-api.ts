@@ -3,15 +3,7 @@ import { propertyListUrl, propertyUrl, resendEmailUrl } from '../constants'
 
 import { request } from '../utils'
 import { Methods, PropertyDetails, PropertyDetailsUpdateRequest, SearchPropertyResponse } from '../types'
-
-type PropertyListRequest = {
-  limit: number
-  page: number
-  sortByFilter: string
-  sortOrderFilter: string
-  statusFilter: string[]
-  searchForm?: Record<string, string>
-}
+import { SearchProperty } from '../schemas'
 
 type PropertyListResponse = SearchPropertyResponse & {
   headers: {
@@ -26,27 +18,19 @@ type PropertyDetailsResponse = PropertyDetails & {
 }
 
 export const fetchPropertyList = async ({
-  limit,
-  page,
-  statusFilter,
-  sortByFilter,
-  sortOrderFilter,
-  searchForm,
-}: PropertyListRequest): Promise<PropertyListResponse> =>
+  params: { pageSize, sortBy, sortOrder, page },
+  data,
+}: SearchProperty): Promise<PropertyListResponse> =>
   await request<unknown, PropertyListResponse>({
     method: Methods.post,
     url: propertyListUrl(),
     params: {
-      'max-pages': 2000,
-      'page-size': limit,
-      page: page,
-      'sort-by': sortByFilter,
-      'sort-order': sortOrderFilter,
+      'page-size': pageSize,
+      'sort-by': sortBy,
+      'sort-order': sortOrder,
+      page,
     },
-    data: {
-      status: statusFilter,
-      ...searchForm,
-    },
+    data,
     withCredentials: true,
     headers: {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),

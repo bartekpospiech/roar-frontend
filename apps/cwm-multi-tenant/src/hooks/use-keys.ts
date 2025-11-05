@@ -1,44 +1,24 @@
-import { editKey, fetchKey, fetchKeyList, KeyUpdate, reportKeyBroken, reportKeyFound, shouldRetry } from '@roar/api'
+import {
+  editKey,
+  fetchKey,
+  fetchKeyList,
+  KeyUpdate,
+  reportKeyBroken,
+  reportKeyFound,
+  SearchKeys,
+  shouldRetry,
+} from '@roar/api'
 import { useTranslation } from '@roar/locales'
 import { toaster } from '@roar/ui'
-import { getEditKeyError, getReportKeyBrokenError, getReportKeyFoundError, transformArrayToObject } from '@roar/utils'
+import { getEditKeyError, getReportKeyBrokenError, getReportKeyFoundError } from '@roar/utils'
 import { useMutation, useQuery, useSuspenseQuery } from '@tanstack/react-query'
-import { useAtomValue } from 'jotai'
-
-import { searchFormState } from '@/store'
 
 import { queryKeys } from './keys'
 
-export const useKeys = ({
-  limit,
-  page,
-  sortByFilter,
-  sortOrderFilter,
-  typeFilter,
-  statusFilter,
-}: {
-  limit: number
-  page: number
-  sortByFilter: string
-  sortOrderFilter: string
-  typeFilter: string[]
-  statusFilter: string[]
-}) => {
-  const searchForm = useAtomValue(searchFormState)
-
+export const useKeys = ({ params, data: searchData }: SearchKeys) => {
   const { data, error, isError, isSuccess, isPending } = useQuery({
-    queryFn: () =>
-      fetchKeyList({
-        limit,
-        page,
-        sortByFilter,
-        sortOrderFilter,
-        typeFilter,
-        statusFilter,
-        searchForm: transformArrayToObject(searchForm),
-      }),
-    queryKey: [queryKeys.KEYS_LIST, [page, limit, sortByFilter, sortOrderFilter, typeFilter, statusFilter, searchForm]],
-    enabled: !!page && !!limit && !!sortByFilter && !!sortOrderFilter && !!typeFilter && !!statusFilter,
+    queryFn: () => fetchKeyList({ params, data: searchData }),
+    queryKey: [queryKeys.KEYS_LIST, params, searchData],
   })
 
   const count = data?.headers['x-total-count'] ?? 0

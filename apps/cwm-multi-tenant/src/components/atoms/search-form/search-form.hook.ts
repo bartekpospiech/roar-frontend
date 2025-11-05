@@ -1,11 +1,10 @@
 import { useTranslation } from '@roar/locales'
 import { useLocation } from '@tanstack/react-router'
-import { useAtom } from 'jotai'
 import { ChangeEvent, useEffect, useState } from 'react'
 
-import { searchFormState } from '@/store'
-
 type useSearchFormProps = {
+  onSearchChange: (search: { key: string; value: string }[]) => void
+  activeSearch: { key: string; value: string }[]
   options?: {
     label: string
     id: string
@@ -14,13 +13,12 @@ type useSearchFormProps = {
   }[]
 }
 
-export const useSearchForm = ({ options = [] }: useSearchFormProps) => {
+export const useSearchForm = ({ options = [], onSearchChange, activeSearch }: useSearchFormProps) => {
   const { pathname } = useLocation()
   const { t } = useTranslation()
 
   const [searchValue, setSearchValue] = useState<string>('')
   const [selectedAttribute, setSelectedAttribute] = useState<string>('')
-  const [searchForm, setSearchForm] = useAtom(searchFormState)
 
   useEffect(() => {
     if (options && options.length > 0) {
@@ -29,19 +27,19 @@ export const useSearchForm = ({ options = [] }: useSearchFormProps) => {
   }, [options])
 
   useEffect(() => {
-    if (searchForm.length > 0) {
-      setSearchForm([])
+    if (activeSearch.length > 0) {
+      onSearchChange([])
     }
   }, [pathname])
 
   const handleSearch = () => {
     if (searchValue.trim() !== '') {
-      setSearchForm([...searchForm, `${selectedAttribute.toLocaleLowerCase()}:${searchValue}`])
+      onSearchChange([...activeSearch, { key: selectedAttribute.toUpperCase(), value: searchValue }])
     }
     setSearchValue('')
   }
 
-  const handleAttributeChange = (value: string | string[]) => {
+  const handleAttributeChange = (value: string) => {
     setSelectedAttribute(value.toLocaleString().toLowerCase() as string)
   }
 
@@ -49,21 +47,21 @@ export const useSearchForm = ({ options = [] }: useSearchFormProps) => {
     setSearchValue(event.target.value)
   }
 
-  const handleClearTag = (tag: string) => {
-    const updatedSearchForm = searchForm.filter(t => t !== tag)
-    setSearchForm(updatedSearchForm)
+  const handleClearTag = (key: string) => {
+    const updatedSearchForm = activeSearch.filter(t => t.key !== key)
+    onSearchChange(updatedSearchForm)
     setSearchValue('')
   }
 
   const handleClearAllTags = () => {
-    setSearchForm([])
+    onSearchChange([])
     setSearchValue('')
   }
 
   return {
     setSearchValue,
     searchValue,
-    searchForm,
+    activeSearch,
     selectedAttribute,
     handleSearch,
     handleSearchValue,

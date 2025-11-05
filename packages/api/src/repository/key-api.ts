@@ -1,17 +1,8 @@
 import { keyListUrl, keyUrl, reportKeyBrokenUrl, reportKeyFoundUrl } from '../constants'
 
 import { request } from '../utils'
-import { DynamicKey, KeyDetails, KeyUpdate, Methods, SearchKeysRequest, SearchKeysResponse } from '../types'
-
-type KeyListRequest = {
-  limit: number
-  page: number
-  sortByFilter: string
-  sortOrderFilter: string
-  typeFilter: string[]
-  statusFilter: string[]
-  searchForm?: SearchKeysRequest
-}
+import { DynamicKey, KeyDetails, KeyUpdate, Methods, SearchKeysResponse } from '../types'
+import { SearchKeys } from '../schemas'
 
 type KeyDetailsResponse = KeyDetails &
   DynamicKey & {
@@ -27,29 +18,19 @@ type KeyListResponse = SearchKeysResponse & {
 }
 
 export const fetchKeyList = async ({
-  limit,
-  page,
-  typeFilter,
-  statusFilter,
-  sortByFilter,
-  sortOrderFilter,
-  searchForm,
-}: KeyListRequest): Promise<KeyListResponse> =>
+  params: { pageSize, sortBy, sortOrder, page },
+  data,
+}: SearchKeys): Promise<KeyListResponse> =>
   await request<unknown, KeyListResponse>({
     method: Methods.post,
     url: keyListUrl(),
     params: {
-      'max-pages': 2000,
-      'page-size': limit,
-      page: page,
-      'sort-by': sortByFilter,
-      'sort-order': sortOrderFilter,
+      'page-size': pageSize,
+      'sort-by': sortBy,
+      'sort-order': sortOrder,
+      page,
     },
-    data: {
-      types: typeFilter,
-      statuses: statusFilter,
-      ...searchForm,
-    },
+    data,
     withCredentials: true,
     headers: {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),

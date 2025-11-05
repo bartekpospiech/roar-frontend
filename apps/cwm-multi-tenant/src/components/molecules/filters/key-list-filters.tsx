@@ -1,16 +1,7 @@
 import { useTranslation } from '@roar/locales'
 import { Button, Checkbox, Flex, Text, useCheckboxGroup, UseCheckboxGroupProps } from '@roar/ui'
-import { useEffect } from 'react'
 
-import { useTableFilters } from '@/hooks'
-
-type KeyListFiltersProps = {
-  status: string[]
-  type: string[]
-  setStatus: (status: string[]) => void
-  setType: (type: string[]) => void
-  onFilterChange: () => void
-}
+import { useKeysTable } from '@/utils/table-hooks/use-keys-table'
 
 const typeCheckboxes = [
   { value: 'DYNAMIC', label: 'dynamic' },
@@ -24,35 +15,29 @@ const statusCheckboxes = [
   { value: 'HANDED_OUT', label: 'handed_out' },
 ]
 
-export const KeyListFilters = ({ status, type, setStatus, setType, onFilterChange }: KeyListFiltersProps) => {
+export const KeyListFilters = () => {
   const { t } = useTranslation(['keys', 'translation'])
 
+  const {
+    data: { statuses, types },
+    setStatusesFilter,
+    setTypesFilter,
+  } = useKeysTable()
+
   const { getItemProps: getStatusCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
-    defaultValue: status,
-    onValueChange: (value: string[]) => {
-      setStatus(value)
-      onFilterChange()
-    },
+    defaultValue: statuses,
+    onValueChange: setStatusesFilter,
   })
 
   const { getItemProps: getTypeCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
-    defaultValue: type,
-    onValueChange: (value: string[]) => {
-      setType(value)
-      onFilterChange()
-    },
+    defaultValue: types,
+    onValueChange: setTypesFilter,
   })
 
   const handleClearFilters = () => {
-    setStatus([])
-    setType([])
+    setStatusesFilter([])
+    setTypesFilter([])
   }
-
-  const { handleSearch } = useTableFilters({ type, status })
-
-  useEffect(() => {
-    handleSearch()
-  }, [type, status])
 
   return (
     <Flex direction="column" h="full">

@@ -1,0 +1,27 @@
+export enum KeyColumn {
+  TYPE = 'TYPE',
+  MARKING = 'MARKING',
+  NAME = 'NAME',
+  STATUS = 'STATUS',
+  HANDED_OUT = 'HANDED_OUT',
+  PENDING_UPDATE = 'PENDING_UPDATE',
+}
+
+export enum CylinderColumn {
+  TYPE = 'TYPE',
+  MARKING = 'MARKING',
+  NAME = 'NAME',
+  LOCATION = 'LOCATION',
+  GROUP = 'GROUP',
+  STATUS = 'STATUS',
+  PENDING_UPDATE = 'PENDING_UPDATE',
+}
+
+export enum PropertyColumn {
+  IDENTIFIER = 'IDENTIFIER',
+  NAME = 'NAME',
+  LOCATION = 'LOCATION',
+  STREET = 'STREET',
+  ZIP_CODE = 'ZIP_CODE',
+  STATUS = 'STATUS',
+}
