@@ -1,6 +1,6 @@
 import { Factory } from 'fishery'
 
-import { localPdBasicMock, localPdExtendedMock } from './constants'
+import { localPdBasicMock, localPdExtendedMock } from '../constants'
 
 class LocalPdFactory extends Factory<object> {
   basic() {

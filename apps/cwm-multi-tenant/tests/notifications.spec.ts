@@ -12,8 +12,7 @@ import {
   systemLocked,
   systemLockScheduled,
   systemSessionMock,
-} from '@/mocks'
-
+} from '@roar/mocks'
 const DASHBOARD_URL = './landlord/dashboard/'
 
 test.beforeEach(async ({ context }) => {

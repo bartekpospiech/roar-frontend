@@ -1,6 +1,5 @@
 import { expect, test } from '@playwright/test'
-
-import { basicInfoMock, cookieAuthenticated, notificationMock, systemSessionMock } from '@/mocks'
+import { basicInfoMock, cookieAuthenticated, notificationMock, systemSessionMock } from '@roar/mocks'
 
 test.beforeEach(async ({ context }) => {
   await context.route('*/**/notifications', async route => route.fulfill({ json: notificationMock }))

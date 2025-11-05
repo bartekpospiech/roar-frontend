@@ -27,6 +27,7 @@ export * from './system-settings-edit-header/system-settings-edit-header'
 export * from './system-edit-tab/system-edit-tab'
 export * from './system-tab/system-tab'
 export * from './topbar/topbar'
+export * from './keyholder-information-tab/keyholder-information-tab'
 
 // forms
 export * from './forms/cylinder-edit-form/cylinder-edit.form'

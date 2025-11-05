@@ -6,6 +6,7 @@
     "prepare:version": "node version.js",
     "build": "npm run prepare:version && turbo build",
     "dev": "npm run prepare:version && turbo dev",
+    "dev:msw": "npm run prepare:version && turbo dev:msw",
     "lint": "turbo lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\" --cache --cache-location node_modules/.cache/.prettier-cache --cache-strategy metadata",
     "test": "turbo test",
