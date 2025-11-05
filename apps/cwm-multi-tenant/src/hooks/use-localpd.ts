@@ -1,11 +1,11 @@
 import { fetchLocalPDBasicInfo, fetchLocalPDExtendedInfo, intiateLocalPDExtendedInfo } from '@roar/api'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query'
 import debounce from 'lodash.debounce'
 
 import { mutationKeys, queryKeys } from './keys'
 
 export const useLocalPD = () => {
-  const { data, error, status, isError, refetch, isSuccess, isPending } = useQuery({
+  const { data, error, status, isError, refetch, isSuccess, isPending } = useSuspenseQuery({
     queryFn: fetchLocalPDBasicInfo,
     queryKey: [queryKeys.LOCALPD],
     staleTime: 0,

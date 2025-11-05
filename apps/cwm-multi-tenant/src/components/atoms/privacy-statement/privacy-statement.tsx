@@ -1,6 +1,6 @@
-import { Container, Heading, Link, Stack, Text } from '@roar/ui'
+import { chakra, Container, Heading, Stack, Text } from '@roar/ui'
 
-const PrivacyStatement = () => {
+export const PrivacyStatement = () => {
   return (
     <Container mt={10}>
       <Stack gap={6}>
@@ -99,29 +99,39 @@ const PrivacyStatement = () => {
           data controller, but you also have the right to lodge a complaint with the Data Protection Authority of your
           country: <br /> • If you are in the UK, you can refer your complaint to the Information Commissioner’s Office
           at{' '}
-          <Link href="https://ico.org.uk/" isExternal color="primary.light" target="_blank">
+          <chakra.a href="https://ico.org.uk/" color="primary.light" target="_blank" rel="noopener noreferrer">
             Information Commissioner's Office (ICO)
-          </Link>
+          </chakra.a>
           <br />• If you are in Switzerland, you can refer your complaint to the Federal Data Protection and Information
           Commissioner at{' '}
-          <Link href="https://www.edoeb.admin.ch/en" isExternal color="primary.light" target="_blank">
+          <chakra.a
+            href="https://www.edoeb.admin.ch/en"
+            color="primary.light"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Startseite (admin.ch){' '}
-          </Link>
+          </chakra.a>
           <br />• If you are in another country within the EU, please refer to the list of regulators for contact
           details which can be found at{' '}
-          <Link
+          <chakra.a
             href="https://www.edpb.europa.eu/about-edpb/about-edpb/members_en"
-            isExternal
+            rel="noopener noreferrer"
             color="primary.light"
             target="_blank"
           >
             Our Members | European Data Protection Board (europa.eu).
-          </Link>
+          </chakra.a>
           <br />
           Questions to ASSA ABLOY can be directed to{' '}
-          <Link href="mailto:gc.privacy@assaabloy.com" isExternal color="primary.light">
+          <chakra.a
+            href="mailto:gc.privacy@assaabloy.com"
+            color="primary.light"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             gc.privacy@assaabloy.com
-          </Link>
+          </chakra.a>
           .
         </Text>
         <Text fontStyle="italic">How can we make changes to this privacy statement?</Text>
@@ -137,5 +147,3 @@ const PrivacyStatement = () => {
     </Container>
   )
 }
-
-export default PrivacyStatement

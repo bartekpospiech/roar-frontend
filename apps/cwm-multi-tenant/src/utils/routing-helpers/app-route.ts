@@ -4,19 +4,19 @@ export const AppRoute = {
   },
   CYLINDERS: {
     CYLINDER_LIST: '/cylinders',
-    CYLINDER: '/cylinders/:uuid',
+    CYLINDER: '/cylinder/$uuid',
   },
   DASHBOARD: '/dashboard',
   HAND_OUT_KEY: '/hand-out-key',
   HAND_IN_KEY: '/hand-in-key',
   KEYS: {
     KEY_LIST: '/keys',
-    KEY: '/keys/:uuid',
+    KEY: '/key/$uuid',
   },
   PRIVACY_STATEMENT: '/privacy-statement',
   PROPERTIES: {
     PROPERTY_LIST: '/properties',
-    PROPERTY: '/properties/:uuid',
+    PROPERTY: '/propertie/$uuid',
   },
   SYSTEM_SETTINGS: '/system-settings',
   USER: {

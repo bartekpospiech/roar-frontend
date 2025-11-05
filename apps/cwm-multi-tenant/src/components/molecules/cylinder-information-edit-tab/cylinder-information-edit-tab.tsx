@@ -1,6 +1,6 @@
 import { useTranslation } from '@roar/locales'
 import { Box, Spinner } from '@roar/ui'
-import { useParams } from 'react-router'
+import { useParams } from '@tanstack/react-router'
 
 import { CylinderEditForm } from '@/components'
 import { useEditCylinder, useSingleCylinder } from '@/hooks'

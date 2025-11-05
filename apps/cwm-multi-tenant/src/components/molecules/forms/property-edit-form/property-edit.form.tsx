@@ -5,9 +5,9 @@ import { PropertyIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Box, Button, Flex, Form, Heading, Input, Separator, Stack, Tag, Text, Tooltip } from '@roar/ui'
 import { formatLabel, variantMap } from '@roar/utils'
+import { useBlocker } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { useBlocker } from 'react-router'
 
 import { ConfirmationModal } from '@/components'
 

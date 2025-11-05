@@ -13,9 +13,9 @@ import {
   useTablePagination,
 } from '@roar/ui'
 import { propertySearchOptions } from '@roar/utils'
+import { createFileRoute, useSearch } from '@tanstack/react-router'
 import { useAtomValue } from 'jotai'
 import { useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router'
 
 import { EmptyState, PropertyListFilters, SearchForm } from '@/components'
 import { basePath } from '@/constants'
@@ -48,7 +48,7 @@ const PropertyList = () => {
     [t]
   )
 
-  const [searchParams] = useSearchParams()
+  const searchParams = useSearch({ from: '/properties' })
 
   const sortByFilter = searchParams.get('sort-by') || 'IDENTIFIER'
   const sortOrderFilter = searchParams.get('sort-order') || 'DESC'
@@ -113,4 +113,6 @@ const PropertyList = () => {
   )
 }
 
-export default PropertyList
+export const Route = createFileRoute('/properties')({
+  component: PropertyList,
+})

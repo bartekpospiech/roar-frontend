@@ -1,7 +1,7 @@
 import { useTranslation } from '@roar/locales'
 import { Box, Button, Icon, Popover, Stack, Text } from '@roar/ui'
+import { Link, useLocation } from '@tanstack/react-router'
 import { createElement, useEffect, useState } from 'react'
-import { NavLink, useLocation } from 'react-router'
 
 import { ProtectedComponent } from '@/components'
 
@@ -40,7 +40,7 @@ export const NavbarPopoverItem = ({ name, icon, paths }: NavbarComponentProps) =
         {paths.map(item =>
           'path' in item ? (
             <ProtectedComponent key={item.id} requiredPermissions={item.requiredPermissions}>
-              <NavLink key={item.id} to={item.path} id={item.id}>
+              <Link key={item.id} to={item.path} id={item.id}>
                 {({ isActive }) => (
                   <>
                     {isActive ? (
@@ -60,7 +60,7 @@ export const NavbarPopoverItem = ({ name, icon, paths }: NavbarComponentProps) =
                     )}
                   </>
                 )}
-              </NavLink>
+              </Link>
             </ProtectedComponent>
           ) : (
             <Box key={item.id}>
@@ -69,7 +69,7 @@ export const NavbarPopoverItem = ({ name, icon, paths }: NavbarComponentProps) =
               </Text>
               {item.subPaths.map(subItem => (
                 <ProtectedComponent key={subItem.id} requiredPermissions={subItem.requiredPermissions}>
-                  <NavLink key={subItem.id} to={subItem.path} id={subItem.id}>
+                  <Link key={subItem.id} to={subItem.path} id={subItem.id}>
                     {({ isActive }) => (
                       <>
                         {isActive ? (
@@ -89,7 +89,7 @@ export const NavbarPopoverItem = ({ name, icon, paths }: NavbarComponentProps) =
                         )}
                       </>
                     )}
-                  </NavLink>
+                  </Link>
                 </ProtectedComponent>
               ))}
             </Box>

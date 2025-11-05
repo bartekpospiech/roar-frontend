@@ -13,9 +13,9 @@ import {
   useTablePagination,
 } from '@roar/ui'
 import { cylinderSearchOptions } from '@roar/utils'
+import { createFileRoute, useSearch } from '@tanstack/react-router'
 import { useAtomValue } from 'jotai'
 import { useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router'
 
 import { CylinderListFilters, EmptyState, SearchForm } from '@/components'
 import { basePath } from '@/constants'
@@ -50,7 +50,7 @@ const CylinderList = () => {
     [i18n.language]
   )
 
-  const [searchParams] = useSearchParams()
+  const searchParams = useSearch({ from: '/cylinders' })
 
   const sortByFilter = searchParams.get('sort-by') || 'NAME'
   const sortOrderFilter = searchParams.get('sort-order') || 'DESC'
@@ -117,4 +117,6 @@ const CylinderList = () => {
   )
 }
 
-export default CylinderList
+export const Route = createFileRoute('/cylinders')({
+  component: CylinderList,
+})

@@ -14,18 +14,20 @@ import {
   Text,
 } from '@roar/ui'
 import { formatLabel, variantMap } from '@roar/utils'
-import { useParams } from 'react-router'
+import { useParams } from '@tanstack/react-router'
 
-import { requiredPermissions } from '@/app/routes'
 import { ProtectedComponent } from '@/components/atoms'
 import { useSingleCylinder } from '@/hooks'
+import { requiredPermissions } from '@/utils'
 
 type CylinderInformationTabProps = {
   onEnterClick: () => void
 }
 
 export const CylinderInformationTab = ({ onEnterClick: onEditClick }: CylinderInformationTabProps) => {
-  const { uuid } = useParams<{ uuid: string }>()
+  const { uuid } = useParams({
+    from: '/cylinder/$uuid',
+  })
   const { t } = useTranslation(['cylinders', 'translation'])
   if (!uuid) {
     return <div>Error: Cylinder UUID is required</div>

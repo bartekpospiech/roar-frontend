@@ -13,9 +13,9 @@ import {
   useTablePagination,
 } from '@roar/ui'
 import { keySearchOptions } from '@roar/utils'
+import { createFileRoute, useSearch } from '@tanstack/react-router'
 import { useAtomValue } from 'jotai'
 import { useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router'
 
 import { EmptyState, KeyListFilters, SearchForm } from '@/components'
 import { basePath } from '@/constants'
@@ -48,7 +48,7 @@ const KeyList = () => {
     [t]
   )
 
-  const [searchParams] = useSearchParams()
+  const searchParams = useSearch({ from: '/keys' })
 
   const sortByFilter = searchParams.get('sort-by') || 'MARKING'
   const sortOrderFilter = searchParams.get('sort-order') || 'DESC'
@@ -125,4 +125,6 @@ const KeyList = () => {
   )
 }
 
-export default KeyList
+export const Route = createFileRoute('/keys')({
+  component: KeyList,
+})

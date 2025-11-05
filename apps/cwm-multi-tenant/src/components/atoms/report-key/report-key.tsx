@@ -4,7 +4,7 @@ import { useTranslation } from '@roar/locales'
 import { Box, Button, Flex, Menu, Modal, Text, Tooltip } from '@roar/ui'
 import { useState } from 'react'
 
-import { requiredPermissions } from '@/app/routes'
+import { requiredPermissions } from '@/utils'
 
 import { ProtectedComponent } from '../protected-component/protected-component'
 

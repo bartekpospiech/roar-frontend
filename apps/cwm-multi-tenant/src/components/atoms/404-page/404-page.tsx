@@ -3,7 +3,7 @@ import { useTranslation } from '@roar/locales'
 import './404-page.css'
 import { basePath } from '@/constants'
 
-const NotFoundPage = () => {
+export const NotFoundPage = () => {
   const { t } = useTranslation()
   return (
     <div className="container">
@@ -18,5 +18,3 @@ const NotFoundPage = () => {
     </div>
   )
 }
-
-export default NotFoundPage

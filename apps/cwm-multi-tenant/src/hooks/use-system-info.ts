@@ -1,5 +1,5 @@
 import { fetchSystemSession, fetchSystemSettings } from '@roar/api'
-import { useQuery } from '@tanstack/react-query'
+import { useSuspenseQuery } from '@tanstack/react-query'
 import { useAtom } from 'jotai'
 import { useEffect, useMemo } from 'react'
 
@@ -10,7 +10,7 @@ import { queryKeys } from './keys'
 export const useSystemSession = () => {
   const [permissions, setPermissions] = useAtom(permissionStore)
   const [administrator, setAdministartor] = useAtom(administartorStore)
-  const { data, error, status, isError, isSuccess, isPending } = useQuery({
+  const { data, error, status, isError, isSuccess, isPending } = useSuspenseQuery({
     queryFn: fetchSystemSession,
     queryKey: [queryKeys.GET_SYSTEM_SESSION],
   })
@@ -31,7 +31,7 @@ export const useSystemSession = () => {
 }
 
 export const useSystemSettings = () => {
-  const { data, error, status, isError, isSuccess, isPending } = useQuery({
+  const { data, error, status, isError, isSuccess, isPending } = useSuspenseQuery({
     queryFn: fetchSystemSettings,
     queryKey: [queryKeys.GET_SYSTEM_SETTINGS],
   })

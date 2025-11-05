@@ -1,8 +1,8 @@
 import { ChevronDownIcon, ChevronUpIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Box, Button, CollapsibleContent, CollapsibleRoot, CollapsibleTrigger, Flex, Icon, Stack, Text } from '@roar/ui'
+import { Link } from '@tanstack/react-router'
 import { createElement } from 'react'
-import { NavLink } from 'react-router'
 
 import { ProtectedComponent } from '@/components'
 
@@ -29,12 +29,13 @@ export const NavbarItem = ({ name, icon, paths, isOpen, onToggle }: NavbarCompon
           )}
         </Button>
       </CollapsibleTrigger>
-      <CollapsibleContent>
+      <CollapsibleContent />
+      {isOpen && (
         <Stack gap={1} alignItems="stretch" ps="10" py="1">
           {paths.map(item =>
             'path' in item ? (
               <ProtectedComponent key={item.id} requiredPermissions={item.requiredPermissions}>
-                <NavLink to={item.path} id={item.id}>
+                <Link to={item.path} id={item.id}>
                   {({ isActive }) => (
                     <>
                       {isActive ? (
@@ -54,7 +55,7 @@ export const NavbarItem = ({ name, icon, paths, isOpen, onToggle }: NavbarCompon
                       )}
                     </>
                   )}
-                </NavLink>
+                </Link>
               </ProtectedComponent>
             ) : (
               <Box key={item.id} ml={-4}>
@@ -64,7 +65,7 @@ export const NavbarItem = ({ name, icon, paths, isOpen, onToggle }: NavbarCompon
                 <Stack gap={1} ps="4">
                   {item.subPaths.map(subItem => (
                     <ProtectedComponent key={subItem.id} requiredPermissions={subItem.requiredPermissions}>
-                      <NavLink key={subItem.id} to={subItem.path} id={subItem.id}>
+                      <Link key={subItem.id} to={subItem.path} id={subItem.id}>
                         {({ isActive }) => (
                           <>
                             {isActive ? (
@@ -84,7 +85,7 @@ export const NavbarItem = ({ name, icon, paths, isOpen, onToggle }: NavbarCompon
                             )}
                           </>
                         )}
-                      </NavLink>
+                      </Link>
                     </ProtectedComponent>
                   ))}
                 </Stack>
@@ -92,7 +93,7 @@ export const NavbarItem = ({ name, icon, paths, isOpen, onToggle }: NavbarCompon
             )
           )}
         </Stack>
-      </CollapsibleContent>
+      )}
     </CollapsibleRoot>
   )
 }

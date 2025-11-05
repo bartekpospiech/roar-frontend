@@ -1,10 +1,10 @@
 import { fetchGlobalNotifications } from '@roar/api'
-import { useQuery } from '@tanstack/react-query'
+import { useSuspenseQuery } from '@tanstack/react-query'
 
 import { queryKeys } from './keys'
 
 export const useNotifications = () => {
-  const { data, error, isLoading } = useQuery({
+  const { data, error, isLoading } = useSuspenseQuery({
     queryFn: fetchGlobalNotifications,
     queryKey: [queryKeys.NOTIFICATIONS],
   })

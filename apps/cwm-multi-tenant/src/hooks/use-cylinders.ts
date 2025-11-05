@@ -2,10 +2,10 @@ import { CylinderDetailsUpdate, editCylinder, fetchCylinder, fetchCylinderList, 
 import { useTranslation } from '@roar/locales'
 import { toaster } from '@roar/ui'
 import { getEditCylinderError, transformArrayToObject } from '@roar/utils'
-import { useMutation, useQuery } from '@tanstack/react-query'
-import { useAtomValue, useSetAtom } from 'jotai'
+import { useMutation, useQuery, useSuspenseQuery } from '@tanstack/react-query'
+import { useAtomValue } from 'jotai'
 
-import { searchFormState, singleCylinder } from '@/store'
+import { searchFormState } from '@/store'
 
 import { queryKeys } from './keys'
 
@@ -56,17 +56,11 @@ export const useSingleCylinder = ({
   uuid: string
   refetchOnWindowFocus?: boolean
 }) => {
-  const setSingleCylinder = useSetAtom(singleCylinder)
-  const { data, error, status, isError, isSuccess, isPending, refetch } = useQuery({
+  const { data, error, status, isError, isSuccess, isPending, refetch } = useSuspenseQuery({
     queryFn: () => fetchCylinder({ uuid }),
     queryKey: [queryKeys.CYLINDER, uuid],
     refetchOnWindowFocus,
   })
-
-  if (data && isSuccess) {
-    setSingleCylinder(data)
-  }
-
   const etag = data?.headers.etag
 
   return { data, error, status, isError, isSuccess, isPending, etag, refetch }
