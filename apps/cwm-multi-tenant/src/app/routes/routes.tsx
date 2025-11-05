@@ -17,6 +17,7 @@ const Cylinder = lazy(() => import('../views/cylinder'))
 const LandingPage = lazy(() => import('../views/landing-page'))
 const Login = lazy(() => import('../views/login'))
 const Key = lazy(() => import('../views/key'))
+const Keyholder = lazy(() => import('../views/keyholder'))
 const KeyList = lazy(() => import('../views/key-list'))
 const Property = lazy(() => import('../views/property'))
 const PrivacyStatement = lazy(() => import('../views/privacy-statement'))
@@ -54,6 +55,11 @@ export const App = () => {
             path={AppRoute.KEYS.KEY}
             element={<ProtectedRoute component={<Key />} requiredPermissions={requiredPermissions.KEY} />}
             lazy={() => import('../views/key').then(module => ({ Component: module.default }))}
+          />
+          <Route
+            path={AppRoute.KEYHOLDER_DETAILS}
+            element={<ProtectedRoute component={<Keyholder />} requiredPermissions={requiredPermissions.EMPLOYEE} />}
+            lazy={() => import('../views/keyholder').then(module => ({ Component: module.default }))}
           />
           <Route
             path={AppRoute.CYLINDERS.CYLINDER_LIST}

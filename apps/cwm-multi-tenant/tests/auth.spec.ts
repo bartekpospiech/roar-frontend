@@ -1,6 +1,6 @@
 import { test as base, expect } from '@playwright/test'
 
-import { systemInfoMock } from '@/mocks'
+import { systemInfoMock } from '@roar/mocks'
 
 import { AuthDetails } from './pom'
 

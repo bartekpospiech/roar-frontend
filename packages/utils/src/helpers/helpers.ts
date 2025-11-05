@@ -135,3 +135,6 @@ export function formatDate(dateString: string) {
 export const capitalizeFirstLetter = (string: string) => {
   return string.charAt(0).toUpperCase() + string.slice(1)
 }
+
+export const noPropertyTextStyle = (property?: unknown) =>
+  property ? {} : { fontStyle: 'italic', color: 'blackAlpha.600' }

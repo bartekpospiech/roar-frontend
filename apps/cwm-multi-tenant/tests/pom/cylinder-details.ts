@@ -1,6 +1,6 @@
 import { Locator, Page } from '@playwright/test'
 
-import { cylinderDetailsMock } from '@/mocks'
+import { cylinderDetailsMock } from '@roar/mocks'
 
 type EditInputFields = { name?: string; location?: string; lengthSideA?: string; lengthSideB?: string }
 

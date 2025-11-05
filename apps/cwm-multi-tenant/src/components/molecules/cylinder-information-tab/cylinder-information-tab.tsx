@@ -13,7 +13,7 @@ import {
   Tag,
   Text,
 } from '@roar/ui'
-import { formatLabel, variantMap } from '@roar/utils'
+import { formatLabel, noPropertyTextStyle, variantMap } from '@roar/utils'
 import { useParams } from 'react-router'
 
 import { requiredPermissions } from '@/app/routes'
@@ -112,7 +112,7 @@ export const CylinderInformationTab = ({ onEnterClick: onEditClick }: CylinderIn
               <Heading fontSize="sm" mb={2} fontWeight="800">
                 {t('cylinder_model')}
               </Heading>
-              <Text fontSize="sm" mb={4}>
+              <Text fontSize="sm" mb={4} {...noPropertyTextStyle(data.lengthSideB)}>
                 {data.cylinderModel || t('not_specified')}
               </Text>
             </Flex>
@@ -143,7 +143,13 @@ export const CylinderInformationTab = ({ onEnterClick: onEditClick }: CylinderIn
                 <Heading fontSize="sm" mb={2}>
                   {t('length')}
                 </Heading>
-                <Text fontSize="sm" mb={4} wordBreak="break-all" overflowWrap="break-word">
+                <Text
+                  fontSize="sm"
+                  mb={4}
+                  wordBreak="break-all"
+                  overflowWrap="break-word"
+                  {...noPropertyTextStyle(data.lengthSideB)}
+                >
                   {data.lengthSideA || t('not_specified')}
                 </Text>
               </Box>
@@ -173,7 +179,13 @@ export const CylinderInformationTab = ({ onEnterClick: onEditClick }: CylinderIn
                 <Heading fontSize="sm" mb={2}>
                   {t('length')}
                 </Heading>
-                <Text fontSize="sm" mb={4} wordBreak="break-all" overflowWrap="break-word">
+                <Text
+                  fontSize="sm"
+                  mb={4}
+                  wordBreak="break-all"
+                  overflowWrap="break-word"
+                  {...noPropertyTextStyle(data.lengthSideB)}
+                >
                   {data.lengthSideB || t('not_specified')}
                 </Text>
               </Box>
@@ -219,13 +231,19 @@ export const CylinderInformationTab = ({ onEnterClick: onEditClick }: CylinderIn
               <Heading fontSize="sm" mb={2}>
                 {t('cylinder_model')}
               </Heading>
-              <Text fontSize="sm" mb={4}>
+              <Text fontSize="sm" mb={4} {...noPropertyTextStyle(data.cylinderModel)}>
                 {data.cylinderModel || t('not_specified')}
               </Text>
               <Heading fontSize="sm" mb={2}>
                 {t('length')}
               </Heading>
-              <Text fontSize="sm" mb={4} wordBreak="break-all" overflowWrap="break-word">
+              <Text
+                fontSize="sm"
+                mb={4}
+                wordBreak="break-all"
+                overflowWrap="break-word"
+                {...noPropertyTextStyle(data.lengthSideA)}
+              >
                 {data.lengthSideA || t('not_specified')}
               </Text>
             </Flex>

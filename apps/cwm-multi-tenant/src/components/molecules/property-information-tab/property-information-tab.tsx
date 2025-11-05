@@ -1,7 +1,7 @@
 import { EditIcon, PropertyIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Box, Button, Flex, Heading, Separator, Spinner, Stack, Tag, Text } from '@roar/ui'
-import { formatLabel, variantMap } from '@roar/utils'
+import { formatLabel, noPropertyTextStyle, variantMap } from '@roar/utils'
 import { useParams } from 'react-router'
 
 import { requiredPermissions } from '@/app/routes'
@@ -119,7 +119,7 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
             <Heading fontSize="sm" mb={2}>
               {t('email')}
             </Heading>
-            <Text fontSize="md" mb={4}>
+            <Text fontSize="md" mb={4} {...noPropertyTextStyle(data.email)}>
               {data.email || 'No email'}
             </Text>
             <ProtectedComponent requiredPermissions={requiredPermissions.TENANT_ONBOARDING}>
@@ -148,13 +148,24 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
             <Heading fontSize="sm" mb={2}>
               {t('property_details.location')}
             </Heading>
-            <Text fontSize="md" mb={4} wordBreak="break-all" overflowWrap="break-word">
+            <Text
+              fontSize="md"
+              mb={4}
+              wordBreak="break-all"
+              overflowWrap="break-word"
+              {...noPropertyTextStyle(data.location)}
+            >
               {data.location || 'No location'}
             </Text>
             <Heading fontSize="sm" mb={2}>
               {t('property_details.other_information')}
             </Heading>
-            <Text mb={4} wordBreak="break-all" overflowWrap="break-word">
+            <Text
+              mb={4}
+              wordBreak="break-all"
+              overflowWrap="break-word"
+              {...noPropertyTextStyle(data.otherInformation)}
+            >
               {data.otherInformation || 'No other information'}
             </Text>
           </Flex>

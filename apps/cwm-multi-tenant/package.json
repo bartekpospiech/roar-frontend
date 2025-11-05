@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:msw": "vite --mode msw",
     "build": "vite build",
     "lint": "eslint . --fix --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
@@ -19,6 +20,7 @@
     "@roar/locales": "*",
     "@roar/ui": "*",
     "@roar/utils": "*",
+    "@roar/mocks": "*",
     "@tanstack/react-query": "^5.90.2",
     "@tanstack/react-query-devtools": "^5.90.2",
     "date-fns": "^4.1.0",

@@ -1,6 +1,6 @@
 import { Factory } from 'fishery'
 
-import { propertyDetailsMock } from './constants'
+import { propertyDetailsMock } from '../constants'
 
 class PropertyFactory extends Factory<object> {
   email(email: string | null) {
