@@ -1,9 +1,9 @@
 import i18n from '@roar/locales/src/i18n'
 import { Tag, Text } from '@roar/ui'
-import { formatLabel, variantMap } from '@roar/utils'
+import { variantMap } from '@roar/utils'
 
-export const propertyIdentifierColumn = {
-  header: i18n.t('identifier', { ns: 'properties' }),
+export const propertyIdentifierColumn = (t: typeof i18n.t) => ({
+  header: t('identifier'),
   accessorKey: 'identifier',
   id: 'identifier',
   cell: ({ getValue }: { getValue: () => string }) => (
@@ -11,10 +11,10 @@ export const propertyIdentifierColumn = {
       {getValue()}
     </Text>
   ),
-}
+})
 
-export const propertyNameColumn = {
-  header: i18n.t('name', { ns: 'properties' }),
+export const propertyNameColumn = (t: typeof i18n.t) => ({
+  header: t('name'),
   accessorKey: 'name',
   id: 'name',
   cell: ({ getValue }: { getValue: () => string }) => (
@@ -22,10 +22,10 @@ export const propertyNameColumn = {
       {getValue()}
     </Text>
   ),
-}
+})
 
-export const propertyLocationColumn = {
-  header: i18n.t('property_details.location', { ns: 'properties' }),
+export const propertyLocationColumn = (t: typeof i18n.t) => ({
+  header: t('property_details.location'),
   accessorKey: 'location',
   id: 'location',
   cell: ({ getValue }: { getValue: () => string }) => (
@@ -33,10 +33,10 @@ export const propertyLocationColumn = {
       {getValue()}
     </Text>
   ),
-}
+})
 
-export const propertyStreetColumn = {
-  header: i18n.t('property_details.street', { ns: 'properties' }),
+export const propertyStreetColumn = (t: typeof i18n.t) => ({
+  header: t('property_details.street'),
   accessorKey: 'address.street',
   id: 'street',
   cell: ({ getValue }: { getValue: () => string }) => (
@@ -44,10 +44,10 @@ export const propertyStreetColumn = {
       {getValue()}
     </Text>
   ),
-}
+})
 
-export const propertyZipCodeColumn = {
-  header: i18n.t('property_details.zip_code', { ns: 'properties' }),
+export const propertyZipCodeColumn = (t: typeof i18n.t) => ({
+  header: t('property_details.zip_code'),
   accessorKey: 'address.zipCode',
   id: 'zip_code',
   cell: ({ getValue }: { getValue: () => string }) => (
@@ -55,19 +55,19 @@ export const propertyZipCodeColumn = {
       {getValue()}
     </Text>
   ),
-}
+})
 
-export const propertyStatusColumn = {
-  header: i18n.t('status', { ns: 'properties' }),
+export const propertyStatusColumn = (t: typeof i18n.t) => ({
+  header: t('status'),
   accessorKey: 'status',
   id: 'status',
   cell: ({ getValue }: { getValue: () => string }) => {
     const value = getValue() as string
     return (
       <Tag size="sm" fontWeight="bold" variant={variantMap[value] || 'gray'} w="max-content">
-        {formatLabel(value)}
+        {t(value)}
       </Tag>
     )
   },
   enableSorting: false,
-}
+})

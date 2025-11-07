@@ -7,7 +7,7 @@ import { NotFound } from '@/components'
 import { keysProperty } from './property-keys-dummy'
 
 export const PropertyKeysTab = () => {
-  const { t } = useTranslation('properties')
+  const { t } = useTranslation()
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const keysColumns = useMemo<ColumnDef<any, any>[]>(

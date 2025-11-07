@@ -17,7 +17,7 @@ import {
 } from '@/utils'
 
 export const PropertyCylindersTab = () => {
-  const { t, i18n } = useTranslation(['cylinders'])
+  const { t, i18n } = useTranslation()
   const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
 
   const { uuid: propertyUuid } = useParams<{ uuid: string }>()
@@ -56,7 +56,7 @@ export const PropertyCylindersTab = () => {
   return (
     <>
       {data?.cylinders.length === 0 ? (
-        <NotFound title={t('property_details.no_cylinders', { ns: 'properties' })} />
+        <NotFound title={t('property_details.no_cylinders')} />
       ) : (
         <Table
           isLoading={isPending}

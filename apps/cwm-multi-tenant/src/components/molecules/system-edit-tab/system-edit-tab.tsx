@@ -5,7 +5,7 @@ import { Card, Checkbox, Flex, Stack, Text } from '@roar/ui'
 import { NotificationsEdit } from '../notifications-edit/notifications-edit'
 
 export const SystemEditTab = () => {
-  const { t } = useTranslation('settings')
+  const { t } = useTranslation()
   return (
     <Card height="auto">
       <Stack gap={6} w={['100%', '100%', '80%', '60%', '60%']}>

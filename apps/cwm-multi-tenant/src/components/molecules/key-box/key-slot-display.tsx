@@ -6,8 +6,8 @@ import { hasKeyData, isCkeyType } from './key-box.helpers'
 import { EmptySlotLocalPD } from './key-empty-slot'
 import { KeyMarkingText } from './key-marking-text'
 
-export const KeySlotDisplay = ({ keyData, isPending }: { keyData?: KeyInLocalPd; isPending: boolean }) => {
-  const { t } = useTranslation('keys')
+export const KeySlotDisplay = ({ keyData, isPending }: { keyData: KeyInLocalPd; isPending: boolean }) => {
+  const { t } = useTranslation()
   if (!hasKeyData(keyData)) {
     return <EmptySlotLocalPD isPending={isPending} />
   }

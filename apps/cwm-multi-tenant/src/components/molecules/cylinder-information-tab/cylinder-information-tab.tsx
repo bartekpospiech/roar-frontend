@@ -13,7 +13,7 @@ import {
   Tag,
   Text,
 } from '@roar/ui'
-import { formatLabel, noPropertyTextStyle, variantMap } from '@roar/utils'
+import { noPropertyTextStyle, variantMap } from '@roar/utils'
 import { useParams } from 'react-router'
 
 import { requiredPermissions } from '@/app/routes'
@@ -26,7 +26,7 @@ type CylinderInformationTabProps = {
 
 export const CylinderInformationTab = ({ onEnterClick: onEditClick }: CylinderInformationTabProps) => {
   const { uuid } = useParams<{ uuid: string }>()
-  const { t } = useTranslation(['cylinders', 'translation'])
+  const { t } = useTranslation()
   if (!uuid) {
     return <div>Error: Cylinder UUID is required</div>
   }
@@ -74,7 +74,7 @@ export const CylinderInformationTab = ({ onEnterClick: onEditClick }: CylinderIn
             {data.marking}
           </Text>
           <Tag mb={6} variant={variant} width="auto" alignSelf="center">
-            {formatLabel(valueStatus)}
+            {t(valueStatus)}
           </Tag>
         </Flex>
       </Flex>
@@ -85,7 +85,7 @@ export const CylinderInformationTab = ({ onEnterClick: onEditClick }: CylinderIn
           </Heading>
           <ProtectedComponent requiredPermissions={requiredPermissions.CYLINDER_EDIT}>
             <Button variant="outline" size="sm" px={5} onClick={onEditClick} data-testid="edit-cylinder-button">
-              <EditIcon color="transparent" /> {t('edit', { ns: 'translation' })}
+              <EditIcon color="transparent" /> {t('edit')}
             </Button>
           </ProtectedComponent>
         </Flex>
@@ -136,7 +136,7 @@ export const CylinderInformationTab = ({ onEnterClick: onEditClick }: CylinderIn
                       {t('firmware')}
                     </Heading>
                     <Text fontSize="sm" mb={4}>
-                      {data.plugA.firmware ? data.plugA.firmware : t('unknown', { ns: 'translation' })}
+                      {data.plugA.firmware ? data.plugA.firmware : t('unknown')}
                     </Text>
                   </>
                 )}
@@ -172,7 +172,7 @@ export const CylinderInformationTab = ({ onEnterClick: onEditClick }: CylinderIn
                       {t('firmware')}
                     </Heading>
                     <Text fontSize="sm" mb={4}>
-                      {data.plugB.firmware ? data.plugB.firmware : t('unknown', { ns: 'translation' })}
+                      {data.plugB.firmware ? data.plugB.firmware : t('unknown')}
                     </Text>
                   </>
                 )}
@@ -216,7 +216,7 @@ export const CylinderInformationTab = ({ onEnterClick: onEditClick }: CylinderIn
                     {t('firmware')}
                   </Heading>
                   <Text fontSize="sm" mb={4}>
-                    {data.plugA.firmware ? data.plugA.firmware : t('unknown', { ns: 'translation' })}
+                    {data.plugA.firmware ? data.plugA.firmware : t('unknown')}
                   </Text>
                 </>
               )}

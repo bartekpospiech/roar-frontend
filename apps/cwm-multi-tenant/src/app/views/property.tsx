@@ -6,7 +6,7 @@ import { PropertyDetailsTabs } from '@/components'
 import { singleProperty } from '@/store'
 
 const Property = () => {
-  const { t } = useTranslation('properties')
+  const { t } = useTranslation()
   const { identifier } = useAtomValue(singleProperty)
 
   return (
@@ -18,7 +18,7 @@ const Property = () => {
         ]}
       />
       <Heading as="h1" fontSize="xl" mt={4}>
-        {t('property-details')} - {identifier}
+        {t('property-information')} - {identifier}
       </Heading>
       <PropertyDetailsTabs />
     </Container>

@@ -8,7 +8,7 @@ type EmptySlotProps = {
 }
 
 export const EmptySlotLocalPD = ({ isPending, variant = 'basic' }: EmptySlotProps) => {
-  const { t } = useTranslation('keys')
+  const { t } = useTranslation()
   if (variant === 'extended') {
     return (
       <Flex gap={8} direction="row">

@@ -9,7 +9,7 @@ type ValidityTimeProps = {
 }
 
 export const TimeReach = ({ title, description, value, onChange }: ValidityTimeProps) => {
-  const { t } = useTranslation('settings')
+  const { t } = useTranslation()
   return (
     <Flex direction="column">
       <Flex align="center">

@@ -11,7 +11,7 @@ export const RefreshButton = ({
   onRefresh: () => void
   isInitiating: boolean
 }) => {
-  const { t } = useTranslation('keys')
+  const { t } = useTranslation()
 
   return (
     <>

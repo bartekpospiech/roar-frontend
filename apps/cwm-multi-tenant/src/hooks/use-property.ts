@@ -88,7 +88,7 @@ export const useEditProperty = ({
   onSuccess: () => void
   onRevalidate: () => void
 }) => {
-  const { t } = useTranslation('properties')
+  const { t } = useTranslation()
   const { mutate, isPending } = useMutation({
     retry: shouldRetry(2),
     mutationFn: (data: PropertyDetailsUpdateRequest) => editProperty({ uuid, ifMatch, data }),
@@ -126,13 +126,13 @@ export const useEditProperty = ({
 }
 
 export const useResendEmail = ({ uuid }: { uuid: string }) => {
-  const { t } = useTranslation(['properties', 'translation'])
+  const { t } = useTranslation()
   const { mutate, isPending } = useMutation({
     retry: shouldRetry(2),
     mutationFn: (tenant_id: string) => resendEmail({ uuid, tenant_id }),
     onError: () => {
       toaster.create({
-        description: t('resend_email_error', { ns: 'properties' }),
+        description: t('resend_email_error'),
         type: 'error',
         duration: 5000,
         meta: {
@@ -142,7 +142,7 @@ export const useResendEmail = ({ uuid }: { uuid: string }) => {
     },
     onSuccess: () => {
       toaster.create({
-        description: t('resend_email_success', { ns: 'properties' }),
+        description: t('resend_email_success'),
         type: 'success',
         duration: 5000,
         meta: {
@@ -164,7 +164,7 @@ export const useActivateMobileManager = ({
   onSuccess: () => void
   onUnknownError: () => void
 }) => {
-  const { t } = useTranslation(['properties', 'translation'])
+  const { t } = useTranslation()
   const { mutate, isPending } = useMutation({
     retry: shouldRetry(2),
     mutationFn: () => activateMobileManager({ uuid }),
@@ -212,7 +212,7 @@ export const useDeactivateMobileManager = ({
   onSuccess: () => void
   onError: () => void
 }) => {
-  const { t } = useTranslation(['properties', 'translation'])
+  const { t } = useTranslation()
   const { mutate, isPending } = useMutation({
     retry: shouldRetry(2),
     mutationFn: (tenant_id: string) => deactivateMobileManager({ uuid, tenant_id }),

@@ -2,7 +2,7 @@ import { useTranslation } from '@roar/locales'
 import { z } from 'zod'
 
 export const useCylinderInformationSchema = () => {
-  const { t } = useTranslation('cylinders')
+  const { t } = useTranslation()
 
   const cylinderInformationSchema = z.object({
     location: z.string().trim().max(255, t('edit_cylinder_form.max_string_error')).optional(),

@@ -19,10 +19,11 @@ export interface MenuProps extends MenuRootProps {
   value?: string
   onChange?: (value: string) => void
   unsetMinWidth?: boolean
+  maxH?: string | number
 }
 
 export const Menu = (props: MenuProps) => {
-  const { children, options, testId, type, value, onChange, unsetMinWidth, ...rest } = props
+  const { children, options, testId, type, value, onChange, unsetMinWidth, maxH, ...rest } = props
 
   return (
     <ChakraMenu.Root onSelect={({ value }: { value: string }) => onChange?.(value)} {...rest}>
@@ -31,7 +32,7 @@ export const Menu = (props: MenuProps) => {
       </ChakraMenu.Trigger>
       <Portal>
         <ChakraMenu.Positioner>
-          <ChakraMenu.Content minW={unsetMinWidth ? 'unset' : undefined}>
+          <ChakraMenu.Content minW={unsetMinWidth ? 'unset' : undefined} maxH={maxH}>
             {type === 'radio' ? (
               <ChakraMenu.RadioItemGroup value={value}>
                 {options?.map(({ id, label, value, testId, isDisabled }) => (

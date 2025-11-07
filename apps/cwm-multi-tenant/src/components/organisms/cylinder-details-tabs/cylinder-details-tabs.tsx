@@ -8,7 +8,7 @@ import { useTabsNavigation } from '@/hooks'
 import { CylinderDetailsTabsSchema } from './cylinder-details-tabs.schema'
 
 export const CylinderDetailsTabs = () => {
-  const { t } = useTranslation('cylinders')
+  const { t } = useTranslation()
   const [informationEditMode, setInformationEditMode] = useState(false)
   const { currentTab, handleTabChange } = useTabsNavigation({ defaultValue: '0' })
 

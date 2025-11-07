@@ -2,7 +2,7 @@ import { useTranslation } from '@roar/locales'
 import { Button, Flex, Heading, Text } from '@roar/ui'
 
 export const SystemSettingsEditHeader = ({ onCancel }: { onCancel: () => void }) => {
-  const { t } = useTranslation('settings')
+  const { t } = useTranslation()
 
   const handleCancel = () => {
     onCancel()

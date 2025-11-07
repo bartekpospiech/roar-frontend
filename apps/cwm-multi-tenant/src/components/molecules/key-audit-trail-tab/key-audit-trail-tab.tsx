@@ -7,7 +7,7 @@ import { NotFound, RequestAuditTrail } from '@/components'
 import { auditTrailDummy } from './key-audit-trail-dummy.js'
 
 export const KeyAuditTrailTab = () => {
-  const { t } = useTranslation('cylinders')
+  const { t } = useTranslation()
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const auditTrailColumns = useMemo<ColumnDef<any, any>[]>(
     () => [

@@ -30,6 +30,7 @@ export const LanguagePicker = forwardRef<HTMLDivElement, LangPickerprops>(
           positioning={{ placement: 'top-end' }}
           lazyMount
           data-testid="lang-picker.button"
+          maxH="400px"
         >
           <Button variant="plain" display="flex" p={0} gap={0} data-testid="picker-button">
             <LanguageIcon mr={1} />

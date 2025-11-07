@@ -1,7 +1,7 @@
 import { EditIcon, PropertyIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Box, Button, Flex, Heading, Separator, Spinner, Stack, Tag, Text } from '@roar/ui'
-import { formatLabel, noPropertyTextStyle, variantMap } from '@roar/utils'
+import { noPropertyTextStyle, variantMap } from '@roar/utils'
 import { useParams } from 'react-router'
 
 import { requiredPermissions } from '@/app/routes'
@@ -14,10 +14,10 @@ type PropertyInformationTabProps = {
 
 export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInformationTabProps) => {
   const { uuid } = useParams<{ uuid: string }>()
-  const { t } = useTranslation('properties')
+  const { t } = useTranslation()
 
   if (!uuid) {
-    return <div>{t('missing_uuid_error', { ns: 'translation' })}</div>
+    return <div>{t('missing_property_uuid_error')}</div>
   }
 
   const { data, isPending, refetch } = useSingleProperty({ uuid })
@@ -55,7 +55,7 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
           direction="column"
           textAlign="center"
           bgColor="white"
-          p={14}
+          p={8}
           pt={20}
           w="274px"
           h="full"
@@ -72,7 +72,7 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
             {data.address.city}
           </Text>
           <Tag mb={6} variant={variant} width="auto" alignSelf="center">
-            {formatLabel(valueStatus)}
+            {t(valueStatus)}
           </Tag>
           <Button size="md" mb={4} fontWeight={400}>
             {t('hand_out_key')}

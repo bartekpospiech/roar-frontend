@@ -22,7 +22,7 @@ export const RevalidationInterval = ({
   onMinutesChange,
   value,
 }: RevalidationIntervalProps) => {
-  const { t } = useTranslation('settings')
+  const { t } = useTranslation()
   return (
     <>
       <Flex gap={4} mb={4}>

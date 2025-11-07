@@ -13,6 +13,6 @@ export const PropertyDetailsTabsSchema = (t: (typeof i18n)['t'], managedByTenant
     title: t('cylinders'),
     id: 3,
     disabled: managedByTenant,
-    tooltipText: t('property_details.cylinders_tab_tooltip', { ns: 'properties' }),
+    tooltipText: t('property_details.cylinders_tab_tooltip'),
   },
 ]

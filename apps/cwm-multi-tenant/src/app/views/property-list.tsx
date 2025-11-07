@@ -32,20 +32,20 @@ import {
 
 const PropertyList = () => {
   const searchForm = useAtomValue(searchFormState)
-  const { t } = useTranslation('properties')
+  const { i18n, t } = useTranslation()
   const { open, onOpen, onClose } = useDisclosure()
   const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
   const propertyColumns = useMemo<ColumnDef<PropertyResult>[]>(
     () =>
       [
-        propertyIdentifierColumn,
-        propertyNameColumn,
-        propertyLocationColumn,
-        propertyStreetColumn,
-        propertyZipCodeColumn,
-        propertyStatusColumn,
+        propertyIdentifierColumn(t),
+        propertyNameColumn(t),
+        propertyLocationColumn(t),
+        propertyStreetColumn(t),
+        propertyZipCodeColumn(t),
+        propertyStatusColumn(t),
       ] as ColumnDef<PropertyResult>[],
-    [t]
+    [i18n.language]
   )
 
   const [searchParams] = useSearchParams()
@@ -76,15 +76,15 @@ const PropertyList = () => {
       <Container p={4} fluid>
         <Breadcrumb paths={[{ label: 'property list', link: 'properties' }]} />
         <Heading as="h1" fontSize="xl" mb={6} mt={4}>
-          {t('properties')}
+          {t('property_list')}
         </Heading>
         <Box bg="white" p={4} borderRadius="sm">
           <SearchForm options={searchFormOptions.options} onFilterClick={onOpen} isDropdown isIcon isFilter />
           <Box mt={4}>
             {data?.properties?.length === 0 ? (
               <EmptyState
-                title={t('empty_state.title')}
-                description={t('empty_state.description')}
+                title={t('empty_state_properties.title')}
+                description={t('empty_state_properties.description')}
                 image={<Image src={`/${basePath}/assets/no_results.svg`} alt="Empty State" />}
               />
             ) : (

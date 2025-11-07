@@ -16,7 +16,7 @@ const statusCheckboxes = [
 ]
 
 export const PropertyListFilters = ({ status = [], setStatus, onFilterChange }: PropertyListFiltersProps) => {
-  const { t } = useTranslation(['properties', 'translation'])
+  const { t } = useTranslation()
 
   const { getItemProps: getStatusCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
     defaultValue: status,
@@ -39,7 +39,7 @@ export const PropertyListFilters = ({ status = [], setStatus, onFilterChange }: 
   return (
     <Flex direction="column" h="full">
       <Text fontSize="md" mb={2} mt={8}>
-        {t('status', { ns: 'properties' })}
+        {t('status')}
       </Text>
       <hr />
       <Flex direction="column" gap={4} mt={4}>
@@ -47,12 +47,12 @@ export const PropertyListFilters = ({ status = [], setStatus, onFilterChange }: 
           <Checkbox
             key={crypto.randomUUID()}
             {...getStatusCheckboxProps({ value: checkbox.value })}
-            label={<Text color="blackAlpha.800">{t(checkbox.label.toLowerCase(), { ns: 'keys' })}</Text>}
+            label={<Text color="blackAlpha.800">{t(checkbox.label.toLowerCase())}</Text>}
           />
         ))}
       </Flex>
       <Button alignSelf="flex-end" size="md" variant="outline" mt="auto" onClick={handleClearFilters}>
-        {t('clear_filters', { ns: 'translation' })}
+        {t('clear_filters')}
       </Button>
     </Flex>
   )

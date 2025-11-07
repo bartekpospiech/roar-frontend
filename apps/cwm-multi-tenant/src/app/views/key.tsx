@@ -6,7 +6,7 @@ import { KeyDetailsTabs } from '@/components'
 import { singleKey } from '@/store'
 
 const Key = () => {
-  const { t } = useTranslation('keys')
+  const { t } = useTranslation()
   const { marking } = useAtomValue(singleKey)
 
   return (

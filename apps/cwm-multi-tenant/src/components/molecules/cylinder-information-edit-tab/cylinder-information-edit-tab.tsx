@@ -11,10 +11,10 @@ type CylinderInformationEditTabProps = {
 
 export const CylinderInformationEditTab = ({ onEditExit }: CylinderInformationEditTabProps) => {
   const { uuid } = useParams<{ uuid: string }>()
-  const { t } = useTranslation('cylinders')
+  const { t } = useTranslation()
 
   if (!uuid) {
-    return <div>{t('missing_uuid_error')}</div>
+    return <div>{t('missing_cylinder_uuid_error')}</div>
   }
 
   const { data, isPending, etag, refetch } = useSingleCylinder({ uuid, refetchOnWindowFocus: false })

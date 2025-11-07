@@ -6,6 +6,9 @@ export default [
   {
     languageOptions: {
       parser,
+      globals: {
+        localStorage: true,
+      },
     },
   },
 ]
