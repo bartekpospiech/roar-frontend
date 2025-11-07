@@ -6,7 +6,7 @@ import { CylinderDetailsTabs } from '@/components'
 import { singleCylinder } from '@/store'
 
 const Cylinder = () => {
-  const { t } = useTranslation('cylinders')
+  const { t } = useTranslation()
   const { marking } = useAtomValue(singleCylinder)
 
   return (

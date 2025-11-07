@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { priorities } from './request-audit-trail.schema'
 
 export const RequestAuditTrail = () => {
-  const { t } = useTranslation(['cylinders', 'translation'])
+  const { t } = useTranslation()
   const [isOpen, setIsOpen] = useState(false)
   const toggleModal = () => {
     setIsOpen(!isOpen)
@@ -14,7 +14,7 @@ export const RequestAuditTrail = () => {
   return (
     <>
       <Button size="md" variant="outline" onClick={toggleModal}>
-        {t('auditTrail.request_audit_trail', { ns: 'cylinders' })}
+        {t('auditTrail.request_audit_trail')}
       </Button>
       <Modal
         onClose={() => setIsOpen(false)}
@@ -22,23 +22,23 @@ export const RequestAuditTrail = () => {
         isCentered
         size="lg"
         onSaveHandle={() => setIsOpen(false)}
-        cancel={t('cancel', { ns: 'translation' })}
-        save={t('auditTrail.create_job', { ns: 'cylinders' })}
+        cancel={t('cancel')}
+        save={t('auditTrail.create_job')}
         saveDisabled={false}
       >
         <Flex direction="column">
           <Heading size="md" mb={4} color="primary.default">
-            {t('auditTrail.request_audit_trail', { ns: 'cylinders' })}
+            {t('auditTrail.request_audit_trail')}
           </Heading>
-          <Text mb={5}>{t('auditTrail.following_job_create_info', { ns: 'cylinders' })}</Text>
-          <Heading fontSize="sm">{t('auditTrail.reason', { ns: 'cylinders' })}</Heading>
-          <Text mb={5}>{t('auditTrail.request_reason', { ns: 'cylinders' })}</Text>
+          <Text mb={5}>{t('auditTrail.following_job_create_info')}</Text>
+          <Heading fontSize="sm">{t('auditTrail.reason')}</Heading>
+          <Text mb={5}>{t('auditTrail.request_reason')}</Text>
           <Select
             options={priorities}
             name="select_priority"
             id="select_priority"
-            label={t('auditTrail.priority', { ns: 'cylinders' })}
-            placeholder={t('auditTrail.select_priority', { ns: 'cylinders' })}
+            label={t('auditTrail.priority')}
+            placeholder={t('auditTrail.select_priority')}
             onChange={() => {}}
           />
         </Flex>

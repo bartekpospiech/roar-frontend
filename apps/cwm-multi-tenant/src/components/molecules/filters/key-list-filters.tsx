@@ -25,7 +25,7 @@ const statusCheckboxes = [
 ]
 
 export const KeyListFilters = ({ status, type, setStatus, setType, onFilterChange }: KeyListFiltersProps) => {
-  const { t } = useTranslation(['keys', 'translation'])
+  const { t } = useTranslation()
 
   const { getItemProps: getStatusCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
     defaultValue: status,
@@ -57,7 +57,7 @@ export const KeyListFilters = ({ status, type, setStatus, setType, onFilterChang
   return (
     <Flex direction="column" h="full">
       <Text fontSize="md" mb={2}>
-        {t('key_type', { ns: 'keys' })}
+        {t('key_type')}
       </Text>
       <hr />
       <Flex direction="column" gap={4} mt={4}>
@@ -65,13 +65,13 @@ export const KeyListFilters = ({ status, type, setStatus, setType, onFilterChang
           <Checkbox
             key={crypto.randomUUID()}
             {...getTypeCheckboxProps({ value: checkbox.value })}
-            label={<Text color="blackAlpha.800">{t(checkbox.label.toLowerCase(), { ns: 'keys' })}</Text>}
+            label={<Text color="blackAlpha.800">{t(checkbox.label.toLowerCase())}</Text>}
           />
         ))}
       </Flex>
 
       <Text fontSize="md" mb={2} mt={8}>
-        {t('status', { ns: 'keys' })}
+        {t('status')}
       </Text>
       <hr />
       <Flex direction="column" gap={4} mt={4}>
@@ -79,12 +79,12 @@ export const KeyListFilters = ({ status, type, setStatus, setType, onFilterChang
           <Checkbox
             key={crypto.randomUUID()}
             {...getStatusCheckboxProps({ value: checkbox.value })}
-            label={<Text color="blackAlpha.800">{t(checkbox.label.toLowerCase(), { ns: 'keys' })}</Text>}
+            label={<Text color="blackAlpha.800">{t(checkbox.label.toLowerCase())}</Text>}
           />
         ))}
       </Flex>
       <Button size="md" variant="outline" alignSelf="flex-end" mt="auto" onClick={handleClearFilters}>
-        {t('clear_filters', { ns: 'translation' })}
+        {t('clear_filters')}
       </Button>
     </Flex>
   )

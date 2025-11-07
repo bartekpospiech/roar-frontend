@@ -1,27 +1,36 @@
-import { useTranslation } from '@roar/locales'
+import { loadLanguage, useTranslation } from '@roar/locales'
 import { Flex, LanguagePicker, Logo } from '@roar/ui'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { ResetPinForm } from '@/components'
-
-import { optionsLang } from './header.schema'
+import { optionsLang } from '@/utils'
 
 import logo from '/assets/logo-dark.svg'
 
 export const AuthorizationHeader = () => {
-  const { i18n } = useTranslation()
-  const selectedLanguage = localStorage.getItem('i18nextLng')
-  const [selectedOption, setSelectedOption] = useState(selectedLanguage || 'en')
+  const { t } = useTranslation()
+  const savedLang = localStorage.getItem('appLanguage') || 'en-GB'
+  const [selectedOption, setSelectedOption] = useState(savedLang)
 
-  const handleChange = (value: string | string[]) => {
-    i18n.changeLanguage(value as string)
-    setSelectedOption(value as string)
+  useEffect(() => {
+    loadLanguage(savedLang)
+  }, [])
+
+  const handleChange = async (value: string | string[]) => {
+    const lang = Array.isArray(value) ? value[0] : value
+    setSelectedOption(lang)
+    await loadLanguage(lang)
   }
 
   return (
     <Flex align="center" data-testid="header" gap={8}>
       <Logo href="/" src={logo} />
-      <LanguagePicker options={optionsLang} selectedOption={selectedOption} onChange={handleChange} />
+      <LanguagePicker
+        options={optionsLang}
+        selectedOption={selectedOption}
+        onChange={handleChange}
+        langString={t('language')}
+      />
       <ResetPinForm />
     </Flex>
   )

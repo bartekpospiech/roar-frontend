@@ -7,7 +7,7 @@ import { NotFound } from '@/components'
 import { eventsDummy } from './cylinder-events-dummy'
 
 export const CylinderEventsTab = () => {
-  const { t } = useTranslation('cylinders')
+  const { t } = useTranslation()
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const cylinderEventsColumns = useMemo<ColumnDef<any, any>[]>(
     () => [

@@ -11,7 +11,7 @@ type CylinderListFiltersProps = {
 }
 
 export const CylinderListFilters = ({ status = [], setStatus, onFilterChange }: CylinderListFiltersProps) => {
-  const { t } = useTranslation(['cylinders', 'translation'])
+  const { t } = useTranslation()
   const { getItemProps: getStatusCheckboxProps } = useCheckboxGroup<UseCheckboxGroupProps>({
     defaultValue: status,
     onValueChange: (value: string[]) => {
@@ -33,25 +33,25 @@ export const CylinderListFilters = ({ status = [], setStatus, onFilterChange }: 
   return (
     <Flex direction="column" h="full">
       <Text fontSize="md" my={2}>
-        {t('status', { ns: 'cylinders' })}
+        {t('status')}
       </Text>
       <hr />
       <Flex direction="column" gap={6} mt={4}>
         <Checkbox
           {...getStatusCheckboxProps({ value: 'INSTALLED' })}
-          label={<Text color="blackAlpha.800">{t('installed', { ns: 'cylinders' })}</Text>}
+          label={<Text color="blackAlpha.800">{t('installed')}</Text>}
         />
         <Checkbox
           {...getStatusCheckboxProps({ value: 'IN_STOCK' })}
-          label={<Text color="blackAlpha.800">{t('in_stock', { ns: 'cylinders' })}</Text>}
+          label={<Text color="blackAlpha.800">{t('in_stock')}</Text>}
         />
         <Checkbox
           {...getStatusCheckboxProps({ value: 'BROKEN' })}
-          label={<Text color="blackAlpha.800">{t('broken', { ns: 'cylinders' })}</Text>}
+          label={<Text color="blackAlpha.800">{t('broken')}</Text>}
         />
       </Flex>
       <Button size="md" variant="outline" alignSelf="flex-end" mt="auto" onClick={handleClearFilters}>
-        {t('clear_filters', { ns: 'translation' })}
+        {t('clear_filters')}
       </Button>
     </Flex>
   )

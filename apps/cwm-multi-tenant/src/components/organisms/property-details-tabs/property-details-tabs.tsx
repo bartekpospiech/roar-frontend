@@ -10,7 +10,7 @@ import { singleProperty } from '@/store'
 import { PropertyDetailsTabsSchema } from './property-details-tabs.schema'
 
 export const PropertyDetailsTabs = () => {
-  const { t } = useTranslation('properties')
+  const { t } = useTranslation()
   const [propertyEditMode, setPropertyEditMode] = useState(false)
   const { currentTab, handleTabChange } = useTabsNavigation({ defaultValue: '0' })
   const { managedBy } = useAtomValue(singleProperty)

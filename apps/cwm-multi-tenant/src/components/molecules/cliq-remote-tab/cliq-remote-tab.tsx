@@ -9,7 +9,7 @@ type CLIQRemoteTabProps = {
 }
 
 export const CLIQRemoteTab = ({ data }: CLIQRemoteTabProps) => {
-  const { t } = useTranslation('settings')
+  const { t } = useTranslation()
 
   const certStatusMap: Record<
     NonNullable<SystemSettings['remoteSettings']>['serverCaCertificate']['status'],

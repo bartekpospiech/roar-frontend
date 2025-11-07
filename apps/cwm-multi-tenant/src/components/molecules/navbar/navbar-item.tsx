@@ -10,7 +10,7 @@ import { buttonStyles } from './navbar-styles'
 import { NavbarComponentProps } from './navbar.enum'
 
 export const NavbarItem = ({ name, icon, paths, isOpen, onToggle }: NavbarComponentProps) => {
-  const { t } = useTranslation('translation')
+  const { t } = useTranslation()
 
   return (
     <CollapsibleRoot open={isOpen}>

@@ -3,7 +3,7 @@ import { KeyUpdate } from '@roar/api'
 import { EditIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Box, Button, Flex, Heading, KeyIcon, Separator, Spinner, Stack, Tag, Text, Tooltip } from '@roar/ui'
-import { formatLabel, variantMap } from '@roar/utils'
+import { variantMap } from '@roar/utils'
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useBlocker, useParams } from 'react-router'
@@ -14,7 +14,7 @@ import { useEditKey, useSingleKey } from '@/hooks'
 export const KeyInformationTab = () => {
   const { uuid = '' } = useParams<{ uuid: string }>()
   const { data, isPending, etag, refetch } = useSingleKey({ uuid })
-  const { t } = useTranslation(['keys', 'translation'])
+  const { t } = useTranslation()
   const { keyEditSchema } = useKeyEditSchema()
   const [keyEditMode, setKeyEditMode] = useState(false)
   const [isModalOpen, setModalOpen] = useState(false)
@@ -110,7 +110,7 @@ export const KeyInformationTab = () => {
             {data?.marking}
           </Text>
           <Tag mb={6} variant={variant} width="auto" alignSelf="center">
-            {formatLabel(data?.status ?? '')}
+            {t(data?.status)}
           </Tag>
           {data?.status === 'HANDED_OUT' && (
             <Button size="md" mb={4}>
@@ -150,7 +150,7 @@ export const KeyInformationTab = () => {
                     disabled={!isDirty}
                     loading={editKeyPending}
                   >
-                    {t('save', { ns: 'translation' })}
+                    {t('save')}
                   </Button>
                 </Box>
               </Tooltip>
@@ -169,7 +169,7 @@ export const KeyInformationTab = () => {
                   onClick={() => setKeyEditMode(true)}
                   disabled={propertyManageByTenant}
                 >
-                  <EditIcon color="transparent" /> {t('edit', { ns: 'translation' })}
+                  <EditIcon color="transparent" /> {t('edit')}
                 </Button>
               </Box>
             </Tooltip>

@@ -3,7 +3,7 @@ import { useTranslation } from '@roar/locales'
 import { Alert, Card, Flex, Stack, Text } from '@roar/ui'
 
 export const CLIQRemoteEditTab = () => {
-  const { t } = useTranslation('settings')
+  const { t } = useTranslation()
   return (
     <Card height="auto">
       <Stack gap={6} w="full">

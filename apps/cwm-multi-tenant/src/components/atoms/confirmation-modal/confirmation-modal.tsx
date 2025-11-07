@@ -16,13 +16,13 @@ export const ConfirmationModal = ({
   isOpen,
   isDirty,
 }: ConfirmationModalProps) => {
-  const { t } = useTranslation('translation')
+  const { t } = useTranslation()
   const handleCancelClick = () => (isDirty ? onOpenChange(true) : onLeavePage())
 
   return (
     <>
       <Button variant="outline" size="sm" px={5} onClick={handleCancelClick}>
-        {t('cancel', { ns: 'translation' })}
+        {t('cancel')}
       </Button>
       <Modal
         title={t('confirmation_modal_title')}

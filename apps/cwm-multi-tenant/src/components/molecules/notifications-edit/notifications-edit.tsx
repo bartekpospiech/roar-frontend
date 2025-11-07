@@ -22,7 +22,7 @@ export const NotificationsEdit = () => {
   const { open: remoteUpdateIsOpen, onOpen: onRemoteUpdateOpen, onClose: onRemoteUpdateClose } = useDisclosure()
   const { open: dataChangeIsOpen, onOpen: onDataChangeOpen, onClose: onDataChangeClose } = useDisclosure()
   const { open: wallPdOfflineIsOpen, onOpen: onWallPdOfflineOpen, onClose: onWallPdOfflineClose } = useDisclosure()
-  const { t } = useTranslation('settings')
+  const { t } = useTranslation()
   const { value, getItemProps, setValue } = useCheckboxGroup<UseCheckboxGroupProps>({})
 
   const onRemoteUpdateLabelClick = (e: MouseEvent<HTMLElement>) => {

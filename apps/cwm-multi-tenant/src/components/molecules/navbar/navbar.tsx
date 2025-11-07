@@ -23,7 +23,7 @@ import { Views } from './navbar.enum'
 import { navbarSchema } from './navbar.schema'
 
 export const Navbar = () => {
-  const { t } = useTranslation('translation')
+  const { t } = useTranslation()
   const [isLargeDesktop] = useMediaQuery(['(min-width: 1440px)'])
   const defferedIsLargeDesktop = useDeferredValue(isLargeDesktop)
   const [isCollapsed, setIsCollapsed] = useState(false)
@@ -156,7 +156,7 @@ export const Navbar = () => {
               <NavLink to={AppRoute.SYSTEM_SETTINGS}>
                 <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
                   <CogWheelMenuIcon fill="white" color="transparent" mr="4" ml={isCollapsed ? '-1' : '-2'} />{' '}
-                  {!isCollapsed && t('system_settings')}
+                  {!isCollapsed && t('system-settings')}
                 </Button>
               </NavLink>
             </ProtectedComponent>

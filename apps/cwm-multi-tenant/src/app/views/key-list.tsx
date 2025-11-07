@@ -33,19 +33,19 @@ import {
 const KeyList = () => {
   const searchForm = useAtomValue(searchFormState)
   const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
-  const { t } = useTranslation('keys')
+  const { t, i18n } = useTranslation()
   const { open, onOpen, onClose } = useDisclosure()
   const keysColumns = useMemo<ColumnDef<KeyResult>[]>(
     () =>
       [
-        keyTypeColumn,
-        keyMarkingColumn,
-        keyNameColumn,
-        keyStatusColumn,
-        keyKeyHolderColumn,
-        keyPendingUpdateColumn,
+        keyTypeColumn(t),
+        keyMarkingColumn(t),
+        keyNameColumn(t),
+        keyStatusColumn(t),
+        keyKeyHolderColumn(t),
+        keyPendingUpdateColumn(),
       ] as ColumnDef<KeyResult>[],
-    [t]
+    [i18n.language]
   )
 
   const [searchParams] = useSearchParams()
@@ -87,8 +87,8 @@ const KeyList = () => {
           <Box mt={4}>
             {data?.keys.length === 0 ? (
               <EmptyState
-                title={t('empty_state.title')}
-                description={t('empty_state.description')}
+                title={t('empty_state_keys.title')}
+                description={t('empty_state_keys.description')}
                 image={<Image src={`/${basePath}/assets/no_results.svg`} alt="Empty State" />}
               />
             ) : (
