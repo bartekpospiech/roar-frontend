@@ -11,10 +11,9 @@ node_modules
 dist
 dist-ssr
 *.local
-tests/**/
-!tests/pom/
 certs/*
 /public/mockServiceWorker.js
+/tests/**-snapshots/
 
 # Editor directories and files
 .prettierignore
