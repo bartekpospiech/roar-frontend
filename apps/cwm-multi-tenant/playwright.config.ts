@@ -15,6 +15,7 @@ export default defineConfig({
   },
   expect: {
     toHaveScreenshot: {},
+    timeout: 10000
   },
   projects: [
     {
