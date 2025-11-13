@@ -7,7 +7,7 @@ import { systemSettingsStore, SystemSettingsStoreProps } from '@/store'
 
 export const KeySettingsEditTab = () => {
   const [keySettings, setKeySettings] = useAtom<SystemSettingsStoreProps>(systemSettingsStore)
-  const { t } = useTranslation('settings')
+  const { t } = useTranslation()
   const orientation = useBreakpointValue<'horizontal' | 'vertical'>(
     { base: 'horizontal', lg: 'vertical' },
     { ssr: false }

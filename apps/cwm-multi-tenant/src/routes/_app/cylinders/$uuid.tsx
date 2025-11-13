@@ -8,7 +8,7 @@ import z from 'zod'
 import { CylinderDetailsTabs } from '@/components'
 
 const Cylinder = () => {
-  const { t } = useTranslation('cylinders')
+  const { t } = useTranslation()
   const { uuid } = useParams({
     from: '/_app/cylinders/$uuid',
   })
@@ -18,17 +18,9 @@ const Cylinder = () => {
     <Container p={4}>
       <Breadcrumb
         paths={[
-          {
-            label: t('dashboard', { ns: 'translation' }),
-            to: '/dashboard',
-          },
-          {
-            label: t('cylinder_list', { ns: 'translation' }),
-            to: '/cylinders',
-          },
-          {
-            label: t('cylinder_information', { ns: 'translation' }),
-          },
+          { label: t('dashboard'), to: '/dashboard' },
+          { label: t('cylinder_list'), to: '/cylinders' },
+          { label: t('cylinder_information') },
         ]}
       />
       <Heading as="h1" fontSize="xl" mt={4}>

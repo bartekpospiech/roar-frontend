@@ -22,7 +22,7 @@ import {
 } from '@/utils'
 
 const CylinderList = () => {
-  const { t } = useTranslation('cylinders')
+  const { t } = useTranslation()
   const { open, onOpen, onClose } = useDisclosure()
   const cylinderColumns = useMemo<ColumnDef<CylinderResult>[]>(
     () =>
@@ -75,8 +75,8 @@ const CylinderList = () => {
           <Box mt={4}>
             {data?.cylinders.length === 0 ? (
               <EmptyState
-                title={t('empty_state.title')}
-                description={t('empty_state.description')}
+                title={t('empty_state_cylinders.title')}
+                description={t('empty_state_cylinders.description')}
                 image={<Image src={`/${basePath}/assets/no_results.svg`} alt="Empty State" />}
               />
             ) : (

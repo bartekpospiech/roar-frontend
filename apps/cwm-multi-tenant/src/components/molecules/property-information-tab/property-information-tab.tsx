@@ -2,7 +2,7 @@ import { PermissionLevel, singlePropertyQuery } from '@roar/api'
 import { EditIcon, PropertyIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Box, Button, Flex, Heading, Separator, Stack, Tag, Text } from '@roar/ui'
-import { formatLabel, variantMap } from '@roar/utils'
+import { noPropertyTextStyle, variantMap } from '@roar/utils'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useParams } from '@tanstack/react-router'
 
@@ -18,9 +18,9 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
   const { uuid } = useParams({
     from: '/_app/properties/$uuid',
   })
-  const { t } = useTranslation('properties')
-
+  const { t } = useTranslation()
   const { data, refetch } = useSuspenseQuery(singlePropertyQuery(uuid))
+
   const { handleResendEmail, isPending: isResendEmailPending } = useResendEmail({ uuid })
 
   const valueStatus = data.status
@@ -47,7 +47,7 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
           direction="column"
           textAlign="center"
           bgColor="white"
-          p={14}
+          p={8}
           pt={20}
           w="274px"
           h="full"
@@ -64,7 +64,7 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
             {data.address.city}
           </Text>
           <Tag mb={6} variant={variant} width="auto" alignSelf="center">
-            {formatLabel(valueStatus)}
+            {t(valueStatus)}
           </Tag>
           <Button size="md" mb={4} fontWeight={400}>
             {t('hand_out_key')}
@@ -111,7 +111,7 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
             <Heading fontSize="sm" mb={2}>
               {t('email')}
             </Heading>
-            <Text fontSize="md" mb={4}>
+            <Text fontSize="md" mb={4} {...noPropertyTextStyle(data.email)}>
               {data.email || 'No email'}
             </Text>
             <ProtectedComponent requiredPermissions={['VISITOR', PermissionLevel.FULL]}>
@@ -140,13 +140,24 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
             <Heading fontSize="sm" mb={2}>
               {t('property_details.location')}
             </Heading>
-            <Text fontSize="md" mb={4} wordBreak="break-all" overflowWrap="break-word">
+            <Text
+              fontSize="md"
+              mb={4}
+              wordBreak="break-all"
+              overflowWrap="break-word"
+              {...noPropertyTextStyle(data.location)}
+            >
               {data.location || 'No location'}
             </Text>
             <Heading fontSize="sm" mb={2}>
               {t('property_details.other_information')}
             </Heading>
-            <Text mb={4} wordBreak="break-all" overflowWrap="break-word">
+            <Text
+              mb={4}
+              wordBreak="break-all"
+              overflowWrap="break-word"
+              {...noPropertyTextStyle(data.otherInformation)}
+            >
               {data.otherInformation || 'No other information'}
             </Text>
           </Flex>

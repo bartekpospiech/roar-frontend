@@ -10,7 +10,7 @@ type KeySettingsTabProps = {
 type ValidityType = 'ALWAYS' | 'DATES' | 'NEVER'
 
 export const KeySettingsTab = ({ data }: KeySettingsTabProps) => {
-  const { t } = useTranslation('settings')
+  const { t } = useTranslation()
   const validityTextMap: Record<ValidityType, string> = {
     ALWAYS: t('system_settings.validity_always'),
     DATES: t('system_settings.validity_dates'),

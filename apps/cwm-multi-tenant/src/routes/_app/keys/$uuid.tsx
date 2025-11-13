@@ -8,7 +8,7 @@ import z from 'zod'
 import { KeyDetailsTabs } from '@/components'
 
 const Key = () => {
-  const { t } = useTranslation('keys')
+  const { t } = useTranslation()
   const { uuid } = useParams({
     from: '/_app/keys/$uuid',
   })

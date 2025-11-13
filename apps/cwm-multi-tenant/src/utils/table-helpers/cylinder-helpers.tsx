@@ -19,7 +19,7 @@ type CylinderTypeRow = {
 }
 
 export const cylinderTypeColumn = (t: typeof i18n.t) => ({
-  header: t('type', { ns: 'cylinders' }),
+  header: t('type'),
   accessorFn: (row: CylinderTypeRow): CylinderTypeData => {
     const { doubleCylinder, typeSideA, typeSideB } = row
     return { doubleCylinder, typeSideA, typeSideB }
@@ -29,11 +29,7 @@ export const cylinderTypeColumn = (t: typeof i18n.t) => ({
     const { doubleCylinder, typeSideA, typeSideB } = getValue() as CylinderResult
     return (
       <Box
-        aria-label={
-          doubleCylinder
-            ? i18n.t('double_cylinder', { ns: 'cylinders' })
-            : i18n.t('single_cylinder', { ns: 'cylinders' })
-        }
+        aria-label={doubleCylinder ? i18n.t('double_cylinder') : i18n.t('single_cylinder')}
         p={1}
         display="flex"
         alignItems="center"
@@ -47,7 +43,7 @@ export const cylinderTypeColumn = (t: typeof i18n.t) => ({
 })
 
 export const cylinderMarkingColumn = (t: typeof i18n.t) => ({
-  header: t('marking', { ns: 'cylinders' }),
+  header: t('marking'),
   accessorKey: 'marking',
   id: CylinderColumn.MARKING,
   cell: ({ getValue }: { getValue: () => string }) => (
@@ -58,7 +54,7 @@ export const cylinderMarkingColumn = (t: typeof i18n.t) => ({
 })
 
 export const cylinderNameColumn = (t: typeof i18n.t) => ({
-  header: t('name', { ns: 'cylinders' }),
+  header: t('name'),
   accessorKey: 'name',
   id: CylinderColumn.NAME,
   cell: ({ getValue }: { getValue: () => string }) => (
@@ -69,7 +65,7 @@ export const cylinderNameColumn = (t: typeof i18n.t) => ({
 })
 
 export const cylinderLocationColumn = (t: typeof i18n.t) => ({
-  header: t('location', { ns: 'cylinders' }),
+  header: t('location'),
   accessorKey: 'location',
   id: CylinderColumn.LOCATION,
   cell: ({ getValue }: { getValue: () => string }) => (
@@ -80,7 +76,7 @@ export const cylinderLocationColumn = (t: typeof i18n.t) => ({
 })
 
 export const cylinderGroupColumn = (t: typeof i18n.t) => ({
-  header: t('group', { ns: 'cylinders' }),
+  header: t('group'),
   accessorKey: 'group',
   id: CylinderColumn.GROUP,
   cell: ({ getValue }: { getValue: () => string }) => (
@@ -91,7 +87,7 @@ export const cylinderGroupColumn = (t: typeof i18n.t) => ({
 })
 
 export const cylinderStatusColumn = (t: typeof i18n.t) => ({
-  header: t('status', { ns: 'cylinders' }),
+  header: t('status'),
   accessorKey: 'status',
   id: CylinderColumn.STATUS,
   cell: ({ getValue }: { getValue: () => string }) => {
@@ -127,7 +123,7 @@ export const cylinderPendingUpdateColumn = (t: typeof i18n.t) => ({
     return (
       <Tooltip
         showArrow
-        content={(t(`job-status.${value}`), { ns: 'cylinders' })}
+        content={t(`job-status.${value}`)}
         positioning={{ offset: { mainAxis: 0, crossAxis: 6 } }}
         placement="bottom-start"
         fontSize="sm"

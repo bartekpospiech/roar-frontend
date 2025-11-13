@@ -22,7 +22,7 @@ import { NotFound, SearchForm } from '@/components'
 import { accessKeysDummy } from './cylinder-access-keys-dummy'
 
 export const CylinderAccessesTab = () => {
-  const { t } = useTranslation('cylinders')
+  const { t } = useTranslation()
   const { open, onOpen, onClose } = useDisclosure()
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const cylinderAccessesColumns = useMemo<ColumnDef<any, any>[]>(

@@ -18,7 +18,7 @@ type ReportKeyProps = {
 }
 
 export const ReportKey = ({ uuid, ifMatch, status, onRevalidate, managedByTenant }: ReportKeyProps) => {
-  const { t } = useTranslation('keys')
+  const { t } = useTranslation()
   const [isModalOpen, setIsModalOpen] = useState(false)
   const { options, handleSelect, handleConfirm, selectedOption, isPending } = useReportKey({
     managedByTenant,

@@ -9,7 +9,7 @@ import { buttonStyles } from './navbar-styles'
 import { NavbarComponentProps } from './navbar.enum'
 
 export const NavbarPopoverItem = ({ name, icon, paths }: NavbarComponentProps) => {
-  const { t } = useTranslation('translation')
+  const { t } = useTranslation()
   const location = useLocation()
   const [open, setOpen] = useState(false)
 

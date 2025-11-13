@@ -15,7 +15,7 @@ export const useEditKey = ({
   onSuccess: () => void
   onRevalidate: () => void
 }) => {
-  const { t } = useTranslation(['keys', 'translation'])
+  const { t } = useTranslation()
   const { mutate, isPending } = useMutation({
     mutationFn: (data: KeyUpdate) => editKey({ uuid, ifMatch, data }),
     retry: shouldRetry(2),
@@ -65,7 +65,7 @@ export const useReportKeyFound = ({
   onError: () => void
   onAlreadyModified: () => void
 }) => {
-  const { t } = useTranslation('keys')
+  const { t } = useTranslation()
   const { mutate, isPending } = useMutation({
     mutationFn: () => reportKeyFound({ uuid, ifMatch }),
     retry: shouldRetry(2),
@@ -116,7 +116,7 @@ export const useReportKeyBroken = ({
   onError: () => void
   onAlreadyModified: () => void
 }) => {
-  const { t } = useTranslation('keys')
+  const { t } = useTranslation()
   const { mutate, isPending } = useMutation({
     mutationFn: () => reportKeyBroken({ uuid, ifMatch }),
     retry: shouldRetry(2),

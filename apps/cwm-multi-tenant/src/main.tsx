@@ -25,15 +25,29 @@ declare module '@tanstack/react-router' {
   }
 }
 
-const rootElement = document.getElementById('root')!
-if (!rootElement.innerHTML) {
-  const root = ReactDOM.createRoot(rootElement)
-  root.render(
-    <StrictMode>
-      <QueryClientProvider client={queryClient}>
-        <RouterProvider router={router} basepath={basePath} />
-        <ReactQueryDevtools initialIsOpen={false} />
-      </QueryClientProvider>
-    </StrictMode>
-  )
+const enableMocking = async () => {
+  if (import.meta.env.MODE !== 'msw') {
+    return
+  }
+  const { worker } = await import('@roar/mocks/src/msw/browser')
+  return worker.start({
+    serviceWorker: {
+      url: '/landlord/mockServiceWorker.js',
+    },
+  })
 }
+
+enableMocking().then(() => {
+  const rootElement = document.getElementById('root')!
+  if (!rootElement.innerHTML) {
+    const root = ReactDOM.createRoot(rootElement)
+    root.render(
+      <StrictMode>
+        <QueryClientProvider client={queryClient}>
+          <RouterProvider router={router} basepath={basePath} />
+          <ReactQueryDevtools initialIsOpen={false} />
+        </QueryClientProvider>
+      </StrictMode>
+    )
+  }
+})

@@ -1,5 +1,4 @@
 import { test as base, expect } from '@playwright/test'
-
 import {
   basicInfoMock,
   cookieAuthenticated,
@@ -7,7 +6,7 @@ import {
   keyDetailsMock,
   systemSessionFactory,
   systemSessionMock,
-} from '@/mocks'
+} from '@roar/mocks'
 
 import { ReportKey } from './pom/key-details'
 

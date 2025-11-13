@@ -15,8 +15,8 @@ export const Shortcuts = () => {
       <Flex direction="row" align="center" gap={6} wrap="wrap">
         {shortcuts.map(shortcut => (
           <ProtectedComponent key={shortcut.id} requiredPermissions={shortcut.requiredPermissions}>
-            <LinkOverlay href={shortcut.link} search={shortcut.search}>
-              <Box mt={4} bg="white" boxShadow="md" borderRadius="2xl" px={10} py={6} w={56} maxW={56}>
+            <LinkOverlay href={shortcut.link}>
+              <Box mt={4} bg="white" boxShadow="md" borderRadius="2xl" px={4} py={6} w={56} maxW={56}>
                 <Flex direction="column" align="center" justify="center">
                   <IconButton
                     variant="plain"
@@ -33,7 +33,7 @@ export const Shortcuts = () => {
                     aria-label={t(shortcut.label)}
                   />
 
-                  <Text fontSize="md" lineHeight="taller" mt={4} fontWeight="semibold" lineClamp={1}>
+                  <Text fontSize="md" lineHeight="taller" mt={4} fontWeight="semibold" textAlign="center">
                     {t(shortcut.label)}
                   </Text>
                 </Flex>

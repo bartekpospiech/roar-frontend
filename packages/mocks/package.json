@@ -1,0 +1,31 @@
+{
+  "name": "@roar/mocks",
+  "version": "0.0.0",
+  "description": "",
+  "private": false,
+  "main": "src/index.ts",
+  "scripts": {
+    "lint": "eslint . --fix --max-warnings 0"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@roar/api": "*",
+    "@roar/typescript-config": "*",
+    "fishery": "^2.3.1",
+    "typescript": "^5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@sourcery.assaabloy.net:emeia/cliq/cwm/cwm-frontend.git"
+  },
+  "type": "module",
+  "devDependencies": {
+    "msw": "^2.11.6"
+  },
+  "msw": {
+    "workerDirectory": [
+      "../../apps/cwm-multi-tenant/public"
+    ]
+  }
+}

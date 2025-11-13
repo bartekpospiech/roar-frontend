@@ -10,7 +10,7 @@ type AdministrationTabProps = {
 }
 
 export const AdministrationTab = ({ data }: AdministrationTabProps) => {
-  const { t } = useTranslation('settings')
+  const { t } = useTranslation()
   const csv_delimiter = csvDelimiter.find(symbol => symbol.value === data?.globalExportDelimiter)?.label
   return (
     <Card height="auto">

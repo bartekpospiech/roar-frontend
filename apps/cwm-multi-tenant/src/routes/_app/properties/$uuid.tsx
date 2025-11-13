@@ -8,7 +8,7 @@ import z from 'zod'
 import { PropertyDetailsTabs } from '@/components'
 
 const Property = () => {
-  const { t } = useTranslation('properties')
+  const { t } = useTranslation()
   const { uuid } = useParams({
     from: '/_app/properties/$uuid',
   })
@@ -18,21 +18,13 @@ const Property = () => {
     <Container p={4}>
       <Breadcrumb
         paths={[
-          {
-            label: t('dashboard', { ns: 'translation' }),
-            to: '/dashboard',
-          },
-          {
-            label: t('property_list', { ns: 'translation' }),
-            to: '/properties',
-          },
-          {
-            label: t('property_information', { ns: 'translation' }),
-          },
+          { label: t('dashboard'), to: '/dashboard' },
+          { label: t('property_list'), to: '/properties' },
+          { label: t('property_information') },
         ]}
       />
       <Heading as="h1" fontSize="xl" mt={4}>
-        {t('property-details')} - {data.identifier}
+        {t('property-information')} - {data.identifier}
       </Heading>
       <PropertyDetailsTabs />
     </Container>

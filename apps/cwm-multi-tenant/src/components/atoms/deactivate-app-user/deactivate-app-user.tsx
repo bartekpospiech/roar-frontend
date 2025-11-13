@@ -13,7 +13,7 @@ type DeactivateAppUser = {
 }
 
 export const DeactivateAppUser = ({ uuid, tenantId, disabled, propertyEmail, onRevalidate }: DeactivateAppUser) => {
-  const { t } = useTranslation(['properties', 'translation'])
+  const { t } = useTranslation()
   const [isOpen, setIsOpen] = useState(false)
 
   const closeAndRevalidate = () => {
@@ -29,11 +29,7 @@ export const DeactivateAppUser = ({ uuid, tenantId, disabled, propertyEmail, onR
 
   return (
     <>
-      <Tooltip
-        content={t('property_details.deactivate_managed_by_tenant', { ns: 'properties' })}
-        placement="bottom"
-        disabled={!disabled}
-      >
+      <Tooltip content={t('property_details.deactivate_managed_by_tenant')} placement="bottom" disabled={!disabled}>
         <Button
           w="full"
           size="md"
@@ -42,7 +38,7 @@ export const DeactivateAppUser = ({ uuid, tenantId, disabled, propertyEmail, onR
           fontWeight={400}
           disabled={disabled}
         >
-          {t('property_details.deactivate_app_user', { ns: 'properties' })}
+          {t('property_details.deactivate_app_user')}
         </Button>
       </Tooltip>
       <Modal
@@ -50,17 +46,16 @@ export const DeactivateAppUser = ({ uuid, tenantId, disabled, propertyEmail, onR
         onClose={() => setIsOpen(false)}
         isOpen={isOpen}
         size="lg"
-        title={t('property_details.deactivate_title', { ns: 'properties' })}
-        cancel={t('cancel', { ns: 'translation' })}
-        save={t('property_details.deactivate', { ns: 'properties' })}
+        title={t('property_details.deactivate_title')}
+        cancel={t('cancel')}
+        save={t('property_details.deactivate')}
         onSaveHandle={() => handleDeactivateMobileManager(tenantId)}
         saveDisabled={false}
         danger
       >
         <Box>
           <Text mb={5}>
-            {t('property_details.deactivate_description', { ns: 'properties' })}{' '}
-            <Text color="brand.600">{propertyEmail}</Text>
+            {t('property_details.deactivate_description')} <Text color="brand.600">{propertyEmail}</Text>
           </Text>
           <Text>{t('property_details.deactivate_no_access_info')}</Text>
         </Box>

@@ -15,7 +15,7 @@ import { KeySlotDisplay } from './key-slot-display'
 import { RefreshButton } from './refresh-button'
 
 export const KeyBox = () => {
-  const { t } = useTranslation('keys')
+  const { t } = useTranslation()
   const queryClient = useQueryClient()
   const { data, isPending, refetch: refetchBasicInfo } = useLocalPD()
   const { mutate: initiateExtendedInfo } = useInitiateLocalPDExtendedInfo()

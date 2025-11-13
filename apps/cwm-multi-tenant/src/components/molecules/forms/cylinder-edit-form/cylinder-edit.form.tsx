@@ -16,7 +16,7 @@ import {
   Text,
   Tooltip,
 } from '@roar/ui'
-import { formatLabel, variantMap } from '@roar/utils'
+import { variantMap } from '@roar/utils'
 import { useBlocker } from '@tanstack/react-router'
 import { useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
@@ -34,7 +34,7 @@ type CylinderEditFormProps = {
 }
 
 export const CylinderEditForm = ({ onEditExit, onSubmit, isPending, data: cylinder }: CylinderEditFormProps) => {
-  const { t } = useTranslation('cylinders')
+  const { t } = useTranslation()
   const { cylinderInformationSchema } = useCylinderInformationSchema()
   const [isModalOpen, setModalOpen] = useState(false)
 
@@ -138,7 +138,7 @@ export const CylinderEditForm = ({ onEditExit, onSubmit, isPending, data: cylind
               {cylinder.marking}
             </Text>
             <Tag mb={6} variant={variant} width="auto" alignSelf="center">
-              {formatLabel(valueStatus)}
+              {t(valueStatus)}
             </Tag>
           </Flex>
         </Flex>
@@ -214,7 +214,7 @@ export const CylinderEditForm = ({ onEditExit, onSubmit, isPending, data: cylind
                         {t('firmware')}
                       </Heading>
                       <Text fontSize="sm" mb={4}>
-                        {cylinder.plugA.firmware ? cylinder.plugA.firmware : t('unknown', { ns: 'translation' })}
+                        {cylinder.plugA.firmware ? cylinder.plugA.firmware : t('unknown')}
                       </Text>
                     </>
                   )}
@@ -249,7 +249,7 @@ export const CylinderEditForm = ({ onEditExit, onSubmit, isPending, data: cylind
                           {t('firmware')}
                         </Heading>
                         <Text fontSize="sm" mb={4}>
-                          {cylinder.plugA.firmware ? cylinder.plugA.firmware : t('unknown', { ns: 'translation' })}
+                          {cylinder.plugA.firmware ? cylinder.plugA.firmware : t('unknown')}
                         </Text>
                       </>
                     )}
@@ -285,7 +285,7 @@ export const CylinderEditForm = ({ onEditExit, onSubmit, isPending, data: cylind
                           {t('firmware')}
                         </Heading>
                         <Text fontSize="sm" mb={4}>
-                          {cylinder.plugB.firmware ? cylinder.plugB.firmware : t('unknown', { ns: 'translation' })}
+                          {cylinder.plugB.firmware ? cylinder.plugB.firmware : t('unknown')}
                         </Text>
                       </>
                     )}

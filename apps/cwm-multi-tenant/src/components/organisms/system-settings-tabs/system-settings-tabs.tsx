@@ -17,7 +17,7 @@ import {
 import { systemSettingsTabsSchema } from './system-settings-tabs.schema'
 
 export const SystemSettingsTabs = ({ settingsEditMode }: { settingsEditMode: boolean }) => {
-  const { t } = useTranslation('settings')
+  const { t } = useTranslation()
   const { data } = useSuspenseQuery(systemSettingsQuery())
 
   const tabs = settingsEditMode

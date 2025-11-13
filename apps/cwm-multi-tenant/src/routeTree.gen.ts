@@ -20,6 +20,7 @@ import { Route as AppKeysIndexRouteImport } from './routes/_app/keys/index'
 import { Route as AppCylindersIndexRouteImport } from './routes/_app/cylinders/index'
 import { Route as AppPropertiesUuidRouteImport } from './routes/_app/properties/$uuid'
 import { Route as AppKeysUuidRouteImport } from './routes/_app/keys/$uuid'
+import { Route as AppKeyholdersUuidRouteImport } from './routes/_app/keyholders/$uuid'
 import { Route as AppCylindersUuidRouteImport } from './routes/_app/cylinders/$uuid'
 
 const AppRouteRoute = AppRouteRouteImport.update({
@@ -76,6 +77,11 @@ const AppKeysUuidRoute = AppKeysUuidRouteImport.update({
   path: '/keys/$uuid',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const AppKeyholdersUuidRoute = AppKeyholdersUuidRouteImport.update({
+  id: '/keyholders/$uuid',
+  path: '/keyholders/$uuid',
+  getParentRoute: () => AppRouteRoute,
+} as any)
 const AppCylindersUuidRoute = AppCylindersUuidRouteImport.update({
   id: '/cylinders/$uuid',
   path: '/cylinders/$uuid',
@@ -89,6 +95,7 @@ export interface FileRoutesByFullPath {
   '/privacy-statement': typeof AppPrivacyStatementRoute
   '/system-settings': typeof AppSystemSettingsRoute
   '/cylinders/$uuid': typeof AppCylindersUuidRoute
+  '/keyholders/$uuid': typeof AppKeyholdersUuidRoute
   '/keys/$uuid': typeof AppKeysUuidRoute
   '/properties/$uuid': typeof AppPropertiesUuidRoute
   '/cylinders': typeof AppCylindersIndexRoute
@@ -102,6 +109,7 @@ export interface FileRoutesByTo {
   '/privacy-statement': typeof AppPrivacyStatementRoute
   '/system-settings': typeof AppSystemSettingsRoute
   '/cylinders/$uuid': typeof AppCylindersUuidRoute
+  '/keyholders/$uuid': typeof AppKeyholdersUuidRoute
   '/keys/$uuid': typeof AppKeysUuidRoute
   '/properties/$uuid': typeof AppPropertiesUuidRoute
   '/cylinders': typeof AppCylindersIndexRoute
@@ -117,6 +125,7 @@ export interface FileRoutesById {
   '/_app/privacy-statement': typeof AppPrivacyStatementRoute
   '/_app/system-settings': typeof AppSystemSettingsRoute
   '/_app/cylinders/$uuid': typeof AppCylindersUuidRoute
+  '/_app/keyholders/$uuid': typeof AppKeyholdersUuidRoute
   '/_app/keys/$uuid': typeof AppKeysUuidRoute
   '/_app/properties/$uuid': typeof AppPropertiesUuidRoute
   '/_app/cylinders/': typeof AppCylindersIndexRoute
@@ -132,6 +141,7 @@ export interface FileRouteTypes {
     | '/privacy-statement'
     | '/system-settings'
     | '/cylinders/$uuid'
+    | '/keyholders/$uuid'
     | '/keys/$uuid'
     | '/properties/$uuid'
     | '/cylinders'
@@ -145,6 +155,7 @@ export interface FileRouteTypes {
     | '/privacy-statement'
     | '/system-settings'
     | '/cylinders/$uuid'
+    | '/keyholders/$uuid'
     | '/keys/$uuid'
     | '/properties/$uuid'
     | '/cylinders'
@@ -159,6 +170,7 @@ export interface FileRouteTypes {
     | '/_app/privacy-statement'
     | '/_app/system-settings'
     | '/_app/cylinders/$uuid'
+    | '/_app/keyholders/$uuid'
     | '/_app/keys/$uuid'
     | '/_app/properties/$uuid'
     | '/_app/cylinders/'
@@ -250,6 +262,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppKeysUuidRouteImport
       parentRoute: typeof AppRouteRoute
     }
+    '/_app/keyholders/$uuid': {
+      id: '/_app/keyholders/$uuid'
+      path: '/keyholders/$uuid'
+      fullPath: '/keyholders/$uuid'
+      preLoaderRoute: typeof AppKeyholdersUuidRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
     '/_app/cylinders/$uuid': {
       id: '/_app/cylinders/$uuid'
       path: '/cylinders/$uuid'
@@ -266,6 +285,7 @@ interface AppRouteRouteChildren {
   AppPrivacyStatementRoute: typeof AppPrivacyStatementRoute
   AppSystemSettingsRoute: typeof AppSystemSettingsRoute
   AppCylindersUuidRoute: typeof AppCylindersUuidRoute
+  AppKeyholdersUuidRoute: typeof AppKeyholdersUuidRoute
   AppKeysUuidRoute: typeof AppKeysUuidRoute
   AppPropertiesUuidRoute: typeof AppPropertiesUuidRoute
   AppCylindersIndexRoute: typeof AppCylindersIndexRoute
@@ -279,6 +299,7 @@ const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppPrivacyStatementRoute: AppPrivacyStatementRoute,
   AppSystemSettingsRoute: AppSystemSettingsRoute,
   AppCylindersUuidRoute: AppCylindersUuidRoute,
+  AppKeyholdersUuidRoute: AppKeyholdersUuidRoute,
   AppKeysUuidRoute: AppKeysUuidRoute,
   AppPropertiesUuidRoute: AppPropertiesUuidRoute,
   AppCylindersIndexRoute: AppCylindersIndexRoute,

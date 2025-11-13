@@ -2,7 +2,7 @@ import { useTranslation } from '@roar/locales'
 import { z } from 'zod'
 
 export const usePropertyInformationSchema = () => {
-  const { t } = useTranslation('properties')
+  const { t } = useTranslation()
 
   const propertyInformationSchema = z.object({
     email: z.union([

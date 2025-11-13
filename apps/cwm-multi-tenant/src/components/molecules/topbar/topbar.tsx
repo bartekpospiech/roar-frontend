@@ -1,26 +1,30 @@
 import { LogoutIcon, UserIcon } from '@roar/icons'
-import { useTranslation } from '@roar/locales'
+import { loadLanguage, useTranslation } from '@roar/locales'
 import { Box, Button, Flex, IconButton, LanguagePicker, Popover, Separator, Spinner, Stack, Text } from '@roar/ui'
 import { Link } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { KeyBox } from '@/components'
 import { useLogout, useUserIdentity } from '@/hooks'
 import { AppRoute } from '@/utils'
-
-import { optionsLang } from './topbar.schema'
+import { optionsLang } from '@/utils'
 
 export const Topbar = () => {
-  const { i18n, t } = useTranslation('translation')
-  const selectedLanguage = localStorage.getItem('i18nextLng')
-  const [selectedOption, setSelectedOption] = useState(selectedLanguage || 'en')
+  const { t } = useTranslation()
+  const savedLang = localStorage.getItem('appLanguage') || 'en-GB'
+  const [selectedOption, setSelectedOption] = useState(savedLang)
 
   const { handleLogout, isLoggingOut } = useLogout()
   const { administrator } = useUserIdentity()
 
-  const handleChange = (value: string | string[]) => {
-    i18n.changeLanguage(value as string)
-    setSelectedOption(value as string)
+  useEffect(() => {
+    loadLanguage(savedLang)
+  }, [])
+
+  const handleChange = async (value: string | string[]) => {
+    const lang = Array.isArray(value) ? value[0] : value
+    setSelectedOption(lang)
+    await loadLanguage(lang)
   }
 
   return (

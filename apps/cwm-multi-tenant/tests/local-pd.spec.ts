@@ -1,13 +1,13 @@
 import { test as base, expect } from '@playwright/test'
-
 import {
   cookieAuthenticated,
+  extendedLocalPdFactory,
   localPdBasicMock,
   localPdExtendedMock,
+  localPdFactory,
   notificationMock,
   systemSessionMock,
-} from '@/mocks'
-import { extendedLocalPdFactory, localPdFactory } from '@/mocks/local-pd-factory'
+} from '@roar/mocks'
 
 import { LocalPDDetails } from './pom'
 

@@ -10,7 +10,7 @@ import { csvDelimiter, userMessagingLanguage } from './administration-edit-tab.s
 
 export const AdministrationEditTab = () => {
   const [administartionSettings, setAdministartionSettings] = useAtom<SystemSettingsStoreProps>(systemSettingsStore)
-  const { t } = useTranslation('settings')
+  const { t } = useTranslation()
   const [overdueKey, setOverdueKey] = useControllableState({
     defaultValue: 0,
     onChange: value => {

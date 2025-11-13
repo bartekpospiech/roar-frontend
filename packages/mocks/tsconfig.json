@@ -1,0 +1,10 @@
+{
+  "extends": "@roar/typescript-config/base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "module": "esnext",
+    "moduleResolution": "bundler"
+  },
+  "include": [".", "src/**/*", "src/types/**/*"],
+  "exclude": ["node_modules", "dist", "build"]
+}

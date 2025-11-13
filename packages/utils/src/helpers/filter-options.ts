@@ -3,11 +3,11 @@ import i18n from '@roar/locales/src/i18n'
 export const propertyFilterOptions = (t: (typeof i18n)['t']) => [
   {
     id: crypto.randomUUID(),
-    label: t('status', { ns: 'properties' }),
+    label: t('status'),
     name: 'STATUS',
     values: [
-      { id: crypto.randomUUID(), label: t('in_stock', { ns: 'keys' }), value: 'IN_STOCK' },
-      { id: crypto.randomUUID(), label: t('handed_out', { ns: 'keys' }), value: 'HANDED_OUT' },
+      { id: crypto.randomUUID(), label: t('in_stock'), value: 'IN_STOCK' },
+      { id: crypto.randomUUID(), label: t('handed_out'), value: 'HANDED_OUT' },
     ],
   },
 ]
@@ -15,22 +15,22 @@ export const propertyFilterOptions = (t: (typeof i18n)['t']) => [
 export const keyFilterOptions = (t: (typeof i18n)['t']) => [
   {
     id: crypto.randomUUID(),
-    label: t('key_type', { ns: 'keys' }),
+    label: t('key_type'),
     name: 'TYPE',
     values: [
-      { id: crypto.randomUUID(), label: t('dynamic', { ns: 'keys' }), value: 'DYNAMIC' },
-      { id: crypto.randomUUID(), label: t('quartz', { ns: 'keys' }), value: 'QUARTZ' },
+      { id: crypto.randomUUID(), label: t('dynamic'), value: 'DYNAMIC' },
+      { id: crypto.randomUUID(), label: t('quartz'), value: 'QUARTZ' },
     ],
   },
   {
     id: crypto.randomUUID(),
-    label: t('status', { ns: 'keys' }),
+    label: t('status'),
     name: 'STATUS',
     values: [
-      { id: crypto.randomUUID(), label: t('in_stock', { ns: 'keys' }), value: 'IN_STOCK' },
-      { id: crypto.randomUUID(), label: t('lost', { ns: 'keys' }), value: 'LOST' },
-      { id: crypto.randomUUID(), label: t('broken', { ns: 'keys' }), value: 'BROKEN' },
-      { id: crypto.randomUUID(), label: t('handed_out', { ns: 'keys' }), value: 'HANDED_OUT' },
+      { id: crypto.randomUUID(), label: t('in_stock'), value: 'IN_STOCK' },
+      { id: crypto.randomUUID(), label: t('lost'), value: 'LOST' },
+      { id: crypto.randomUUID(), label: t('broken'), value: 'BROKEN' },
+      { id: crypto.randomUUID(), label: t('handed_out'), value: 'HANDED_OUT' },
     ],
   },
 ]
@@ -38,12 +38,12 @@ export const keyFilterOptions = (t: (typeof i18n)['t']) => [
 export const cylinderFilterOptions = (t: (typeof i18n)['t']) => [
   {
     id: crypto.randomUUID(),
-    label: t('status', { ns: 'cylinders' }),
+    label: t('status'),
     name: 'STATUS',
     values: [
-      { id: crypto.randomUUID(), label: t('installed', { ns: 'cylinders' }), value: 'INSTALLED' },
-      { id: crypto.randomUUID(), label: t('in_stock', { ns: 'cylinders' }), value: 'IN_STOCK' },
-      { id: crypto.randomUUID(), label: t('broken', { ns: 'cylinders' }), value: 'BROKEN' },
+      { id: crypto.randomUUID(), label: t('installed'), value: 'INSTALLED' },
+      { id: crypto.randomUUID(), label: t('in_stock'), value: 'IN_STOCK' },
+      { id: crypto.randomUUID(), label: t('broken'), value: 'BROKEN' },
     ],
   },
 ]

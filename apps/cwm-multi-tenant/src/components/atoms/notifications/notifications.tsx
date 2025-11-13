@@ -7,7 +7,7 @@ import { NotificationCard } from './notification-card'
 import { NotificationsEmptyState } from './notifications-empty-state'
 
 export const Notifications = () => {
-  const { t } = useTranslation('translation')
+  const { t } = useTranslation()
 
   const { data } = useSuspenseQuery(globalNotificationsQuery())
 

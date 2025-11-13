@@ -22,7 +22,7 @@ type PropertyEditFormProps = {
 }
 
 export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: PropertyEditFormProps) => {
-  const { t } = useTranslation('properties')
+  const { t } = useTranslation()
   const { propertyInformationSchema } = usePropertyInformationSchema()
   const [isModalOpen, setModalOpen] = useState(false)
 

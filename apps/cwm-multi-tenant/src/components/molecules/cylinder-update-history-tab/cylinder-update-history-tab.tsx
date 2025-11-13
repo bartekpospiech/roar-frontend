@@ -7,7 +7,7 @@ import { NotFound } from '@/components'
 import { historyDummy } from './cylinder-update-history-dummy'
 
 export const CylinderUpdateHistoryTab = () => {
-  const { t } = useTranslation('cylinders')
+  const { t } = useTranslation()
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const cylinderHistoryColumns = useMemo<ColumnDef<any, any>[]>(
     () => [

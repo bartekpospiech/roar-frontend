@@ -70,7 +70,7 @@ export const navbarSchema: NavbarSchemaProps = [
     icon: SettingsIcon,
     paths: [
       {
-        name: 'system_settings',
+        name: 'system-settings',
         path: AppRoute.SYSTEM_SETTINGS,
         id: crypto.randomUUID(),
         requiredPermissions: ['SYSTEM_SETTING', PermissionLevel.FULL],

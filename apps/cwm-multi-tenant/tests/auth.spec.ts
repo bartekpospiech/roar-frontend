@@ -1,12 +1,14 @@
 import { test as base, expect } from '@playwright/test'
+import { systemInfoMock } from '@roar/mocks'
 
-import { systemInfoMock } from '@/mocks'
+import { AuthDetails, LoginPage } from './pom'
 
-import { AuthDetails } from './pom'
-
-const test = base.extend<{ authDetails: AuthDetails }>({
+const test = base.extend<{ authDetails: AuthDetails; loginPage: LoginPage }>({
   authDetails: async ({ page }, use) => {
     use(new AuthDetails(page))
+  },
+  loginPage: async ({ page }, use) => {
+    await use(new LoginPage(page))
   },
 })
 
@@ -72,4 +74,27 @@ test.describe('handle redirect to proper system', () => {
       await expect(authDetails.authFormButton).toBeDisabled()
     }
   })
+})
+
+test.describe('/system-info error responses handled', () => {
+  const testSystemInfoErrorDisplaysErrorPopUp = async (loginPage: LoginPage, status: number) => {
+    await loginPage.page.route('*/**/system-info', async route => {
+      await route.fulfill({ status })
+    })
+
+    await loginPage.goto()
+    await loginPage.page.waitForResponse('*/**/system-info')
+
+    await expect(
+      loginPage.unexpectedApplicationError,
+      '"Unexpected Application Error" should be displayed'
+    ).toBeVisible()
+  }
+
+  const errorStatuses = [404, 406, 503, 418]
+  for (const status of errorStatuses) {
+    test(`When /system-info returns ${status}, generic error is displayed`, async ({ loginPage }) => {
+      await testSystemInfoErrorDisplaysErrorPopUp(loginPage, status)
+    })
+  }
 })

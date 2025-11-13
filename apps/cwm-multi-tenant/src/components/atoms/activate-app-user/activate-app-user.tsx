@@ -13,7 +13,7 @@ type ActivateAppUserProps = {
 }
 
 export const ActivateAppUser = ({ disabled, propertyEmail, uuid, emailUnique, onRevalidate }: ActivateAppUserProps) => {
-  const { t } = useTranslation(['properties', 'translation'])
+  const { t } = useTranslation()
   const [isOpen, setIsOpen] = useState(false)
 
   const closeAndRevalidate = () => {
@@ -29,11 +29,7 @@ export const ActivateAppUser = ({ disabled, propertyEmail, uuid, emailUnique, on
 
   return (
     <>
-      <Tooltip
-        content={t('property_details.add_app_user_no_email', { ns: 'properties' })}
-        placement="bottom"
-        disabled={!disabled}
-      >
+      <Tooltip content={t('property_details.add_app_user_no_email')} placement="bottom" disabled={!disabled}>
         <Button
           w="full"
           size="md"
@@ -42,7 +38,7 @@ export const ActivateAppUser = ({ disabled, propertyEmail, uuid, emailUnique, on
           fontWeight={400}
           disabled={disabled}
         >
-          {t('property_details.add_app_user', { ns: 'properties' })}
+          {t('property_details.add_app_user')}
         </Button>
       </Tooltip>
       <Modal
@@ -50,21 +46,21 @@ export const ActivateAppUser = ({ disabled, propertyEmail, uuid, emailUnique, on
         onClose={() => setIsOpen(false)}
         isOpen={isOpen}
         size="lg"
-        title={t('property_details.activate_app_user', { ns: 'properties' })}
+        title={t('property_details.activate_app_user')}
         onSaveHandle={handleActivateMobileManager}
-        cancel={t('cancel', { ns: 'translation' })}
-        save={t('property_details.activate', { ns: 'properties' })}
+        cancel={t('cancel')}
+        save={t('property_details.activate')}
         saveDisabled={!emailUnique}
       >
         <Flex direction="column">
-          <Text mb={5}>{t('property_details.activate_app_user_info', { ns: 'properties' })}</Text>
+          <Text mb={5}>{t('property_details.activate_app_user_info')}</Text>
           <Box maxW="312px">
             <Input
               defaultValue={propertyEmail}
               variant="outline"
               size="md"
               type="email"
-              label={t('email', { ns: 'translation' })}
+              label={t('email')}
               id="email_app_user"
               data-testid="email_app_user"
               disabled

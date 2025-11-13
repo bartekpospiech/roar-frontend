@@ -1,7 +1,7 @@
-import { CheckIcon, KeyDynamicIcon, KeyNormalIcon, RefreshCircleIcon, XMarkIcon } from '@roar/icons'
+import { CheckIcon, RefreshCircleIcon, XMarkIcon } from '@roar/icons'
 import i18n from '@roar/locales/src/i18n'
-import { Tag, Text } from '@roar/ui'
-import { formatLabel, KeyColumn, variantMap } from '@roar/utils'
+import { KeyIcon, KeyIconType, Tag, Text } from '@roar/ui'
+import { KeyColumn, variantMap } from '@roar/utils'
 
 type AssignedTo = {
   type?: 'VISITOR' | 'EMPLOYEE'
@@ -10,18 +10,32 @@ type AssignedTo = {
   identifier?: string
 }
 
-export const keyTypeColumn = {
-  header: i18n.t('type', { ns: 'keys' }),
-  accessorKey: 'type',
-  id: KeyColumn.TYPE,
-  cell: ({ getValue }: { getValue: () => string }) => (
-    <>{getValue() === 'DYNAMIC' ? <KeyDynamicIcon color="brand.800" /> : <KeyNormalIcon color="brand.800" />}</>
-  ),
-  enableSorting: false,
+type KeyTypeData = {
+  type: KeyIconType
+  bluetoothSupported: boolean
 }
 
-export const keyMarkingColumn = {
-  header: i18n.t('marking', { ns: 'keys' }),
+type KeyTypeRow = {
+  type: KeyIconType
+  bluetoothSupported: boolean
+}
+
+export const keyTypeColumn = (t: typeof i18n.t) => ({
+  header: t('type'),
+  accessorFn: (row: KeyTypeRow): KeyTypeData => {
+    const { type, bluetoothSupported } = row
+    return { type, bluetoothSupported }
+  },
+  id: 'type',
+  cell: ({ getValue }: { getValue: () => KeyTypeData }) => {
+    const { type, bluetoothSupported } = getValue()
+    return <KeyIcon type={type} bluetoothSupported={bluetoothSupported} />
+  },
+  enableSorting: false,
+})
+
+export const keyMarkingColumn = (t: typeof i18n.t) => ({
+  header: t('marking'),
   accessorKey: 'marking',
   id: KeyColumn.MARKING,
   cell: ({ getValue }: { getValue: () => string }) => (
@@ -29,10 +43,10 @@ export const keyMarkingColumn = {
       {getValue()}
     </Text>
   ),
-}
+})
 
-export const keyNameColumn = {
-  header: i18n.t('name', { ns: 'keys' }),
+export const keyNameColumn = (t: typeof i18n.t) => ({
+  header: t('name'),
   accessorKey: 'name',
   id: KeyColumn.NAME,
   cell: ({ getValue }: { getValue: () => string }) => (
@@ -40,10 +54,10 @@ export const keyNameColumn = {
       {getValue()}
     </Text>
   ),
-}
+})
 
-export const keyStatusColumn = {
-  header: i18n.t('status', { ns: 'keys' }),
+export const keyStatusColumn = (t: typeof i18n.t) => ({
+  header: t('status'),
   accessorKey: 'status',
   id: KeyColumn.STATUS,
   cell: ({ getValue }: { getValue: () => string }) => {
@@ -57,15 +71,15 @@ export const keyStatusColumn = {
         variant={variantMap[value] || 'gray'}
         w="max-content"
       >
-        {formatLabel(value)}
+        {t(value)}
       </Tag>
     )
   },
   enableSorting: false,
-}
+})
 
-export const keyKeyHolderColumn = {
-  header: i18n.t('key_holder', { ns: 'keys' }),
+export const keyKeyHolderColumn = (t: typeof i18n.t) => ({
+  header: t('key_holder'),
   accessorKey: 'assignedTo' as const,
   id: KeyColumn.HANDED_OUT,
   accessorFn: (row: { assignedTo?: AssignedTo }): string =>
@@ -79,13 +93,13 @@ export const keyKeyHolderColumn = {
       {getValue()}
     </Text>
   ),
-}
+})
 
-export const keyPendingUpdateColumn = {
+export const keyPendingUpdateColumn = () => ({
   header: () => <RefreshCircleIcon fill="primary.light" color="transparent" h="6" w="6" />,
   accessorFn: (row: { pendingUpdate: string }) => row.pendingUpdate,
   cell: ({ getValue }: { getValue: () => string }) =>
     getValue() ? <CheckIcon color="green.600" /> : <XMarkIcon color="error" />,
   id: KeyColumn.PENDING_UPDATE,
   enableSorting: false,
-}
+})

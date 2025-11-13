@@ -15,7 +15,7 @@ export const useEditCylinder = ({
   onSuccess: () => void
   onRevalidate: () => void
 }) => {
-  const { t } = useTranslation('cylinders')
+  const { t } = useTranslation()
   const { mutate, isPending } = useMutation({
     mutationFn: (data: CylinderDetailsUpdate) => editCylinder({ uuid, ifMatch, data }),
     retry: shouldRetry(2),

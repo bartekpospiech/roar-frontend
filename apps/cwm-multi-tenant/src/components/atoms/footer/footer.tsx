@@ -9,7 +9,7 @@ const APP_VERSION = import.meta.env.VITE_APP_VERSION || 'Unknown Version'
 
 export const AuthorizationFooter = () => {
   const [isOpen, setIsOpen] = useState(false)
-  const { t } = useTranslation('translation')
+  const { t } = useTranslation()
   return (
     <Flex
       mt="auto"

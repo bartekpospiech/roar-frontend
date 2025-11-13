@@ -23,7 +23,7 @@ export const useReportKey = ({
   onAlreadyModified: () => void
   managedByTenant?: boolean
 }) => {
-  const { t } = useTranslation('keys')
+  const { t } = useTranslation()
   const [selectedOption, setSelectedOption] = useState<null | ReportKey>(null)
   const { handleReportKeyFound, isPending: isReportKeyFoundPending } = useReportKeyFound({
     uuid,

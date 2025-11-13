@@ -14,7 +14,7 @@ type ExtendedKeyInfoProps = {
 }
 
 export const ExtendedKeyInfo = ({ extendedInfo }: ExtendedKeyInfoProps) => {
-  const { t } = useTranslation('keys')
+  const { t } = useTranslation()
 
   return (
     <Flex direction="column" mb={4}>

@@ -36,7 +36,7 @@ export const shortcuts: ShortcutsProps = [
     requiredPermissions: ['VISITOR', PermissionLevel.LIST],
   },
   {
-    label: 'system_settings',
+    label: 'system-settings',
     link: AppRoute.SYSTEM_SETTINGS,
     id: crypto.randomUUID(),
     icon: CogWheelMenuIcon,
