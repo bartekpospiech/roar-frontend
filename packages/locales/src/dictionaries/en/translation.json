@@ -160,5 +160,11 @@
   "user_settings": "User Settings",
   "welcome_CWM": "Welcome to CLIQ Web Manager",
   "welcome_to": "Welcome to",
-  "work": "Work"
+  "work": "Work",
+  "property_list": "Property list",
+  "property_information": "Property list",
+  "key_list": "Key list",
+  "key_information": "Key information",
+  "cylinder_list": "Cylinder list",
+  "cylinder_information": "Cylinder information"
 }

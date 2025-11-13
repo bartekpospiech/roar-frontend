@@ -44,14 +44,15 @@ export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: Prop
     resolver: zodResolver(propertyInformationSchema),
   })
 
-  const blocker = useBlocker(
-    ({ currentLocation, nextLocation }) =>
-      isDirty && (currentLocation.pathname !== nextLocation.pathname || currentLocation.search !== nextLocation.search)
-  )
-
-  useEffect(() => {
-    blocker.state === 'blocked' && setModalOpen(true)
-  }, [blocker.state])
+  const {
+    proceed,
+    reset: blockerReset,
+    status,
+  } = useBlocker({
+    shouldBlockFn: ({ current, next }) =>
+      isDirty && (current.pathname !== next.pathname || current.search !== next.search),
+    withResolver: true,
+  })
 
   useEffect(() => {
     reset(defaultValues)
@@ -85,16 +86,20 @@ export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: Prop
   const valueStatus = data.status
   const variant = variantMap[valueStatus] || 'gray'
 
+  useEffect(() => {
+    status === 'blocked' && setModalOpen(true)
+  }, [status])
+
   const handleLeavePage = () => {
-    if (blocker.state === 'blocked') {
-      blocker.proceed()
+    if (status === 'blocked') {
+      proceed()
     }
 
-    reset(defaultValues)
     onEditExit()
+    reset(defaultValues)
   }
 
-  const handleKeepEditing = () => blocker.state === 'blocked' && blocker.reset()
+  const handleKeepEditing = () => status === 'blocked' && blockerReset()
 
   return (
     <Form onSubmit={handleSubmit(data => onSubmit(getDirtyValues(data)))}>

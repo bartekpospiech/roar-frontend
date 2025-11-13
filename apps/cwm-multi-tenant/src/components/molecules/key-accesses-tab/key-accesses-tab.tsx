@@ -21,7 +21,7 @@ import {
 } from '@roar/ui'
 import { useMemo } from 'react'
 
-import { KeyListFilters, NotFound, SearchForm } from '@/components'
+import { NotFound, SearchForm } from '@/components'
 
 import { accessKeysDummy } from './key-access-keys-dummy'
 
@@ -147,9 +147,6 @@ export const KeyAccessesTab = () => {
                         { label: 'Marking', id: 'marking', value: 'marking' },
                       ]}
                       onFilterClick={onOpen}
-                      isDropdown
-                      isIcon
-                      isFilter
                     />
                   </Box>
                   <Table
@@ -162,9 +159,9 @@ export const KeyAccessesTab = () => {
                     limit="10"
                     isCustomize={false}
                   />
-                  <Drawer header={t('filter')} open={open} onClose={onClose} id="key_filters">
+                  {/* <Drawer header={t('filter')} open={open} onClose={onClose} id="key_filters">
                     <KeyListFilters status={status} type={type} setStatus={setStatus} setType={setType} />
-                  </Drawer>
+                  </Drawer> */}
                 </>
               ) : (
                 <NotFound title={t('no_access_profiles')} />

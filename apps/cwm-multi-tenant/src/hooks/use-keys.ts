@@ -1,42 +1,8 @@
-import {
-  editKey,
-  fetchKey,
-  fetchKeyList,
-  KeyUpdate,
-  reportKeyBroken,
-  reportKeyFound,
-  SearchKeys,
-  shouldRetry,
-} from '@roar/api'
+import { editKey, KeyUpdate, reportKeyBroken, reportKeyFound, shouldRetry } from '@roar/api'
 import { useTranslation } from '@roar/locales'
 import { toaster } from '@roar/ui'
 import { getEditKeyError, getReportKeyBrokenError, getReportKeyFoundError } from '@roar/utils'
-import { useMutation, useQuery, useSuspenseQuery } from '@tanstack/react-query'
-
-import { queryKeys } from './keys'
-
-export const useKeys = ({ params, data: searchData }: SearchKeys) => {
-  const { data, error, isError, isSuccess, isPending } = useQuery({
-    queryFn: () => fetchKeyList({ params, data: searchData }),
-    queryKey: [queryKeys.KEYS_LIST, params, searchData],
-  })
-
-  const count = data?.headers['x-total-count'] ?? 0
-
-  return { data, error, isError, isSuccess, isPending, count }
-}
-
-export const useSingleKey = ({ uuid }: { uuid: string }) => {
-  const { data, error, status, isError, isSuccess, isPending, refetch } = useSuspenseQuery({
-    queryFn: () => fetchKey({ uuid }),
-    queryKey: [queryKeys.KEY, uuid],
-    refetchOnWindowFocus: false,
-  })
-
-  const etag = data?.headers.etag
-
-  return { data, error, etag, status, isError, isSuccess, isPending, refetch }
-}
+import { useMutation } from '@tanstack/react-query'
 
 export const useEditKey = ({
   uuid,

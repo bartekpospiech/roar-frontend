@@ -1,26 +1,29 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { KeyUpdate } from '@roar/api'
+import { KeyUpdate, singleKeyQuery } from '@roar/api'
 import { EditIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Box, Button, Flex, Heading, KeyIcon, Separator, Stack, Tag, Text, Tooltip } from '@roar/ui'
 import { formatLabel, variantMap } from '@roar/utils'
+import { useSuspenseQuery } from '@tanstack/react-query'
 import { useBlocker, useParams } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
 import { ConfirmationModal, KeyEditForm, ReportKey, useKeyEditSchema } from '@/components'
-import { useEditKey, useSingleKey } from '@/hooks'
+import { useEditKey } from '@/hooks'
 
 export const KeyInformationTab = () => {
-  const { uuid } = useParams({ from: '/key/$uuid' })
-  const { data, etag, refetch } = useSingleKey({ uuid })
+  const { uuid } = useParams({ from: '/_app/keys/$uuid' })
+  const { data, refetch } = useSuspenseQuery(singleKeyQuery(uuid))
   const { t } = useTranslation(['keys', 'translation'])
   const { keyEditSchema } = useKeyEditSchema()
   const [keyEditMode, setKeyEditMode] = useState(false)
   const [isModalOpen, setModalOpen] = useState(false)
 
+  const { etag } = data.headers
+
   const defaultValues = {
-    name: data?.name ?? '',
+    name: data.name,
   }
 
   const {
@@ -40,7 +43,7 @@ export const KeyInformationTab = () => {
 
   const { handleEditKey, isPending: editKeyPending } = useEditKey({
     uuid,
-    ifMatch: etag ?? '',
+    ifMatch: etag,
     onSuccess: onSuccessfulEdit,
     onRevalidate: refetch,
   })
@@ -59,7 +62,7 @@ export const KeyInformationTab = () => {
     status,
   } = useBlocker({
     shouldBlockFn: ({ current, next }) =>
-      (isDirty && current.pathname !== next.pathname) || current.search !== next.search,
+      isDirty && (current.pathname !== next.pathname || current.search !== next.search),
     withResolver: true,
   })
 

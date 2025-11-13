@@ -1,3 +1,4 @@
+import { PermissionLevel } from '@roar/api'
 import {
   AppLogoIcon,
   BulbIcon,
@@ -13,8 +14,7 @@ import { Box, Button, CloseButton, Flex, Separator, Stack, Tag, Text, useMediaQu
 import { Link } from '@tanstack/react-router'
 import { useDeferredValue, useEffect, useState } from 'react'
 
-import { ProtectedComponent } from '@/components'
-import { AppRoute, requiredPermissions } from '@/utils'
+import { AppRoute, ProtectedComponent } from '@/utils'
 
 import { NavbarItem } from './navbar-item'
 import { NavbarPopoverItem } from './navbar-popover-item'
@@ -128,7 +128,7 @@ export const Navbar = () => {
             <Text fontSize="xs" color="blackAlpha.300" textTransform="uppercase">
               {!isCollapsed && t('shortcuts')}
             </Text>
-            <ProtectedComponent requiredPermissions={requiredPermissions.PROPERTY_LIST}>
+            <ProtectedComponent requiredPermissions={['VISITOR', PermissionLevel.LIST]}>
               <Link to={AppRoute.PROPERTIES.PROPERTY_LIST}>
                 <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
                   <PropertyIcon mr="4" ml={isCollapsed ? '-1' : '-2'} h="6" w="6" fill="white" color="transparent" />
@@ -136,7 +136,7 @@ export const Navbar = () => {
                 </Button>
               </Link>
             </ProtectedComponent>
-            <ProtectedComponent requiredPermissions={requiredPermissions.KEY_LIST}>
+            <ProtectedComponent requiredPermissions={['KEY', PermissionLevel.LIST]}>
               <Link to={AppRoute.KEYS.KEY_LIST}>
                 <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
                   <KeyIcon fill="white" color="transparent" mr="4" ml={isCollapsed ? '-1' : '-2'} />{' '}
@@ -144,7 +144,7 @@ export const Navbar = () => {
                 </Button>
               </Link>
             </ProtectedComponent>
-            <ProtectedComponent requiredPermissions={requiredPermissions.CYLINDER_LIST}>
+            <ProtectedComponent requiredPermissions={['CYLINDER', PermissionLevel.LIST]}>
               <Link to={AppRoute.CYLINDERS.CYLINDER_LIST}>
                 <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
                   <LockIcon fill="white" color="transparent" mr="4" ml={isCollapsed ? '-1' : '-2'} />{' '}
@@ -152,7 +152,7 @@ export const Navbar = () => {
                 </Button>
               </Link>
             </ProtectedComponent>
-            <ProtectedComponent requiredPermissions={requiredPermissions.SYSTEM_SETTING}>
+            <ProtectedComponent requiredPermissions={['SYSTEM_SETTING', PermissionLevel.FULL]}>
               <Link to={AppRoute.SYSTEM_SETTINGS}>
                 <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
                   <CogWheelMenuIcon fill="white" color="transparent" mr="4" ml={isCollapsed ? '-1' : '-2'} />{' '}

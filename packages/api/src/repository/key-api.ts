@@ -2,7 +2,7 @@ import { keyListUrl, keyUrl, reportKeyBrokenUrl, reportKeyFoundUrl } from '../co
 
 import { request } from '../utils'
 import { DynamicKey, KeyDetails, KeyUpdate, Methods, SearchKeysResponse } from '../types'
-import { SearchKeys } from '../schemas'
+import { keyTableTransform, TableState } from '../schemas'
 
 type KeyDetailsResponse = KeyDetails &
   DynamicKey & {
@@ -17,25 +17,20 @@ type KeyListResponse = SearchKeysResponse & {
   }
 }
 
-export const fetchKeyList = async ({
-  params: { pageSize, sortBy, sortOrder, page },
-  data,
-}: SearchKeys): Promise<KeyListResponse> =>
-  await request<unknown, KeyListResponse>({
+export const fetchKeyList = async (tableState: TableState): Promise<KeyListResponse> => {
+  const { params, data } = keyTableTransform.parse(tableState)
+
+  return await request<unknown, KeyListResponse>({
     method: Methods.post,
     url: keyListUrl(),
-    params: {
-      'page-size': pageSize,
-      'sort-by': sortBy,
-      'sort-order': sortOrder,
-      page,
-    },
+    params,
     data,
     withCredentials: true,
     headers: {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
     },
   })
+}
 
 export const fetchKey = async ({ uuid }: { uuid: string }): Promise<KeyDetailsResponse> =>
   await request<string, KeyDetailsResponse>({

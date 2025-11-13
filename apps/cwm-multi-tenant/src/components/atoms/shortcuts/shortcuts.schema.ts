@@ -1,14 +1,15 @@
+import { PermissionLevel, Permissions } from '@roar/api'
 import { CogWheelMenuIcon, KeyIcon, LockIcon, PropertyIcon } from '@roar/icons'
 import { FC } from 'react'
 
-import { AppRoute, requiredPermissions } from '@/utils'
+import { AppRoute } from '@/utils'
 
 type ShortcutsProps = {
   icon: FC<{ width?: number; height?: number }>
   link: string
   label: string
   id: number | string
-  requiredPermissions: string[]
+  requiredPermissions: [keyof Permissions, PermissionLevel]
   search?: { [key: string]: string | number }
 }[]
 
@@ -18,27 +19,27 @@ export const shortcuts: ShortcutsProps = [
     link: AppRoute.KEYS.KEY_LIST,
     id: crypto.randomUUID(),
     icon: KeyIcon,
-    requiredPermissions: requiredPermissions.KEY_LIST,
+    requiredPermissions: ['KEY', PermissionLevel.LIST],
   },
   {
     label: 'cylinders',
     link: AppRoute.CYLINDERS.CYLINDER_LIST,
     id: crypto.randomUUID(),
     icon: LockIcon,
-    requiredPermissions: requiredPermissions.CYLINDER_LIST,
+    requiredPermissions: ['CYLINDER', PermissionLevel.LIST],
   },
   {
     label: 'properties',
     link: AppRoute.PROPERTIES.PROPERTY_LIST,
     id: crypto.randomUUID(),
     icon: PropertyIcon,
-    requiredPermissions: requiredPermissions.PROPERTY_LIST,
+    requiredPermissions: ['VISITOR', PermissionLevel.LIST],
   },
   {
     label: 'system_settings',
     link: AppRoute.SYSTEM_SETTINGS,
     id: crypto.randomUUID(),
     icon: CogWheelMenuIcon,
-    requiredPermissions: requiredPermissions.SYSTEM_SETTING,
+    requiredPermissions: ['SYSTEM_SETTING', PermissionLevel.LIST],
   },
 ]

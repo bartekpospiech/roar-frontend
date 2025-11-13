@@ -1,1 +1,1 @@
-export { FieldRoot, FieldLabel, FieldErrorText } from '@chakra-ui/react'
+export { FieldRoot, FieldLabel, FieldErrorText, FieldsetRoot, FieldsetLegend } from '@chakra-ui/react'

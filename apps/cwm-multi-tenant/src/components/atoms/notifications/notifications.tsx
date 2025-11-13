@@ -1,7 +1,7 @@
+import { globalNotificationsQuery } from '@roar/api'
 import { useTranslation } from '@roar/locales'
 import { Box, Flex, Heading } from '@roar/ui'
-
-import { useNotifications } from '@/hooks'
+import { useSuspenseQuery } from '@tanstack/react-query'
 
 import { NotificationCard } from './notification-card'
 import { NotificationsEmptyState } from './notifications-empty-state'
@@ -9,7 +9,7 @@ import { NotificationsEmptyState } from './notifications-empty-state'
 export const Notifications = () => {
   const { t } = useTranslation('translation')
 
-  const { data } = useNotifications()
+  const { data } = useSuspenseQuery(globalNotificationsQuery())
 
   if (data.notifications.length === 0) {
     return <NotificationsEmptyState />

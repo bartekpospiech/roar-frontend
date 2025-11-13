@@ -1,23 +1,23 @@
 import i18n from '@roar/locales/src/i18n'
 
 export const propertySearchOptions = (t: (typeof i18n)['t']) => [
-  { label: t('searchForm.identifier'), id: 'identifier', value: 'identifier' },
-  { label: t('searchForm.name'), id: 'name', value: 'name' },
-  { label: t('searchForm.city'), id: 'city', value: 'city' },
-  { label: t('searchForm.location'), id: 'location', value: 'location' },
-  { label: t('searchForm.street'), id: 'street', value: 'street' },
-  { label: t('searchForm.zip_code'), id: 'zipcode', value: 'zipcode' },
+  { id: crypto.randomUUID(), label: t('searchForm.identifier'), value: 'IDENTIFIER' },
+  { id: crypto.randomUUID(), label: t('searchForm.name'), value: 'NAME' },
+  { id: crypto.randomUUID(), label: t('searchForm.city'), value: 'CITY' },
+  { id: crypto.randomUUID(), label: t('searchForm.location'), value: 'LOCATION' },
+  { id: crypto.randomUUID(), label: t('searchForm.street'), value: 'STREET' },
+  { id: crypto.randomUUID(), label: t('searchForm.zip_code'), value: 'ZIP_CODE' },
 ]
 
 export const keySearchOptions = (t: (typeof i18n)['t']) => [
-  { label: t('searchForm.name'), id: 'name', value: 'name' },
-  { label: t('searchForm.marking'), id: 'marking', value: 'marking' },
-  { label: t('searchForm.key_holder'), id: 'keyholder', value: 'keyholder' },
+  { id: crypto.randomUUID(), label: t('searchForm.name'), value: 'NAME' },
+  { id: crypto.randomUUID(), label: t('searchForm.marking'), value: 'MARKING' },
+  { id: crypto.randomUUID(), label: t('searchForm.key_holder'), value: 'KEYHOLDER' },
 ]
 
 export const cylinderSearchOptions = (t: (typeof i18n)['t']) => [
-  { label: t('searchForm.name'), id: 'name', value: 'name' },
-  { label: t('searchForm.marking'), id: 'marking', value: 'marking' },
-  { label: t('searchForm.location'), id: 'location', value: 'location' },
-  { label: t('searchForm.group'), id: 'group', value: 'group' },
+  { id: crypto.randomUUID(), label: t('searchForm.name'), value: 'NAME' },
+  { id: crypto.randomUUID(), label: t('searchForm.marking'), value: 'MARKING' },
+  { id: crypto.randomUUID(), label: t('searchForm.location'), value: 'LOCATION' },
+  { id: crypto.randomUUID(), label: t('searchForm.group'), value: 'GROUP' },
 ]

@@ -39,9 +39,6 @@ export * from './forms/reset-pin-puk-form/reset-pin-puk.form'
 export * from './forms/property-edit-form/property-edit.form'
 
 //filters
-export * from './filters/key-list-filters'
-export * from './filters/cylinder-list-filters'
-export * from './filters/property-list-filters'
-
+export * from './filters/table-filters'
 //hooks
 export * from './forms/key-edit-form/use-key-edit.schema'

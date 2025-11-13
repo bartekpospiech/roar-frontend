@@ -1,49 +1,46 @@
+import { TableSingleSearch } from '@roar/api'
 import { ArrowDownIcon, FilterIcon, SearchIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Box, Button, CloseButton, Flex, Input, InputGroup, Menu, Stack, Tag, Text, Wrap } from '@roar/ui'
-import { selectedAttributeLabel } from '@roar/utils'
-import { useMemo } from 'react'
-
-import { useSearchForm } from './search-form.hook.js'
+import { useState } from 'react'
 
 type SearchFormProps = {
-  isIcon?: boolean
-  isDropdown?: boolean
-  isFilter?: boolean
-  options?: {
-    label: string
+  options: {
     id: string
+    label: string
     value: string
-    isDisabled?: boolean
   }[]
-  titleMenuList?: string
   onFilterClick?: () => void
-  onSearchChange: (search: { key: string; value: string }[]) => void
-  activeSearch: { key: string; value: string }[]
+  onSearchChange: (search: TableSingleSearch[]) => void
+  activeSearch: TableSingleSearch[]
 }
 
 export const SearchForm = ({
-  isIcon,
-  options = [],
-  isFilter = false,
-  isDropdown,
+  options: optionsSchema,
   onFilterClick,
   onSearchChange,
   activeSearch,
 }: SearchFormProps) => {
   const { t } = useTranslation()
-  const {
-    searchValue,
-    setSearchValue,
-    selectedAttribute,
-    handleSearch,
-    handleSearchValue,
-    handleAttributeChange,
-    handleClearTag,
-    handleClearAllTags,
-  } = useSearchForm({ options, onSearchChange, activeSearch })
+  const [searchValue, setSearchValue] = useState('')
+  const [selectedOptionValue, setSelectedOptionValue] = useState(optionsSchema[0].value)
 
-  const searchFormDisabled = useMemo(() => options.find(option => option.isDisabled === false), [options])
+  const options = optionsSchema.map(option => ({
+    ...option,
+    isDisabled: activeSearch.some(({ key }) => key === option.value),
+  }))
+
+  const searchDisabled = options.every(option => option.isDisabled) || searchValue.trim() === ''
+
+  const handleClearAllSearch = () => onSearchChange([])
+  const handleClearSingleSearch = (key: string) => onSearchChange(activeSearch.filter(single => single.key !== key))
+
+  const handleSearch = () => {
+    onSearchChange([...activeSearch, { key: selectedOptionValue, value: searchValue }])
+    setSearchValue('')
+  }
+
+  const getOptionLabel = (value: string) => options.find(option => option.value === value)?.label
 
   return (
     <Box maxW="container.lg" w={{ base: '100%', lg: '75%', '2xl': '50%' }}>
@@ -53,21 +50,19 @@ export const SearchForm = ({
           borderRadius="full"
           startAddonProps={{ unstyled: true, zIndex: 9 }}
           startAddon={
-            isDropdown && (
-              <Menu onChange={handleAttributeChange} options={options} value={selectedAttribute} type="radio">
-                <Button variant="plain" borderLeftRadius="full" height="40px" px={8} bg="blackAlpha.100">
-                  <Flex direction="row" justify="space-between" align="center">
-                    <Text color="brand.600" textTransform="capitalize" fontSize="md">
-                      {selectedAttributeLabel(selectedAttribute)}
-                    </Text>
-                    <ArrowDownIcon ml={2} mt={1} p={0.5} color="primary.light" />
-                  </Flex>
-                </Button>
-              </Menu>
-            )
+            <Menu onChange={setSelectedOptionValue} options={options} value={selectedOptionValue} type="radio">
+              <Button variant="plain" borderLeftRadius="full" height="40px" px={8} bg="blackAlpha.100">
+                <Flex direction="row" justify="space-between" align="center">
+                  <Text color="brand.600" textTransform="capitalize" fontSize="md">
+                    {getOptionLabel(selectedOptionValue)}
+                  </Text>
+                  <ArrowDownIcon ml={2} mt={1} p={0.5} color="primary.light" />
+                </Flex>
+              </Button>
+            </Menu>
           }
           endElement={
-            isIcon && searchValue === '' ? (
+            searchValue === '' ? (
               <SearchIcon color="blackAlpha.600" boxSize={6} />
             ) : (
               <CloseButton color="{colors.brand.800}" size="sm" onClick={() => setSearchValue('')} />
@@ -85,7 +80,7 @@ export const SearchForm = ({
             size="md"
             type="text"
             value={searchValue}
-            onChange={handleSearchValue}
+            onChange={e => setSearchValue(e.target.value)}
           />
         </InputGroup>
         <Button
@@ -95,38 +90,36 @@ export const SearchForm = ({
           onClick={handleSearch}
           h={10}
           px={10}
-          disabled={!searchFormDisabled}
+          disabled={searchDisabled}
         >
           {t('search')}
         </Button>
-        {isFilter && (
-          <Button
-            size="md"
-            h={10}
-            px={7}
-            bg="{colors.blackAlpha.200}"
-            color="{colors.brand.600}"
-            border="1px solid {colors.blackAlpha.400}"
-            _hover={{ bg: '{colors.blackAlpha.300}' }}
-            onClick={onFilterClick}
-          >
-            <FilterIcon flexShrink={0} color="primary.light" fill="primary.light" />
-            {t('filter')}
-          </Button>
-        )}
+        <Button
+          size="md"
+          h={10}
+          px={7}
+          bg="{colors.blackAlpha.200}"
+          color="{colors.brand.600}"
+          border="1px solid {colors.blackAlpha.400}"
+          _hover={{ bg: '{colors.blackAlpha.300}' }}
+          onClick={onFilterClick}
+        >
+          <FilterIcon flexShrink={0} color="primary.light" fill="primary.light" />
+          {t('filter')}
+        </Button>
       </Stack>
 
       <Wrap mt={6} gap={2} align="center" position="relative" zIndex={1}>
         {activeSearch.length > 0 && <Text>{t('searches')}: </Text>}
-        {activeSearch.map(t => (
-          <Box key={t.key}>
-            <Tag closable onClose={() => handleClearTag(t.key)}>
-              {t.key}: {t.value}
+        {activeSearch.map(({ key, value }) => (
+          <Box key={key}>
+            <Tag closable onClose={() => handleClearSingleSearch(key)}>
+              {getOptionLabel(key)}: {value}
             </Tag>
           </Box>
         ))}
         {activeSearch.length > 0 && (
-          <Button onClick={handleClearAllTags} variant="link">
+          <Button onClick={handleClearAllSearch} variant="link">
             <Text>{t('clear_all')}</Text>
           </Button>
         )}

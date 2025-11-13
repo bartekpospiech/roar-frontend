@@ -1,3 +1,15 @@
+const url = <T extends string>(template: T) => {
+  type ParamNames<S> = S extends `${string}{${infer P}}${infer Rest}` ? P | ParamNames<Rest> : never
+  type Params = Record<ParamNames<T>, string | number>
+
+  const build = (params: Params) =>
+    template.replace(/\{(\w+)\}/g, (_, key: keyof Params) => {
+      return String(params[key])
+    })
+
+  return { build }
+}
+
 const aaCompanyCode = () => sessionStorage.getItem('aaCompanyCode') || ''
 const mksName = () => sessionStorage.getItem('mksName') || ''
 const cKeyMarking = () => sessionStorage.getItem('cKeyMarking') || ''

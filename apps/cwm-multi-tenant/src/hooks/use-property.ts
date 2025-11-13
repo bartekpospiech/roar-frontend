@@ -2,48 +2,14 @@ import {
   activateMobileManager,
   deactivateMobileManager,
   editProperty,
-  fetchProperty,
-  fetchPropertyList,
   PropertyDetailsUpdateRequest,
   resendEmail,
-  SearchProperty,
   shouldRetry,
 } from '@roar/api'
 import { useTranslation } from '@roar/locales'
 import { toaster } from '@roar/ui'
 import { getActivateMobileManagerError, getDeactivateMobileManagerError, getEditPropertyError } from '@roar/utils'
-import { useMutation, useQuery, useSuspenseQuery } from '@tanstack/react-query'
-
-import { queryKeys } from './keys'
-
-export const useProperty = ({ params, data: searchData }: SearchProperty) => {
-  const { data, error, isError, isSuccess, isPending } = useQuery({
-    queryFn: () => fetchPropertyList({ params, data: searchData }),
-    queryKey: [queryKeys.PROPERTY_LIST, params, searchData],
-  })
-
-  const count = data?.headers['x-total-count'] ?? 0
-
-  return { data, error, status, isError, isSuccess, isPending, count }
-}
-
-export const useSingleProperty = ({
-  uuid,
-  refetchOnWindowFocus = true,
-}: {
-  uuid: string
-  refetchOnWindowFocus?: boolean
-}) => {
-  const { data, error, status, isError, isSuccess, isPending, refetch } = useSuspenseQuery({
-    queryFn: () => fetchProperty({ uuid }),
-    queryKey: [queryKeys.PROPERTY, uuid],
-    refetchOnWindowFocus,
-  })
-
-  const etag = data?.headers.etag
-
-  return { data, error, status, isError, isSuccess, isPending, etag, refetch }
-}
+import { useMutation } from '@tanstack/react-query'
 
 export const useEditProperty = ({
   uuid,

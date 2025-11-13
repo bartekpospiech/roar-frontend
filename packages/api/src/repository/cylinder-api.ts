@@ -2,7 +2,7 @@ import { cylinderListUrl, cylinderUrl, editCylinderUrl } from '../constants'
 
 import { request } from '../utils'
 import { CylinderDetails, CylinderDetailsUpdate, Methods, SearchCylindersResponse } from '../types'
-import { SearchCylinders } from '../schemas'
+import { cylinderTableTransform, TableState } from '../schemas'
 
 type CylinderResponse = SearchCylindersResponse & {
   headers: {
@@ -16,25 +16,20 @@ type CylinderDetailsResponse = CylinderDetails & {
   }
 }
 
-export const fetchCylinderList = async ({
-  params: { pageSize, sortBy, sortOrder, page },
-  data,
-}: SearchCylinders): Promise<CylinderResponse> =>
-  await request<unknown, CylinderResponse>({
+export const fetchCylinderList = async (tableState: TableState): Promise<CylinderResponse> => {
+  const { params, data } = cylinderTableTransform.parse(tableState)
+
+  return await request<unknown, CylinderResponse>({
     method: Methods.post,
     url: cylinderListUrl(),
-    params: {
-      'page-size': pageSize,
-      'sort-by': sortBy,
-      'sort-order': sortOrder,
-      page,
-    },
+    params,
     data,
     withCredentials: true,
     headers: {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
     },
   })
+}
 
 export const fetchCylinder = async ({ uuid }: { uuid: string }): Promise<CylinderDetailsResponse> =>
   await request<string, CylinderDetailsResponse>({

@@ -5,7 +5,7 @@ import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
 
 import { KeyBox } from '@/components'
-import { useLogout, useSystemSession } from '@/hooks'
+import { useLogout, useUserIdentity } from '@/hooks'
 import { AppRoute } from '@/utils'
 
 import { optionsLang } from './topbar.schema'
@@ -16,7 +16,7 @@ export const Topbar = () => {
   const [selectedOption, setSelectedOption] = useState(selectedLanguage || 'en')
 
   const { handleLogout, isLoggingOut } = useLogout()
-  const { administrator } = useSystemSession()
+  const { administrator } = useUserIdentity()
 
   const handleChange = (value: string | string[]) => {
     i18n.changeLanguage(value as string)

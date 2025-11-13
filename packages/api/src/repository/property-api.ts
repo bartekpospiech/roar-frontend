@@ -3,7 +3,7 @@ import { propertyListUrl, propertyUrl, resendEmailUrl } from '../constants'
 
 import { request } from '../utils'
 import { Methods, PropertyDetails, PropertyDetailsUpdateRequest, SearchPropertyResponse } from '../types'
-import { SearchProperty } from '../schemas'
+import { propertyTableTransform, TableState } from '../schemas'
 
 type PropertyListResponse = SearchPropertyResponse & {
   headers: {
@@ -17,25 +17,20 @@ type PropertyDetailsResponse = PropertyDetails & {
   }
 }
 
-export const fetchPropertyList = async ({
-  params: { pageSize, sortBy, sortOrder, page },
-  data,
-}: SearchProperty): Promise<PropertyListResponse> =>
-  await request<unknown, PropertyListResponse>({
+export const fetchPropertyList = async (tableState: TableState): Promise<PropertyListResponse> => {
+  const { params, data } = propertyTableTransform.parse(tableState)
+
+  return await request<unknown, PropertyListResponse>({
     method: Methods.post,
     url: propertyListUrl(),
-    params: {
-      'page-size': pageSize,
-      'sort-by': sortBy,
-      'sort-order': sortOrder,
-      page,
-    },
+    params,
     data,
     withCredentials: true,
     headers: {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
     },
   })
+}
 
 export const fetchProperty = async ({ uuid }: { uuid: string }): Promise<PropertyDetailsResponse> =>
   await request<unknown, PropertyDetailsResponse>({

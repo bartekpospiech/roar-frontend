@@ -1,12 +1,14 @@
+import { PermissionLevel, singlePropertyQuery } from '@roar/api'
 import { EditIcon, PropertyIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Button, Flex, Heading, Separator, Spinner, Stack, Tag, Text } from '@roar/ui'
+import { Box, Button, Flex, Heading, Separator, Stack, Tag, Text } from '@roar/ui'
 import { formatLabel, variantMap } from '@roar/utils'
+import { useSuspenseQuery } from '@tanstack/react-query'
 import { useParams } from '@tanstack/react-router'
 
-import { ActivateAppUser, DeactivateAppUser, ProtectedComponent } from '@/components'
-import { useResendEmail, useSingleProperty } from '@/hooks'
-import { requiredPermissions } from '@/utils'
+import { ActivateAppUser, DeactivateAppUser } from '@/components'
+import { useResendEmail } from '@/hooks'
+import { ProtectedComponent } from '@/utils'
 
 type PropertyInformationTabProps = {
   onEditEnter: () => void
@@ -14,24 +16,12 @@ type PropertyInformationTabProps = {
 
 export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInformationTabProps) => {
   const { uuid } = useParams({
-    from: '/property/$uuid',
+    from: '/_app/properties/$uuid',
   })
   const { t } = useTranslation('properties')
 
-  if (!uuid) {
-    return <div>{t('missing_uuid_error', { ns: 'translation' })}</div>
-  }
-
-  const { data, isPending, refetch } = useSingleProperty({ uuid })
+  const { data, refetch } = useSuspenseQuery(singlePropertyQuery(uuid))
   const { handleResendEmail, isPending: isResendEmailPending } = useResendEmail({ uuid })
-
-  if (isPending || !data) {
-    return (
-      <Box mt={10} ml={10}>
-        <Spinner size="xs" />
-      </Box>
-    )
-  }
 
   const valueStatus = data.status
   const variant = variantMap[valueStatus] || 'gray'
@@ -80,7 +70,7 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
             {t('hand_out_key')}
           </Button>
           {data.tenant ? (
-            <ProtectedComponent requiredPermissions={requiredPermissions.TENANT_DEACTIVATION}>
+            <ProtectedComponent requiredPermissions={['VISITOR', PermissionLevel.FULL]}>
               <DeactivateAppUser
                 disabled={data.managedBy === 'TENANT'}
                 propertyEmail={data.email}
@@ -90,7 +80,7 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
               />
             </ProtectedComponent>
           ) : (
-            <ProtectedComponent requiredPermissions={requiredPermissions.TENANT_ONBOARDING}>
+            <ProtectedComponent requiredPermissions={['VISITOR', PermissionLevel.FULL]}>
               <ActivateAppUser
                 disabled={Boolean(!data.email)}
                 propertyEmail={data.email}
@@ -124,7 +114,7 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
             <Text fontSize="md" mb={4}>
               {data.email || 'No email'}
             </Text>
-            <ProtectedComponent requiredPermissions={requiredPermissions.TENANT_ONBOARDING}>
+            <ProtectedComponent requiredPermissions={['VISITOR', PermissionLevel.FULL]}>
               {data.tenant && (
                 <Box mb={4}>
                   <Button

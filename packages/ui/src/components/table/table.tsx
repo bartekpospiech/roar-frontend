@@ -39,6 +39,7 @@ type TableProps<TData> = {
   path?: string
   sorting: SortingState
   onSortingChange: (sorting: SortingState) => void
+  onRowClick?: (uuid: string) => void
 } & ChakraTableProps
 
 export const Table = <TData extends RowData & { uuid: string }>({
@@ -59,9 +60,9 @@ export const Table = <TData extends RowData & { uuid: string }>({
   limit,
   setLimit,
   selectRowText,
-  path = '',
   sorting = [{ id: defaultSortBy, desc: true }],
   onSortingChange,
+  onRowClick,
   ...ChakraTableProps
 }: TableProps<TData>) => {
   const [rowSelection, setRowSelection] = useState({})
@@ -134,7 +135,7 @@ export const Table = <TData extends RowData & { uuid: string }>({
         <Box shadow="md" border="1px solid" borderColor="blackAlpha.400" borderRadius={6} overflow="auto">
           <ChakraTable.Root size={density} {...ChakraTableProps}>
             <TableHeader getHeaderGroups={getHeaderGroups} />
-            <TableBody isNavigate={isNavigate} getRowModel={getRowModel} path={path} />
+            <TableBody isNavigate={isNavigate} getRowModel={getRowModel} onRowClick={onRowClick} />
           </ChakraTable.Root>
           {paginationVisible && (
             <Pagination

@@ -9,45 +9,21 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SystemSettingsRouteImport } from './routes/system-settings'
-import { Route as PropertiesRouteImport } from './routes/properties'
-import { Route as PrivacyStatementRouteImport } from './routes/privacy-statement'
-import { Route as KeysRouteImport } from './routes/keys'
-import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as CylindersRouteImport } from './routes/cylinders'
+import { Route as AppRouteRouteImport } from './routes/_app/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as PropertyUuidRouteImport } from './routes/property/$uuid'
-import { Route as KeyUuidRouteImport } from './routes/key/$uuid'
-import { Route as CylinderUuidRouteImport } from './routes/cylinder/$uuid'
+import { Route as AppSystemSettingsRouteImport } from './routes/_app/system-settings'
+import { Route as AppPrivacyStatementRouteImport } from './routes/_app/privacy-statement'
+import { Route as AppNoAccessRouteImport } from './routes/_app/no-access'
+import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
+import { Route as AppPropertiesIndexRouteImport } from './routes/_app/properties/index'
+import { Route as AppKeysIndexRouteImport } from './routes/_app/keys/index'
+import { Route as AppCylindersIndexRouteImport } from './routes/_app/cylinders/index'
+import { Route as AppPropertiesUuidRouteImport } from './routes/_app/properties/$uuid'
+import { Route as AppKeysUuidRouteImport } from './routes/_app/keys/$uuid'
+import { Route as AppCylindersUuidRouteImport } from './routes/_app/cylinders/$uuid'
 
-const SystemSettingsRoute = SystemSettingsRouteImport.update({
-  id: '/system-settings',
-  path: '/system-settings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PropertiesRoute = PropertiesRouteImport.update({
-  id: '/properties',
-  path: '/properties',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacyStatementRoute = PrivacyStatementRouteImport.update({
-  id: '/privacy-statement',
-  path: '/privacy-statement',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const KeysRoute = KeysRouteImport.update({
-  id: '/keys',
-  path: '/keys',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CylindersRoute = CylindersRouteImport.update({
-  id: '/cylinders',
-  path: '/cylinders',
+const AppRouteRoute = AppRouteRouteImport.update({
+  id: '/_app',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -55,153 +31,153 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PropertyUuidRoute = PropertyUuidRouteImport.update({
-  id: '/property/$uuid',
-  path: '/property/$uuid',
-  getParentRoute: () => rootRouteImport,
+const AppSystemSettingsRoute = AppSystemSettingsRouteImport.update({
+  id: '/system-settings',
+  path: '/system-settings',
+  getParentRoute: () => AppRouteRoute,
 } as any)
-const KeyUuidRoute = KeyUuidRouteImport.update({
-  id: '/key/$uuid',
-  path: '/key/$uuid',
-  getParentRoute: () => rootRouteImport,
+const AppPrivacyStatementRoute = AppPrivacyStatementRouteImport.update({
+  id: '/privacy-statement',
+  path: '/privacy-statement',
+  getParentRoute: () => AppRouteRoute,
 } as any)
-const CylinderUuidRoute = CylinderUuidRouteImport.update({
-  id: '/cylinder/$uuid',
-  path: '/cylinder/$uuid',
-  getParentRoute: () => rootRouteImport,
+const AppNoAccessRoute = AppNoAccessRouteImport.update({
+  id: '/no-access',
+  path: '/no-access',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppDashboardRoute = AppDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppPropertiesIndexRoute = AppPropertiesIndexRouteImport.update({
+  id: '/properties/',
+  path: '/properties/',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppKeysIndexRoute = AppKeysIndexRouteImport.update({
+  id: '/keys/',
+  path: '/keys/',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppCylindersIndexRoute = AppCylindersIndexRouteImport.update({
+  id: '/cylinders/',
+  path: '/cylinders/',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppPropertiesUuidRoute = AppPropertiesUuidRouteImport.update({
+  id: '/properties/$uuid',
+  path: '/properties/$uuid',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppKeysUuidRoute = AppKeysUuidRouteImport.update({
+  id: '/keys/$uuid',
+  path: '/keys/$uuid',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppCylindersUuidRoute = AppCylindersUuidRouteImport.update({
+  id: '/cylinders/$uuid',
+  path: '/cylinders/$uuid',
+  getParentRoute: () => AppRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/cylinders': typeof CylindersRoute
-  '/dashboard': typeof DashboardRoute
-  '/keys': typeof KeysRoute
-  '/privacy-statement': typeof PrivacyStatementRoute
-  '/properties': typeof PropertiesRoute
-  '/system-settings': typeof SystemSettingsRoute
-  '/cylinder/$uuid': typeof CylinderUuidRoute
-  '/key/$uuid': typeof KeyUuidRoute
-  '/property/$uuid': typeof PropertyUuidRoute
+  '/dashboard': typeof AppDashboardRoute
+  '/no-access': typeof AppNoAccessRoute
+  '/privacy-statement': typeof AppPrivacyStatementRoute
+  '/system-settings': typeof AppSystemSettingsRoute
+  '/cylinders/$uuid': typeof AppCylindersUuidRoute
+  '/keys/$uuid': typeof AppKeysUuidRoute
+  '/properties/$uuid': typeof AppPropertiesUuidRoute
+  '/cylinders': typeof AppCylindersIndexRoute
+  '/keys': typeof AppKeysIndexRoute
+  '/properties': typeof AppPropertiesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/cylinders': typeof CylindersRoute
-  '/dashboard': typeof DashboardRoute
-  '/keys': typeof KeysRoute
-  '/privacy-statement': typeof PrivacyStatementRoute
-  '/properties': typeof PropertiesRoute
-  '/system-settings': typeof SystemSettingsRoute
-  '/cylinder/$uuid': typeof CylinderUuidRoute
-  '/key/$uuid': typeof KeyUuidRoute
-  '/property/$uuid': typeof PropertyUuidRoute
+  '/dashboard': typeof AppDashboardRoute
+  '/no-access': typeof AppNoAccessRoute
+  '/privacy-statement': typeof AppPrivacyStatementRoute
+  '/system-settings': typeof AppSystemSettingsRoute
+  '/cylinders/$uuid': typeof AppCylindersUuidRoute
+  '/keys/$uuid': typeof AppKeysUuidRoute
+  '/properties/$uuid': typeof AppPropertiesUuidRoute
+  '/cylinders': typeof AppCylindersIndexRoute
+  '/keys': typeof AppKeysIndexRoute
+  '/properties': typeof AppPropertiesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/cylinders': typeof CylindersRoute
-  '/dashboard': typeof DashboardRoute
-  '/keys': typeof KeysRoute
-  '/privacy-statement': typeof PrivacyStatementRoute
-  '/properties': typeof PropertiesRoute
-  '/system-settings': typeof SystemSettingsRoute
-  '/cylinder/$uuid': typeof CylinderUuidRoute
-  '/key/$uuid': typeof KeyUuidRoute
-  '/property/$uuid': typeof PropertyUuidRoute
+  '/_app': typeof AppRouteRouteWithChildren
+  '/_app/dashboard': typeof AppDashboardRoute
+  '/_app/no-access': typeof AppNoAccessRoute
+  '/_app/privacy-statement': typeof AppPrivacyStatementRoute
+  '/_app/system-settings': typeof AppSystemSettingsRoute
+  '/_app/cylinders/$uuid': typeof AppCylindersUuidRoute
+  '/_app/keys/$uuid': typeof AppKeysUuidRoute
+  '/_app/properties/$uuid': typeof AppPropertiesUuidRoute
+  '/_app/cylinders/': typeof AppCylindersIndexRoute
+  '/_app/keys/': typeof AppKeysIndexRoute
+  '/_app/properties/': typeof AppPropertiesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/cylinders'
     | '/dashboard'
-    | '/keys'
+    | '/no-access'
     | '/privacy-statement'
-    | '/properties'
     | '/system-settings'
-    | '/cylinder/$uuid'
-    | '/key/$uuid'
-    | '/property/$uuid'
+    | '/cylinders/$uuid'
+    | '/keys/$uuid'
+    | '/properties/$uuid'
+    | '/cylinders'
+    | '/keys'
+    | '/properties'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/cylinders'
     | '/dashboard'
-    | '/keys'
+    | '/no-access'
     | '/privacy-statement'
-    | '/properties'
     | '/system-settings'
-    | '/cylinder/$uuid'
-    | '/key/$uuid'
-    | '/property/$uuid'
+    | '/cylinders/$uuid'
+    | '/keys/$uuid'
+    | '/properties/$uuid'
+    | '/cylinders'
+    | '/keys'
+    | '/properties'
   id:
     | '__root__'
     | '/'
-    | '/cylinders'
-    | '/dashboard'
-    | '/keys'
-    | '/privacy-statement'
-    | '/properties'
-    | '/system-settings'
-    | '/cylinder/$uuid'
-    | '/key/$uuid'
-    | '/property/$uuid'
+    | '/_app'
+    | '/_app/dashboard'
+    | '/_app/no-access'
+    | '/_app/privacy-statement'
+    | '/_app/system-settings'
+    | '/_app/cylinders/$uuid'
+    | '/_app/keys/$uuid'
+    | '/_app/properties/$uuid'
+    | '/_app/cylinders/'
+    | '/_app/keys/'
+    | '/_app/properties/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  CylindersRoute: typeof CylindersRoute
-  DashboardRoute: typeof DashboardRoute
-  KeysRoute: typeof KeysRoute
-  PrivacyStatementRoute: typeof PrivacyStatementRoute
-  PropertiesRoute: typeof PropertiesRoute
-  SystemSettingsRoute: typeof SystemSettingsRoute
-  CylinderUuidRoute: typeof CylinderUuidRoute
-  KeyUuidRoute: typeof KeyUuidRoute
-  PropertyUuidRoute: typeof PropertyUuidRoute
+  AppRouteRoute: typeof AppRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/system-settings': {
-      id: '/system-settings'
-      path: '/system-settings'
-      fullPath: '/system-settings'
-      preLoaderRoute: typeof SystemSettingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/properties': {
-      id: '/properties'
-      path: '/properties'
-      fullPath: '/properties'
-      preLoaderRoute: typeof PropertiesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacy-statement': {
-      id: '/privacy-statement'
-      path: '/privacy-statement'
-      fullPath: '/privacy-statement'
-      preLoaderRoute: typeof PrivacyStatementRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/keys': {
-      id: '/keys'
-      path: '/keys'
-      fullPath: '/keys'
-      preLoaderRoute: typeof KeysRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cylinders': {
-      id: '/cylinders'
-      path: '/cylinders'
-      fullPath: '/cylinders'
-      preLoaderRoute: typeof CylindersRouteImport
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof AppRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -211,40 +187,113 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/property/$uuid': {
-      id: '/property/$uuid'
-      path: '/property/$uuid'
-      fullPath: '/property/$uuid'
-      preLoaderRoute: typeof PropertyUuidRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_app/system-settings': {
+      id: '/_app/system-settings'
+      path: '/system-settings'
+      fullPath: '/system-settings'
+      preLoaderRoute: typeof AppSystemSettingsRouteImport
+      parentRoute: typeof AppRouteRoute
     }
-    '/key/$uuid': {
-      id: '/key/$uuid'
-      path: '/key/$uuid'
-      fullPath: '/key/$uuid'
-      preLoaderRoute: typeof KeyUuidRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_app/privacy-statement': {
+      id: '/_app/privacy-statement'
+      path: '/privacy-statement'
+      fullPath: '/privacy-statement'
+      preLoaderRoute: typeof AppPrivacyStatementRouteImport
+      parentRoute: typeof AppRouteRoute
     }
-    '/cylinder/$uuid': {
-      id: '/cylinder/$uuid'
-      path: '/cylinder/$uuid'
-      fullPath: '/cylinder/$uuid'
-      preLoaderRoute: typeof CylinderUuidRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_app/no-access': {
+      id: '/_app/no-access'
+      path: '/no-access'
+      fullPath: '/no-access'
+      preLoaderRoute: typeof AppNoAccessRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/dashboard': {
+      id: '/_app/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AppDashboardRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/properties/': {
+      id: '/_app/properties/'
+      path: '/properties'
+      fullPath: '/properties'
+      preLoaderRoute: typeof AppPropertiesIndexRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/keys/': {
+      id: '/_app/keys/'
+      path: '/keys'
+      fullPath: '/keys'
+      preLoaderRoute: typeof AppKeysIndexRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/cylinders/': {
+      id: '/_app/cylinders/'
+      path: '/cylinders'
+      fullPath: '/cylinders'
+      preLoaderRoute: typeof AppCylindersIndexRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/properties/$uuid': {
+      id: '/_app/properties/$uuid'
+      path: '/properties/$uuid'
+      fullPath: '/properties/$uuid'
+      preLoaderRoute: typeof AppPropertiesUuidRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/keys/$uuid': {
+      id: '/_app/keys/$uuid'
+      path: '/keys/$uuid'
+      fullPath: '/keys/$uuid'
+      preLoaderRoute: typeof AppKeysUuidRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/cylinders/$uuid': {
+      id: '/_app/cylinders/$uuid'
+      path: '/cylinders/$uuid'
+      fullPath: '/cylinders/$uuid'
+      preLoaderRoute: typeof AppCylindersUuidRouteImport
+      parentRoute: typeof AppRouteRoute
     }
   }
 }
 
+interface AppRouteRouteChildren {
+  AppDashboardRoute: typeof AppDashboardRoute
+  AppNoAccessRoute: typeof AppNoAccessRoute
+  AppPrivacyStatementRoute: typeof AppPrivacyStatementRoute
+  AppSystemSettingsRoute: typeof AppSystemSettingsRoute
+  AppCylindersUuidRoute: typeof AppCylindersUuidRoute
+  AppKeysUuidRoute: typeof AppKeysUuidRoute
+  AppPropertiesUuidRoute: typeof AppPropertiesUuidRoute
+  AppCylindersIndexRoute: typeof AppCylindersIndexRoute
+  AppKeysIndexRoute: typeof AppKeysIndexRoute
+  AppPropertiesIndexRoute: typeof AppPropertiesIndexRoute
+}
+
+const AppRouteRouteChildren: AppRouteRouteChildren = {
+  AppDashboardRoute: AppDashboardRoute,
+  AppNoAccessRoute: AppNoAccessRoute,
+  AppPrivacyStatementRoute: AppPrivacyStatementRoute,
+  AppSystemSettingsRoute: AppSystemSettingsRoute,
+  AppCylindersUuidRoute: AppCylindersUuidRoute,
+  AppKeysUuidRoute: AppKeysUuidRoute,
+  AppPropertiesUuidRoute: AppPropertiesUuidRoute,
+  AppCylindersIndexRoute: AppCylindersIndexRoute,
+  AppKeysIndexRoute: AppKeysIndexRoute,
+  AppPropertiesIndexRoute: AppPropertiesIndexRoute,
+}
+
+const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
+  AppRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  CylindersRoute: CylindersRoute,
-  DashboardRoute: DashboardRoute,
-  KeysRoute: KeysRoute,
-  PrivacyStatementRoute: PrivacyStatementRoute,
-  PropertiesRoute: PropertiesRoute,
-  SystemSettingsRoute: SystemSettingsRoute,
-  CylinderUuidRoute: CylinderUuidRoute,
-  KeyUuidRoute: KeyUuidRoute,
-  PropertyUuidRoute: PropertyUuidRoute,
+  AppRouteRoute: AppRouteRouteWithChildren,
 }
-export const routeTree = rootRouteImport._addFileChildren(rootRouteChildren)._addFileTypes<FileRouteTypes>()
+export const routeTree = rootRouteImport
+  ._addFileChildren(rootRouteChildren)
+  ._addFileTypes<FileRouteTypes>()

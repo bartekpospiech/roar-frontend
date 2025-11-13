@@ -1,4 +1,4 @@
-import { CheckIcon, RefreshCircleIcon, XMarkIcon } from '@roar/icons'
+import { CheckIcon, KeyDynamicIcon, KeyNormalIcon, RefreshCircleIcon, XMarkIcon } from '@roar/icons'
 import i18n from '@roar/locales/src/i18n'
 import { Tag, Text } from '@roar/ui'
 import { formatLabel, KeyColumn, variantMap } from '@roar/utils'
@@ -8,16 +8,6 @@ type AssignedTo = {
   firstName?: string
   lastName?: string
   identifier?: string
-}
-
-type KeyTypeData = {
-  type: KeyIconType
-  bluetoothSupported: boolean
-}
-
-type KeyTypeRow = {
-  type: KeyIconType
-  bluetoothSupported: boolean
 }
 
 export const keyTypeColumn = {
@@ -80,7 +70,7 @@ export const keyKeyHolderColumn = {
   id: KeyColumn.HANDED_OUT,
   accessorFn: (row: { assignedTo?: AssignedTo }): string =>
     row.assignedTo
-      ? row.assignedTo?.employee
+      ? row.assignedTo?.type === 'EMPLOYEE'
         ? `${row.assignedTo?.firstName} ${row.assignedTo?.lastName}`
         : `${row.assignedTo?.identifier}`
       : '',

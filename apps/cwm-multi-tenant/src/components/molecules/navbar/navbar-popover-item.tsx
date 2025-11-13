@@ -3,7 +3,7 @@ import { Box, Button, Icon, Popover, Stack, Text } from '@roar/ui'
 import { Link, useLocation } from '@tanstack/react-router'
 import { createElement, useEffect, useState } from 'react'
 
-import { ProtectedComponent } from '@/components'
+import { ProtectedComponent } from '@/utils'
 
 import { buttonStyles } from './navbar-styles'
 import { NavbarComponentProps } from './navbar.enum'

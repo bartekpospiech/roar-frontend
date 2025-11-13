@@ -1,31 +1,23 @@
-import { useTranslation } from '@roar/locales'
-import { Box, Spinner } from '@roar/ui'
+import { singlePropertyQuery } from '@roar/api'
+import { useSuspenseQuery } from '@tanstack/react-query'
 import { useParams } from '@tanstack/react-router'
 
 import { PropertyEditForm } from '@/components'
-import { useEditProperty, useSingleProperty } from '@/hooks'
+import { useEditProperty } from '@/hooks'
 
 type PropertyInformationEditTabProps = {
   onEditExit: () => void
 }
 
 export const PropertyInformationEditTab = ({ onEditExit }: PropertyInformationEditTabProps) => {
-  const { uuid } = useParams<{ uuid: string }>()
-  const { t } = useTranslation()
+  const { uuid } = useParams({ from: '/_app/properties/$uuid' })
 
-  if (!uuid) {
-    return <div>{t('missing_uuid_error')}</div>
-  }
+  const { data, refetch } = useSuspenseQuery({
+    ...singlePropertyQuery(uuid),
+    refetchOnWindowFocus: false,
+  })
 
-  const { data, isPending, etag, refetch } = useSingleProperty({ uuid, refetchOnWindowFocus: false })
-
-  if (isPending || !data || !etag) {
-    return (
-      <Box mt={10} ml={10}>
-        <Spinner size="xs" />
-      </Box>
-    )
-  }
+  const { etag } = data.headers
 
   const { handleEditProperty, isPending: isEditPropertyPending } = useEditProperty({
     uuid,

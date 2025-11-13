@@ -1,12 +1,10 @@
-import { Status } from '@roar/api'
+import { PermissionLevel, Status } from '@roar/api'
 import { ChevronDownIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Box, Button, Flex, Menu, Modal, Text, Tooltip } from '@roar/ui'
 import { useState } from 'react'
 
-import { requiredPermissions } from '@/utils'
-
-import { ProtectedComponent } from '../protected-component/protected-component'
+import { ProtectedComponent } from '@/utils'
 
 import { reportKeyDialogMap } from './report-key.schema'
 import { useReportKey } from './use-report-key'
@@ -36,7 +34,7 @@ export const ReportKey = ({ uuid, ifMatch, status, onRevalidate, managedByTenant
 
   return (
     <>
-      <ProtectedComponent requiredPermissions={requiredPermissions.REPORT_KEY}>
+      <ProtectedComponent requiredPermissions={['KEY', PermissionLevel.FULL]}>
         <Tooltip
           content={t('key_managed_by_tenant')}
           placement="bottom"

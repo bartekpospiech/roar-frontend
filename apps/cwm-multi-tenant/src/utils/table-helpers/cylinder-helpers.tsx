@@ -2,7 +2,7 @@ import { CylinderResult } from '@roar/api'
 import { CogWheelIcon } from '@roar/icons'
 import i18n from '@roar/locales/src/i18n'
 import { Box, CylinderIcon, Tag, Text, Tooltip } from '@roar/ui'
-import { CylinderColumn, formatLabel, variantMap } from '@roar/utils'
+import { CylinderColumn, variantMap } from '@roar/utils'
 
 import { JobStatusIconMap } from './mappers'
 

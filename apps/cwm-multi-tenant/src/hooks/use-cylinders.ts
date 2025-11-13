@@ -1,45 +1,8 @@
-import {
-  CylinderDetailsUpdate,
-  editCylinder,
-  fetchCylinder,
-  fetchCylinderList,
-  SearchCylinders,
-  shouldRetry,
-} from '@roar/api'
+import { CylinderDetailsUpdate, editCylinder, shouldRetry } from '@roar/api'
 import { useTranslation } from '@roar/locales'
 import { toaster } from '@roar/ui'
 import { getEditCylinderError } from '@roar/utils'
-import { useMutation, useQuery, useSuspenseQuery } from '@tanstack/react-query'
-
-import { queryKeys } from './keys'
-
-export const useCylinders = ({ params, data: searchData }: SearchCylinders) => {
-  const { data, error, isError, isSuccess, isPending } = useQuery({
-    queryFn: () => fetchCylinderList({ params, data: searchData }),
-    queryKey: [queryKeys.CYLINDERS_LIST, params, searchData],
-  })
-
-  const count = data?.headers['x-total-count'] ?? 0
-
-  return { data, error, isError, isSuccess, isPending, count }
-}
-
-export const useSingleCylinder = ({
-  uuid,
-  refetchOnWindowFocus = true,
-}: {
-  uuid: string
-  refetchOnWindowFocus?: boolean
-}) => {
-  const { data, error, status, isError, isSuccess, isPending, refetch } = useSuspenseQuery({
-    queryFn: () => fetchCylinder({ uuid }),
-    queryKey: [queryKeys.CYLINDER, uuid],
-    refetchOnWindowFocus,
-  })
-  const etag = data?.headers.etag
-
-  return { data, error, status, isError, isSuccess, isPending, etag, refetch }
-}
+import { useMutation } from '@tanstack/react-query'
 
 export const useEditCylinder = ({
   uuid,

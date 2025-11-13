@@ -4,7 +4,7 @@ import { Box, Button, CollapsibleContent, CollapsibleRoot, CollapsibleTrigger, F
 import { Link } from '@tanstack/react-router'
 import { createElement } from 'react'
 
-import { ProtectedComponent } from '@/components'
+import { ProtectedComponent } from '@/utils'
 
 import { buttonStyles } from './navbar-styles'
 import { NavbarComponentProps } from './navbar.enum'
