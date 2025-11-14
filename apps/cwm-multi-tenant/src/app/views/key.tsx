@@ -7,22 +7,20 @@ import { singleKey } from '@/store'
 
 const Key = () => {
   const { t } = useTranslation()
-  const { marking } = useAtomValue(singleKey)
-
+  const { marking, name } = useAtomValue(singleKey)
   return (
     <Container p={4}>
       <Breadcrumb
         paths={[
-          { label: 'key list', link: 'keys' },
-          { label: 'key information', link: null },
+          { label: t('keys'), link: 'keys' },
+          { label: t('key_details'), link: null },
         ]}
       />
       <Heading as="h1" fontSize="xl" mt={4}>
-        {t('key_details')} - {marking}
+        {name ? `${marking} - ${name}` : marking}
       </Heading>
       <KeyDetailsTabs />
     </Container>
   )
 }
-
 export default Key
