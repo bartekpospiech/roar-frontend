@@ -188,14 +188,18 @@ export const KeyInformationTab = () => {
               {t('type')}
             </Heading>
             <Text fontSize="sm" mb={4}>
-              {data?.type}
+              {t(data?.type.toLowerCase())}
             </Text>
-            <Heading fontSize="sm" mb={2}>
-              {t('firmware')}
-            </Heading>
-            <Text fontSize="sm" mb={4}>
-              {data?.firmwareVersion}
-            </Text>
+            {data?.type !== 'MECHANICAL' && (
+              <>
+                <Heading fontSize="sm" mb={2}>
+                  {t('firmware')}
+                </Heading>
+                <Text fontSize="sm" mb={4}>
+                  {data?.firmwareVersion}
+                </Text>
+              </>
+            )}
           </Flex>
           <Flex direction="column" flex="1">
             <Heading fontSize="sm" mb={2}>
