@@ -1,20 +1,20 @@
 import { z } from 'zod'
 
-const search = z.array(
+export const searchSchema = z.array(
   z.object({
     key: z.string(),
     value: z.string(),
   })
 )
 
-const filter = z.array(
+export const filterSchema = z.array(
   z.object({
     name: z.string(),
     values: z.array(z.string()),
   })
 )
 
-const params = z.object({
+export const paramsSchema = z.object({
   page: z.number(),
   pageSize: z.number(),
   sortOrder: z.enum(['ASC', 'DESC', 'NONE']),
@@ -22,12 +22,12 @@ const params = z.object({
 })
 
 export const tableStateSchema = z.object({
-  search,
-  filter,
-  params,
+  search: searchSchema,
+  filter: filterSchema,
+  params: paramsSchema,
 })
 
 export type TableState = z.infer<typeof tableStateSchema>
-export type TableSingleSearch = TableState['search'][number]
-export type TableSingleFilter = TableState['filter'][number]
-export type TableParams = TableState['params']
+export type TableSingleSearch = z.infer<typeof searchSchema>[number]
+export type TableSingleFilter = z.infer<typeof filterSchema>[number]
+export type TableParams = z.infer<typeof paramsSchema>

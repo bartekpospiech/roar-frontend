@@ -9,7 +9,7 @@ import { useMemo } from 'react'
 
 import { EmptyState, SearchForm, TableFilters } from '@/components'
 import { basePath } from '@/constants'
-import { useTableState } from '@/hooks'
+import { useTableParams, useTableState } from '@/hooks'
 import {
   cylinderGroupColumn,
   cylinderLocationColumn,
@@ -39,11 +39,15 @@ const CylinderList = () => {
   )
 
   const navigate = useNavigate({ from: '/cylinders' })
-  const { search, filter, params, setParams, setSearch, setFilter } = useTableState('/_app/cylinders/')
+  const { search, filter, params, setParams, setSearch, setFilter } = useTableState()
   const { data, isPending } = useQuery(cylinderListQuery({ search, filter, params }))
   const count = data?.headers['x-total-count'] ?? 0
 
-  const sortingState = params.sortOrder === 'NONE' ? [] : [{ id: params.sortBy, desc: params.sortOrder === 'DESC' }]
+  const { sorting, onSortingChange, page, pageSize, limit, setLimit, onPageChange } = useTableParams(
+    params,
+    setParams,
+    { defaultSortBy: 'MARKING' }
+  )
 
   const searchFormOptions = cylinderSearchOptions(t)
   const filterOptions = cylinderFilterOptions(t)
@@ -81,28 +85,20 @@ const CylinderList = () => {
               />
             ) : (
               <Table
-                sorting={sortingState}
-                onSortingChange={sorting => {
-                  if (sorting.length !== 0) {
-                    const [{ id, desc }] = sorting
-                    setParams({ ...params, sortOrder: desc ? 'DESC' : 'ASC', sortBy: id })
-                  } else {
-                    setParams({ ...params, sortOrder: 'NONE', sortBy: 'MARKING' })
-                  }
-                }}
+                sorting={sorting}
+                onSortingChange={onSortingChange}
                 data={data?.cylinders || []}
-                defaultSortBy="MARKING"
                 columns={cylinderColumns}
-                page={params.page}
+                page={page}
                 count={count}
-                pageSize={params.pageSize}
-                limit={params.pageSize.toString()}
+                pageSize={pageSize}
+                limit={limit}
                 customizeHeader={t('customize_table')}
                 customizeString={t('customize')}
                 isLoading={isPending}
                 isNavigate={true}
-                setLimit={limit => setParams({ ...params, pageSize: limit })}
-                onPageChange={e => setParams({ ...params, page: 'page' in e ? e.page : params.page })}
+                setLimit={setLimit}
+                onPageChange={onPageChange}
                 onRowClick={uuid => navigate({ to: '/cylinders/$uuid', params: { uuid } })}
               />
             )}

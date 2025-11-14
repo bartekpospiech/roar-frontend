@@ -1,6 +1,6 @@
 import { Table as ChakraTable, TableRootProps as ChakraTableProps, useDisclosure } from '@chakra-ui/react'
 import { CustomizeIcon } from '@roar/icons'
-import { ColumnDef, getCoreRowModel, RowData, SortingState, useReactTable } from '@tanstack/react-table'
+import { ColumnDef, getCoreRowModel, RowData, SortingState, Updater, useReactTable } from '@tanstack/react-table'
 import { useState } from 'react'
 
 import { Box } from '../box/box'
@@ -21,7 +21,6 @@ type TableProps<TData> = {
     label: string
     value: string
   }[]
-  defaultSortBy: string
   isMultiRowSelection?: boolean
   siblingCount?: number
   page: number
@@ -38,12 +37,11 @@ type TableProps<TData> = {
   selectRowText?: string
   path?: string
   sorting: SortingState
-  onSortingChange: (sorting: SortingState) => void
+  onSortingChange: (updaterOrValue: Updater<SortingState>) => void
   onRowClick?: (uuid: string) => void
 } & ChakraTableProps
 
 export const Table = <TData extends RowData & { uuid: string }>({
-  defaultSortBy,
   data,
   columns,
   page,
@@ -60,7 +58,7 @@ export const Table = <TData extends RowData & { uuid: string }>({
   limit,
   setLimit,
   selectRowText,
-  sorting = [{ id: defaultSortBy, desc: true }],
+  sorting,
   onSortingChange,
   onRowClick,
   ...ChakraTableProps
@@ -92,12 +90,7 @@ export const Table = <TData extends RowData & { uuid: string }>({
     enableMultiRowSelection: isMultiRowSelection,
     onRowSelectionChange: setRowSelection,
     onColumnVisibilityChange: setColumnVisibility,
-    onSortingChange: updaterOrValue => {
-      const next = typeof updaterOrValue === 'function' ? updaterOrValue(sorting) : updaterOrValue
-      if (next) {
-        onSortingChange(next)
-      }
-    },
+    onSortingChange,
     getCoreRowModel: getCoreRowModel(),
     debugTable: true,
     manualSorting: true,

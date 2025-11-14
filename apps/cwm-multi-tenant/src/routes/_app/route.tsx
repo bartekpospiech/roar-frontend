@@ -3,7 +3,6 @@ import { Flex } from '@roar/ui'
 import { createFileRoute, Outlet } from '@tanstack/react-router'
 
 import { Footer, Navbar, Topbar } from '@/components'
-import { createUserIdentity } from '@/utils'
 
 const AppLayout = () => {
   return (
@@ -23,11 +22,9 @@ const AppLayout = () => {
 }
 
 export const Route = createFileRoute('/_app')({
-  beforeLoad: async ({ context: { queryClient } }) => {
-    const session = await queryClient.fetchQuery({ ...sessionQuery(), retry: 3 })
-    return {
-      user: createUserIdentity(session),
-    }
+  beforeLoad: async ({ context: { queryClient, user } }) => {
+    const session = await queryClient.fetchQuery(sessionQuery())
+    user.setAdministratorSession(session)
   },
   component: AppLayout,
 })

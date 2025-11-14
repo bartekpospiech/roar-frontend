@@ -2,7 +2,7 @@ import { useTranslation } from '@roar/locales'
 import { Tabs } from '@roar/ui'
 import { useState } from 'react'
 
-import { NotFound, PropertyInformationEditTab, PropertyInformationTab } from '@/components'
+import { NotFound, PropertyCylindersTab, PropertyInformationEditTab, PropertyInformationTab } from '@/components'
 import { useTabsNavigation } from '@/hooks'
 
 import { PropertyDetailsTabsSchema } from './property-details-tabs.schema'
@@ -10,7 +10,7 @@ import { PropertyDetailsTabsSchema } from './property-details-tabs.schema'
 export const PropertyDetailsTabs = () => {
   const { t } = useTranslation()
   const [propertyEditMode, setPropertyEditMode] = useState(false)
-  const { currentTab, handleTabChange } = useTabsNavigation('/_app/properties/$uuid', { defaultValue: '0' })
+  const { currentTab, handleTabChange } = useTabsNavigation({ defaultValue: '0' })
 
   return (
     <Tabs
@@ -27,8 +27,7 @@ export const PropertyDetailsTabs = () => {
         <PropertyInformationTab onEditEnter={() => setPropertyEditMode(true)} />
       )}
       <NotFound />
-      <NotFound />
-      {/* <PropertyCylindersTab /> */}
+      <PropertyCylindersTab />
     </Tabs>
   )
 }

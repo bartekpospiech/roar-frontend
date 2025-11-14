@@ -10,7 +10,7 @@ import { CylinderDetailsTabsSchema } from './cylinder-details-tabs.schema'
 export const CylinderDetailsTabs = () => {
   const { t } = useTranslation()
   const [informationEditMode, setInformationEditMode] = useState(false)
-  const { currentTab, handleTabChange } = useTabsNavigation('/_app/cylinders/$uuid', { defaultValue: '0' })
+  const { currentTab, handleTabChange } = useTabsNavigation({ defaultValue: '0' })
 
   return (
     <Tabs

@@ -4,6 +4,7 @@ import { createRootRouteWithContext, Outlet } from '@tanstack/react-router'
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
 
 import { NotFoundPage } from '@/components'
+import { UserIdentity } from '@/utils'
 
 const RootComponent = () => (
   <Provider>
@@ -14,6 +15,7 @@ const RootComponent = () => (
 
 export const Route = createRootRouteWithContext<{
   queryClient: QueryClient
+  user: UserIdentity
 }>()({
   component: RootComponent,
   notFoundComponent: () => <NotFoundPage />,

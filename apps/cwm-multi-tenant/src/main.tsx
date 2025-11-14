@@ -10,11 +10,16 @@ import ReactDOM from 'react-dom/client'
 import { basePath } from '@/constants'
 
 import { routeTree } from './routeTree.gen'
+import { createUserIdentity } from './utils'
 
 const queryClient = new QueryClient()
+
 const router = createRouter({
   routeTree,
-  context: { queryClient },
+  context: {
+    queryClient,
+    user: createUserIdentity(),
+  },
   defaultPreloadStaleTime: 0,
   defaultPendingComponent: () => <Spinner size="xs" m={4} color="primary.default" />,
 })

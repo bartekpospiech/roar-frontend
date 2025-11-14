@@ -1,21 +1,17 @@
-import { getRouteApi } from '@tanstack/react-router'
+import { getRouteApi, useMatch } from '@tanstack/react-router'
 import { useMemo } from 'react'
+import z from 'zod'
 
-import { FileRoutesById } from '@/routeTree.gen'
-
-type RouteIdWithTabs = FileRoutesById[
-  | '/_app/cylinders/$uuid'
-  | '/_app/keys/$uuid'
-  | '/_app/properties/$uuid'
-  | '/_app/keyholders/$uuid']['id']
-
-export const useTabsNavigation = (routeId: RouteIdWithTabs, { defaultValue }: { defaultValue: string }) => {
+export const useTabsNavigation = ({ defaultValue }: { defaultValue: string }) => {
+  const { routeId } = useMatch({ strict: false })
   const { useSearch, useNavigate } = useMemo(() => getRouteApi(routeId), [routeId])
-  const { tab } = useSearch()
+  const searchParams = useSearch()
   const navigate = useNavigate()
 
+  const { tab } = z.object({ tab: z.string().optional() }).parse(searchParams)
+
   const currentTab = tab ?? defaultValue
-  const handleTabChange = ({ value }: { value: string }) => navigate({ search: { tab: value } })
+  const handleTabChange = ({ value }: { value: string }) => navigate({ search: prev => ({ ...prev, tab: value }) })
 
   return { currentTab, handleTabChange }
 }

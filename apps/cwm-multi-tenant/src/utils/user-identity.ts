@@ -13,11 +13,21 @@ const getPermissionRank = (level: PermissionLevel) => {
   }
 }
 
-export const createUserIdentity = ({ administrator, permissions }: AdministratorSession) => {
+export const createUserIdentity = () => {
+  let session: AdministratorSession | null = null
+
+  const setAdministratorSession = (administratorSession: AdministratorSession) => (session = administratorSession)
+
+  const isAuthenticated = () => session !== null
+
   const hasPermissions = (name: keyof Permissions, requiredLevel: PermissionLevel) => {
-    const level = permissions[name] ?? PermissionLevel.NONE
+    const level = session?.permissions[name] ?? PermissionLevel.NONE
     return getPermissionRank(level) >= getPermissionRank(requiredLevel)
   }
 
-  return { hasPermissions, administrator }
+  const getDisplayName = () => session?.administrator.userAccount.displayName
+
+  return { setAdministratorSession, isAuthenticated, hasPermissions, getDisplayName }
 }
+
+export type UserIdentity = ReturnType<typeof createUserIdentity>

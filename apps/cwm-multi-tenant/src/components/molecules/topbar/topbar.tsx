@@ -1,11 +1,11 @@
 import { LogoutIcon, UserIcon } from '@roar/icons'
 import { loadLanguage, useTranslation } from '@roar/locales'
 import { Box, Button, Flex, IconButton, LanguagePicker, Popover, Separator, Spinner, Stack, Text } from '@roar/ui'
-import { Link } from '@tanstack/react-router'
+import { Link, useRouteContext } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 
 import { KeyBox } from '@/components'
-import { useLogout, useUserIdentity } from '@/hooks'
+import { useLogout } from '@/hooks'
 import { AppRoute } from '@/utils'
 import { optionsLang } from '@/utils'
 
@@ -15,7 +15,7 @@ export const Topbar = () => {
   const [selectedOption, setSelectedOption] = useState(savedLang)
 
   const { handleLogout, isLoggingOut } = useLogout()
-  const { administrator } = useUserIdentity()
+  const user = useRouteContext({ from: '/_app', select: context => context.user })
 
   useEffect(() => {
     loadLanguage(savedLang)
@@ -80,7 +80,7 @@ export const Topbar = () => {
           }
         >
           <Text color="black" fontWeight="bold">
-            {administrator?.userAccount?.displayName}
+            {user.getDisplayName()}
           </Text>
           <Text color="blackAlpha.700" fontSize="xs">
             name@assaabloy.com

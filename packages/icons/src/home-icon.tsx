@@ -2,7 +2,7 @@ import { Icon, IconProps } from '@roar/ui'
 
 export const HomeIcon = (props: IconProps) => (
   <Icon w={6} h={6} {...props}>
-    <svg fill="none" viewBox="0 0 24 24" strokeWidth="1">
+    <svg fill="currentColor" viewBox="0 0 24 24" strokeWidth="1">
       <path
         strokeLinecap="round"
         strokeLinejoin="round"

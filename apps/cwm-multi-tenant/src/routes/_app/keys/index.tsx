@@ -8,7 +8,7 @@ import { useMemo } from 'react'
 
 import { EmptyState, SearchForm, TableFilters } from '@/components'
 import { basePath } from '@/constants'
-import { useTableState } from '@/hooks'
+import { useTableParams, useTableState } from '@/hooks'
 import {
   keyKeyHolderColumn,
   keyMarkingColumn,
@@ -36,11 +36,15 @@ const KeyList = () => {
   )
 
   const navigate = useNavigate({ from: '/keys' })
-  const { search, filter, params, setParams, setSearch, setFilter } = useTableState('/_app/keys/')
+  const { search, filter, params, setParams, setSearch, setFilter } = useTableState()
   const { data, isPending } = useQuery(keyListQuery({ search, filter, params }))
   const count = data?.headers['x-total-count'] ?? 0
 
-  const sortingState = params.sortOrder === 'NONE' ? [] : [{ id: params.sortBy, desc: params.sortOrder === 'DESC' }]
+  const { sorting, onSortingChange, page, pageSize, limit, setLimit, onPageChange } = useTableParams(
+    params,
+    setParams,
+    { defaultSortBy: 'MARKING' }
+  )
 
   const searchFormOptions = keySearchOptions(t)
   const filterOptions = keyFilterOptions(t)
@@ -78,28 +82,20 @@ const KeyList = () => {
               />
             ) : (
               <Table
-                sorting={sortingState}
-                onSortingChange={sorting => {
-                  if (sorting.length !== 0) {
-                    const [{ id, desc }] = sorting
-                    setParams({ ...params, sortOrder: desc ? 'DESC' : 'ASC', sortBy: id })
-                  } else {
-                    setParams({ ...params, sortOrder: 'NONE', sortBy: 'MARKING' })
-                  }
-                }}
+                sorting={sorting}
+                onSortingChange={onSortingChange}
                 data={data?.keys || []}
-                defaultSortBy="MARKING"
                 columns={keysColumns}
-                page={params.page}
+                page={page}
                 count={count}
-                pageSize={params.pageSize}
-                limit={params.pageSize.toString()}
+                pageSize={pageSize}
+                limit={limit}
                 customizeHeader={t('customize_table')}
                 customizeString={t('customize')}
                 isLoading={isPending}
                 isNavigate={true}
-                setLimit={limit => setParams({ ...params, pageSize: limit })}
-                onPageChange={e => setParams({ ...params, page: 'page' in e ? e.page : params.page })}
+                setLimit={setLimit}
+                onPageChange={onPageChange}
                 onRowClick={uuid => navigate({ to: '/keys/$uuid', params: { uuid } })}
               />
             )}

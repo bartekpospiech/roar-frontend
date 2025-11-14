@@ -8,7 +8,7 @@ import { keyholderDetailsTabsSchema } from './keyholder-details-tabs.schema'
 
 export const KeyholderDetailsTabs = () => {
   const { t } = useTranslation('keys')
-  const { currentTab, handleTabChange } = useTabsNavigation('/_app/keyholders/$uuid', { defaultValue: '0' })
+  const { currentTab, handleTabChange } = useTabsNavigation({ defaultValue: '0' })
 
   return (
     <Tabs

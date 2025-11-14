@@ -8,7 +8,7 @@ import { useMemo } from 'react'
 
 import { EmptyState, SearchForm, TableFilters } from '@/components'
 import { basePath } from '@/constants'
-import { useTableState } from '@/hooks'
+import { useTableParams, useTableState } from '@/hooks'
 import {
   propertyIdentifierColumn,
   propertyLocationColumn,
@@ -36,11 +36,15 @@ const PropertyList = () => {
   )
 
   const navigate = useNavigate({ from: '/properties' })
-  const { search, filter, params, setParams, setSearch, setFilter } = useTableState('/_app/properties/')
+  const { search, filter, params, setParams, setSearch, setFilter } = useTableState()
   const { data, isPending } = useQuery(propertyListQuery({ search, filter, params }))
   const count = data?.headers['x-total-count'] ?? 0
 
-  const sortingState = params.sortOrder === 'NONE' ? [] : [{ id: params.sortBy, desc: params.sortOrder === 'DESC' }]
+  const { sorting, onSortingChange, page, pageSize, limit, setLimit, onPageChange } = useTableParams(
+    params,
+    setParams,
+    { defaultSortBy: 'IDENTIFIER' }
+  )
 
   const searchFormOptions = propertySearchOptions(t)
   const filterOptions = propertyFilterOptions(t)
@@ -78,28 +82,20 @@ const PropertyList = () => {
               />
             ) : (
               <Table
-                sorting={sortingState}
-                onSortingChange={sorting => {
-                  if (sorting.length !== 0) {
-                    const [{ id, desc }] = sorting
-                    setParams({ ...params, sortOrder: desc ? 'DESC' : 'ASC', sortBy: id })
-                  } else {
-                    setParams({ ...params, sortOrder: 'NONE', sortBy: 'IDENTIFIER' })
-                  }
-                }}
+                sorting={sorting}
+                onSortingChange={onSortingChange}
                 data={data?.properties || []}
-                defaultSortBy="IDENTIFIER"
                 columns={propertyColumns}
-                page={params.page}
+                page={page}
                 count={count}
-                pageSize={params.pageSize}
-                limit={params.pageSize.toString()}
+                pageSize={pageSize}
+                limit={limit}
                 customizeHeader={t('customize_table')}
                 customizeString={t('customize')}
                 isLoading={isPending}
                 isNavigate={true}
-                setLimit={limit => setParams({ ...params, pageSize: limit })}
-                onPageChange={e => setParams({ ...params, page: 'page' in e ? e.page : params.page })}
+                setLimit={setLimit}
+                onPageChange={onPageChange}
                 onRowClick={uuid => navigate({ to: '/properties/$uuid', params: { uuid } })}
               />
             )}

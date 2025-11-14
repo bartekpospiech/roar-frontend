@@ -16,14 +16,17 @@ type CylinderDetailsResponse = CylinderDetails & {
   }
 }
 
-export const fetchCylinderList = async (tableState: TableState): Promise<CylinderResponse> => {
+export const fetchCylinderList = async (tableState: TableState, propertyUuid?: string): Promise<CylinderResponse> => {
   const { params, data } = cylinderTableTransform.parse(tableState)
 
   return await request<unknown, CylinderResponse>({
     method: Methods.post,
     url: cylinderListUrl(),
     params,
-    data,
+    data: {
+      ...data,
+      propertyUuid,
+    },
     withCredentials: true,
     headers: {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),

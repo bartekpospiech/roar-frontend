@@ -1,5 +1,6 @@
 import { queryOptions } from '@tanstack/react-query'
 import { fetchGlobalNotifications, fetchSystemInfo, fetchSystemSession, fetchSystemSettings } from '../repository'
+import { AdministratorSession } from '../types'
 
 export const sessionQuery = () =>
   queryOptions({
