@@ -12,7 +12,13 @@ import { basePath } from '@/constants'
 import { routeTree } from './routeTree.gen'
 import { createUserIdentity } from './utils'
 
-const queryClient = new QueryClient()
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: 3,
+    },
+  },
+})
 
 const router = createRouter({
   routeTree,

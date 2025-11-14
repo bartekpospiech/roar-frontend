@@ -6,7 +6,7 @@ export const sessionQuery = () =>
   queryOptions({
     queryFn: () => fetchSystemSession(),
     queryKey: ['session'],
-    // staleTime: 1000 * 60 * 5,
+    staleTime: 1000 * 60 * 5,
   })
 
 export const systemSettingsQuery = () =>
