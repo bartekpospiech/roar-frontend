@@ -1,8 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { KeyUpdate } from '@roar/api'
-import { EditIcon } from '@roar/icons'
+import { EditIcon, PropertyIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Button, Flex, Heading, KeyIcon, Separator, Spinner, Stack, Tag, Text, Tooltip } from '@roar/ui'
+import { Box, Button, Flex, Heading, KeyIcon, Link, Separator, Spinner, Stack, Tag, Text, Tooltip } from '@roar/ui'
 import { variantMap } from '@roar/utils'
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
@@ -202,18 +202,53 @@ export const KeyInformationTab = () => {
             )}
           </Flex>
           <Flex direction="column" flex="1">
-            <Heading fontSize="sm" mb={2}>
-              {t('assigned_to')}
-            </Heading>
-            <Text fontSize="sm" mb={4}>
-              {data?.handedOutTo ? data.handedOutTo.displayName : t('unassigned')}
-            </Text>
-            <Heading fontSize="sm" mb={2}>
-              {t('current_local_size')}
-            </Heading>
-            <Text fontSize="sm" mb={4}>
-              {`${data?.currentLoalSize} / ${data?.maxLoalSize}`}
-            </Text>
+            {data?.handedOutTo && (
+              <>
+                <Heading fontSize="sm" mb={2}>
+                  {t('assigned_to')}
+                </Heading>
+                <Flex alignItems="center" alignContent="center" mb={4}>
+                  {data?.handedOutTo?.type === 'EMPLOYEE' ? (
+                    <Text fontSize="sm">{data?.handedOutTo ? data?.handedOutTo?.displayName : t('unassigned')}</Text>
+                  ) : (
+                    <>
+                      <Flex bg="{colors.brand.100}" mr={2} rounded="full" p={2}>
+                        <PropertyIcon color="primary.light" fill="primary.light" w={6} h={6} />
+                      </Flex>
+                      <Link
+                        href={`/properties/${data?.handedOutTo?.uuid}`}
+                        fontSize="sm"
+                        color="primary.light"
+                        aria-label={data?.handedOutTo?.displayName}
+                      >
+                        {data?.handedOutTo ? data?.handedOutTo?.displayName : t('unassigned')}
+                      </Link>
+                    </>
+                  )}
+                </Flex>
+              </>
+            )}
+            {data?.type === 'DYNAMIC' && (
+              <>
+                <Heading fontSize="sm" mb={2}>
+                  {t('current_local_size')}
+                </Heading>
+                <Text fontSize="sm" mb={4}>
+                  {data?.maxLoalSize ? `${data?.currentLoalSize} / ${data?.maxLoalSize}` : data?.currentLoalSize}
+                </Text>
+              </>
+            )}
+
+            {data?.handedOutTo?.type === 'VISITOR' && 'managedBy' in data.handedOutTo && (
+              <>
+                <Heading fontSize="sm" mb={2}>
+                  {t('managed_by')}
+                </Heading>
+                <Text fontSize="sm" mb={4}>
+                  {data.handedOutTo.managedBy === 'ADMIN' ? t('landlord') : t('tenant')}
+                </Text>
+              </>
+            )}
           </Flex>
         </Stack>
       </Box>

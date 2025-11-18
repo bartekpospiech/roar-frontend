@@ -540,5 +540,7 @@
     "zero_time": "(0 bedeutet, dass keine Endzeit angegeben ist)"
   },
   "no_location": "Keine Lokation",
-  "no_other_information": "Keine weiteren Informationen"
+  "no_other_information": "Keine weiteren Informationen",
+  "tenant": "Mieter",
+  "landlord": "Vermieter"
 }

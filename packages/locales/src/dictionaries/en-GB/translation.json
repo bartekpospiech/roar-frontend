@@ -274,7 +274,7 @@
     "visitor": "Visitor",
     "zip_code": "Zip code"
   },
-  "current_local_size": "Access size list",
+  "current_local_size": "Access list size",
   "customize": "Customize",
   "customize_table": "Customize table",
   "cylinder": "Cylinder",
@@ -556,6 +556,7 @@
     "zip_code": "Zip code"
   },
   "property-information": "Property information",
+  "property-details": "Property details",
   "resend_email": "Resend email",
   "resend_email_error": "There was an error sending email.",
   "resend_email_loading_text": "Sending...",
@@ -583,5 +584,7 @@
   "no_postcode": "No postcode",
   "no_city": "No city",
   "key_holders": "Key holders",
-  "key_holder_details": "Key holder details"
+  "key_holder_details": "Key holder details",
+  "tenant": "Tenant",
+  "landlord": "Landlord"
 }

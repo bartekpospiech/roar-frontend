@@ -575,5 +575,7 @@
   "no_postcode": "Brak kodu pocztowego",
   "no_city": "Brak miasta",
   "key_holders": "Pracownicy",
-  "key_holder_details": "Szczegóły pracownika"
+  "key_holder_details": "Szczegóły pracownika",
+  "tenant": "Najemca",
+  "landlord": "Wynajmujący"
 }

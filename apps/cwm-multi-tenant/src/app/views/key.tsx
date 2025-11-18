@@ -15,6 +15,7 @@ const Key = () => {
           { label: t('keys'), link: 'keys' },
           { label: t('key_details'), link: null },
         ]}
+        dashboardText={t('home')}
       />
       <Heading as="h1" fontSize="xl" mt={4}>
         {name ? `${marking} - ${name}` : marking}

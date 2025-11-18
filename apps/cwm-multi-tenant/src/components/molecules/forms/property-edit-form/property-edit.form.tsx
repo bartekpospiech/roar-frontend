@@ -216,11 +216,9 @@ export const PropertyEditForm = ({ onEditExit, onSubmit, isPending, data }: Prop
                 error={errors.email && errors.email.message}
               />
               <Heading fontSize="sm" mb={2} mt={4}>
-                {t('administrator_of_property')}
+                {t('managed_by')}
               </Heading>
-              <Text mb={4} textTransform="capitalize">
-                {data.managedBy.toLocaleLowerCase()}
-              </Text>
+              <Text mb={4}>{data.managedBy === 'ADMIN' ? t('landlord') : t('tenant')}</Text>
             </Flex>
             <Flex direction="column" flex="1">
               <Heading fontSize="sm" mb={2}>

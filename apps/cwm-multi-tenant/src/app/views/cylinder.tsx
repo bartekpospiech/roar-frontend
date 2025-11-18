@@ -7,18 +7,19 @@ import { singleCylinder } from '@/store'
 
 const Cylinder = () => {
   const { t } = useTranslation()
-  const { marking } = useAtomValue(singleCylinder)
+  const { marking, name } = useAtomValue(singleCylinder)
 
   return (
     <Container p={4}>
       <Breadcrumb
         paths={[
-          { label: 'cylinder list', link: 'cylinders' },
-          { label: 'cylinder information', link: null },
+          { label: t('cylinders'), link: 'cylinders' },
+          { label: t('cylinder_details'), link: null },
         ]}
+        dashboardText={t('home')}
       />
       <Heading as="h1" fontSize="xl" mt={4}>
-        {t('cylinder_details')} - {marking}
+        {name ? `${marking} - ${name}` : marking}
       </Heading>
       <CylinderDetailsTabs />
     </Container>
