@@ -7,18 +7,19 @@ import { singleProperty } from '@/store'
 
 const Property = () => {
   const { t } = useTranslation()
-  const { identifier } = useAtomValue(singleProperty)
+  const { identifier, name } = useAtomValue(singleProperty)
 
   return (
     <Container p={4}>
       <Breadcrumb
         paths={[
-          { label: 'property list', link: 'properties' },
-          { label: 'property information', link: null },
+          { label: t('properties'), link: 'properties' },
+          { label: t('property-details'), link: null },
         ]}
+        dashboardText={t('home')}
       />
       <Heading as="h1" fontSize="xl" mt={4}>
-        {t('property-information')} - {identifier}
+        {`${identifier} - ${name}`}
       </Heading>
       <PropertyDetailsTabs />
     </Container>

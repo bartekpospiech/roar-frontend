@@ -106,7 +106,7 @@
   "hand_in_key": "Hand in key",
   "hand_out_key": "Hand out key",
   "handed_out": "Handed out",
-  "HANDED_OUT": "HANDED OUT",
+  "HANDED_OUT": "Handed out",
   "help": "Help",
   "home": "Home",
   "home_page": "Home Page",
@@ -137,6 +137,7 @@
   "ok": "OK",
   "privacy_statement": "Privacy statement",
   "properties": "Properties",
+  "property-details": "Property details",
   "required_fields": "required fields",
   "rows_per_page": "Rows per page: ",
   "save": "Save",
@@ -274,7 +275,7 @@
     "visitor": "Visitor",
     "zip_code": "Zip code"
   },
-  "current_local_size": "Access size list",
+  "current_local_size": "Access list size",
   "customize": "Customize",
   "customize_table": "Customize table",
   "cylinder": "Cylinder",
@@ -582,5 +583,7 @@
   "no_postcode": "No postcode",
   "no_city": "No city",
   "key_holders": "Key holders",
-  "key_holder_details": "Key holder details"
+  "key_holder_details": "Key holder details",
+  "tenant": "Tenant",
+  "landlord": "Landlord"
 }

@@ -138,11 +138,9 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
               )}
             </ProtectedComponent>
             <Heading fontSize="sm" mb={2}>
-              {t('administrator_of_property')}
+              {t('managed_by')}
             </Heading>
-            <Text mb={4} textTransform="capitalize">
-              {data.managedBy.toLocaleLowerCase()}
-            </Text>
+            <Text mb={4}>{data.managedBy === 'ADMIN' ? t('landlord') : t('tenant')}</Text>
           </Flex>
           <Flex direction="column" flex="1">
             <Heading fontSize="sm" mb={2}>
@@ -166,7 +164,7 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
               overflowWrap="break-word"
               {...noPropertyTextStyle(data.otherInformation)}
             >
-              {data.otherInformation || 'No other information'}
+              {data.otherInformation || t('no_other_information')}
             </Text>
           </Flex>
         </Stack>

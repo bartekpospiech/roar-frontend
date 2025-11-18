@@ -76,7 +76,7 @@ const CylinderList = () => {
   return (
     <>
       <Container p={4} fluid>
-        <Breadcrumb paths={[{ label: 'cylinder list', link: 'cylinders' }]} />
+        <Breadcrumb paths={[{ label: t('cylinders'), link: 'cylinders' }]} dashboardText={t('home')} />
         <Heading as="h1" fontSize="xl" mb={6} mt={4}>
           {t('cylinder_list')}
         </Heading>
