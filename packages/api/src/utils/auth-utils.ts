@@ -1,5 +1,4 @@
 import { AxiosError } from 'axios'
-import { cookieService } from '@roar/utils'
 import { fetchSystemInfo } from '../repository'
 
 const basePath = window.RUNTIME_CONFIG?.BASE_APP_CONTEXT_PATH
@@ -11,7 +10,6 @@ export const shouldRetry =
 
 export const exitAuthenticated = () => {
   sessionStorage.clear()
-  cookieService.remove('AUTHENTICATED')
   window.location.pathname = `/${basePath}/`
 }
 

@@ -1,44 +1,23 @@
+import { PermissionLevel, singleCylinderQuery } from '@roar/api'
 import { EditIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import {
-  Box,
-  Button,
-  CylinderIcon,
-  CylinderSideIcon,
-  Flex,
-  Heading,
-  Separator,
-  Spinner,
-  Stack,
-  Tag,
-  Text,
-} from '@roar/ui'
+import { Box, Button, CylinderIcon, CylinderSideIcon, Flex, Heading, Separator, Stack, Tag, Text } from '@roar/ui'
 import { noPropertyTextStyle, variantMap } from '@roar/utils'
-import { useParams } from 'react-router'
+import { useSuspenseQuery } from '@tanstack/react-query'
+import { useParams } from '@tanstack/react-router'
 
-import { requiredPermissions } from '@/app/routes'
-import { ProtectedComponent } from '@/components/atoms'
-import { useSingleCylinder } from '@/hooks'
+import { ProtectedComponent } from '@/utils'
 
 type CylinderInformationTabProps = {
   onEnterClick: () => void
 }
 
 export const CylinderInformationTab = ({ onEnterClick: onEditClick }: CylinderInformationTabProps) => {
-  const { uuid } = useParams<{ uuid: string }>()
+  const { uuid } = useParams({
+    from: '/_app/cylinders/$uuid',
+  })
+  const { data } = useSuspenseQuery(singleCylinderQuery(uuid))
   const { t } = useTranslation()
-  if (!uuid) {
-    return <div>Error: Cylinder UUID is required</div>
-  }
-  const { data, isPending } = useSingleCylinder({ uuid })
-
-  if (isPending || !data) {
-    return (
-      <Box mt={10} ml={10}>
-        <Spinner size="xs" />
-      </Box>
-    )
-  }
 
   const valueStatus = data.status
   const variant = variantMap[valueStatus]
@@ -83,7 +62,7 @@ export const CylinderInformationTab = ({ onEnterClick: onEditClick }: CylinderIn
           <Heading color="brand.600" fontSize="md">
             {t('information')}
           </Heading>
-          <ProtectedComponent requiredPermissions={requiredPermissions.CYLINDER_EDIT}>
+          <ProtectedComponent requiredPermissions={['CYLINDER', PermissionLevel.FULL]}>
             <Button variant="outline" size="sm" px={5} onClick={onEditClick} data-testid="edit-cylinder-button">
               <EditIcon color="transparent" /> {t('edit')}
             </Button>

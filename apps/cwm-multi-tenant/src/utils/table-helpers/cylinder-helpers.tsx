@@ -2,7 +2,7 @@ import { CylinderResult } from '@roar/api'
 import { CogWheelIcon } from '@roar/icons'
 import i18n from '@roar/locales/src/i18n'
 import { Box, CylinderIcon, Tag, Text, Tooltip } from '@roar/ui'
-import { variantMap } from '@roar/utils'
+import { CylinderColumn, variantMap } from '@roar/utils'
 
 import { JobStatusIconMap } from './mappers'
 
@@ -24,7 +24,7 @@ export const cylinderTypeColumn = (t: typeof i18n.t) => ({
     const { doubleCylinder, typeSideA, typeSideB } = row
     return { doubleCylinder, typeSideA, typeSideB }
   },
-  id: 'type',
+  id: CylinderColumn.TYPE,
   cell: ({ getValue }: { getValue: () => CylinderTypeData }) => {
     const { doubleCylinder, typeSideA, typeSideB } = getValue() as CylinderResult
     return (
@@ -45,7 +45,7 @@ export const cylinderTypeColumn = (t: typeof i18n.t) => ({
 export const cylinderMarkingColumn = (t: typeof i18n.t) => ({
   header: t('marking'),
   accessorKey: 'marking',
-  id: 'marking',
+  id: CylinderColumn.MARKING,
   cell: ({ getValue }: { getValue: () => string }) => (
     <Text lineClamp={1} fontSize="sm">
       {getValue()}
@@ -56,7 +56,7 @@ export const cylinderMarkingColumn = (t: typeof i18n.t) => ({
 export const cylinderNameColumn = (t: typeof i18n.t) => ({
   header: t('name'),
   accessorKey: 'name',
-  id: 'name',
+  id: CylinderColumn.NAME,
   cell: ({ getValue }: { getValue: () => string }) => (
     <Text lineClamp={1} fontSize="sm">
       {getValue()}
@@ -67,7 +67,7 @@ export const cylinderNameColumn = (t: typeof i18n.t) => ({
 export const cylinderLocationColumn = (t: typeof i18n.t) => ({
   header: t('location'),
   accessorKey: 'location',
-  id: 'location',
+  id: CylinderColumn.LOCATION,
   cell: ({ getValue }: { getValue: () => string }) => (
     <Text lineClamp={1} fontSize="sm">
       {getValue()}
@@ -78,7 +78,7 @@ export const cylinderLocationColumn = (t: typeof i18n.t) => ({
 export const cylinderGroupColumn = (t: typeof i18n.t) => ({
   header: t('group'),
   accessorKey: 'group',
-  id: 'group',
+  id: CylinderColumn.GROUP,
   cell: ({ getValue }: { getValue: () => string }) => (
     <Text lineClamp={1} fontSize="sm">
       {getValue()}
@@ -89,7 +89,7 @@ export const cylinderGroupColumn = (t: typeof i18n.t) => ({
 export const cylinderStatusColumn = (t: typeof i18n.t) => ({
   header: t('status'),
   accessorKey: 'status',
-  id: 'status',
+  id: CylinderColumn.STATUS,
   cell: ({ getValue }: { getValue: () => string }) => {
     const value = getValue()
     return (
@@ -132,6 +132,6 @@ export const cylinderPendingUpdateColumn = (t: typeof i18n.t) => ({
       </Tooltip>
     )
   },
-  id: 'pending_update',
+  id: CylinderColumn.PENDING_UPDATE,
   enableSorting: false,
 })

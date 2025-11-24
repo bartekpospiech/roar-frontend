@@ -1,3 +1,4 @@
+/* eslint-disable */
 import { KeyDynamicIcon, KeyNormalIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { ColumnDef, Drawer, Table, useControllableState, useDisclosure } from '@roar/ui'
@@ -17,14 +18,14 @@ import {
 } from '@roar/ui'
 import { useMemo } from 'react'
 
-import { KeyListFilters, NotFound, SearchForm } from '@/components'
+import { NotFound, SearchForm } from '@/components'
 
 import { accessKeysDummy } from './cylinder-access-keys-dummy'
 
 export const CylinderAccessesTab = () => {
   const { t } = useTranslation()
   const { open, onOpen, onClose } = useDisclosure()
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   const cylinderAccessesColumns = useMemo<ColumnDef<any, any>[]>(
     () => [
       {
@@ -122,9 +123,6 @@ export const CylinderAccessesTab = () => {
                           { label: 'Marking', id: 'marking', value: 'marking' },
                         ]}
                         onFilterClick={onOpen}
-                        isDropdown
-                        isIcon
-                        isFilter
                       />
                     </Box>
                     <Table

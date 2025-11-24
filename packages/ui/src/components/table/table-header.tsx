@@ -1,8 +1,6 @@
-import { TableHeaderProps as ChakraTableHeaderProps, Table } from '@chakra-ui/react'
+import { Button, TableHeaderProps as ChakraTableHeaderProps, Table } from '@chakra-ui/react'
 import { ArrowUpDownIcon, AscendingIcon, DescendingIcon } from '@roar/icons'
 import { flexRender, HeaderGroup, RowData } from '@tanstack/react-table'
-
-import { Flex } from '../flex/flex'
 
 type TableHeaderProps<TData> = {
   getHeaderGroups: () => HeaderGroup<TData>[]
@@ -19,12 +17,12 @@ export const TableHeader = <TData extends RowData>({ getHeaderGroups }: TableHea
             borderBottomColor={header.column.getIsSorted() ? 'primary.light!important' : ''}
           >
             {header.isPlaceholder ? null : header.column.getCanSort() ? (
-              <Flex
-                justifyContent="space-between"
+              <Button
+                unstyled
+                onClick={header.column.getToggleSortingHandler()}
                 _hover={{ cursor: 'pointer' }}
-                {...{
-                  onClick: header.column.getToggleSortingHandler(),
-                }}
+                display="flex"
+                justifyContent="space-between"
               >
                 {flexRender(header.column.columnDef.header, header.getContext())}
                 {!header.column.getIsSorted() && <ArrowUpDownIcon color="blackAlpha.600" ml={2} w={5} h={5} />}
@@ -32,7 +30,7 @@ export const TableHeader = <TData extends RowData>({ getHeaderGroups }: TableHea
                   asc: <AscendingIcon bgColor="brand.100" ml={2} borderRadius={5} />,
                   desc: <DescendingIcon bgColor="brand.100" ml={2} borderRadius={5} />,
                 }[header.column.getIsSorted() as string] ?? null}
-              </Flex>
+              </Button>
             ) : (
               flexRender(header.column.columnDef.header, header.getContext())
             )}

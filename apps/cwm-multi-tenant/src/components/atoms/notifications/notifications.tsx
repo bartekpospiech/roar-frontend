@@ -1,7 +1,7 @@
+import { globalNotificationsQuery } from '@roar/api'
 import { useTranslation } from '@roar/locales'
-import { Box, Flex, Heading, Spinner } from '@roar/ui'
-
-import { useNotifications } from '@/hooks'
+import { Box, Flex, Heading } from '@roar/ui'
+import { useSuspenseQuery } from '@tanstack/react-query'
 
 import { NotificationCard } from './notification-card'
 import { NotificationsEmptyState } from './notifications-empty-state'
@@ -9,13 +9,9 @@ import { NotificationsEmptyState } from './notifications-empty-state'
 export const Notifications = () => {
   const { t } = useTranslation()
 
-  const { data, isLoading } = useNotifications()
+  const { data } = useSuspenseQuery(globalNotificationsQuery())
 
-  if (isLoading) {
-    return <Spinner size="xs" data-testid="notification-loading" />
-  }
-
-  if (data?.notifications?.length === 0 || !data?.notifications) {
+  if (data.notifications.length === 0) {
     return <NotificationsEmptyState />
   }
 
@@ -27,7 +23,7 @@ export const Notifications = () => {
         </Heading>
       </Flex>
       <Box p={4} spaceY={4} h="full" overflow="auto">
-        {data?.notifications?.map(({ code, severity, parameters }) => (
+        {data.notifications.map(({ code, severity, parameters }) => (
           <NotificationCard key={crypto.randomUUID()} code={code} severity={severity} parameters={parameters} />
         ))}
       </Box>

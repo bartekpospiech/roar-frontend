@@ -1,13 +1,13 @@
-import { CylinderResult } from '@roar/api'
+import { cylinderListQuery, CylinderResult } from '@roar/api'
 import { useTranslation } from '@roar/locales'
-import { ColumnDef, Table, useTablePagination } from '@roar/ui'
-import { useSetAtom } from 'jotai'
-import { useEffect, useMemo } from 'react'
-import { useParams, useSearchParams } from 'react-router'
+import { ColumnDef, Table } from '@roar/ui'
+import { CylinderColumn, TableParams } from '@roar/utils'
+import { useQuery } from '@tanstack/react-query'
+import { useNavigate, useParams } from '@tanstack/react-router'
+import { useMemo, useState } from 'react'
 
 import { NotFound } from '@/components'
-import { useCylinders } from '@/hooks'
-import { searchFormState } from '@/store'
+import { useTableStateProps } from '@/hooks'
 import {
   cylinderLocationColumn,
   cylinderMarkingColumn,
@@ -18,25 +18,17 @@ import {
 
 export const PropertyCylindersTab = () => {
   const { t, i18n } = useTranslation()
-  const { limit, page, handleSetLimit, handleSetPage } = useTablePagination()
-
-  const { uuid: propertyUuid } = useParams<{ uuid: string }>()
-  const [searchParams] = useSearchParams()
-  const setFormState = useSetAtom(searchFormState)
-
-  const sortByFilter = searchParams.get('sort-by') || 'NAME'
-  const sortOrderFilter = searchParams.get('sort-order') || 'DESC'
-  const statusFilter = searchParams.getAll('status')
-
-  const { data, count, isPending } = useCylinders({
-    limit,
-    page,
-    sortByFilter,
-    sortOrderFilter,
-    statusFilter,
-    propertyUuid,
+  const navigate = useNavigate({ from: '/properties/$uuid' })
+  const [params, setParams] = useState<TableParams>({
+    page: 1,
+    pageSize: 10,
+    sortOrder: 'DESC',
+    sortBy: CylinderColumn.MARKING,
   })
 
+  const { uuid: propertyUuid } = useParams({ from: '/_app/properties/$uuid' })
+  const { data, isPending } = useQuery(cylinderListQuery({ search: [], filter: [], params }, propertyUuid))
+  const count = data?.headers['x-total-count'] ?? 0
   const keysColumns = useMemo<ColumnDef<CylinderResult>[]>(
     () =>
       [
@@ -49,9 +41,11 @@ export const PropertyCylindersTab = () => {
     [i18n.language]
   )
 
-  useEffect(() => {
-    setFormState([])
-  }, [])
+  const { sorting, onSortingChange, page, pageSize, limit, setLimit, onPageChange } = useTableStateProps(
+    params,
+    setParams,
+    { defaultSortBy: CylinderColumn.MARKING }
+  )
 
   return (
     <>
@@ -59,19 +53,20 @@ export const PropertyCylindersTab = () => {
         <NotFound title={t('property_details.no_cylinders')} />
       ) : (
         <Table
+          sorting={sorting}
+          onSortingChange={onSortingChange}
           isLoading={isPending}
           data={data?.cylinders || []}
           columns={keysColumns}
-          defaultSortBy="marking"
           page={page}
           count={count}
-          pageSize={limit}
-          limit={limit.toString()}
+          pageSize={pageSize}
+          limit={limit}
           isCustomize={false}
           isNavigate={true}
-          setLimit={handleSetLimit}
-          onPageChange={e => handleSetPage('page' in e ? e.page : page)}
-          path="/cylinders/"
+          setLimit={setLimit}
+          onPageChange={onPageChange}
+          onRowClick={uuid => navigate({ to: '/cylinders/$uuid', params: { uuid } })}
         />
       )}
     </>

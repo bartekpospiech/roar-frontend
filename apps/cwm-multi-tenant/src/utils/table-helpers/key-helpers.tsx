@@ -1,14 +1,8 @@
+import { KeyHolder } from '@roar/api'
 import { CheckIcon, RefreshCircleIcon, XMarkIcon } from '@roar/icons'
 import i18n from '@roar/locales/src/i18n'
 import { KeyIcon, KeyIconType, Tag, Text } from '@roar/ui'
-import { variantMap } from '@roar/utils'
-
-type AssignedTo = {
-  type?: 'VISITOR' | 'EMPLOYEE'
-  firstName?: string
-  lastName?: string
-  identifier?: string
-}
+import { KeyColumn, variantMap } from '@roar/utils'
 
 type KeyTypeData = {
   type: KeyIconType
@@ -26,7 +20,7 @@ export const keyTypeColumn = (t: typeof i18n.t) => ({
     const { type, bluetoothSupported } = row
     return { type, bluetoothSupported }
   },
-  id: 'type',
+  id: KeyColumn.TYPE,
   cell: ({ getValue }: { getValue: () => KeyTypeData }) => {
     const { type, bluetoothSupported } = getValue()
     return <KeyIcon type={type} bluetoothSupported={bluetoothSupported} />
@@ -37,7 +31,7 @@ export const keyTypeColumn = (t: typeof i18n.t) => ({
 export const keyMarkingColumn = (t: typeof i18n.t) => ({
   header: t('marking'),
   accessorKey: 'marking',
-  id: 'marking',
+  id: KeyColumn.MARKING,
   cell: ({ getValue }: { getValue: () => string }) => (
     <Text lineClamp={1} fontSize="sm">
       {getValue()}
@@ -48,7 +42,7 @@ export const keyMarkingColumn = (t: typeof i18n.t) => ({
 export const keyNameColumn = (t: typeof i18n.t) => ({
   header: t('name'),
   accessorKey: 'name',
-  id: 'name',
+  id: KeyColumn.NAME,
   cell: ({ getValue }: { getValue: () => string }) => (
     <Text lineClamp={1} fontSize="sm" textOverflow="ellipsis" wordBreak="break-all">
       {getValue()}
@@ -59,7 +53,7 @@ export const keyNameColumn = (t: typeof i18n.t) => ({
 export const keyStatusColumn = (t: typeof i18n.t) => ({
   header: t('status'),
   accessorKey: 'status',
-  id: 'status',
+  id: KeyColumn.STATUS,
   cell: ({ getValue }: { getValue: () => string }) => {
     const value = getValue()
     return (
@@ -79,14 +73,14 @@ export const keyStatusColumn = (t: typeof i18n.t) => ({
 })
 
 export const keyKeyHolderColumn = (t: typeof i18n.t) => ({
-  header: t('key_holder'),
+  header: t('assigned_to'),
   accessorKey: 'assignedTo' as const,
-  id: 'assigned' as const,
-  accessorFn: (row: { handedOutTo?: AssignedTo }): string =>
+  id: KeyColumn.HANDED_OUT,
+  accessorFn: (row: { handedOutTo?: KeyHolder }): string =>
     row.handedOutTo
-      ? row.handedOutTo?.type === 'EMPLOYEE'
-        ? `${row.handedOutTo?.firstName} ${row.handedOutTo?.lastName}`
-        : `${row.handedOutTo?.firstName}`
+      ? row.handedOutTo.type === 'EMPLOYEE'
+        ? `${row.handedOutTo.firstName} ${row.handedOutTo.lastName}`
+        : `${row.handedOutTo.firstName}`
       : '',
   cell: ({ getValue }: { getValue: () => string }) => (
     <Text lineClamp={1} fontSize="sm">
@@ -100,6 +94,6 @@ export const keyPendingUpdateColumn = () => ({
   accessorFn: (row: { pendingUpdate: string }) => row.pendingUpdate,
   cell: ({ getValue }: { getValue: () => string }) =>
     getValue() ? <CheckIcon color="green.600" /> : <XMarkIcon color="error" />,
-  id: 'Pending Update',
+  id: KeyColumn.PENDING_UPDATE,
   enableSorting: false,
 })

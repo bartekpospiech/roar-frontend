@@ -1,3 +1,4 @@
+import { PermissionLevel, Permissions } from '@roar/api'
 import { FC } from 'react'
 
 export enum Views {
@@ -9,7 +10,7 @@ export type Path = {
   name: string
   path: string
   id: string
-  requiredPermissions: string[]
+  requiredPermissions: [keyof Permissions, PermissionLevel]
 }
 
 export type SubPath = Omit<Path, 'path'> & {

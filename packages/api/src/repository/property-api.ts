@@ -3,15 +3,7 @@ import { propertyListUrl, propertyUrl, resendEmailUrl } from '../constants'
 
 import { request } from '../utils'
 import { Methods, PropertyDetails, PropertyDetailsUpdateRequest, SearchPropertyResponse } from '../types'
-
-type PropertyListRequest = {
-  limit: number
-  page: number
-  sortByFilter: string
-  sortOrderFilter: string
-  statusFilter: string[]
-  searchForm?: Record<string, string>
-}
+import { propertyTableTransform, TableState } from '@roar/utils'
 
 type PropertyListResponse = SearchPropertyResponse & {
   headers: {
@@ -25,33 +17,20 @@ type PropertyDetailsResponse = PropertyDetails & {
   }
 }
 
-export const fetchPropertyList = async ({
-  limit,
-  page,
-  statusFilter,
-  sortByFilter,
-  sortOrderFilter,
-  searchForm,
-}: PropertyListRequest): Promise<PropertyListResponse> =>
-  await request<unknown, PropertyListResponse>({
+export const fetchPropertyList = async (tableState: TableState): Promise<PropertyListResponse> => {
+  const { params, data } = propertyTableTransform.parse(tableState)
+
+  return await request<unknown, PropertyListResponse>({
     method: Methods.post,
     url: propertyListUrl(),
-    params: {
-      'max-pages': 2000,
-      'page-size': limit,
-      page: page,
-      'sort-by': sortByFilter,
-      'sort-order': sortOrderFilter,
-    },
-    data: {
-      status: statusFilter,
-      ...searchForm,
-    },
+    params,
+    data,
     withCredentials: true,
     headers: {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
     },
   })
+}
 
 export const fetchProperty = async ({ uuid }: { uuid: string }): Promise<PropertyDetailsResponse> =>
   await request<unknown, PropertyDetailsResponse>({

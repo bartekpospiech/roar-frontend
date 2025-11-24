@@ -376,7 +376,7 @@
   },
   "keys_search_form": {
     "firstName": "First name",
-    "key_holder": "Key Holder",
+    "assigned_to": "Assigned to",
     "lastName": "Last name",
     "marking": "Marking",
     "name": "Name",
@@ -585,6 +585,11 @@
   "no_city": "No city",
   "key_holders": "Key holders",
   "key_holder_details": "Key holder details",
+  "property_information": "Property information",
+  "key_list": "Key list",
+  "key_information": "Key information",
+  "cylinder_information": "Cylinder information",
   "tenant": "Tenant",
-  "landlord": "Landlord"
+  "landlord": "Landlord",
+  "search_placeholder": "Search..."
 }

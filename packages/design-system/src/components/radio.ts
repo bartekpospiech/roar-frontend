@@ -13,6 +13,7 @@ export const radioGroupSlotRecipe = defineSlotRecipe({
     },
     root: {
       position: 'static',
+      outline: 'inherit',
     },
     itemControl: radiomarkRecipe.base,
   },

@@ -1,5 +1,7 @@
+import { systemSettingsQuery } from '@roar/api'
 import { useTranslation } from '@roar/locales'
-import { Box, Spinner, Tabs } from '@roar/ui'
+import { Tabs } from '@roar/ui'
+import { useSuspenseQuery } from '@tanstack/react-query'
 
 import {
   AdministrationEditTab,
@@ -11,21 +13,12 @@ import {
   SystemEditTab,
   SystemTab,
 } from '@/components'
-import { useSystemSettings } from '@/hooks'
 
 import { systemSettingsTabsSchema } from './system-settings-tabs.schema'
 
 export const SystemSettingsTabs = ({ settingsEditMode }: { settingsEditMode: boolean }) => {
   const { t } = useTranslation()
-  const { data, isPending } = useSystemSettings()
-
-  if (isPending || !data) {
-    return (
-      <Box mt={10} ml={10}>
-        <Spinner size="xs" />
-      </Box>
-    )
-  }
+  const { data } = useSuspenseQuery(systemSettingsQuery())
 
   const tabs = settingsEditMode
     ? [

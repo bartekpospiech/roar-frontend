@@ -3,7 +3,7 @@ import { useTranslation } from '@roar/locales'
 import { Button, Flex, Modal, Separator, Text } from '@roar/ui'
 import { useState } from 'react'
 
-import PrivacyStatement from '@/app/views/privacy-statement'
+import { PrivacyStatement } from '@/components'
 
 const APP_VERSION = import.meta.env.VITE_APP_VERSION || 'Unknown Version'
 

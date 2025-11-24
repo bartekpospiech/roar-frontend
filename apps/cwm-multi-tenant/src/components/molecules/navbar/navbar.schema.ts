@@ -1,6 +1,7 @@
+import { PermissionLevel } from '@roar/api'
 import { SettingsIcon, SystemManagementIcon } from '@roar/icons'
 
-import { AppRoute, requiredPermissions } from '@/app/routes'
+import { AppRoute } from '@/utils'
 
 import { NavbarSchemaProps } from './navbar.enum'
 
@@ -32,32 +33,32 @@ export const navbarSchema: NavbarSchemaProps = [
       {
         name: 'keys_and_persons',
         id: crypto.randomUUID(),
-        requiredPermissions: requiredPermissions.KEY,
+        requiredPermissions: ['KEY', PermissionLevel.VIEW],
         subPaths: [
           {
             name: 'keys',
             path: AppRoute.KEYS.KEY_LIST,
             id: crypto.randomUUID(),
-            requiredPermissions: requiredPermissions.KEY_LIST,
+            requiredPermissions: ['KEY', PermissionLevel.LIST],
           },
         ],
       },
       {
         name: 'accesses_and_devices',
         id: crypto.randomUUID(),
-        requiredPermissions: requiredPermissions.CYLINDER,
+        requiredPermissions: ['CYLINDER', PermissionLevel.VIEW],
         subPaths: [
           {
             name: 'cylinders',
             path: AppRoute.CYLINDERS.CYLINDER_LIST,
             id: crypto.randomUUID(),
-            requiredPermissions: requiredPermissions.CYLINDER_LIST,
+            requiredPermissions: ['CYLINDER', PermissionLevel.LIST],
           },
           {
             name: 'properties',
             path: AppRoute.PROPERTIES.PROPERTY_LIST,
             id: crypto.randomUUID(),
-            requiredPermissions: requiredPermissions.PROPERTY_LIST,
+            requiredPermissions: ['VISITOR', PermissionLevel.LIST],
           },
         ],
       },
@@ -72,7 +73,7 @@ export const navbarSchema: NavbarSchemaProps = [
         name: 'system-settings',
         path: AppRoute.SYSTEM_SETTINGS,
         id: crypto.randomUUID(),
-        requiredPermissions: requiredPermissions.SYSTEM_SETTING,
+        requiredPermissions: ['SYSTEM_SETTING', PermissionLevel.FULL],
       },
     ],
   },

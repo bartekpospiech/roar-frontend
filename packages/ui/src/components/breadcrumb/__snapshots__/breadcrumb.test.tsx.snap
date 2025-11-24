@@ -2,83 +2,93 @@
 
 exports[`renders breadcrumb with paths and matches snapshot 1`] = `
 <DocumentFragment>
-  <nav
-    aria-label="breadcrumb"
-    class="chakra-breadcrumb__root css-1gzegh3"
+  <div
+    data-testid="router-test-id"
   >
-    <ol
-      class="chakra-breadcrumb__list css-12jma3z"
+    <nav
+      aria-label="breadcrumb"
+      class="chakra-breadcrumb__root css-1gzegh3"
     >
-      <li
-        class="chakra-breadcrumb__item css-18biwo"
+      <ol
+        class="chakra-breadcrumb__list css-12jma3z"
       >
-        <a
-          class="chakra-breadcrumb__link css-6522i2"
-          data-discover="true"
-          href="/dashboard"
+        <div
+          class="css-70qvj9"
         >
-          Dashboard
-        </a>
-      </li>
-      <div
-        class="css-70qvj9"
-      >
-        <svg
-          aria-hidden="true"
-          class="chakra-icon chakra-breadcrumb__separator css-tznm33"
-          fill="none"
-          focusable="false"
-          stroke="currentColor"
-          stroke-width="1.5"
-          viewBox="0 0 24 24"
-        >
-          <path
-            d="M8.25 4.5l7.5 7.5-7.5 7.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-        <li
-          class="chakra-breadcrumb__item css-18biwo"
-        >
-          <a
-            class="chakra-breadcrumb__link css-6522i2"
-            data-discover="true"
-            href="/keys"
+          <li
+            class="chakra-breadcrumb__item css-18biwo"
           >
-            Key list
-          </a>
-        </li>
-      </div>
-      <div
-        class="css-70qvj9"
-      >
-        <svg
-          aria-hidden="true"
-          class="chakra-icon chakra-breadcrumb__separator css-tznm33"
-          fill="none"
-          focusable="false"
-          stroke="currentColor"
-          stroke-width="1.5"
-          viewBox="0 0 24 24"
+            <a
+              class="chakra-breadcrumb__link css-6522i2"
+              href="/dashboard"
+            >
+              Dashboard
+            </a>
+          </li>
+        </div>
+        <div
+          class="css-70qvj9"
         >
-          <path
-            d="M8.25 4.5l7.5 7.5-7.5 7.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-        <li
-          class="chakra-breadcrumb__item css-18biwo"
-        >
-          <span
-            class="chakra-breadcrumb__link css-6522i2"
+          <svg
+            aria-hidden="true"
+            class="chakra-icon chakra-breadcrumb__separator css-tznm33"
+            fill="none"
+            focusable="false"
+            stroke="currentColor"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
           >
-            Key information
-          </span>
-        </li>
-      </div>
-    </ol>
-  </nav>
+            <path
+              d="M8.25 4.5l7.5 7.5-7.5 7.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <li
+            class="chakra-breadcrumb__item css-18biwo"
+          >
+            <a
+              class="chakra-breadcrumb__link css-6522i2"
+              href="/keys"
+            >
+              Key list
+            </a>
+          </li>
+        </div>
+        <div
+          class="css-70qvj9"
+        >
+          <svg
+            aria-hidden="true"
+            class="chakra-icon chakra-breadcrumb__separator css-tznm33"
+            fill="none"
+            focusable="false"
+            stroke="currentColor"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M8.25 4.5l7.5 7.5-7.5 7.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <li
+            class="chakra-breadcrumb__item css-18biwo"
+          >
+            <a
+              aria-current="page"
+              aria-disabled="true"
+              class="chakra-breadcrumb__link css-6522i2 active"
+              data-status="active"
+              role="link"
+            >
+              Key information
+            </a>
+          </li>
+        </div>
+      </ol>
+    </nav>
+  </div>
 </DocumentFragment>
 `;

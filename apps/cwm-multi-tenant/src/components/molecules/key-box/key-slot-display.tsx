@@ -26,7 +26,7 @@ export const KeySlotDisplay = ({ keyData, isPending }: { keyData: KeyInLocalPd; 
       />
 
       {keyData?.uuid && !isCkeyType(keyData?.type || '') ? (
-        <Link focusRing="none" href={`/keys/${keyData?.uuid}`}>
+        <Link focusRing="none" href={`/key/${keyData?.uuid}`}>
           <KeyMarkingText keyData={keyData} />
         </Link>
       ) : (
