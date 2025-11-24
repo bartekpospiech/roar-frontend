@@ -1,3 +1,4 @@
+import { PermissionLevel } from '@roar/api'
 import {
   AppLogoIcon,
   BulbIcon,
@@ -10,11 +11,10 @@ import {
 } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
 import { Box, Button, CloseButton, Flex, Separator, Stack, Tag, Text, useMediaQuery } from '@roar/ui'
+import { Link } from '@tanstack/react-router'
 import { useDeferredValue, useEffect, useState } from 'react'
-import { NavLink } from 'react-router'
 
-import { AppRoute, requiredPermissions } from '@/app/routes'
-import { ProtectedComponent } from '@/components'
+import { AppRoute, ProtectedComponent } from '@/utils'
 
 import { NavbarItem } from './navbar-item'
 import { NavbarPopoverItem } from './navbar-popover-item'
@@ -78,11 +78,11 @@ export const Navbar = () => {
             )}
           </Flex>
           <Stack gap={2} w="full">
-            <NavLink to={AppRoute.DASHBOARD}>
+            <Link to={AppRoute.DASHBOARD}>
               <Button size="md" variant="ghost" {...buttonStyles}>
                 <HomeIcon ml={-1} /> {!isCollapsed && t('home')}
               </Button>
-            </NavLink>
+            </Link>
             {navbarSchema.map(({ name, id, icon, paths }) => {
               const Component = isCollapsed ? NavbarPopoverItem : NavbarItem
               return (
@@ -97,7 +97,7 @@ export const Navbar = () => {
               )
             })}
             <Separator borderColor="blackAlpha.600" h="1px" w="100%" orientation="horizontal" my="1" />
-            <NavLink to={AppRoute.DASHBOARD}>
+            <Link to={AppRoute.DASHBOARD}>
               <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
                 <Flex alignItems="center" justifyContent="space-between" w="full">
                   <ClipboardIcon mr="4" ml={isCollapsed ? '-1' : '-2'} /> {!isCollapsed && t('approvals')}
@@ -118,47 +118,47 @@ export const Navbar = () => {
                   </Tag>
                 </Flex>
               </Button>
-            </NavLink>
-            <NavLink to={AppRoute.DASHBOARD}>
+            </Link>
+            <Link to={AppRoute.DASHBOARD}>
               <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
                 <BulbIcon mr="4" ml={isCollapsed ? '-1' : '-2'} /> {!isCollapsed && t('help')}
               </Button>
-            </NavLink>
+            </Link>
             <Separator borderColor="blackAlpha.600" h="1px" w="100%" orientation="horizontal" my="1" />
             <Text fontSize="xs" color="blackAlpha.300" textTransform="uppercase">
               {!isCollapsed && t('shortcuts')}
             </Text>
-            <ProtectedComponent requiredPermissions={requiredPermissions.PROPERTY_LIST}>
-              <NavLink to={AppRoute.PROPERTIES.PROPERTY_LIST}>
+            <ProtectedComponent requiredPermissions={['VISITOR', PermissionLevel.LIST]}>
+              <Link to={AppRoute.PROPERTIES.PROPERTY_LIST}>
                 <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
                   <PropertyIcon mr="4" ml={isCollapsed ? '-1' : '-2'} h="6" w="6" fill="white" color="transparent" />
                   {!isCollapsed && t('properties')}
                 </Button>
-              </NavLink>
+              </Link>
             </ProtectedComponent>
-            <ProtectedComponent requiredPermissions={requiredPermissions.KEY_LIST}>
-              <NavLink to={AppRoute.KEYS.KEY_LIST}>
+            <ProtectedComponent requiredPermissions={['KEY', PermissionLevel.LIST]}>
+              <Link to={AppRoute.KEYS.KEY_LIST}>
                 <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
                   <KeyIcon fill="white" color="transparent" mr="4" ml={isCollapsed ? '-1' : '-2'} />{' '}
                   {!isCollapsed && t('keys')}
                 </Button>
-              </NavLink>
+              </Link>
             </ProtectedComponent>
-            <ProtectedComponent requiredPermissions={requiredPermissions.CYLINDER_LIST}>
-              <NavLink to={AppRoute.CYLINDERS.CYLINDER_LIST}>
+            <ProtectedComponent requiredPermissions={['CYLINDER', PermissionLevel.LIST]}>
+              <Link to={AppRoute.CYLINDERS.CYLINDER_LIST}>
                 <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
                   <LockIcon fill="white" color="transparent" mr="4" ml={isCollapsed ? '-1' : '-2'} />{' '}
                   {!isCollapsed && t('cylinders')}
                 </Button>
-              </NavLink>
+              </Link>
             </ProtectedComponent>
-            <ProtectedComponent requiredPermissions={requiredPermissions.SYSTEM_SETTING}>
-              <NavLink to={AppRoute.SYSTEM_SETTINGS}>
+            <ProtectedComponent requiredPermissions={['SYSTEM_SETTING', PermissionLevel.FULL]}>
+              <Link to={AppRoute.SYSTEM_SETTINGS}>
                 <Button size="md" variant="ghost" {...buttonStyles} pl={3}>
                   <CogWheelMenuIcon fill="white" color="transparent" mr="4" ml={isCollapsed ? '-1' : '-2'} />{' '}
                   {!isCollapsed && t('system-settings')}
                 </Button>
-              </NavLink>
+              </Link>
             </ProtectedComponent>
           </Stack>
         </Box>

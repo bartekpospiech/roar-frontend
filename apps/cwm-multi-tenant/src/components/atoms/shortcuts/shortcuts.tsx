@@ -1,7 +1,7 @@
 import { useTranslation } from '@roar/locales'
 import { Box, Flex, Icon, IconButton, LinkOverlay, Text } from '@roar/ui'
 
-import { ProtectedComponent } from '@/components'
+import { ProtectedComponent } from '@/utils'
 
 import { shortcuts } from './shortcuts.schema'
 

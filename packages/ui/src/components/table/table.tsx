@@ -1,9 +1,8 @@
 import { Table as ChakraTable, TableRootProps as ChakraTableProps, useDisclosure } from '@chakra-ui/react'
 import { CustomizeIcon } from '@roar/icons'
-import { ColumnDef, getCoreRowModel, RowData, SortingState, useReactTable } from '@tanstack/react-table'
-import { useEffect, useState } from 'react'
+import { ColumnDef, getCoreRowModel, RowData, SortingState, Updater, useReactTable } from '@tanstack/react-table'
+import { useState } from 'react'
 
-import { useTableSort } from '../../hooks/table.hooks'
 import { Box } from '../box/box'
 import { Button } from '../button/button'
 import { Drawer } from '../drawer/drawer'
@@ -22,7 +21,6 @@ type TableProps<TData> = {
     label: string
     value: string
   }[]
-  defaultSortBy: string
   isMultiRowSelection?: boolean
   siblingCount?: number
   page: number
@@ -35,13 +33,15 @@ type TableProps<TData> = {
   customizeHeader?: string
   onPageChange?: (details: { page: number; pageSize: number }) => void
   limit?: string
-  setLimit?: (limit: string | number) => void
+  setLimit?: (limit: number) => void
   selectRowText?: string
   path?: string
+  sorting?: SortingState
+  onSortingChange?: (updaterOrValue: Updater<SortingState>) => void
+  onRowClick?: (uuid: string) => void
 } & ChakraTableProps
 
 export const Table = <TData extends RowData & { uuid: string }>({
-  defaultSortBy,
   data,
   columns,
   page,
@@ -58,11 +58,12 @@ export const Table = <TData extends RowData & { uuid: string }>({
   limit,
   setLimit,
   selectRowText,
-  path = '',
+  sorting,
+  onSortingChange,
+  onRowClick,
   ...ChakraTableProps
 }: TableProps<TData>) => {
   const [rowSelection, setRowSelection] = useState({})
-  const [sorting, setSorting] = useState<SortingState>([{ id: defaultSortBy, desc: true }])
   const [density, setDensity] = useState<'sm' | 'md' | 'lg'>('md')
   const [columnVisibility, setColumnVisibility] = useState(
     columns.reduce(
@@ -73,7 +74,6 @@ export const Table = <TData extends RowData & { uuid: string }>({
       {} as Record<string, boolean>
     )
   )
-  const { handleSearch } = useTableSort({ sorting })
   const { open, onOpen, onClose } = useDisclosure({
     defaultOpen: false,
   })
@@ -90,19 +90,17 @@ export const Table = <TData extends RowData & { uuid: string }>({
     enableMultiRowSelection: isMultiRowSelection,
     onRowSelectionChange: setRowSelection,
     onColumnVisibilityChange: setColumnVisibility,
-    onSortingChange: setSorting,
+    onSortingChange,
     getCoreRowModel: getCoreRowModel(),
     debugTable: true,
     manualSorting: true,
     manualPagination: true,
+    sortDescFirst: true,
+    enableSortingRemoval: true,
     defaultColumn: {
       size: 4,
     },
   })
-
-  useEffect(() => {
-    handleSearch()
-  }, [sorting])
 
   if (isLoading) {
     return <TableSkeleton limit={pageSize} customize={isCustomize} />
@@ -132,7 +130,7 @@ export const Table = <TData extends RowData & { uuid: string }>({
         <Box shadow="md" border="1px solid" borderColor="blackAlpha.400" borderRadius={6} overflow="auto">
           <ChakraTable.Root size={density} {...ChakraTableProps}>
             <TableHeader getHeaderGroups={getHeaderGroups} />
-            <TableBody isNavigate={isNavigate} getRowModel={getRowModel} path={path} />
+            <TableBody isNavigate={isNavigate} getRowModel={getRowModel} onRowClick={onRowClick} />
           </ChakraTable.Root>
           {paginationVisible && (
             <Pagination
@@ -142,7 +140,7 @@ export const Table = <TData extends RowData & { uuid: string }>({
               onPageChange={onPageChange}
               siblingCount={siblingCount}
               limit={limit}
-              setLimit={setLimit}
+              setLimit={limit => setLimit?.(typeof limit === 'string' ? parseInt(limit) : limit)}
               selectRowText={selectRowText}
             />
           )}

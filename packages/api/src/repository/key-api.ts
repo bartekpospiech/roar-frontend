@@ -1,17 +1,8 @@
 import { keyListUrl, keyUrl, reportKeyBrokenUrl, reportKeyFoundUrl } from '../constants'
 
 import { request } from '../utils'
-import { DynamicKey, KeyDetails, KeyUpdate, Methods, SearchKeysRequest, SearchKeysResponse } from '../types'
-
-type KeyListRequest = {
-  limit: number
-  page: number
-  sortByFilter: string
-  sortOrderFilter: string
-  typeFilter: string[]
-  statusFilter: string[]
-  searchForm?: SearchKeysRequest
-}
+import { DynamicKey, KeyDetails, KeyUpdate, Methods, SearchKeysResponse } from '../types'
+import { keyTableTransform, TableState } from '@roar/utils'
 
 type KeyDetailsResponse = KeyDetails &
   DynamicKey & {
@@ -26,35 +17,20 @@ type KeyListResponse = SearchKeysResponse & {
   }
 }
 
-export const fetchKeyList = async ({
-  limit,
-  page,
-  typeFilter,
-  statusFilter,
-  sortByFilter,
-  sortOrderFilter,
-  searchForm,
-}: KeyListRequest): Promise<KeyListResponse> =>
-  await request<unknown, KeyListResponse>({
+export const fetchKeyList = async (tableState: TableState): Promise<KeyListResponse> => {
+  const { params, data } = keyTableTransform.parse(tableState)
+
+  return await request<unknown, KeyListResponse>({
     method: Methods.post,
     url: keyListUrl(),
-    params: {
-      'max-pages': 2000,
-      'page-size': limit,
-      page: page,
-      'sort-by': sortByFilter,
-      'sort-order': sortOrderFilter,
-    },
-    data: {
-      types: typeFilter,
-      statuses: statusFilter,
-      ...searchForm,
-    },
+    params,
+    data,
     withCredentials: true,
     headers: {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
     },
   })
+}
 
 export const fetchKey = async ({ uuid }: { uuid: string }): Promise<KeyDetailsResponse> =>
   await request<string, KeyDetailsResponse>({

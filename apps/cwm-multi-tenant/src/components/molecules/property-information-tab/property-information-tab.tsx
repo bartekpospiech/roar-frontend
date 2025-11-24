@@ -1,35 +1,27 @@
+import { PermissionLevel, singlePropertyQuery } from '@roar/api'
 import { EditIcon, PropertyIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Button, Flex, Heading, Separator, Spinner, Stack, Tag, Text } from '@roar/ui'
+import { Box, Button, Flex, Heading, Separator, Stack, Tag, Text } from '@roar/ui'
 import { noPropertyTextStyle, variantMap } from '@roar/utils'
-import { useParams } from 'react-router'
+import { useSuspenseQuery } from '@tanstack/react-query'
+import { useParams } from '@tanstack/react-router'
 
-import { requiredPermissions } from '@/app/routes'
-import { ActivateAppUser, DeactivateAppUser, ProtectedComponent } from '@/components'
-import { useResendEmail, useSingleProperty } from '@/hooks'
+import { ActivateAppUser, DeactivateAppUser } from '@/components'
+import { useResendEmail } from '@/hooks'
+import { ProtectedComponent } from '@/utils'
 
 type PropertyInformationTabProps = {
   onEditEnter: () => void
 }
 
 export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInformationTabProps) => {
-  const { uuid } = useParams<{ uuid: string }>()
+  const { uuid } = useParams({
+    from: '/_app/properties/$uuid',
+  })
   const { t } = useTranslation()
+  const { data, refetch } = useSuspenseQuery(singlePropertyQuery(uuid))
 
-  if (!uuid) {
-    return <div>{t('missing_property_uuid_error')}</div>
-  }
-
-  const { data, isPending, refetch } = useSingleProperty({ uuid })
   const { handleResendEmail, isPending: isResendEmailPending } = useResendEmail({ uuid })
-
-  if (isPending || !data) {
-    return (
-      <Box mt={10} ml={10}>
-        <Spinner size="xs" />
-      </Box>
-    )
-  }
 
   const valueStatus = data.status
   const variant = variantMap[valueStatus] || 'gray'
@@ -74,11 +66,13 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
           <Tag mb={6} variant={variant} width="auto" alignSelf="center">
             {t(valueStatus)}
           </Tag>
-          <Button size="md" mb={4} fontWeight={400}>
-            {t('hand_out_key')}
-          </Button>
+          <ProtectedComponent requiredPermissions={['HAND_IN_HAND_OUT', PermissionLevel.FULL]}>
+            <Button size="md" mb={4} fontWeight={400}>
+              {t('hand_out_key')}
+            </Button>
+          </ProtectedComponent>
           {data.tenant ? (
-            <ProtectedComponent requiredPermissions={requiredPermissions.TENANT_DEACTIVATION}>
+            <ProtectedComponent requiredPermissions={['VISITOR', PermissionLevel.FULL]}>
               <DeactivateAppUser
                 disabled={data.managedBy === 'TENANT'}
                 propertyEmail={data.email}
@@ -88,7 +82,7 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
               />
             </ProtectedComponent>
           ) : (
-            <ProtectedComponent requiredPermissions={requiredPermissions.TENANT_ONBOARDING}>
+            <ProtectedComponent requiredPermissions={['VISITOR', PermissionLevel.FULL]}>
               <ActivateAppUser
                 disabled={Boolean(!data.email)}
                 propertyEmail={data.email}
@@ -105,9 +99,11 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
           <Heading color="brand.600" fontSize="md">
             {t('property_details.information')}
           </Heading>
-          <Button variant="outline" size="sm" px={5} onClick={onEditClick}>
-            <EditIcon color="transparent" /> {t('edit')}
-          </Button>
+          <ProtectedComponent requiredPermissions={['VISITOR', PermissionLevel.FULL]}>
+            <Button variant="outline" size="sm" px={5} onClick={onEditClick}>
+              <EditIcon color="transparent" /> {t('edit')}
+            </Button>
+          </ProtectedComponent>
         </Flex>
         <Separator orientation="horizontal" borderColor="blackAlpha.300" mb={6} />
         <Stack direction="row" gap={10}>
@@ -122,7 +118,7 @@ export const PropertyInformationTab = ({ onEditEnter: onEditClick }: PropertyInf
             <Text fontSize="md" mb={4} {...noPropertyTextStyle(data.email)}>
               {data.email || 'No email'}
             </Text>
-            <ProtectedComponent requiredPermissions={requiredPermissions.TENANT_ONBOARDING}>
+            <ProtectedComponent requiredPermissions={['VISITOR', PermissionLevel.FULL]}>
               {data.tenant && (
                 <Box mb={4}>
                   <Button

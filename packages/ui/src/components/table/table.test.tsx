@@ -1,4 +1,3 @@
-import { ColumnDef } from '@tanstack/react-table'
 import { userEvent } from '@testing-library/user-event'
 import { expect, test, vi } from 'vitest'
 
@@ -27,14 +26,7 @@ const data = [
   },
 ]
 
-type Person = {
-  uuid: string
-  firstName: string
-  lastName: string
-  age: number
-}
-
-const columns: ColumnDef<Person>[] = [
+const columns = [
   {
     id: 'firstName',
     header: 'First name',
@@ -54,8 +46,8 @@ const columns: ColumnDef<Person>[] = [
 
 const navigateMock = vi.fn()
 
-vi.mock('react-router', async () => {
-  const actual = await vi.importActual('react-router')
+vi.mock('@tanstack/react-router', async () => {
+  const actual = await vi.importActual('@tanstack/react-router')
 
   return {
     ...actual,
@@ -63,19 +55,17 @@ vi.mock('react-router', async () => {
   }
 })
 
-test('renders correctly and matches snapshot', () => {
-  const { asFragment } = renderWithRouter(
-    <Table data={data} columns={columns} defaultSortBy="firstName" page={1} pageSize={10} count={data.length} />
+test('renders correctly and matches snapshot', async () => {
+  const { asFragment } = await renderWithRouter(
+    <Table data={data} columns={columns} page={1} pageSize={10} count={data.length} />
   )
 
   expect(screen.getByTestId('table')).toBeVisible()
   expect(asFragment()).toMatchSnapshot()
 })
 
-test('renders `data` correctly', () => {
-  renderWithRouter(
-    <Table data={data} columns={columns} defaultSortBy="firstName" page={1} pageSize={10} count={data.length} />
-  )
+test('renders `data` correctly', async () => {
+  await renderWithRouter(<Table data={data} columns={columns} page={1} pageSize={10} count={data.length} />)
 
   data.forEach(row => {
     expect(screen.getByText(row.age)).toBeVisible()
@@ -84,60 +74,52 @@ test('renders `data` correctly', () => {
   })
 })
 
-test('when `isNavigate` is true clicking on the row calls navigate()', async () => {
+test('when `isNavigate` is true clicking on the row calls onRowClick() with the uuid', async () => {
   const user = userEvent.setup()
+  const onRowClickMock = vi.fn()
 
-  renderWithRouter(
+  const ROW_UUID = '2e975e86-9a5d-4d6b-99cb-405cb41d02dc'
+
+  await renderWithRouter(
     <Table
       isNavigate={true}
       data={data}
       columns={columns}
-      defaultSortBy="firstName"
       page={1}
       pageSize={10}
       count={data.length}
+      onRowClick={onRowClickMock}
     />
   )
 
-  const row = screen.getByTestId('row-2e975e86-9a5d-4d6b-99cb-405cb41d02dc')
+  const row = screen.getByTestId(`row-${ROW_UUID}`)
 
   await user.click(row)
 
-  expect(navigateMock).toHaveBeenCalled()
+  expect(onRowClickMock).toHaveBeenCalledWith(ROW_UUID)
 })
 
-test('with `isCustomize` set to false, customize button should not be visible', () => {
-  renderWithRouter(
-    <Table
-      data={data}
-      columns={columns}
-      defaultSortBy="firstName"
-      page={1}
-      pageSize={10}
-      count={data.length}
-      isCustomize={false}
-    />
+test('with `isCustomize` set to false, customize button should not be visible', async () => {
+  await renderWithRouter(
+    <Table data={data} columns={columns} page={1} pageSize={10} count={data.length} isCustomize={false} />
   )
 
   expect(screen.queryByTestId('table-customize-button')).not.toBeInTheDocument()
 })
 
-test('when `isCustomize` is not set, customize button is visible by default', () => {
-  renderWithRouter(
-    <Table data={data} columns={columns} defaultSortBy="firstName" page={1} pageSize={10} count={data.length} />
-  )
+test('when `isCustomize` is not set, customize button is visible by default', async () => {
+  await renderWithRouter(<Table data={data} columns={columns} page={1} pageSize={10} count={data.length} />)
 
   expect(screen.getByTestId('table-customize-button')).toBeVisible()
 })
 
-test('`customizeString` sets the text of customize button', () => {
+test('`customizeString` sets the text of customize button', async () => {
   const CUSTOMIZE_STRING = 'Customize my table'
 
-  renderWithRouter(
+  await renderWithRouter(
     <Table
       data={data}
       columns={columns}
-      defaultSortBy="firstName"
       page={1}
       pageSize={10}
       count={data.length}
@@ -149,17 +131,7 @@ test('`customizeString` sets the text of customize button', () => {
 })
 
 test('with `isLoading` set to true only loading indicator is visible', async () => {
-  renderWithRouter(
-    <Table
-      data={data}
-      columns={columns}
-      defaultSortBy="firstName"
-      page={1}
-      pageSize={10}
-      count={data.length}
-      isLoading
-    />
-  )
+  await renderWithRouter(<Table data={data} columns={columns} page={1} pageSize={10} count={data.length} isLoading />)
 
   await waitFor(() => {
     expect(screen.queryByTestId('table')).not.toBeInTheDocument()

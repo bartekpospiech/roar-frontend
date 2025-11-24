@@ -1,9 +1,9 @@
 import { keyholderUrl } from '../constants'
-import { KeyholderResponse, Methods } from '../types'
+import { KeyholderMockResponse, Methods } from '../types'
 import { request } from '../utils'
 
-export const fetchKeyholder = async ({ uuid }: { uuid: string }): Promise<KeyholderResponse> =>
-  await request<unknown, KeyholderResponse>({
+export const fetchKeyholder = async ({ uuid }: { uuid: string }): Promise<KeyholderMockResponse> =>
+  await request<unknown, KeyholderMockResponse>({
     method: Methods.get,
     url: keyholderUrl({ uuid }),
     withCredentials: true,

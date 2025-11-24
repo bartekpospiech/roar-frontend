@@ -4,6 +4,7 @@ export * from './components/alert/alert'
 export * from './components/box/box'
 export * from './components/button/button'
 export * from './components/checkbox/checkbox'
+export * from './components/checkbox/checkbox-group'
 export * from './components/button/close-button'
 export * from './components/button/icon-button'
 export * from './components/card/card'
@@ -56,7 +57,6 @@ export * from './components/skeleton/skeleton'
 
 //hooks
 export * from './hooks/chakra.hooks'
-export * from './hooks/table.hooks'
 
 // types
 export * from './types/table.types'

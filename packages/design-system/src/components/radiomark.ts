@@ -24,9 +24,7 @@ export const radiomarkRecipe = defineRecipe({
     _checked: {
       bg: 'white',
       borderColor: '{colors.primary.light}',
-      outline: 0,
       boxShadow: 'none',
-
       _hover: {
         borderColor: '{colors.primary.light}',
         boxShadow: 'none',
@@ -36,7 +34,6 @@ export const radiomarkRecipe = defineRecipe({
       boxShadow: 'none',
       bg: 'white',
     },
-
     '& .dot': {
       height: '100%',
       width: '100%',

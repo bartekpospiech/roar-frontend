@@ -2,8 +2,6 @@ import {
   activateMobileManager,
   deactivateMobileManager,
   editProperty,
-  fetchProperty,
-  fetchPropertyList,
   PropertyDetailsUpdateRequest,
   resendEmail,
   shouldRetry,
@@ -11,71 +9,7 @@ import {
 import { useTranslation } from '@roar/locales'
 import { toaster } from '@roar/ui'
 import { getActivateMobileManagerError, getDeactivateMobileManagerError, getEditPropertyError } from '@roar/utils'
-import { transformArrayToObject } from '@roar/utils'
-import { useMutation, useQuery } from '@tanstack/react-query'
-import { useAtomValue, useSetAtom } from 'jotai'
-
-import { searchFormState, singleProperty } from '@/store'
-
-import { queryKeys } from './keys'
-
-export const useProperty = ({
-  limit,
-  page,
-  sortByFilter,
-  sortOrderFilter,
-  statusFilter,
-}: {
-  limit: number
-  page: number
-  sortByFilter: string
-  sortOrderFilter: string
-  statusFilter: string[]
-}) => {
-  const searchForm = useAtomValue(searchFormState)
-
-  const { data, error, isError, isSuccess, isPending } = useQuery({
-    queryFn: () =>
-      fetchPropertyList({
-        limit,
-        page,
-        sortByFilter,
-        sortOrderFilter,
-        statusFilter,
-        searchForm: transformArrayToObject(searchForm),
-      }),
-    queryKey: [queryKeys.PROPERTY_LIST, [page, limit, sortByFilter, sortOrderFilter, statusFilter, searchForm]],
-    enabled: !!page && !!limit && !!sortByFilter && !!sortOrderFilter && !!statusFilter,
-  })
-
-  const count = data?.headers['x-total-count'] ?? 0
-
-  return { data, error, status, isError, isSuccess, isPending, count }
-}
-
-export const useSingleProperty = ({
-  uuid,
-  refetchOnWindowFocus = true,
-}: {
-  uuid: string
-  refetchOnWindowFocus?: boolean
-}) => {
-  const setSingleProperty = useSetAtom(singleProperty)
-  const { data, error, status, isError, isSuccess, isPending, refetch } = useQuery({
-    queryFn: () => fetchProperty({ uuid }),
-    queryKey: [queryKeys.PROPERTY, uuid],
-    refetchOnWindowFocus,
-    enabled: !!uuid,
-  })
-
-  if (data && isSuccess) {
-    setSingleProperty(data)
-  }
-
-  const etag = data?.headers.etag
-
-  return { data, error, status, isError, isSuccess, isPending, etag, refetch }
-}
+import { useMutation } from '@tanstack/react-query'
 
 export const useEditProperty = ({
   uuid,

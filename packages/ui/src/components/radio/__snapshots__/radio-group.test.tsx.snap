@@ -5,7 +5,7 @@ exports[`renders correctly and matches snapshot 1`] = `
   <div
     aria-labelledby="radio-group:«r0»:label"
     aria-orientation="vertical"
-    class="chakra-radio-group__root css-1vu2yqv"
+    class="chakra-radio-group__root css-14pdiyx"
     data-orientation="vertical"
     data-part="root"
     data-scope="radio-group"
@@ -39,7 +39,7 @@ exports[`renders correctly and matches snapshot 1`] = `
         />
         <span
           aria-hidden="true"
-          class="css-3eyrkm"
+          class="css-1dtqmwj"
           data-checked=""
           data-orientation="vertical"
           data-part="item-control"
@@ -87,7 +87,7 @@ exports[`renders correctly and matches snapshot 1`] = `
         />
         <span
           aria-hidden="true"
-          class="css-3eyrkm"
+          class="css-1dtqmwj"
           data-orientation="vertical"
           data-part="item-control"
           data-scope="radio-group"
@@ -130,7 +130,7 @@ exports[`renders correctly and matches snapshot 1`] = `
         />
         <span
           aria-hidden="true"
-          class="css-3eyrkm"
+          class="css-1dtqmwj"
           data-orientation="vertical"
           data-part="item-control"
           data-scope="radio-group"

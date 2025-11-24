@@ -1,31 +1,19 @@
+import { PermissionLevel, singleKeyholderQuery, systemSettingsQuery } from '@roar/api'
 import { EditIcon, KeyholderIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Button, Flex, Heading, Separator, Spinner, Stack, Text, Tooltip } from '@roar/ui'
+import { Box, Button, Flex, Heading, Separator, Stack, Text, Tooltip } from '@roar/ui'
 import { noPropertyTextStyle } from '@roar/utils'
-import { useParams } from 'react-router'
+import { useSuspenseQuery } from '@tanstack/react-query'
+import { useParams } from '@tanstack/react-router'
 
-import { requiredPermissions } from '@/app/routes'
-import { ProtectedComponent } from '@/components/atoms'
-import { useSingleKeyholder, useSystemSettings } from '@/hooks'
+import { ProtectedComponent } from '@/utils'
 
 export const KeyholderInformationTab = () => {
   const { t } = useTranslation()
-  const { uuid } = useParams<{ uuid: string }>()
+  const { uuid } = useParams({ from: '/_app/keyholders/$uuid' })
 
-  if (!uuid) {
-    return <div>{t('missing_uuid_error')}</div>
-  }
-
-  const { data: systemSettings } = useSystemSettings()
-  const { data, isPending } = useSingleKeyholder({ uuid })
-
-  if (isPending || !data) {
-    return (
-      <Box mt={10} ml={10}>
-        <Spinner size="xs" />
-      </Box>
-    )
-  }
+  const { data: systemSettings } = useSuspenseQuery(systemSettingsQuery())
+  const { data } = useSuspenseQuery(singleKeyholderQuery(uuid))
 
   const markAsDeletedEnabled = systemSettings?.administrationSettings?.permanentlyDeleteKeyHoldersEnabled ?? false
 
@@ -82,13 +70,13 @@ export const KeyholderInformationTab = () => {
           <Text fontSize="lg" mb={4}>
             {data.identifier}
           </Text>
-          <ProtectedComponent requiredPermissions={requiredPermissions.EMPLOYEE_FULL}>
-            <ProtectedComponent requiredPermissions={requiredPermissions.HAND_IN_HAND_OUT}>
+          <ProtectedComponent requiredPermissions={['EMPLOYEE', PermissionLevel.FULL]}>
+            <ProtectedComponent requiredPermissions={['HAND_IN_HAND_OUT', PermissionLevel.FULL]}>
               <Button size="md" mb={4} fontWeight={400}>
                 {t('hand_out_key')}
               </Button>
             </ProtectedComponent>
-            <ProtectedComponent requiredPermissions={requiredPermissions.KEY_HOLDER_DEACTIVATION}>
+            <ProtectedComponent requiredPermissions={['KEY_HOLDER_DEACTIVATION', PermissionLevel.FULL]}>
               {markAsDeletedEnabled && (
                 <Tooltip content={deactivateDisabledMessage} placement="bottom" disabled={!isDeactivateDisabled}>
                   <Button size="md" mb={4} fontWeight={400} variant="outline" disabled={isDeactivateDisabled}>
@@ -124,7 +112,7 @@ export const KeyholderInformationTab = () => {
           <Heading color="brand.600" fontSize="md">
             {t('information')}
           </Heading>
-          <ProtectedComponent requiredPermissions={requiredPermissions.EMPLOYEE_FULL}>
+          <ProtectedComponent requiredPermissions={['EMPLOYEE', PermissionLevel.FULL]}>
             <Button variant="outline" size="sm" px={5} onClick={() => {}}>
               <EditIcon color="transparent" /> {t('edit')}
             </Button>

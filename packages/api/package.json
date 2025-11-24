@@ -23,5 +23,9 @@
   "repository": {
     "type": "git",
     "url": "git@sourcery.assaabloy.net:emeia/cliq/cwm/cwm-frontend.git"
+  },
+  "dependencies": {
+    "zod": "^4.1.12",
+    "@tanstack/react-query": "^5.90.2"
   }
 }

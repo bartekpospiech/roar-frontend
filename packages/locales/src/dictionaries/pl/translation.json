@@ -577,5 +577,6 @@
   "key_holders": "Pracownicy",
   "key_holder_details": "Szczegóły pracownika",
   "tenant": "Najemca",
-  "landlord": "Wynajmujący"
+  "landlord": "Wynajmujący",
+  "search_placeholder": "Szukaj..."
 }

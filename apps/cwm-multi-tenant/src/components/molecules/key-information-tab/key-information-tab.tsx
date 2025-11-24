@@ -1,26 +1,30 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { KeyUpdate } from '@roar/api'
+import { KeyUpdate, PermissionLevel, singleKeyQuery } from '@roar/api'
 import { EditIcon, PropertyIcon } from '@roar/icons'
 import { useTranslation } from '@roar/locales'
-import { Box, Button, Flex, Heading, KeyIcon, Link, Separator, Spinner, Stack, Tag, Text, Tooltip } from '@roar/ui'
+import { Box, Button, Flex, Heading, KeyIcon, Link, Separator, Stack, Tag, Text, Tooltip } from '@roar/ui'
 import { variantMap } from '@roar/utils'
+import { useSuspenseQuery } from '@tanstack/react-query'
+import { useBlocker, useParams } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { useBlocker, useParams } from 'react-router'
 
 import { ConfirmationModal, KeyEditForm, ReportKey, useKeyEditSchema } from '@/components'
-import { useEditKey, useSingleKey } from '@/hooks'
+import { useEditKey } from '@/hooks'
+import { ProtectedComponent } from '@/utils'
 
 export const KeyInformationTab = () => {
-  const { uuid = '' } = useParams<{ uuid: string }>()
-  const { data, isPending, etag, refetch } = useSingleKey({ uuid })
+  const { uuid } = useParams({ from: '/_app/keys/$uuid' })
+  const { data, refetch } = useSuspenseQuery(singleKeyQuery(uuid))
   const { t } = useTranslation()
   const { keyEditSchema } = useKeyEditSchema()
   const [keyEditMode, setKeyEditMode] = useState(false)
   const [isModalOpen, setModalOpen] = useState(false)
 
+  const { etag } = data.headers
+
   const defaultValues = {
-    name: data?.name ?? '',
+    name: data.name,
   }
 
   const {
@@ -40,7 +44,7 @@ export const KeyInformationTab = () => {
 
   const { handleEditKey, isPending: editKeyPending } = useEditKey({
     uuid,
-    ifMatch: etag ?? '',
+    ifMatch: etag,
     onSuccess: onSuccessfulEdit,
     onRevalidate: refetch,
   })
@@ -53,33 +57,30 @@ export const KeyInformationTab = () => {
   const propertyManageByTenant =
     data?.handedOutTo && 'managedBy' in data.handedOutTo && data.handedOutTo.managedBy === 'TENANT'
 
-  const blocker = useBlocker(
-    ({ currentLocation, nextLocation }) =>
-      isDirty && (currentLocation.pathname !== nextLocation.pathname || currentLocation.search !== nextLocation.search)
-  )
+  const {
+    proceed,
+    reset: blockerReset,
+    status,
+  } = useBlocker({
+    shouldBlockFn: ({ current, next }) =>
+      isDirty && (current.pathname !== next.pathname || current.search !== next.search),
+    withResolver: true,
+  })
 
   useEffect(() => {
-    blocker.state === 'blocked' && setModalOpen(true)
-  }, [blocker.state])
+    status === 'blocked' && setModalOpen(true)
+  }, [status])
 
   const handleLeavePage = () => {
-    if (blocker.state === 'blocked') {
-      blocker.proceed()
+    if (status === 'blocked') {
+      proceed()
     }
 
     setKeyEditMode(false)
     reset(defaultValues)
   }
 
-  const handleKeepEditing = () => blocker.state === 'blocked' && blocker.reset()
-
-  if (isPending || !data) {
-    return (
-      <Box mt={10} ml={10}>
-        <Spinner size="xs" />
-      </Box>
-    )
-  }
+  const handleKeepEditing = () => status === 'blocked' && blockerReset()
 
   return (
     <Stack direction="row" gap={6} w="full" my={6} alignItems="stretch">
@@ -112,11 +113,13 @@ export const KeyInformationTab = () => {
           <Tag mb={6} variant={variant} width="auto" alignSelf="center">
             {t(data?.status)}
           </Tag>
-          {data?.status === 'HANDED_OUT' && (
-            <Button size="md" mb={4}>
-              {t('hand_in_key_title')}
-            </Button>
-          )}
+          <ProtectedComponent requiredPermissions={['HAND_IN_HAND_OUT', PermissionLevel.FULL]}>
+            {data?.status === 'HANDED_OUT' && (
+              <Button size="md" mb={4}>
+                {t('hand_in_key_title')}
+              </Button>
+            )}
+          </ProtectedComponent>
           <ReportKey
             status={data.status}
             uuid={data.uuid}
@@ -156,23 +159,25 @@ export const KeyInformationTab = () => {
               </Tooltip>
             </Flex>
           ) : (
-            <Tooltip
-              content={t('edit_key_form.edit_key_blocked')}
-              placement="bottom"
-              disabled={!propertyManageByTenant}
-            >
-              <Box>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  px={5}
-                  onClick={() => setKeyEditMode(true)}
-                  disabled={propertyManageByTenant}
-                >
-                  <EditIcon color="transparent" /> {t('edit')}
-                </Button>
-              </Box>
-            </Tooltip>
+            <ProtectedComponent requiredPermissions={['KEY', PermissionLevel.FULL]}>
+              <Tooltip
+                content={t('edit_key_form.edit_key_blocked')}
+                placement="bottom"
+                disabled={!propertyManageByTenant}
+              >
+                <Box>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    px={5}
+                    onClick={() => setKeyEditMode(true)}
+                    disabled={propertyManageByTenant}
+                  >
+                    <EditIcon color="transparent" /> {t('edit')}
+                  </Button>
+                </Box>
+              </Tooltip>
+            </ProtectedComponent>
           )}
         </Flex>
         <Separator orientation="horizontal" borderColor="blackAlpha.300" mb={6} />
@@ -202,7 +207,7 @@ export const KeyInformationTab = () => {
             )}
           </Flex>
           <Flex direction="column" flex="1">
-            {data?.handedOutTo && (
+            {data.handedOutTo && (
               <>
                 <Heading fontSize="sm" mb={2}>
                   {t('assigned_to')}
@@ -216,7 +221,10 @@ export const KeyInformationTab = () => {
                         <PropertyIcon color="primary.light" fill="primary.light" w={6} h={6} />
                       </Flex>
                       <Link
-                        href={`/properties/${data?.handedOutTo?.uuid}`}
+                        href="/properties/$uuid"
+                        params={{
+                          uuid: data.handedOutTo.uuid,
+                        }}
                         fontSize="sm"
                         color="primary.light"
                         aria-label={data?.handedOutTo?.displayName}

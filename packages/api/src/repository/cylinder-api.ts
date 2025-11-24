@@ -2,16 +2,7 @@ import { cylinderListUrl, cylinderUrl, editCylinderUrl } from '../constants'
 
 import { request } from '../utils'
 import { CylinderDetails, CylinderDetailsUpdate, Methods, SearchCylindersResponse } from '../types'
-
-type CylinderListRequest = {
-  limit: number
-  page: number
-  sortByFilter: string
-  sortOrderFilter: string
-  propertyUuid?: string
-  statusFilter: string[]
-  searchForm?: Record<string, string>
-}
+import { cylinderTableTransform, TableState } from '@roar/utils'
 
 type CylinderResponse = SearchCylindersResponse & {
   headers: {
@@ -25,35 +16,23 @@ type CylinderDetailsResponse = CylinderDetails & {
   }
 }
 
-export const fetchCylinderList = async ({
-  limit,
-  page,
-  statusFilter,
-  sortByFilter,
-  sortOrderFilter,
-  propertyUuid,
-  searchForm,
-}: CylinderListRequest): Promise<CylinderResponse> =>
-  await request<unknown, CylinderResponse>({
+export const fetchCylinderList = async (tableState: TableState, propertyUuid?: string): Promise<CylinderResponse> => {
+  const { params, data } = cylinderTableTransform.parse(tableState)
+
+  return await request<unknown, CylinderResponse>({
     method: Methods.post,
     url: cylinderListUrl(),
-    params: {
-      'max-pages': 2000,
-      'page-size': limit,
-      page: page,
-      'sort-by': sortByFilter,
-      'sort-order': sortOrderFilter,
-    },
+    params,
     data: {
-      statuses: statusFilter,
-      propertyUuid: propertyUuid,
-      ...searchForm,
+      ...data,
+      propertyUuid,
     },
     withCredentials: true,
     headers: {
       'X-XSRF-TOKEN': sessionStorage.getItem('xsrf-token'),
     },
   })
+}
 
 export const fetchCylinder = async ({ uuid }: { uuid: string }): Promise<CylinderDetailsResponse> =>
   await request<string, CylinderDetailsResponse>({

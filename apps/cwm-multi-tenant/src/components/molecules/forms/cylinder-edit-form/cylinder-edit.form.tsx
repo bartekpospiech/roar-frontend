@@ -17,9 +17,9 @@ import {
   Tooltip,
 } from '@roar/ui'
 import { variantMap } from '@roar/utils'
+import { useBlocker } from '@tanstack/react-router'
 import { useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { useBlocker } from 'react-router'
 
 import { ConfirmationModal } from '@/components'
 
@@ -60,16 +60,15 @@ export const CylinderEditForm = ({ onEditExit, onSubmit, isPending, data: cylind
     shouldFocusError: true,
   })
 
-  const blocker = useBlocker(
-    ({ currentLocation, nextLocation }) =>
-      isDirty && (currentLocation.pathname !== nextLocation.pathname || currentLocation.search !== nextLocation.search)
-  )
-
-  useEffect(() => {
-    if (blocker.state === 'blocked') {
-      setModalOpen(!isModalOpen)
-    }
-  }, [blocker.state])
+  const {
+    proceed,
+    reset: blockerReset,
+    status,
+  } = useBlocker({
+    shouldBlockFn: ({ current, next }) =>
+      isDirty && (current.pathname !== next.pathname || current.search !== next.search),
+    withResolver: true,
+  })
 
   useEffect(() => {
     reset(defaultValues)
@@ -84,20 +83,20 @@ export const CylinderEditForm = ({ onEditExit, onSubmit, isPending, data: cylind
   const valueStatus = cylinder.status
   const variant = variantMap[valueStatus] || 'gray'
 
+  useEffect(() => {
+    status === 'blocked' && setModalOpen(true)
+  }, [status])
+
   const handleLeavePage = () => {
-    if (blocker.state === 'blocked') {
-      blocker.proceed()
+    if (status === 'blocked') {
+      proceed()
     }
 
-    reset(defaultValues)
     onEditExit()
+    reset(defaultValues)
   }
 
-  const handleKeepEditing = () => {
-    if (blocker.state === 'blocked') {
-      blocker.reset()
-    }
-  }
+  const handleKeepEditing = () => status === 'blocked' && blockerReset()
 
   return (
     <Form onSubmit={handleSubmit(data => onSubmit(getDirtyValues(data)))}>

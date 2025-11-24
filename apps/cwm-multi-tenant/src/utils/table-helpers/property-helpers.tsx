@@ -1,11 +1,11 @@
 import i18n from '@roar/locales/src/i18n'
 import { Tag, Text } from '@roar/ui'
-import { variantMap } from '@roar/utils'
+import { PropertyColumn, variantMap } from '@roar/utils'
 
 export const propertyIdentifierColumn = (t: typeof i18n.t) => ({
   header: t('identifier'),
   accessorKey: 'identifier',
-  id: 'identifier',
+  id: PropertyColumn.IDENTIFIER,
   cell: ({ getValue }: { getValue: () => string }) => (
     <Text lineClamp={1} fontSize="sm">
       {getValue()}
@@ -16,7 +16,7 @@ export const propertyIdentifierColumn = (t: typeof i18n.t) => ({
 export const propertyNameColumn = (t: typeof i18n.t) => ({
   header: t('name'),
   accessorKey: 'name',
-  id: 'name',
+  id: PropertyColumn.NAME,
   cell: ({ getValue }: { getValue: () => string }) => (
     <Text lineClamp={1} fontSize="sm">
       {getValue()}
@@ -27,7 +27,7 @@ export const propertyNameColumn = (t: typeof i18n.t) => ({
 export const propertyLocationColumn = (t: typeof i18n.t) => ({
   header: t('property_details.location'),
   accessorKey: 'location',
-  id: 'location',
+  id: PropertyColumn.LOCATION,
   cell: ({ getValue }: { getValue: () => string }) => (
     <Text lineClamp={1} fontSize="sm">
       {getValue()}
@@ -38,7 +38,7 @@ export const propertyLocationColumn = (t: typeof i18n.t) => ({
 export const propertyStreetColumn = (t: typeof i18n.t) => ({
   header: t('property_details.street'),
   accessorKey: 'address.street',
-  id: 'street',
+  id: PropertyColumn.STREET,
   cell: ({ getValue }: { getValue: () => string }) => (
     <Text lineClamp={1} fontSize="sm">
       {getValue()}
@@ -49,7 +49,7 @@ export const propertyStreetColumn = (t: typeof i18n.t) => ({
 export const propertyZipCodeColumn = (t: typeof i18n.t) => ({
   header: t('property_details.zip_code'),
   accessorKey: 'address.zipCode',
-  id: 'zip_code',
+  id: PropertyColumn.ZIP_CODE,
   cell: ({ getValue }: { getValue: () => string }) => (
     <Text lineClamp={1} fontSize="sm">
       {getValue()}
@@ -60,7 +60,7 @@ export const propertyZipCodeColumn = (t: typeof i18n.t) => ({
 export const propertyStatusColumn = (t: typeof i18n.t) => ({
   header: t('status'),
   accessorKey: 'status',
-  id: 'status',
+  id: PropertyColumn.STATUS,
   cell: ({ getValue }: { getValue: () => string }) => {
     const value = getValue() as string
     return (

@@ -1,15 +1,18 @@
 import { LinkBox, LinkBoxProps } from '@chakra-ui/react'
+import { Link } from '@tanstack/react-router'
 import { ReactNode } from 'react'
-import { Link } from 'react-router'
 
 type LinkOverlayProps = {
   children: ReactNode
   isExternal?: boolean
   href?: string
+  search?: { [key: string]: string | number }
 } & LinkBoxProps
 
-export const LinkOverlay = ({ href = '/', children, ...LinkOverlayProps }: LinkOverlayProps) => (
+export const LinkOverlay = ({ href = '/', children, search, ...LinkOverlayProps }: LinkOverlayProps) => (
   <LinkBox asChild {...LinkOverlayProps}>
-    <Link to={href}>{children}</Link>
+    <Link to={href} search={search}>
+      {children}
+    </Link>
   </LinkBox>
 )

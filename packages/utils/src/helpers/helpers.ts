@@ -2,6 +2,7 @@ import { FastIcon, KeyIcon, PackageIcon } from '@roar/icons'
 import i18n from '@roar/locales/src/i18n'
 
 import { formatDistanceToNow } from 'date-fns'
+import { TableState, tableStateSchema } from '../schemas'
 
 export const getNotificationDetails = (
   code: string,
@@ -81,43 +82,6 @@ export const formatLabel = (label: string) =>
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ')
 
-const keyFormatter = (key: string, value?: string) => {
-  if (key === 'zipcode') {
-    return {
-      zipCode: value || '',
-    }
-  }
-  if (key === 'keyholder') {
-    return {
-      handedOutTo: {
-        firstName: value || '',
-      },
-    }
-  }
-  return {
-    [key]: value || '',
-  }
-}
-
-export const transformArrayToObject = (arr: string[]) =>
-  arr
-    .map(item => {
-      const [key, value] = item.split(':')
-      if (!key) return {}
-      return keyFormatter(key, value)
-    })
-    .reduce((acc, curr) => ({ ...acc, ...curr }) as object, {})
-
-export const selectedAttributeLabel = (attribute: string) => {
-  if (attribute === 'keyholder') {
-    return 'Key Holder'
-  }
-  if (attribute === 'zipcode') {
-    return 'Zip Code'
-  }
-  return attribute
-}
-
 export function formatDate(dateString: string) {
   const date = new Date(dateString)
   return date
@@ -132,9 +96,10 @@ export function formatDate(dateString: string) {
     .replace(/\//g, '-')
 }
 
-export const capitalizeFirstLetter = (string: string) => {
-  return string.charAt(0).toUpperCase() + string.slice(1)
-}
-
 export const noPropertyTextStyle = (property?: unknown) =>
   property ? {} : { fontStyle: 'italic', color: 'blackAlpha.600' }
+
+export const validateSearchWithDeafults = (deafults: TableState) => (search: Record<string, unknown>) => {
+  const result = tableStateSchema.safeParse(search)
+  return result.success ? result.data : tableStateSchema.parse(deafults)
+}

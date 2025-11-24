@@ -1,4 +1,4 @@
-export type Keyholder = {
+export type KeyholderMock = {
   uuid: string
   identifier: string
   firstName: string
@@ -16,4 +16,4 @@ export type Keyholder = {
   hasKeys: boolean
 }
 
-export type KeyholderResponse = Keyholder & { headers: { etag: string } }
+export type KeyholderMockResponse = KeyholderMock & { headers: { etag: string } }
