@@ -48,3 +48,12 @@ export const cylinderFilterOptions = (t: (typeof i18n)['t']) => [
     ],
   },
 ]
+
+export const keyholderFilterOptions = (t: (typeof i18n)['t']) => [
+  {
+    id: crypto.randomUUID(),
+    label: t('status'),
+    name: 'STATUS',
+    values: [{ id: crypto.randomUUID(), label: t('show_deactivated'), value: 'DEACTIVATED' }],
+  },
+]

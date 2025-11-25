@@ -376,11 +376,11 @@
   },
   "keys_search_form": {
     "firstName": "First name",
-    "assigned_to": "Assigned to",
     "lastName": "Last name",
     "marking": "Marking",
     "name": "Name",
-    "status": "Status"
+    "status": "Status",
+    "assigned_to": "Assigned to"
   },
   "property_search_form": {
     "city": "City",
@@ -591,5 +591,26 @@
   "cylinder_information": "Cylinder information",
   "tenant": "Tenant",
   "landlord": "Landlord",
-  "search_placeholder": "Search..."
+  "search_placeholder": "Search...",
+  "keyholder_search_form": {
+    "identifier": "Identifier",
+    "first_name": "First name",
+    "last_name": "Last name",
+    "company": "Company",
+    "department": "Department",
+    "location": "Location",
+    "street": "Street",
+    "zip_code": "Zip Code",
+    "city": "City",
+    "phone": "Phone",
+    "email": "Email"
+  },
+  "show_deactivated": "Show deactivated",
+  "last_remote_update": "Latest remote update",
+  "key_holder_list": "Key holder list",
+  "create_new": "Create new",
+  "empty_state_keyholders": {
+    "description": "There were no key holders found, please change your search criteria."
+  },
+  "zip_code": "Zip code"
 }

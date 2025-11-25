@@ -2,23 +2,24 @@ import { LogoutIcon, UserIcon } from '@roar/icons'
 import { loadLanguage, useTranslation } from '@roar/locales'
 import { Box, Button, Flex, IconButton, LanguagePicker, Popover, Separator, Spinner, Stack, Text } from '@roar/ui'
 import { Link, useRouteContext } from '@tanstack/react-router'
-import { useEffect, useState } from 'react'
+import { useAtom } from 'jotai'
+import { useEffect } from 'react'
 
 import { KeyBox } from '@/components'
 import { useLogout } from '@/hooks'
+import { languageAtom } from '@/store'
 import { AppRoute } from '@/utils'
 import { optionsLang } from '@/utils'
 
 export const Topbar = () => {
   const { t } = useTranslation()
-  const savedLang = localStorage.getItem('appLanguage') || 'en-GB'
-  const [selectedOption, setSelectedOption] = useState(savedLang)
+  const [selectedOption, setSelectedOption] = useAtom(languageAtom)
 
   const { handleLogout, isLoggingOut } = useLogout()
   const user = useRouteContext({ from: '/_app', select: context => context.user })
 
   useEffect(() => {
-    loadLanguage(savedLang)
+    loadLanguage(selectedOption)
   }, [])
 
   const handleChange = async (value: string | string[]) => {

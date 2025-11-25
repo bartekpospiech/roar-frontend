@@ -48,6 +48,7 @@ const PropertyList = () => {
   const searchFormOptions = propertySearchOptions(t)
   const filterOptions = propertyFilterOptions(t)
 
+  const filtersCount = filter.reduce((count, { values }) => count + values.length, 0)
   return (
     <>
       <Container p={4} fluid>
@@ -61,6 +62,7 @@ const PropertyList = () => {
             onFilterClick={onOpen}
             onSearchChange={setSearch}
             activeSearch={search}
+            activeFiltersCount={filtersCount}
           />
           <Box mt={4}>
             {data?.properties?.length === 0 ? (

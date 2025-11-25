@@ -47,7 +47,7 @@ export const TableCustomize = <T extends RowData>({ tableColumns, density, setDe
       <hr />
       <Box pt={4}>
         {tableColumns
-          .filter(column => column.columnDef.enableSorting !== false)
+          .filter(column => column.columnDef.enableSorting !== false || column.columnDef.meta?.optional)
           .map(column => (
             <Flex key={column.id} direction="column">
               <Flex alignItems="center" gap={2}>

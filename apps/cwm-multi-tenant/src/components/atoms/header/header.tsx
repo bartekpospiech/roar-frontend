@@ -1,19 +1,20 @@
 import { loadLanguage, useTranslation } from '@roar/locales'
 import { Flex, LanguagePicker, Logo } from '@roar/ui'
-import { useEffect, useState } from 'react'
+import { useAtom } from 'jotai'
+import { useEffect } from 'react'
 
 import { ResetPinForm } from '@/components'
+import { languageAtom } from '@/store'
 import { optionsLang } from '@/utils'
 
 import logo from '/assets/logo-dark.svg'
 
 export const AuthorizationHeader = () => {
   const { t } = useTranslation()
-  const savedLang = localStorage.getItem('appLanguage') || 'en-GB'
-  const [selectedOption, setSelectedOption] = useState(savedLang)
+  const [selectedOption, setSelectedOption] = useAtom(languageAtom)
 
   useEffect(() => {
-    loadLanguage(savedLang)
+    loadLanguage(selectedOption)
   }, [])
 
   const handleChange = async (value: string | string[]) => {
