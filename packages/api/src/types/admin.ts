@@ -20,6 +20,21 @@ export interface Address {
    * @minLength 0
    * @maxLength 100
    */
+  country?: string
+  /**
+   * @minLength 0
+   * @maxLength 100
+   */
+  region?: string
+  /**
+   * @minLength 0
+   * @maxLength 100
+   */
+  state?: string
+  /**
+   * @minLength 0
+   * @maxLength 100
+   */
   street?: string
   /**
    * @minLength 0
@@ -66,9 +81,59 @@ export interface BasicKey {
   uuid: string
 }
 
-export enum CLIQConnectKey {
-  CLIQ_CONNECT_KEY = 'CLIQ_CONNECT_KEY',
-  NON_CLIQ_CONNECT_KEY = 'NON_CLIQ_CONNECT_KEY',
+export enum BluetoothKeys {
+  BLUETOOTH_KEY = 'BLUETOOTH_KEY',
+  NON_BLUETOOTH_KEY = 'NON_BLUETOOTH_KEY',
+}
+
+export interface CKeyHandedOutToSearch {
+  /**
+   * StartsWith criteria for Employee firstName, surname, or their combination (firstName + ' ' + surname).
+   * @minLength 0
+   * @maxLength 99
+   * @default ""
+   */
+  displayName?: string
+  /**
+   * Unique identifier of Employee
+   * @format uuid
+   * @minLength 36
+   * @maxLength 36
+   */
+  uuid?: string
+}
+
+export interface CKeyResult {
+  blocked: boolean
+  bluetoothSupported: boolean
+  cylinderReprogrammingSupported: boolean
+  handedOutTo?: EmployeeKeyHolder | null
+  /**
+   * @minLength 1
+   * @maxLength 255
+   */
+  marking: string
+  /**
+   * @minLength 1
+   * @maxLength 100
+   */
+  name: string
+  newUpdates: boolean
+  pendingFirmwareUpgrade: boolean
+  pendingUpdates: boolean
+  /**
+   * @minLength 0
+   * @maxLength 255
+   */
+  secondMarking: string | null
+  status: Status
+  type: 'MASTER' | 'SUBMASTER' | 'NORMAL'
+  /**
+   * @format uuid
+   * @minLength 36
+   * @maxLength 36
+   */
+  uuid: string
 }
 
 export type CLIQKey = BasicKey & {
@@ -95,125 +160,14 @@ export interface CertificateDescription {
   subject: string
 }
 
-/** @example {"firstName":"Jan","lastName":"Kowalski","domainUuid":"376fa87a-b9b8-4b06-b122-11887f35fb51","identifier":"jankowalski","email":"jan.kowalski@example.com","phone":"+48123456789","title":"Mr.","organisation":"Sample Company","department":"Electrical Infrastructure Department","street":"Aleja Słowackiego","zipCode":"11-111","language":"Polish","region":"Powiat Krakowski","job":"Receptionist","city":"Kraków","state":"Małopolska","country":"Poland","companyAddress":"Aleja Słowackiego","location":"Aleja Mickiewicza","mobilePhone":"+48987654321","gmdText":"Some text"} */
-export interface CreateEmployeeRequest {
+/** @example {"firstName":"Jan","lastName":"Kowalski","domainUuid":"376fa87a-b9b8-4b06-b122-11887f35fb51","identifier":"jankowalski","email":"jan.kowalski@example.com","phone":"+48123456789","title":"Mr.","company":"Sample Company","department":"Electrical Infrastructure Department","street":"Aleja Słowackiego","zipCode":"11-111","language":"Polish","region":"Powiat Krakowski","job":"Receptionist","city":"Kraków","state":"Małopolska","country":"Poland","companyAddress":"Aleja Słowackiego","location":"Aleja Mickiewicza","mobilePhone":"+48987654321","otherInformation":"Some text"} */
+export interface CreateKeyHolderRequest {
+  address?: Address
   /**
    * @minLength 0
    * @maxLength 100
    */
-  city?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  companyAddress?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  country?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  department?: string
-  /**
-   * Domain in which the Employee should be created. Set to MKS's initial Domain if not provided.
-   * @format uuid
-   * @minLength 36
-   * @maxLength 36
-   */
-  domainUuid?: string
-  /**
-   * @format email
-   * @minLength 0
-   * @maxLength 100
-   */
-  email?: string
-  /**
-   * @minLength 1
-   * @maxLength 49
-   */
-  firstName: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  gmdText?: string
-  /**
-   * @minLength 1
-   * @maxLength 256
-   */
-  identifier?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  job?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  language?: string
-  /**
-   * @minLength 1
-   * @maxLength 49
-   */
-  lastName: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  location?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  mobilePhone?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  organisation?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  phone?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  region?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  state?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  street?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  title?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  zipCode?: string
-}
-
-/** @example {"firstName":"Jan","lastName":"Kowalski","domainUuid":"376fa87a-b9b8-4b06-b122-11887f35fb51","identifier":"jankowalski","email":"jan.kowalski@example.com","phone":"+48123456789","title":"Mr.","organisation":"Sample Company","department":"Electrical Infrastructure Department","street":"Aleja Słowackiego","zipCode":"11-111","language":"Polish","region":"Powiat Krakowski","job":"Receptionist","city":"Kraków","state":"Małopolska","country":"Poland","companyAddress":"Aleja Słowackiego","location":"Aleja Mickiewicza","mobilePhone":"+48987654321"} */
-export interface CreateVisitorRequest {
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  city?: string
+  company?: string
   /**
    * @minLength 0
    * @maxLength 100
@@ -223,14 +177,9 @@ export interface CreateVisitorRequest {
    * @minLength 0
    * @maxLength 100
    */
-  country?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
   department?: string
   /**
-   * Domain in which the Visitor should be created. Set to MKS's initial Domain if not provided.
+   * Domain in which the Keyholder should be created. Set to MKS's initial Domain if not provided.
    * @format uuid
    * @minLength 36
    * @maxLength 36
@@ -263,11 +212,6 @@ export interface CreateVisitorRequest {
    */
   language?: string
   /**
-   * @minLength 1
-   * @maxLength 49
-   */
-  lastName: string
-  /**
    * @minLength 0
    * @maxLength 100
    */
@@ -281,37 +225,27 @@ export interface CreateVisitorRequest {
    * @minLength 0
    * @maxLength 100
    */
-  organisation?: string
+  otherInformation?: string
   /**
    * @minLength 0
    * @maxLength 100
    */
   phone?: string
   /**
-   * @minLength 0
-   * @maxLength 100
+   * @minLength 1
+   * @maxLength 49
    */
-  region?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  state?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  street?: string
+  surname: string
   /**
    * @minLength 0
    * @maxLength 100
    */
   title?: string
   /**
-   * @minLength 0
-   * @maxLength 100
+   * Type of Key Holder.
+   * @example "EMPLOYEE"
    */
-  zipCode?: string
+  type: 'EMPLOYEE' | 'VISITOR'
 }
 
 /** Cylinder */
@@ -503,157 +437,14 @@ export interface ElectronicPlug {
   type: 'ELECTRONIC'
 }
 
-/** @example {"uuid":"ac6df71d-cce2-4c55-895b-cb91bc2e6db1","version":12,"firstName":"Jan","lastName":"Kowalski","domainUuid":"376fa87a-b9b8-4b06-b122-11887f35fb51","identifier":"jankowalski","connectPlusUser":true,"source":"CWM","email":"jan.kowalski@example.com","phone":"+48123456789","title":"Mr.","organisation":"Sample Company","department":"Electrical Infrastructure Department","street":"Aleja Słowackiego","zipCode":"11-111","language":"Polish","region":"Powiat Krakowski","job":"Receptionist","city":"Kraków","state":"Małopolska","country":"Poland","companyAddress":"Aleja Słowackiego","location":"Aleja Mickiewicza","mobilePhone":"+48987654321","gmdText":"Some text"} */
-export interface Employee {
+export interface EmployeeKeyHolder {
   /**
    * @minLength 0
-   * @maxLength 100
+   * @maxLength 99
    */
-  city?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  companyAddress?: string
-  connectPlusUser?: boolean
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  country?: string
-  /** @default false */
-  deactivated?: boolean
-  /** @default false */
-  deleted?: boolean
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  department?: string
+  displayName: string
   /**
    * @format uuid
-   * @minLength 36
-   * @maxLength 36
-   */
-  domainUuid: string
-  /**
-   * @format email
-   * @minLength 0
-   * @maxLength 100
-   */
-  email?: string
-  /**
-   * @minLength 1
-   * @maxLength 49
-   */
-  firstName: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  gmdText?: string
-  /**
-   * @minLength 1
-   * @maxLength 256
-   */
-  identifier: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  job?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  language?: string
-  /**
-   * @minLength 1
-   * @maxLength 49
-   */
-  lastName: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  location?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  mobilePhone?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  organisation?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  phone?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  region?: string
-  source: 'CWM' | 'LDAP'
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  state?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  street?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  title?: string
-  /**
-   * @minLength 36
-   * @maxLength 36
-   */
-  uuid: string
-  /** Used internally for optimistic locking if we add possibility to update an entity It should not be displayed presented, its value should be resend unchanged in case update operation. */
-  version: VersionNumber
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  zipCode?: string
-}
-
-export interface EmployeeResult {
-  /** @default false */
-  deactivated: boolean
-  /** @default false */
-  deleted: boolean
-  /**
-   * @format uuid
-   * @minLength 36
-   * @maxLength 36
-   */
-  domainUuid: string
-  /**
-   * @minLength 1
-   * @maxLength 49
-   */
-  firstName: string
-  /**
-   * @minLength 1
-   * @maxLength 256
-   */
-  identifier: string
-  /**
-   * @minLength 1
-   * @maxLength 49
-   */
-  lastName: string
-  /**
    * @minLength 36
    * @maxLength 36
    */
@@ -698,6 +489,13 @@ export type HandedOutToProperty = HandedOutToPerson & {
 }
 
 export interface HandedOutToSearch {
+  /**
+   * StartsWith criteria for Keyholder firstName, lastName, or their combination (firstName + ' ' + lastName).
+   * @minLength 0
+   * @maxLength 90
+   * @default ""
+   */
+  displayName?: string
   /**
    * StartsWith criteria for Keyholder First Name
    * @minLength 0
@@ -754,6 +552,11 @@ export type KeyDetails = DynamicKey | BasicKey | CLIQKey
 export interface KeyHolder {
   /**
    * @minLength 0
+   * @maxLength 99
+   */
+  displayName?: string
+  /**
+   * @minLength 0
    * @maxLength 49
    */
   firstName?: string
@@ -768,6 +571,48 @@ export interface KeyHolder {
    */
   lastName?: string
   type?: KeyHolderType
+}
+
+export interface KeyHolderKey {
+  /** @default false */
+  bluetoothSupported: boolean
+  domain: Domain
+  /**
+   * The date and time in UTC
+   * @format date-time
+   */
+  handInDateTime: string
+  /**
+   * The date and time in UTC
+   * @format date-time
+   */
+  handOutDateTime: string
+  /**
+   * The date and time in UTC
+   * @format date-time
+   */
+  lastRemoteUpdateDateTime: string
+  /**
+   * @minLength 1
+   * @maxLength 255
+   */
+  marking: string
+  /**
+   * @minLength 1
+   * @maxLength 100
+   */
+  name: string
+  type: KeyType
+  /**
+   * @format uuid
+   * @minLength 36
+   * @maxLength 36
+   */
+  uuid: string
+}
+
+export interface KeyHolderKeys {
+  keys: KeyHolderKey[]
 }
 
 export interface KeyHolderNotificationSettings {
@@ -794,10 +639,79 @@ export interface KeyHolderNotificationSettings {
   zipCode: boolean
 }
 
+export interface KeyHolderResult {
+  address: SimpleAddress
+  /**
+   * @minLength 0
+   * @maxLength 100
+   */
+  company: string
+  /**
+   * @minLength 0
+   * @maxLength 100
+   */
+  department: string
+  /**
+   * @format email
+   * @minLength 0
+   * @maxLength 100
+   */
+  email: string
+  /**
+   * @minLength 1
+   * @maxLength 49
+   */
+  firstName: string
+  /**
+   * @minLength 0
+   * @maxLength 256
+   */
+  identifier: string
+  /**
+   * Latest date and time of interaction key holder's key with a remote PD
+   * @format date-time
+   */
+  lastRemoteUpdateDateTime: string
+  /**
+   * @minLength 0
+   * @maxLength 100
+   */
+  location: string
+  /**
+   * @minLength 0
+   * @maxLength 100
+   */
+  mobilePhone: string
+  /**
+   * @minLength 0
+   * @maxLength 100
+   */
+  phone: string
+  status: KeyHolderStatus
+  /**
+   * @minLength 1
+   * @maxLength 49
+   */
+  surname: string
+  type: KeyHolderType
+  /**
+   * @format uuid
+   * @minLength 36
+   * @maxLength 36
+   */
+  uuid: string
+}
+
 export enum KeyHolderSearchTypes {
   VISITOR = 'VISITOR',
   EMPLOYEE = 'EMPLOYEE',
   UNASSIGNED = 'UNASSIGNED',
+}
+
+export enum KeyHolderStatus {
+  ACTIVE = 'ACTIVE',
+  DEACTIVATED = 'DEACTIVATED',
+  MARKED_AS_DELETED = 'MARKED_AS_DELETED',
 }
 
 export enum KeyHolderType {
@@ -881,7 +795,7 @@ export interface KeyPendingUpdates {
 export interface KeyResult {
   /** @default false */
   bluetoothSupported: boolean
-  handedOutTo: KeyHolder
+  handedOutTo: KeyHolder | null
   /**
    * @minLength 1
    * @maxLength 255
@@ -1166,7 +1080,7 @@ export interface PlugUpdate {
 
 /** @example {"uuid":"2ed16679-cb2b-4238-87d7-2c771508a35c","identifier":"P.120","name":"Apartment 1","email":"property-1@assaabloy.com","location":"Location 1","otherInformation":"Extra property info","rooms":"2+","managedBy":"ADMIN","status":"HANDED_OUT","address":{"street":"street 1","zipCode":"30-256","city":"Cracow"},"emailUnique":true,"tenant":{"uuid":"600dc99c-549a-4ed5-bcd3-99b816cc4121"}} */
 export interface PropertyDetails {
-  address: Address
+  address: SimpleAddress
   /**
    * @format email
    * @minLength 0
@@ -1213,7 +1127,7 @@ export interface PropertyDetails {
 
 /** @example {"email":"property-1@assaabloy.com","location":"Location 1","name":"Property 1","otherInformation":"Extra property info","rooms":"2+","address":{"street":"street 1","zipCode":"30-256","city":"Cracow"}} */
 export interface PropertyDetailsUpdateRequest {
-  address?: Address
+  address?: SimpleAddress
   /**
    * @format email
    * @minLength 0
@@ -1242,13 +1156,55 @@ export interface PropertyDetailsUpdateRequest {
   rooms?: string
 }
 
+export interface PropertyKey {
+  /** @default false */
+  bluetoothSupported: boolean
+  /**
+   * The date and time in UTC
+   * @format date-time
+   */
+  handInDateTime: string
+  /**
+   * The date and time in UTC
+   * @format date-time
+   */
+  handOutDateTime: string
+  /**
+   * The date and time in UTC
+   * @format date-time
+   */
+  lastRemoteUpdateDateTime: string
+  /**
+   * @minLength 1
+   * @maxLength 255
+   */
+  marking: string
+  /**
+   * Name is omitted when provided property is managed by Tenant.
+   * @minLength 1
+   * @maxLength 100
+   */
+  name?: string
+  type: KeyType
+  /**
+   * @format uuid
+   * @minLength 36
+   * @maxLength 36
+   */
+  uuid: string
+}
+
+export interface PropertyKeys {
+  keys: PropertyKey[]
+}
+
 export enum PropertyManagedBy {
   ADMIN = 'ADMIN',
   TENANT = 'TENANT',
 }
 
 export interface PropertyResult {
-  address: Address
+  address: SimpleAddress
   /**
    * @minLength 0
    * @maxLength 256
@@ -1279,7 +1235,38 @@ export enum PropertyStatus {
   IN_STOCK = 'IN_STOCK',
 }
 
-export interface SearchCylindersRequest {
+export interface SearchCKeyRequest {
+  handedOutTo?: CKeyHandedOutToSearch
+  /**
+   * StartsWith criteria for Marking
+   * @minLength 0
+   * @maxLength 255
+   * @default ""
+   */
+  marking?: string
+  /**
+   * StartsWith criteria for Name
+   * @minLength 0
+   * @maxLength 100
+   * @default ""
+   */
+  name?: string
+  /**
+   * StartsWith criteria for Second Marking
+   * @minLength 0
+   * @maxLength 255
+   * @default ""
+   */
+  secondMarking?: string
+  /** filter criteria for c-key Status */
+  statuses?: Status[]
+}
+
+export interface SearchCKeyResponse {
+  cKeys: CKeyResult[]
+}
+
+export interface SearchCylinderRequest {
   /**
    * StartsWith criteria for cylinder group
    * @minLength 0
@@ -1319,18 +1306,11 @@ export interface SearchCylindersRequest {
   statuses?: CylinderStatus[]
 }
 
-export interface SearchCylindersResponse {
+export interface SearchCylinderResponse {
   cylinders: CylinderResult[]
 }
 
-export interface SearchEmployeeRequest {
-  /**
-   * StartsWith criteria for Name of Access Profile assigned to Employee
-   * @minLength 0
-   * @maxLength 100
-   * @default ""
-   */
-  accessProfile?: string
+export interface SearchKeyHolderRequest {
   /**
    * StartsWith criteria for City
    * @minLength 0
@@ -1339,19 +1319,12 @@ export interface SearchEmployeeRequest {
    */
   city?: string
   /**
-   * StartsWith criteria for Company address
+   * StartsWith criteria for Company
    * @minLength 0
    * @maxLength 100
    * @default ""
    */
-  companyAddress?: string
-  /**
-   * StartsWith criteria for Country
-   * @minLength 0
-   * @maxLength 100
-   * @default ""
-   */
-  country?: string
+  company?: string
   /**
    * StartsWith criteria for Department
    * @minLength 0
@@ -1360,13 +1333,6 @@ export interface SearchEmployeeRequest {
    */
   department?: string
   /**
-   * StartsWith criteria for Name of Domain of Employee
-   * @minLength 0
-   * @maxLength 100
-   * @default ""
-   */
-  domain?: string
-  /**
    * StartsWith criteria for Email
    * @minLength 0
    * @maxLength 100
@@ -1374,47 +1340,19 @@ export interface SearchEmployeeRequest {
    */
   email?: string
   /**
-   * StartsWith criteria for First name
-   * @minLength 0
+   * StartsWith criteria for First Name
+   * @minLength 1
    * @maxLength 49
    * @default ""
    */
   firstName?: string
   /**
-   * StartsWith criteria for Gmd Text
-   * @minLength 0
-   * @maxLength 100
-   * @default ""
-   */
-  gmdText?: string
-  /**
    * StartsWith criteria for Identifier
-   * @minLength 0
+   * @minLength 1
    * @maxLength 256
    * @default ""
    */
   identifier?: string
-  /**
-   * StartsWith criteria for Job
-   * @minLength 0
-   * @maxLength 100
-   * @default ""
-   */
-  job?: string
-  /**
-   * StartsWith criteria for Language
-   * @minLength 0
-   * @maxLength 100
-   * @default ""
-   */
-  language?: string
-  /**
-   * StartsWith criteria for Last name
-   * @minLength 0
-   * @maxLength 49
-   * @default ""
-   */
-  lastName?: string
   /**
    * StartsWith criteria for Location
    * @minLength 0
@@ -1423,19 +1361,12 @@ export interface SearchEmployeeRequest {
    */
   location?: string
   /**
-   * StartsWith criteria for Mobile
+   * StartsWith criteria for Mobile phone
    * @minLength 0
    * @maxLength 100
    * @default ""
    */
   mobilePhone?: string
-  /**
-   * StartsWith criteria for Organisation
-   * @minLength 0
-   * @maxLength 100
-   * @default ""
-   */
-  organisation?: string
   /**
    * StartsWith criteria for Phone
    * @minLength 0
@@ -1443,68 +1374,40 @@ export interface SearchEmployeeRequest {
    * @default ""
    */
   phone?: string
+  /** Key Holder status criteria */
+  statuses?: KeyHolderStatus[]
   /**
-   * StartsWith criteria for Postcode
-   * @default ""
-   */
-  postcode?: string
-  /**
-   * StartsWith criteria for Region
-   * @minLength 0
-   * @maxLength 100
-   * @default ""
-   */
-  region?: string
-  /**
-   * Show Connect+ users
-   * @default true
-   */
-  showConnectPlusUsers?: boolean
-  /**
-   * Show deactivated users
-   * @default false
-   */
-  showDeactivatedUsers?: boolean
-  /**
-   * Show deleted users
-   * @default false
-   */
-  showDeletedUsers?: boolean
-  /**
-   * Show Non Connect+ users
-   * @default true
-   */
-  showNonConnectPlusUsers?: boolean
-  /**
-   * StartsWith criteria for State
-   * @minLength 0
-   * @maxLength 100
-   * @default ""
-   */
-  state?: string
-  /**
-   * StartsWith criteria for Street
+   * StartsWith criteria for street
    * @minLength 0
    * @maxLength 100
    * @default ""
    */
   street?: string
   /**
-   * StartsWith criteria for Title
+   * StartsWith criteria for Surname
+   * @minLength 1
+   * @maxLength 49
+   * @default ""
+   */
+  surname?: string
+  /** Key Holder type criteria */
+  types?: KeyHolderType[]
+  /**
+   * StartsWith criteria for ZipCode
    * @minLength 0
    * @maxLength 100
    * @default ""
    */
-  title?: string
+  zipCode?: string
 }
 
-export interface SearchEmployeeResponse {
-  employees: EmployeeResult[]
+export interface SearchKeyHolderResponse {
+  keyHolders: KeyHolderResult[]
 }
 
-export interface SearchKeysRequest {
-  /** filter criteria for key is CLIQ Connect Support */
-  cliqConnectKeys?: CLIQConnectKey[]
+export interface SearchKeyRequest {
+  /** filter criteria for key is bluetooth key */
+  bluetoothKeys?: BluetoothKeys[]
   handedOutTo?: HandedOutToSearch
   /**
    * StartsWith criteria for Marking
@@ -1526,7 +1429,7 @@ export interface SearchKeysRequest {
   types?: KeyType[]
 }
 
-export interface SearchKeysResponse {
+export interface SearchKeyResponse {
   keys: KeyResult[]
 }
 
@@ -1579,6 +1482,24 @@ export interface SearchPropertyRequest {
 
 export interface SearchPropertyResponse {
   properties: PropertyResult[]
+}
+
+export interface SimpleAddress {
+  /**
+   * @minLength 0
+   * @maxLength 100
+   */
+  city?: string
+  /**
+   * @minLength 0
+   * @maxLength 100
+   */
+  street?: string
+  /**
+   * @minLength 0
+   * @maxLength 100
+   */
+  zipCode?: string
 }
 
 export enum Status {
@@ -1812,7 +1733,7 @@ export interface SystemSettingsLicenseFeatures {
   domains: boolean
   extendedAuditTrail: boolean
   flexibleRevalidation: boolean
-  ldapIntegration: boolean
+  identityAndAccessManagement: boolean
   pinValidation: boolean
   remote: boolean
   revalidation: boolean
@@ -1919,122 +1840,6 @@ export interface UpcomingSystemMaintenanceNotification {
 
 /** Used internally for optimistic locking if we add possibility to update an entity It should not be displayed presented, its value should be resend unchanged in case update operation. */
 export type VersionNumber = number
-
-/** @example {"uuid":"ac6df71d-cce2-4c55-895b-cb91bc2e6db1","version":12,"firstName":"Jan","lastName":"Kowalski","domainUuid":"376fa87a-b9b8-4b06-b122-11887f35fb51","identifier":"jankowalski","connectPlusUser":true,"email":"jan.kowalski@example.com","phone":"+48123456789","title":"Mr.","organisation":"Sample Company","department":"Electrical Infrastructure Department","street":"Aleja Słowackiego","zipCode":"11-111","language":"Polish","region":"Powiat Krakowski","job":"Receptionist","city":"Kraków","state":"Małopolska","country":"Poland","companyAddress":"Aleja Słowackiego","location":"Aleja Mickiewicza","mobilePhone":"+48987654321"} */
-export interface Visitor {
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  city?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  companyAddress?: string
-  connectPlusUser?: boolean
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  country?: string
-  /** @default false */
-  deleted?: boolean
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  department?: string
-  /**
-   * @format uuid
-   * @minLength 36
-   * @maxLength 36
-   */
-  domainUuid: string
-  /**
-   * @format email
-   * @minLength 0
-   * @maxLength 100
-   */
-  email?: string
-  /**
-   * @minLength 1
-   * @maxLength 49
-   */
-  firstName: string
-  /**
-   * @minLength 1
-   * @maxLength 256
-   */
-  identifier: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  job?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  language?: string
-  /**
-   * @minLength 1
-   * @maxLength 49
-   */
-  lastName: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  location?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  mobilePhone?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  organisation?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  phone?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  region?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  state?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  street?: string
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  title?: string
-  /**
-   * @minLength 36
-   * @maxLength 36
-   */
-  uuid: string
-  /** Used internally for optimistic locking if we add possibility to update an entity It should not be displayed presented, its value should be resend unchanged in case update operation. */
-  version: VersionNumber
-  /**
-   * @minLength 0
-   * @maxLength 100
-   */
-  zipCode?: string
-}
 
 export interface WallPdGoOfflineNotificationSettings {
   /**

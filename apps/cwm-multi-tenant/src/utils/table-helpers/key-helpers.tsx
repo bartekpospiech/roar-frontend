@@ -74,14 +74,8 @@ export const keyStatusColumn = (t: typeof i18n.t) => ({
 
 export const keyKeyHolderColumn = (t: typeof i18n.t) => ({
   header: t('assigned_to'),
-  accessorKey: 'assignedTo' as const,
   id: KeyColumn.HANDED_OUT,
-  accessorFn: (row: { handedOutTo?: KeyHolder }): string =>
-    row.handedOutTo
-      ? row.handedOutTo.type === 'EMPLOYEE'
-        ? `${row.handedOutTo.firstName} ${row.handedOutTo.lastName}`
-        : `${row.handedOutTo.firstName}`
-      : '',
+  accessorFn: (row: { handedOutTo?: KeyHolder }): string => row.handedOutTo?.displayName ?? '',
   cell: ({ getValue }: { getValue: () => string }) => (
     <Text lineClamp={1} fontSize="sm">
       {getValue()}

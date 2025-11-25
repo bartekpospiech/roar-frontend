@@ -295,253 +295,25 @@ paths:
             - SYSTEM_STATUS:VIEW
             - LDAP_INTEGRATION:VIEW
 
-  /administrator/operating-company/{operating_company_code}/system/{system_name}/employee:
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/key-holder/{key_holder_id}/key:
     post:
-      tags:
-        - key-holders
-      summary: ⚠️ This endpoint is not implemented. Creates a new Employee
-      description: Creates a new Employee, in response it returns identifier of newly created entity.
-        The logged user can create an Employee only in Domains that he is authorised to.
-      operationId: administrator.createEmployee
-      parameters:
-        - $ref: '#/components/parameters/OperatingCompanyCode'
-        - $ref: '#/components/parameters/SystemName'
-      requestBody:
-        content:
-          application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json:
-            schema:
-              $ref: '#/components/schemas/CreateEmployeeRequest'
-            examples:
-              Create Employee with minimal set of fields:
-                value:
-                  firstName: Jan
-                  lastName: Kowalski
-              Create Employee with all fields:
-                value:
-                  firstName: Jan
-                  lastName: Kowalski
-                  domainUuid: 376fa87a-b9b8-4b06-b122-11887f35fb51
-                  identifier: jankowalski
-                  email: jan.kowalski@example.com
-                  phone: '+48123456789'
-                  title: Mr.
-                  organisation: Sample Company
-                  department: Electrical Infrastructure Department
-                  street: Aleja Słowackiego
-                  zipCode: 11-111
-                  language: Polish
-                  region: Powiat Krakowski
-                  job: Receptionist
-                  city: Kraków
-                  state: Małopolska
-                  country: Poland
-                  companyAddress: Aleja Słowackiego
-                  location: Aleja Mickiewicza
-                  mobilePhone: '+48987654321'
-                  gmdText: Some text
-      responses:
-        201:
-          description: Successful operation, the identifier of newly created Employee is returned in 'Location' header.
-          headers:
-            Location:
-              description: Location where to find newly created entity.
-              schema:
-                type: string
-                example: /administrator/operating-company/3/system/V1002594/employee/ac6df71d-cce2-4c55-895b-cb91bc2e6db1
-        400:
-          $ref: '#/components/responses/400'
-        401:
-          $ref: '#/components/responses/401'
-        404:
-          $ref: '#/components/responses/404'
-        415:
-          $ref: '#/components/responses/415'
-        503:
-          $ref: '#/components/responses/503'
-        default:
-          $ref: '#/components/responses/GeneralError'
-      security:
-        - MutualTLS: []
-        - OpenId:
-            - EMPLOYEE:FULL
-
-  /administrator/operating-company/{operating_company_code}/system/{system_name}/employee/{employee_id}:
-    get:
-      tags:
-        - key-holders
-      summary: ⚠️ This endpoint is not implemented. Get details information about the Employee
-      description:
-        Get Employee's details returns in response information about the Employee with given as path parameter uuid.
-        The logged user can request for details of Employees that belong to Domains that are authorised Domains for the user.
-      operationId: administrator.getEmployeeDetails
-      parameters:
-        - $ref: '#/components/parameters/OperatingCompanyCode'
-        - $ref: '#/components/parameters/SystemName'
-        - name: employee_id
-          in: path
-          description: Unique identifier of Employee
-          required: true
-          schema:
-            type: string
-            format: uuid
-      responses:
-        200:
-          description: Successful operation.
-          content:
-            'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json':
-              schema:
-                $ref: '#/components/schemas/Employee'
-              examples:
-                Get Employee with minimal set of fields:
-                  value:
-                    uuid: ac6df71d-cce2-4c55-895b-cb91bc2e6db1
-                    version: 12
-                    firstName: Jan
-                    lastName: Kowalski
-                    domainUuid: 376fa87a-b9b8-4b06-b122-11887f35fb51
-                    identifier: 202305011700:11
-                    source: CWM
-                Get Employee that is deactivated:
-                  value:
-                    uuid: ac6df71d-cce2-4c55-895b-cb91bc2e6db1
-                    version: 12
-                    firstName: Jan
-                    lastName: Kowalski
-                    domainUuid: 376fa87a-b9b8-4b06-b122-11887f35fb51
-                    identifier: 202305011700:11
-                    source: CWM
-                    deactivated: true
-                Get Employee that is marked as deleted:
-                  value:
-                    uuid: ac6df71d-cce2-4c55-895b-cb91bc2e6db1
-                    version: 12
-                    firstName: Jan
-                    lastName: Kowalski
-                    domainUuid: 376fa87a-b9b8-4b06-b122-11887f35fb51
-                    identifier: 202305011700:11
-                    source: CWM
-                    deleted: true
-                Get Employee with all fields:
-                  value:
-                    uuid: ac6df71d-cce2-4c55-895b-cb91bc2e6db1
-                    version: 12
-                    firstName: Jan
-                    lastName: Kowalski
-                    domainUuid: 376fa87a-b9b8-4b06-b122-11887f35fb51
-                    identifier: jankowalski
-                    connectPlusUser: true
-                    source: CWM
-                    email: jan.kowalski@example.com
-                    phone: '+48123456789'
-                    title: Mr.
-                    organisation: Sample Company
-                    department: Electrical Infrastructure Department
-                    street: Aleja Słowackiego
-                    zipCode: 11-111
-                    language: Polish
-                    region: Powiat Krakowski
-                    job: Receptionist
-                    city: Kraków
-                    state: Małopolska
-                    country: Poland
-                    companyAddress: Aleja Słowackiego
-                    location: Aleja Mickiewicza
-                    mobilePhone: '+48987654321'
-                    gmdText: Some text
-        400:
-          $ref: '#/components/responses/400'
-        401:
-          $ref: '#/components/responses/401'
-        404:
-          $ref: '#/components/responses/404'
-        406:
-          $ref: '#/components/responses/406'
-        503:
-          $ref: '#/components/responses/503'
-        default:
-          $ref: '#/components/responses/GeneralError'
-      security:
-        - MutualTLS: []
-        - OpenId:
-            - EMPLOYEE:VIEW
-    delete:
       tags:
         - key-holder
-      summary: ⚠️ This endpoint is not implemented. Deletes the Employee
-      description: Deletes the Employee with given as path parameter uuid.
-        The logged user can delete Employees that belong to Domains that are authorised Domains for the user.
-      operationId: administrator.deleteEmployee
+      summary: Get keys handed-out to key holder identified by key_holder_id.
+      description: Allows to get keys handed-out to key holder.
+        It returns first 10 keys sorted by MARKING with ascending order (keys only associated with defined key holder).
+        Employee and visitor are supported key-holder types. A separate API is available to retrieve information
+        about keys handed out for a specific property.
+      operationId: administrator.keyholder.keys
       parameters:
         - $ref: '#/components/parameters/OperatingCompanyCode'
         - $ref: '#/components/parameters/SystemName'
-        - name: employee_id
-          in: path
-          description: Unique identifier of Employee
-          required: true
-          schema:
-            type: string
-            format: uuid
-      responses:
-        204:
-          description: Successful operation.
-        400:
-          $ref: '#/components/responses/400'
-        401:
-          $ref: '#/components/responses/401'
-        404:
-          $ref: '#/components/responses/404'
-        409:
-          description: Employee cannot be deleted because he has key(s) handed out to him.
-        503:
-          $ref: '#/components/responses/503'
-        default:
-          $ref: '#/components/responses/GeneralError'
-      security:
-        - MutualTLS: []
-        - OpenId:
-            - EMPLOYEE:FULL
-
-  /administrator/operating-company/{operating_company_code}/system/{system_name}/employee/search:
-    post:
-      tags:
-        - key-holders
-      summary: ⚠️ This endpoint is not implemented. Gets list of Employees according to search criteria
-      description: Allows to get list of Employees that fulfils search criteria. If no search criteria provided
-        it returns first 10 Employees sorted by last name with ascending order.
-      operationId: administrator.searchEmployees
-      parameters:
-        - $ref: '#/components/parameters/OperatingCompanyCode'
-        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/KeyHolderIdentifier'
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PageSize'
         - $ref: '#/components/parameters/MaxPages'
-        - $ref: '#/components/parameters/SortBy'
+        - $ref: '#/components/parameters/KeyHolderKeysSortBy'
         - $ref: '#/components/parameters/SortOrder'
-      requestBody:
-        content:
-          application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json:
-            schema:
-              $ref: '#/components/schemas/SearchEmployeeRequest'
-            examples:
-              No search criteria:
-                value: {}
-              First name starts with 'Ja' AND (Connect+ user OR Non Connect+ user):
-                value:
-                  firstName: Ja
-                  showConnectPlusUsers: true
-                  showNonConnectPlusUsers: true
-              Domain name starts with 'Peop' AND Connect+ users:
-                value:
-                  domain: Peop
-                  showConnectPlusUsers: true
-                  showNonConnectPlusUsers: false
-              Show deactivated users:
-                value:
-                  showDeactivatedUsers: true
-              Show deleted users:
-                value:
-                  showDeletedUsers: true
-
       responses:
         200:
           description: Successful operation.
@@ -551,28 +323,23 @@ paths:
           content:
             'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json':
               schema:
-                $ref: '#/components/schemas/SearchEmployeeResponse'
+                $ref: '#/components/schemas/KeyHolderKeys'
               examples:
-                One page of results:
+                Standard system results:
                   value:
-                    employees:
-                      - uuid: ac6df71d-cce2-4c55-895b-cb91bc2e6db1
-                        firstName: Jan
-                        lastName: Kowalski
-                        domainUuid: cc6df71d-cce2-4c55-895b-cb91bc2e6db1
-                        identifier: jankowalski
-                        deleted: false
-                        deactivated: false
-                      - uuid: ac6df71d-cce2-4c55-895b-cb91bc2e6db2
-                        firstName: Jan
-                        lastName: Nowak
-                        domainUuid: cc6df71d-cce2-4c55-895b-cb91bc2e6db1
-                        identifier: jannowak
-                        deleted: false
-                        deactivated: false
+                    keys:
+                      - uuid: '8b1a41e5-6e3f-4202-8fbe-387b0746ce86'
+                        type: 'DYNAMIC'
+                        marking: '4.14'
+                        name: 'employee-1 key-1'
+                        domain: { uuid: '23ded07f-5d71-4499-8e19-8e693345c060', name: 'Domain1' }
+                        handOutDateTime: '2025-07-30T11:31:51.000Z'
+                        handInDateTime: '2027-07-30T11:31:51.000Z'
+                        lastRemoteUpdateDateTime: '2025-07-30T11:31:51.000Z'
+                        bluetoothSupported: true
                 No results:
                   value:
-                    employees: []
+                    keys: []
         400:
           $ref: '#/components/responses/400'
         401:
@@ -586,18 +353,20 @@ paths:
         default:
           $ref: '#/components/responses/GeneralError'
       security:
-        - MutualTLS: []
         - OpenId:
-            - EMPLOYEE:LIST
+            - KEY:LIST
 
-  /administrator/operating-company/{operating_company_code}/system/{system_name}/visitor:
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/key-holder:
     post:
       tags:
-        - key-holders
-      summary: ⚠️ This endpoint is not implemented. Creates a new Visitor
-      description: Creates a new Visitor, in response it returns identifier of newly created entity.
-        The logged user can create an Visitor only in Domains that he is authorised to.
-      operationId: administrator.createVisitor
+        - key-holder
+      summary: Create new key holder.
+      description: >
+        Creates a new Employee or Visitor based on the type enum provided in the request body.
+        The response includes a Location header pointing to the URI of the newly created resource.
+        The logged user can create an key holder only in Domains that he is authorised to.
+        In multi-tenant system, creating entities of type Visitor is not allowed.
+      operationId: administrator.keyholder.create
       parameters:
         - $ref: '#/components/parameters/OperatingCompanyCode'
         - $ref: '#/components/parameters/SystemName'
@@ -605,43 +374,47 @@ paths:
         content:
           application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json:
             schema:
-              $ref: '#/components/schemas/CreateVisitorRequest'
+              $ref: '#/components/schemas/CreateKeyHolderRequest'
             examples:
-              Create Visitor with minimal set of fields:
+              Create Employee with minimal set of fields:
                 value:
+                  type: EMPLOYEE
                   firstName: Jan
                   lastName: Kowalski
               Create Visitor with all fields:
                 value:
+                  type: VISITOR
                   firstName: Jan
-                  lastName: Kowalski
+                  surname: Kowalski
                   domainUuid: 376fa87a-b9b8-4b06-b122-11887f35fb51
                   identifier: jankowalski
                   email: jan.kowalski@example.com
                   phone: '+48123456789'
                   title: Mr.
-                  organisation: Sample Company
+                  company: Sample Company
                   department: Electrical Infrastructure Department
-                  street: Aleja Słowackiego
-                  zipCode: 11-111
+                  address:
+                    street: Aleja Słowackiego
+                    zipCode: 11-111
+                    region: Powiat Krakowski
+                    city: Kraków
+                    state: Małopolska
+                    country: Poland
                   language: Polish
-                  region: Powiat Krakowski
                   job: Receptionist
-                  city: Kraków
-                  state: Małopolska
-                  country: Poland
                   companyAddress: Aleja Słowackiego
                   location: Aleja Mickiewicza
                   mobilePhone: '+48987654321'
+                  otherInformation: Some text
       responses:
         201:
-          description: Successful operation, the identifier of newly created Visitor is returned in 'Location' header.
+          description: Successful operation, the identifier of newly created Employee is returned in 'Location' header.
           headers:
             Location:
               description: Location where to find newly created entity.
               schema:
                 type: string
-                example: /administrator/operating-company/3/system/V1002594/visitor/ac6df71d-cce2-4c55-895b-cb91bc2e6db1
+                example: /administrator/operating-company/3/system/V1002594/key-holder/ac6df71d-cce2-4c55-895b-cb91bc2e6db1
         400:
           $ref: '#/components/responses/400'
         401:
@@ -650,6 +423,11 @@ paths:
           $ref: '#/components/responses/404'
         415:
           $ref: '#/components/responses/415'
+        422:
+          description: |
+            * The specified identifier is not unique.
+            * The specified domain UUID does not exist, or the user does not have permissions for it.
+            * The specified key holder type is not allowed.
         503:
           $ref: '#/components/responses/503'
         default:
@@ -657,129 +435,8 @@ paths:
       security:
         - MutualTLS: []
         - OpenId:
-            - Visitor:FULL
-
-  /administrator/operating-company/{operating_company_code}/system/{system_name}/visitor/{visitor_id}:
-    get:
-      tags:
-        - key-holders
-      summary: ⚠️ This endpoint is not implemented. Get details information about the Visitor
-      description:
-        Get Visitor's details returns in response information about the Visitor with given as path parameter uuid.
-        The logged user can request for details of Employees that belong to Domains that are authorised Domains for the user.
-      operationId: administrator.getVisitorDetails
-      parameters:
-        - $ref: '#/components/parameters/OperatingCompanyCode'
-        - $ref: '#/components/parameters/SystemName'
-        - name: visitor_id
-          in: path
-          description: Unique identifier of Visitor
-          required: true
-          schema:
-            type: string
-            format: uuid
-      responses:
-        200:
-          description: Successful operation.
-          content:
-            'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json':
-              schema:
-                $ref: '#/components/schemas/Visitor'
-              examples:
-                Get Visitor with minimal set of fields:
-                  value:
-                    uuid: ac6df71d-cce2-4c55-895b-cb91bc2e6db1
-                    version: 12
-                    firstName: Jan
-                    lastName: Kowalski
-                    domainUuid: 376fa87a-b9b8-4b06-b122-11887f35fb51
-                    identifier: 202305011700:11
-                Get Visitor that is marked as deleted:
-                  value:
-                    uuid: ac6df71d-cce2-4c55-895b-cb91bc2e6db1
-                    version: 12
-                    firstName: Jan
-                    lastName: Kowalski
-                    domainUuid: 376fa87a-b9b8-4b06-b122-11887f35fb51
-                    identifier: 202305011700:11
-                    deleted: true
-                Get Visitor with all fields:
-                  value:
-                    uuid: ac6df71d-cce2-4c55-895b-cb91bc2e6db1
-                    version: 12
-                    firstName: Jan
-                    lastName: Kowalski
-                    domainUuid: 376fa87a-b9b8-4b06-b122-11887f35fb51
-                    identifier: jankowalski
-                    connectPlusUser: true
-                    email: jan.kowalski@example.com
-                    phone: '+48123456789'
-                    title: Mr.
-                    organisation: Sample Company
-                    department: Electrical Infrastructure Department
-                    street: Aleja Słowackiego
-                    zipCode: 11-111
-                    language: Polish
-                    region: Powiat Krakowski
-                    job: Receptionist
-                    city: Kraków
-                    state: Małopolska
-                    country: Poland
-                    companyAddress: Aleja Słowackiego
-                    location: Aleja Mickiewicza
-                    mobilePhone: '+48987654321'
-        400:
-          $ref: '#/components/responses/400'
-        401:
-          $ref: '#/components/responses/401'
-        404:
-          $ref: '#/components/responses/404'
-        406:
-          $ref: '#/components/responses/406'
-        503:
-          $ref: '#/components/responses/503'
-        default:
-          $ref: '#/components/responses/GeneralError'
-      security:
-        - MutualTLS: []
-        - OpenId:
-            - VISITOR:VIEW
-    delete:
-      tags:
-        - key-holder
-      summary: ⚠️ This endpoint is not implemented. Deletes the Visitor
-      description: Deletes the Visitor with given as path parameter uuid.
-        The logged user can delete Visitor that belong to Domains that are authorised Domains for the user.
-      operationId: administrator.deleteVisitor
-      parameters:
-        - $ref: '#/components/parameters/OperatingCompanyCode'
-        - $ref: '#/components/parameters/SystemName'
-        - name: visitor_id
-          in: path
-          description: Unique identifier of Visitor
-          required: true
-          schema:
-            type: string
-            format: uuid
-      responses:
-        204:
-          description: Successful operation.
-        400:
-          $ref: '#/components/responses/400'
-        401:
-          $ref: '#/components/responses/401'
-        404:
-          $ref: '#/components/responses/404'
-        409:
-          description: Visitor cannot be deleted because he has key(s) handed out to him.
-        503:
-          $ref: '#/components/responses/503'
-        default:
-          $ref: '#/components/responses/GeneralError'
-      security:
-        - MutualTLS: []
-        - OpenId:
-            - VISITOR:FULL
+            - EMPLOYEE:FULL # For create employee
+            - VISITOR:FULL # For create visitor
 
   /administrator/operating-company/{operating_company_code}/system/{system_name}/property/{property_id}/tenant:
     post:
@@ -808,8 +465,7 @@ paths:
         401:
           $ref: '#/components/responses/401'
         404:
-          description: Tenant with given uuid not found
-            or MKS is not multi-tenant.
+          $ref: '#/components/responses/404_multiTenant'
         409:
           description: Tenant has no email.
         415:
@@ -819,7 +475,6 @@ paths:
         default:
           $ref: '#/components/responses/GeneralError'
       security:
-        - MutualTLS: []
         - OpenId:
             - VISITOR:FULL
 
@@ -845,8 +500,7 @@ paths:
         401:
           $ref: '#/components/responses/401'
         404:
-          description: Tenant with given uuid not found
-            or MKS is not multi-tenant.
+          $ref: '#/components/responses/404_multiTenant'
         409:
           description: >
             It may occur in the following cases:
@@ -974,6 +628,129 @@ paths:
         - OpenId:
             - VISITOR:LIST
 
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/key-holder/search:
+    post:
+      tags:
+        - landlord-ui
+        - key-holder
+      summary: Gets list of Key Holders according to search criteria
+      description: 'Allows to get list of Key Holders that fulfils search criteria. If no search criteria provided,
+        it returns first 10 Key Holders sorted by IDENTIFIER in ascending order. When system is Multitenant only
+        Employees can be returned'
+      operationId: administrator.keyHolder.search
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/MaxPages'
+        - $ref: '#/components/parameters/KeyHolderSortBy'
+        - $ref: '#/components/parameters/SortOrder'
+      requestBody:
+        content:
+          application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json:
+            schema:
+              $ref: '#/components/schemas/SearchKeyHolderRequest'
+            examples:
+              No search criteria:
+                value: {}
+              First name starts with 'Jo' and key holder type is 'EMPLOYEE':
+                value:
+                  firstName: Jo
+                  types: [EMPLOYEE]
+              Search for deactivated employees:
+                value:
+                  types: [EMPLOYEE]
+                  statuses: [DEACTIVATED]
+      responses:
+        200:
+          description: Successful operation.
+          headers:
+            X-Total-Count:
+              $ref: '#/components/headers/X-Total-Count'
+          content:
+            application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json:
+              schema:
+                $ref: '#/components/schemas/SearchKeyHolderResponse'
+              examples:
+                No result:
+                  value:
+                    keyHolders: []
+                One active Key Holder:
+                  value:
+                    keyHolders:
+                      - uuid: 54f36c13-9a16-4b51-baf3-e367a914f92c
+                        identifier: 1.2.5456
+                        firstName: John
+                        surname: Smith
+                        company: Company 1
+                        department: Department 1
+                        location: Location 1
+                        address:
+                          street: street 1
+                          zipCode: 30-256
+                          city: Cracow
+                        phone: '123456789'
+                        mobilePhone: '987654321'
+                        email: mail@mail.com
+                        type: EMPLOYEE
+                        status: ACTIVE
+                        lastRemoteUpdateDateTime: '2024-12-30T23:54:00.000Z'
+                Deactivated Employee and Visitor:
+                  value:
+                    keyHolders:
+                      - uuid: 54f36c13-9a16-4b51-baf3-e367a914f92c
+                        identifier: 1.2.5456
+                        firstName: John
+                        surname: Smith
+                        company: Company 1
+                        department: Department 1
+                        location: Location 1
+                        address:
+                          street: street 1
+                          zipCode: 30-256
+                          city: Cracow
+                        phone: '123456789'
+                        mobilePhone: '987654321'
+                        email: mail@mail.com
+                        type: EMPLOYEE
+                        status: DEACTIVATED
+                        lastRemoteUpdateDateTime: '2024-12-30T23:54:00.000Z'
+                      - uuid: 88f36c13-9a16-4b51-baf3-e367a914f9bc
+                        identifier: 1.2.5457
+                        firstName: Joe
+                        surname: Doe
+                        company: Company 1
+                        department: Department 1
+                        location: Location 1
+                        address:
+                          street: street 1
+                          zipCode: 30-256
+                          city: Cracow
+                        phone: '113456789'
+                        mobilePhone: '987654311'
+                        email: mail@mail.com
+                        type: VISITOR
+                        status: DEACTIVATED
+                        lastRemoteUpdateDateTime: '2024-12-30T23:54:00.000Z'
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          $ref: '#/components/responses/404_multiTenant'
+        415:
+          $ref: '#/components/responses/415'
+        422:
+          description: Administrator attempt to search Visitors in multi-tenant system
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - OpenId:
+            - EMPLOYEE:LIST
+            - VISITOR:LIST
   /administrator/operating-company/{operating_company_code}/system/{system_name}/key/search:
     post:
       tags:
@@ -994,7 +771,7 @@ paths:
         content:
           application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json:
             schema:
-              $ref: '#/components/schemas/SearchKeysRequest'
+              $ref: '#/components/schemas/SearchKeyRequest'
             examples:
               No search criteria:
                 value: {}
@@ -1013,10 +790,11 @@ paths:
                         'identifier': 'identifier',
                         'firstName': 'first name',
                         'lastName': 'last name',
+                        'displayName': 'first name last name',
                         'types': ['EMPLOYEE', 'VISITOR'],
                       },
                     'statuses': ['HANDED_OUT'],
-                    'cliqConnectKeys': ['CLIQ_CONNECT_KEY'],
+                    'bluetoothKeys': ['BLUETOOTH_KEY'],
                   }
       responses:
         200:
@@ -1027,7 +805,7 @@ paths:
           content:
             'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json':
               schema:
-                $ref: '#/components/schemas/SearchKeysResponse'
+                $ref: '#/components/schemas/SearchKeyResponse'
               examples:
                 One page of results:
                   value:
@@ -1037,7 +815,13 @@ paths:
                         marking: '3.14'
                         name: 'key-1'
                         handedOutTo:
-                          { identifier: '123-123', firstName: 'Janusz', lastName: 'Brodka', type: 'EMPLOYEE' }
+                          {
+                            identifier: '123-123',
+                            firstName: 'Janusz',
+                            lastName: 'Brodka',
+                            displayName: 'Janusz Brodka',
+                            type: 'EMPLOYEE',
+                          }
                         status: 'HANDED_OUT'
                         secondMarking:
                         pendingUpdates: false
@@ -1072,6 +856,99 @@ paths:
         - OpenId:
             - KEY:LIST
 
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/c-key/search:
+    post:
+      tags:
+        - c-key
+      summary: Gets list of c-keys according to search criteria
+      description: Allows to get list of c-keys that fulfill search criteria. By default it returns first 10 c-keys
+        sorted by MARKING with ascending order. Property 'handedOutTo' in the response is set only if Administrator
+        has permission EMPLOYEE:LIST.
+      operationId: administrator.searchCKey
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/MaxPages'
+        - $ref: '#/components/parameters/KeySortBy'
+        - $ref: '#/components/parameters/SortOrder'
+      requestBody:
+        content:
+          application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json:
+            schema:
+              $ref: '#/components/schemas/SearchCKeyRequest'
+            examples:
+              No search criteria:
+                value: {}
+              name started with PN:
+                value: { name: 'PN' }
+              marking started with PN and key is handed out:
+                value: { marking: 'PN', 'statuses': ['HANDED_OUT'] }
+              All search criteria:
+                value:
+                  {
+                    'handedOutTo':
+                      { 'displayName': 'Multi-tenant Administrator', 'uuid': '1d1acddb-3ff0-4d26-bbf8-ee136c29f45a' },
+                    'marking': 'SubMaster',
+                    'name': 'SubMaster1',
+                    'secondMarking': null,
+                    'statuses': ['HANDED_OUT'],
+                  }
+      responses:
+        200:
+          description: Successful operation.
+          headers:
+            X-Total-Count:
+              $ref: '#/components/headers/X-Total-Count'
+          content:
+            'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json':
+              schema:
+                $ref: '#/components/schemas/SearchCKeyResponse'
+              examples:
+                One page of results:
+                  value:
+                    {
+                      cKeys:
+                        [
+                          {
+                            'uuid': '376fa87a-b9b8-4b06-b122-11887f35fb51',
+                            'type': 'NORMAL',
+                            'marking': 'PN01',
+                            'name': 'PN01',
+                            'handedOutTo':
+                              { 'uuid': '3432187a-b9b8-4b06-b122-11887f35fb52', 'displayName': 'John Smith' },
+                            'status': 'HANDED_OUT',
+                            'secondMarking': null,
+                            'pendingUpdates': 'false',
+                            'newUpdates': 'false',
+                            'pendingFirmwareUpgrade': 'false',
+                            'bluetoothSupported': 'false',
+                            'blocked': 'false',
+                            'cylinderReprogrammingSupported': 'false',
+                          },
+                        ],
+                    }
+                No results:
+                  value: { cKeys: [] }
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          $ref: '#/components/responses/404'
+        415:
+          $ref: '#/components/responses/415'
+        422:
+          description: Body contains wrong search criteria. Unable to sort keys by HANDED_OUT(employee) or filter by 'handedOutTo' due to lack of permissions.
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - OpenId:
+            - CKEY:LIST
+
   /administrator/operating-company/{operating_company_code}/system/{system_name}/cylinder/search:
     post:
       tags:
@@ -1092,7 +969,7 @@ paths:
         content:
           application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json:
             schema:
-              $ref: '#/components/schemas/SearchCylindersRequest'
+              $ref: '#/components/schemas/SearchCylinderRequest'
             examples:
               No search criteria:
                 value: {}
@@ -1111,7 +988,7 @@ paths:
           content:
             'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json':
               schema:
-                $ref: '#/components/schemas/SearchCylindersResponse'
+                $ref: '#/components/schemas/SearchCylinderResponse'
               examples:
                 One page of results:
                   value:
@@ -2055,6 +1932,64 @@ paths:
         - OpenId:
             - VISITOR:FULL
 
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/property/{property_id}/key:
+    post:
+      tags:
+        - landlord-ui
+      summary: Get keys handed-out to property identified by property_id.
+      description: Allows to get keys handed-out to property.
+        It returns first 10 keys sorted by MARKING with ascending order (keys only associated with defined property).
+      operationId: administrator.property.keys
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/PropertyIdentifier'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/MaxPages'
+        - $ref: '#/components/parameters/PropertyKeysSortBy'
+        - $ref: '#/components/parameters/SortOrder'
+      responses:
+        200:
+          description: Successful operation.
+          headers:
+            X-Total-Count:
+              $ref: '#/components/headers/X-Total-Count'
+          content:
+            'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json':
+              schema:
+                $ref: '#/components/schemas/PropertyKeys'
+              examples:
+                Multi-tenant system results:
+                  value:
+                    keys:
+                      - uuid: '9b095841-d81c-4bb3-8e8a-8dc327bf19b2'
+                        type: 'DYNAMIC'
+                        marking: '4.15'
+                        name: 'Dynamic key - 4.15'
+                        handOutDateTime: '2025-08-30T11:31:51.000Z'
+                        handInDateTime: '2027-08-30T11:31:51.000Z'
+                        lastRemoteUpdateDateTime: '2025-08-30T11:31:51.000Z'
+                        bluetoothSupported: true
+                No results:
+                  value:
+                    keys: []
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          $ref: '#/components/responses/404'
+        415:
+          $ref: '#/components/responses/415'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - OpenId:
+            - KEY:LIST
+
   /administrator/operating-company/{operating_company_code}/system/{system_name}/session:
     get:
       summary: Get session details
@@ -2314,6 +2249,15 @@ components:
         type: string
         enum: [IDENTIFIER, NAME, STREET, LOCATION, CITY, ZIP_CODE]
         default: IDENTIFIER
+    KeyHolderSortBy:
+      name: sort-by
+      in: query
+      description: Field for sorting Key Holder results.
+      required: false
+      schema:
+        type: string
+        enum: [IDENTIFIER, FIRSTNAME, LASTNAME, LASTREMOTEUPDATEDATETIME]
+        default: IDENTIFIER
     KeySortBy:
       name: sort-by
       in: query
@@ -2321,7 +2265,25 @@ components:
       required: false
       schema:
         type: string
-        enum: [MARKING, NAME, STATUS, HANDED_OUT, SECOND_MARKING, LINE_NUMBER]
+        enum: [MARKING, NAME, STATUS, HANDED_OUT, SECOND_MARKING]
+        default: MARKING
+    KeyHolderKeysSortBy:
+      name: sort-by
+      in: query
+      description: Field for sorting keys results.
+      required: false
+      schema:
+        type: string
+        enum: [MARKING, NAME, HAND_OUT_DATE, HAND_IN_DATE, LAST_REMOTE_UPDATE]
+        default: MARKING
+    PropertyKeysSortBy:
+      name: sort-by
+      in: query
+      description: Field for sorting keys results.
+      required: false
+      schema:
+        type: string
+        enum: [MARKING, NAME, HAND_OUT_DATE, HAND_IN_DATE, LAST_REMOTE_UPDATE]
         default: MARKING
     CylinderSortBy:
       name: sort-by
@@ -2330,7 +2292,7 @@ components:
       required: false
       schema:
         type: string
-        enum: [MARKING, NAME, LOCATION, GROUP, LINE_NUMBER]
+        enum: [MARKING, NAME, LOCATION, GROUP]
         default: MARKING
     SortBy:
       name: sort-by
@@ -2363,6 +2325,16 @@ components:
       name: tenant_id
       in: path
       description: Unique identifier of Tenant(Property administrator).
+      required: true
+      schema:
+        type: string
+        format: uuid
+        minLength: 36
+        maxLength: 36
+    KeyHolderIdentifier:
+      name: key_holder_id
+      in: path
+      description: Unique identifier of Key holder.
       required: true
       schema:
         type: string
@@ -2590,701 +2562,7 @@ components:
       example:
         interactionRequestId: '4047e105-1a92-4804-8b98-2411eb63aa8a'
 
-    CreateEmployeeRequest:
-      type: object
-      properties:
-        firstName:
-          type: string
-          minLength: 1
-          maxLength: 49
-        lastName:
-          type: string
-          minLength: 1
-          maxLength: 49
-        domainUuid:
-          type: string
-          format: uuid
-          minLength: 36
-          maxLength: 36
-          description: Domain in which the Employee should be created. Set to MKS's initial Domain if not provided.
-        identifier:
-          type: string
-          minLength: 1
-          maxLength: 256
-        email:
-          type: string
-          format: email
-          minLength: 0
-          maxLength: 100
-        phone:
-          type: string
-          minLength: 0
-          maxLength: 100
-        title:
-          type: string
-          minLength: 0
-          maxLength: 100
-        organisation:
-          type: string
-          minLength: 0
-          maxLength: 100
-        department:
-          type: string
-          minLength: 0
-          maxLength: 100
-        street:
-          type: string
-          minLength: 0
-          maxLength: 100
-        zipCode:
-          type: string
-          minLength: 0
-          maxLength: 100
-        language:
-          type: string
-          minLength: 0
-          maxLength: 100
-        region:
-          type: string
-          minLength: 0
-          maxLength: 100
-        job:
-          type: string
-          minLength: 0
-          maxLength: 100
-        city:
-          type: string
-          minLength: 0
-          maxLength: 100
-        state:
-          type: string
-          minLength: 0
-          maxLength: 100
-        country:
-          type: string
-          minLength: 0
-          maxLength: 100
-        companyAddress:
-          type: string
-          minLength: 0
-          maxLength: 100
-        location:
-          type: string
-          minLength: 0
-          maxLength: 100
-        mobilePhone:
-          type: string
-          minLength: 0
-          maxLength: 100
-        gmdText:
-          type: string
-          minLength: 0
-          maxLength: 100
-      required:
-        - firstName
-        - lastName
-      example:
-        firstName: Jan
-        lastName: Kowalski
-        domainUuid: 376fa87a-b9b8-4b06-b122-11887f35fb51
-        identifier: jankowalski
-        email: jan.kowalski@example.com
-        phone: '+48123456789'
-        title: Mr.
-        organisation: Sample Company
-        department: Electrical Infrastructure Department
-        street: Aleja Słowackiego
-        zipCode: 11-111
-        language: Polish
-        region: Powiat Krakowski
-        job: Receptionist
-        city: Kraków
-        state: Małopolska
-        country: Poland
-        companyAddress: Aleja Słowackiego
-        location: Aleja Mickiewicza
-        mobilePhone: '+48987654321'
-        gmdText: Some text
-
-    CreateVisitorRequest:
-      type: object
-      properties:
-        firstName:
-          type: string
-          minLength: 1
-          maxLength: 49
-        lastName:
-          type: string
-          minLength: 1
-          maxLength: 49
-        domainUuid:
-          type: string
-          format: uuid
-          minLength: 36
-          maxLength: 36
-          description: Domain in which the Visitor should be created. Set to MKS's initial Domain if not provided.
-        identifier:
-          type: string
-          minLength: 1
-          maxLength: 256
-        email:
-          type: string
-          format: email
-          minLength: 0
-          maxLength: 100
-        phone:
-          type: string
-          minLength: 0
-          maxLength: 100
-        title:
-          type: string
-          minLength: 0
-          maxLength: 100
-        organisation:
-          type: string
-          minLength: 0
-          maxLength: 100
-        department:
-          type: string
-          minLength: 0
-          maxLength: 100
-        street:
-          type: string
-          minLength: 0
-          maxLength: 100
-        zipCode:
-          type: string
-          minLength: 0
-          maxLength: 100
-        language:
-          type: string
-          minLength: 0
-          maxLength: 100
-        region:
-          type: string
-          minLength: 0
-          maxLength: 100
-        job:
-          type: string
-          minLength: 0
-          maxLength: 100
-        city:
-          type: string
-          minLength: 0
-          maxLength: 100
-        state:
-          type: string
-          minLength: 0
-          maxLength: 100
-        country:
-          type: string
-          minLength: 0
-          maxLength: 100
-        companyAddress:
-          type: string
-          minLength: 0
-          maxLength: 100
-        location:
-          type: string
-          minLength: 0
-          maxLength: 100
-        mobilePhone:
-          type: string
-          minLength: 0
-          maxLength: 100
-      required:
-        - firstName
-        - lastName
-      example:
-        firstName: Jan
-        lastName: Kowalski
-        domainUuid: 376fa87a-b9b8-4b06-b122-11887f35fb51
-        identifier: jankowalski
-        email: jan.kowalski@example.com
-        phone: '+48123456789'
-        title: Mr.
-        organisation: Sample Company
-        department: Electrical Infrastructure Department
-        street: Aleja Słowackiego
-        zipCode: 11-111
-        language: Polish
-        region: Powiat Krakowski
-        job: Receptionist
-        city: Kraków
-        state: Małopolska
-        country: Poland
-        companyAddress: Aleja Słowackiego
-        location: Aleja Mickiewicza
-        mobilePhone: '+48987654321'
-
-    Employee:
-      type: object
-      properties:
-        uuid:
-          type: string
-          minLength: 36
-          maxLength: 36
-        version:
-          $ref: '#/components/schemas/VersionNumber'
-        firstName:
-          type: string
-          minLength: 1
-          maxLength: 49
-        lastName:
-          type: string
-          minLength: 1
-          maxLength: 49
-        domainUuid:
-          type: string
-          format: uuid
-          minLength: 36
-          maxLength: 36
-        identifier:
-          type: string
-          minLength: 1
-          maxLength: 256
-        source:
-          type: string
-          enum: [CWM, LDAP]
-        connectPlusUser:
-          type: boolean
-        deleted:
-          type: boolean
-          default: false
-        deactivated:
-          type: boolean
-          default: false
-        email:
-          type: string
-          format: email
-          minLength: 0
-          maxLength: 100
-        phone:
-          type: string
-          minLength: 0
-          maxLength: 100
-        title:
-          type: string
-          minLength: 0
-          maxLength: 100
-        organisation:
-          type: string
-          minLength: 0
-          maxLength: 100
-        department:
-          type: string
-          minLength: 0
-          maxLength: 100
-        street:
-          type: string
-          minLength: 0
-          maxLength: 100
-        zipCode:
-          type: string
-          minLength: 0
-          maxLength: 100
-        language:
-          type: string
-          minLength: 0
-          maxLength: 100
-        region:
-          type: string
-          minLength: 0
-          maxLength: 100
-        job:
-          type: string
-          minLength: 0
-          maxLength: 100
-        city:
-          type: string
-          minLength: 0
-          maxLength: 100
-        state:
-          type: string
-          minLength: 0
-          maxLength: 100
-        country:
-          type: string
-          minLength: 0
-          maxLength: 100
-        companyAddress:
-          type: string
-          minLength: 0
-          maxLength: 100
-        location:
-          type: string
-          minLength: 0
-          maxLength: 100
-        mobilePhone:
-          type: string
-          minLength: 0
-          maxLength: 100
-        gmdText:
-          type: string
-          minLength: 0
-          maxLength: 100
-      required:
-        - uuid
-        - version
-        - firstName
-        - lastName
-        - domainUuid
-        - identifier
-        - source
-      example:
-        uuid: ac6df71d-cce2-4c55-895b-cb91bc2e6db1
-        version: 12
-        firstName: Jan
-        lastName: Kowalski
-        domainUuid: 376fa87a-b9b8-4b06-b122-11887f35fb51
-        identifier: jankowalski
-        connectPlusUser: true
-        source: CWM
-        email: jan.kowalski@example.com
-        phone: '+48123456789'
-        title: Mr.
-        organisation: Sample Company
-        department: Electrical Infrastructure Department
-        street: Aleja Słowackiego
-        zipCode: 11-111
-        language: Polish
-        region: Powiat Krakowski
-        job: Receptionist
-        city: Kraków
-        state: Małopolska
-        country: Poland
-        companyAddress: Aleja Słowackiego
-        location: Aleja Mickiewicza
-        mobilePhone: '+48987654321'
-        gmdText: Some text
-
-    Visitor:
-      type: object
-      properties:
-        uuid:
-          type: string
-          minLength: 36
-          maxLength: 36
-        version:
-          $ref: '#/components/schemas/VersionNumber'
-        firstName:
-          type: string
-          minLength: 1
-          maxLength: 49
-        lastName:
-          type: string
-          minLength: 1
-          maxLength: 49
-        domainUuid:
-          type: string
-          format: uuid
-          minLength: 36
-          maxLength: 36
-        identifier:
-          type: string
-          minLength: 1
-          maxLength: 256
-        connectPlusUser:
-          type: boolean
-        deleted:
-          type: boolean
-          default: false
-        email:
-          type: string
-          format: email
-          minLength: 0
-          maxLength: 100
-        phone:
-          type: string
-          minLength: 0
-          maxLength: 100
-        title:
-          type: string
-          minLength: 0
-          maxLength: 100
-        organisation:
-          type: string
-          minLength: 0
-          maxLength: 100
-        department:
-          type: string
-          minLength: 0
-          maxLength: 100
-        street:
-          type: string
-          minLength: 0
-          maxLength: 100
-        zipCode:
-          type: string
-          minLength: 0
-          maxLength: 100
-        language:
-          type: string
-          minLength: 0
-          maxLength: 100
-        region:
-          type: string
-          minLength: 0
-          maxLength: 100
-        job:
-          type: string
-          minLength: 0
-          maxLength: 100
-        city:
-          type: string
-          minLength: 0
-          maxLength: 100
-        state:
-          type: string
-          minLength: 0
-          maxLength: 100
-        country:
-          type: string
-          minLength: 0
-          maxLength: 100
-        companyAddress:
-          type: string
-          minLength: 0
-          maxLength: 100
-        location:
-          type: string
-          minLength: 0
-          maxLength: 100
-        mobilePhone:
-          type: string
-          minLength: 0
-          maxLength: 100
-      required:
-        - uuid
-        - version
-        - firstName
-        - lastName
-        - domainUuid
-        - identifier
-      example:
-        uuid: ac6df71d-cce2-4c55-895b-cb91bc2e6db1
-        version: 12
-        firstName: Jan
-        lastName: Kowalski
-        domainUuid: 376fa87a-b9b8-4b06-b122-11887f35fb51
-        identifier: jankowalski
-        connectPlusUser: true
-        email: jan.kowalski@example.com
-        phone: '+48123456789'
-        title: Mr.
-        organisation: Sample Company
-        department: Electrical Infrastructure Department
-        street: Aleja Słowackiego
-        zipCode: 11-111
-        language: Polish
-        region: Powiat Krakowski
-        job: Receptionist
-        city: Kraków
-        state: Małopolska
-        country: Poland
-        companyAddress: Aleja Słowackiego
-        location: Aleja Mickiewicza
-        mobilePhone: '+48987654321'
-
-    SearchEmployeeRequest:
-      type: object
-      properties:
-        identifier:
-          description: StartsWith criteria for Identifier
-          type: string
-          minLength: 0
-          maxLength: 256
-          default: ''
-        title:
-          description: StartsWith criteria for Title
-          type: string
-          minLength: 0
-          maxLength: 100
-          default: ''
-        firstName:
-          description: StartsWith criteria for First name
-          type: string
-          minLength: 0
-          maxLength: 49
-          default: ''
-        lastName:
-          description: StartsWith criteria for Last name
-          type: string
-          minLength: 0
-          maxLength: 49
-          default: ''
-        domain:
-          description: StartsWith criteria for Name of Domain of Employee
-          type: string
-          minLength: 0
-          maxLength: 100
-          default: ''
-        organisation:
-          description: StartsWith criteria for Organisation
-          type: string
-          minLength: 0
-          maxLength: 100
-          default: ''
-        department:
-          description: StartsWith criteria for Department
-          type: string
-          minLength: 0
-          maxLength: 100
-          default: ''
-        companyAddress:
-          description: StartsWith criteria for Company address
-          type: string
-          minLength: 0
-          maxLength: 100
-          default: ''
-        region:
-          description: StartsWith criteria for Region
-          type: string
-          minLength: 0
-          maxLength: 100
-          default: ''
-        location:
-          description: StartsWith criteria for Location
-          type: string
-          minLength: 0
-          maxLength: 100
-          default: ''
-        street:
-          description: StartsWith criteria for Street
-          type: string
-          minLength: 0
-          maxLength: 100
-          default: ''
-        postcode:
-          description: StartsWith criteria for Postcode
-          type: string
-          default: ''
-        city:
-          description: StartsWith criteria for City
-          type: string
-          minLength: 0
-          maxLength: 100
-          default: ''
-        state:
-          description: StartsWith criteria for State
-          type: string
-          minLength: 0
-          maxLength: 100
-          default: ''
-        country:
-          description: StartsWith criteria for Country
-          type: string
-          minLength: 0
-          maxLength: 100
-          default: ''
-        phone:
-          description: StartsWith criteria for Phone
-          type: string
-          minLength: 0
-          maxLength: 100
-          default: ''
-        mobilePhone:
-          description: StartsWith criteria for Mobile
-          type: string
-          minLength: 0
-          maxLength: 100
-          default: ''
-        email:
-          description: StartsWith criteria for Email
-          type: string
-          minLength: 0
-          maxLength: 100
-          default: ''
-        language:
-          description: StartsWith criteria for Language
-          type: string
-          minLength: 0
-          maxLength: 100
-          default: ''
-        job:
-          description: StartsWith criteria for Job
-          type: string
-          minLength: 0
-          maxLength: 100
-          default: ''
-        gmdText:
-          description: StartsWith criteria for Gmd Text
-          type: string
-          minLength: 0
-          maxLength: 100
-          default: ''
-        accessProfile:
-          description: StartsWith criteria for Name of Access Profile assigned to Employee
-          type: string
-          minLength: 0
-          maxLength: 100
-          default: ''
-        showDeletedUsers:
-          description: Show deleted users
-          type: boolean
-          default: false
-        showDeactivatedUsers:
-          description: Show deactivated users
-          type: boolean
-          default: false
-        showConnectPlusUsers:
-          description: Show Connect+ users
-          type: boolean
-          default: true
-        showNonConnectPlusUsers:
-          description: Show Non Connect+ users
-          type: boolean
-          default: true
-
-    SearchEmployeeResponse:
-      type: object
-      properties:
-        employees:
-          type: array
-          items:
-            $ref: '#/components/schemas/EmployeeResult'
-      required:
-        - employees
-
-    EmployeeResult:
-      type: object
-      properties:
-        uuid:
-          type: string
-          minLength: 36
-          maxLength: 36
-        firstName:
-          type: string
-          minLength: 1
-          maxLength: 49
-        lastName:
-          type: string
-          minLength: 1
-          maxLength: 49
-        domainUuid:
-          type: string
-          format: uuid
-          minLength: 36
-          maxLength: 36
-        identifier:
-          type: string
-          minLength: 1
-          maxLength: 256
-        deleted:
-          type: boolean
-          default: false
-        deactivated:
-          type: boolean
-          default: false
-      required:
-        - uuid
-        - firstName
-        - lastName
-        - domainUuid
-        - identifier
-        - deleted
-        - deactivated
-    SearchCylindersRequest:
+    SearchCylinderRequest:
       type: object
       properties:
         marking:
@@ -3322,7 +2600,7 @@ components:
           format: uuid
           minLength: 36
           maxLength: 36
-    SearchCylindersResponse:
+    SearchCylinderResponse:
       type: object
       properties:
         cylinders:
@@ -3397,7 +2675,120 @@ components:
         - REPLACED
         - OVERFLOWED
 
-    SearchKeysRequest:
+    SearchCKeyRequest:
+      type: object
+      properties:
+        marking:
+          description: StartsWith criteria for Marking
+          type: string
+          minLength: 0
+          maxLength: 255
+          default: ''
+        secondMarking:
+          description: StartsWith criteria for Second Marking
+          type: string
+          minLength: 0
+          maxLength: 255
+          default: ''
+        name:
+          description: StartsWith criteria for Name
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        handedOutTo:
+          $ref: '#/components/schemas/CKeyHandedOutToSearch'
+        statuses:
+          description: filter criteria for c-key Status
+          type: array
+          items:
+            $ref: '#/components/schemas/Status'
+
+    CKeyHandedOutToSearch:
+      type: object
+      properties:
+        uuid:
+          description: Unique identifier of Employee
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+        displayName:
+          description: StartsWith criteria for Employee firstName, surname, or their combination (firstName + ' ' + surname).
+          type: string
+          minLength: 0
+          maxLength: 99
+          default: ''
+
+    SearchCKeyResponse:
+      type: object
+      properties:
+        cKeys:
+          type: array
+          items:
+            $ref: '#/components/schemas/CKeyResult'
+      required:
+        - cKeys
+
+    CKeyResult:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+        type:
+          type: string
+          enum:
+            - MASTER
+            - SUBMASTER
+            - NORMAL
+        marking:
+          type: string
+          minLength: 1
+          maxLength: 255
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        handedOutTo:
+          $ref: '#/components/schemas/EmployeeKeyHolder'
+          nullable: true
+        status:
+          $ref: '#/components/schemas/Status'
+        secondMarking:
+          type: string
+          minLength: 0
+          maxLength: 255
+          nullable: true
+        pendingUpdates:
+          type: boolean
+        newUpdates:
+          type: boolean
+        pendingFirmwareUpgrade:
+          type: boolean
+        bluetoothSupported:
+          type: boolean
+        blocked:
+          type: boolean
+        cylinderReprogrammingSupported:
+          type: boolean
+      required:
+        - uuid
+        - type
+        - marking
+        - name
+        - status
+        - secondMarking
+        - pendingUpdates
+        - newUpdates
+        - pendingFirmwareUpgrade
+        - bluetoothSupported
+        - blocked
+        - cylinderReprogrammingSupported
+
+    SearchKeyRequest:
       type: object
       properties:
         marking:
@@ -3419,24 +2810,44 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/KeyType'
-        cliqConnectKeys:
-          description: filter criteria for key is CLIQ Connect Support
+        bluetoothKeys:
+          description: filter criteria for key is bluetooth key
           type: array
           items:
-            $ref: '#/components/schemas/CLIQConnectKey'
+            $ref: '#/components/schemas/BluetoothKeys'
         statuses:
           description: filter criteria for Key Status
           type: array
           items:
             $ref: '#/components/schemas/Status'
 
-    SearchKeysResponse:
+    SearchKeyResponse:
       type: object
       properties:
         keys:
           type: array
           items:
             $ref: '#/components/schemas/KeyResult'
+      required:
+        - keys
+
+    KeyHolderKeys:
+      type: object
+      properties:
+        keys:
+          type: array
+          items:
+            $ref: '#/components/schemas/KeyHolderKey'
+      required:
+        - keys
+
+    PropertyKeys:
+      type: object
+      properties:
+        keys:
+          type: array
+          items:
+            $ref: '#/components/schemas/PropertyKey'
       required:
         - keys
 
@@ -3461,6 +2872,12 @@ components:
           minLength: 0
           maxLength: 49
           default: ''
+        displayName:
+          description: StartsWith criteria for Keyholder firstName, lastName, or their combination (firstName + ' ' + lastName).
+          type: string
+          minLength: 0
+          maxLength: 90
+          default: ''
         types:
           description: filter criteria for Key Holder types
           type: array
@@ -3474,11 +2891,11 @@ components:
         - QUARTZ
         - DYNAMIC
         - MECHANICAL
-    CLIQConnectKey:
+    BluetoothKeys:
       type: string
       enum:
-        - CLIQ_CONNECT_KEY
-        - NON_CLIQ_CONNECT_KEY
+        - BLUETOOTH_KEY
+        - NON_BLUETOOTH_KEY
     KeyHolderSearchTypes:
       type: string
       enum:
@@ -3537,8 +2954,29 @@ components:
           type: string
           minLength: 0
           maxLength: 49
+        displayName:
+          type: string
+          minLength: 0
+          maxLength: 99
         type:
           $ref: '#/components/schemas/KeyHolderType'
+
+    EmployeeKeyHolder:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+        displayName:
+          type: string
+          minLength: 0
+          maxLength: 99
+      required:
+        - uuid
+        - displayName
+
     KeyResult:
       type: object
       properties:
@@ -3559,6 +2997,7 @@ components:
           maxLength: 100
         handedOutTo:
           $ref: '#/components/schemas/KeyHolder'
+          nullable: true
         status:
           $ref: '#/components/schemas/Status'
         secondMarking:
@@ -3581,6 +3020,198 @@ components:
         - secondMarking
         - pendingUpdate
         - bluetoothSupported
+
+    KeyHolderKey:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+        type:
+          $ref: '#/components/schemas/KeyType'
+        marking:
+          type: string
+          minLength: 1
+          maxLength: 255
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        domain:
+          $ref: '#/components/schemas/Domain'
+        handOutDateTime:
+          type: string
+          format: 'date-time'
+          description: The date and time in UTC
+        handInDateTime:
+          type: string
+          format: 'date-time'
+          description: The date and time in UTC
+        lastRemoteUpdateDateTime:
+          type: string
+          format: 'date-time'
+          description: The date and time in UTC
+        bluetoothSupported:
+          type: boolean
+          default: false
+      required:
+        - uuid
+        - type
+        - marking
+        - name
+        - domain
+        - handOutDateTime
+        - handInDateTime
+        - lastRemoteUpdateDateTime
+        - bluetoothSupported
+
+    PropertyKey:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+        type:
+          $ref: '#/components/schemas/KeyType'
+        marking:
+          type: string
+          minLength: 1
+          maxLength: 255
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+          description: 'Name is omitted when provided property is managed by Tenant.'
+        handOutDateTime:
+          type: string
+          format: 'date-time'
+          description: The date and time in UTC
+        handInDateTime:
+          type: string
+          format: 'date-time'
+          description: The date and time in UTC
+        lastRemoteUpdateDateTime:
+          type: string
+          format: 'date-time'
+          description: The date and time in UTC
+        bluetoothSupported:
+          type: boolean
+          default: false
+      required:
+        - uuid
+        - type
+        - marking
+        - handOutDateTime
+        - handInDateTime
+        - lastRemoteUpdateDateTime
+        - bluetoothSupported
+
+    CreateKeyHolderRequest:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - EMPLOYEE
+            - VISITOR
+          nullable: false
+          description: Type of Key Holder.
+          example: EMPLOYEE
+        firstName:
+          type: string
+          minLength: 1
+          maxLength: 49
+        surname:
+          type: string
+          minLength: 1
+          maxLength: 49
+        domainUuid:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+          description: Domain in which the Keyholder should be created. Set to MKS's initial Domain if not provided.
+        identifier:
+          type: string
+          minLength: 1
+          maxLength: 256
+        email:
+          type: string
+          format: email
+          minLength: 0
+          maxLength: 100
+        phone:
+          type: string
+          minLength: 0
+          maxLength: 100
+        title:
+          type: string
+          minLength: 0
+          maxLength: 100
+        company:
+          type: string
+          minLength: 0
+          maxLength: 100
+        department:
+          type: string
+          minLength: 0
+          maxLength: 100
+        language:
+          type: string
+          minLength: 0
+          maxLength: 100
+        job:
+          type: string
+          minLength: 0
+          maxLength: 100
+        companyAddress:
+          type: string
+          minLength: 0
+          maxLength: 100
+        address:
+          $ref: '#/components/schemas/Address'
+        location:
+          type: string
+          minLength: 0
+          maxLength: 100
+        mobilePhone:
+          type: string
+          minLength: 0
+          maxLength: 100
+        otherInformation:
+          type: string
+          minLength: 0
+          maxLength: 100
+      required:
+        - type
+        - firstName
+        - surname
+      example:
+        firstName: Jan
+        lastName: Kowalski
+        domainUuid: 376fa87a-b9b8-4b06-b122-11887f35fb51
+        identifier: jankowalski
+        email: jan.kowalski@example.com
+        phone: '+48123456789'
+        title: Mr.
+        company: Sample Company
+        department: Electrical Infrastructure Department
+        street: Aleja Słowackiego
+        zipCode: 11-111
+        language: Polish
+        region: Powiat Krakowski
+        job: Receptionist
+        city: Kraków
+        state: Małopolska
+        country: Poland
+        companyAddress: Aleja Słowackiego
+        location: Aleja Mickiewicza
+        mobilePhone: '+48987654321'
+        otherInformation: Some text
 
     SystemInfo:
       type: object
@@ -4052,7 +3683,7 @@ components:
           type: boolean
         flexibleRevalidation:
           type: boolean
-        ldapIntegration:
+        identityAndAccessManagement:
           type: boolean
         remote:
           type: boolean
@@ -4073,7 +3704,7 @@ components:
         - cylinderGroups
         - domains
         - flexibleRevalidation
-        - ldapIntegration
+        - identityAndAccessManagement
         - remote
         - revalidation
         - webServices
@@ -4247,7 +3878,7 @@ components:
         status:
           $ref: '#/components/schemas/PropertyStatus'
         address:
-          $ref: '#/components/schemas/Address'
+          $ref: '#/components/schemas/SimpleAddress'
       required:
         - uuid
         - identifier
@@ -4296,7 +3927,7 @@ components:
         status:
           $ref: '#/components/schemas/PropertyStatus'
         address:
-          $ref: '#/components/schemas/Address'
+          $ref: '#/components/schemas/SimpleAddress'
         emailUnique:
           type: boolean
         tenant:
@@ -4367,7 +3998,7 @@ components:
           minLength: 0
           maxLength: 100
         address:
-          $ref: '#/components/schemas/Address'
+          $ref: '#/components/schemas/SimpleAddress'
       minProperties: 1
       example:
         email: property-1@assaabloy.com
@@ -4379,6 +4010,21 @@ components:
           street: street 1
           zipCode: 30-256
           city: Cracow
+    SimpleAddress:
+      type: object
+      properties:
+        street:
+          type: string
+          minLength: 0
+          maxLength: 100
+        zipCode:
+          type: string
+          minLength: 0
+          maxLength: 100
+        city:
+          type: string
+          minLength: 0
+          maxLength: 100
     Address:
       type: object
       properties:
@@ -4391,6 +4037,18 @@ components:
           minLength: 0
           maxLength: 100
         city:
+          type: string
+          minLength: 0
+          maxLength: 100
+        state:
+          type: string
+          minLength: 0
+          maxLength: 100
+        region:
+          type: string
+          minLength: 0
+          maxLength: 100
+        country:
           type: string
           minLength: 0
           maxLength: 100
@@ -4409,6 +4067,178 @@ components:
       enum:
         - EMPLOYEE
         - VISITOR
+    KeyHolderStatus:
+      type: string
+      enum:
+        - ACTIVE
+        - DEACTIVATED
+        - MARKED_AS_DELETED
+    SearchKeyHolderRequest:
+      type: object
+      properties:
+        identifier:
+          description: StartsWith criteria for Identifier
+          type: string
+          minLength: 1
+          maxLength: 256
+          default: ''
+        firstName:
+          description: StartsWith criteria for First Name
+          type: string
+          minLength: 1
+          maxLength: 49
+          default: ''
+        surname:
+          description: StartsWith criteria for Surname
+          type: string
+          minLength: 1
+          maxLength: 49
+          default: ''
+        company:
+          description: StartsWith criteria for Company
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        department:
+          description: StartsWith criteria for Department
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        location:
+          description: StartsWith criteria for Location
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        street:
+          description: StartsWith criteria for street
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        zipCode:
+          description: StartsWith criteria for ZipCode
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        city:
+          description: StartsWith criteria for City
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        phone:
+          description: StartsWith criteria for Phone
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        mobilePhone:
+          description: StartsWith criteria for Mobile phone
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        email:
+          description: StartsWith criteria for Email
+          type: string
+          minLength: 0
+          maxLength: 100
+          default: ''
+        statuses:
+          description: Key Holder status criteria
+          type: array
+          items:
+            $ref: '#/components/schemas/KeyHolderStatus'
+        types:
+          description: Key Holder type criteria
+          type: array
+          items:
+            $ref: '#/components/schemas/KeyHolderType'
+
+    SearchKeyHolderResponse:
+      type: object
+      properties:
+        keyHolders:
+          type: array
+          items:
+            $ref: '#/components/schemas/KeyHolderResult'
+      required:
+        - keyHolders
+
+    KeyHolderResult:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+        identifier:
+          type: string
+          minLength: 0
+          maxLength: 256
+        firstName:
+          type: string
+          minLength: 1
+          maxLength: 49
+        surname:
+          type: string
+          minLength: 1
+          maxLength: 49
+        company:
+          type: string
+          minLength: 0
+          maxLength: 100
+        department:
+          type: string
+          minLength: 0
+          maxLength: 100
+        location:
+          type: string
+          minLength: 0
+          maxLength: 100
+        address:
+          $ref: '#/components/schemas/SimpleAddress'
+        phone:
+          type: string
+          minLength: 0
+          maxLength: 100
+        mobilePhone:
+          type: string
+          minLength: 0
+          maxLength: 100
+        email:
+          type: string
+          format: email
+          minLength: 0
+          maxLength: 100
+        status:
+          $ref: '#/components/schemas/KeyHolderStatus'
+        type:
+          $ref: '#/components/schemas/KeyHolderType'
+        lastRemoteUpdateDateTime:
+          type: string
+          format: 'date-time'
+          description: Latest date and time of interaction key holder's key with a remote PD
+      required:
+        - uuid
+        - identifier
+        - firstName
+        - surname
+        - company
+        - department
+        - location
+        - address
+        - phone
+        - mobilePhone
+        - email
+        - status
+        - type
+        - lastRemoteUpdateDateTime
     AdministratorSession:
       type: object
       properties:
@@ -5245,7 +5075,7 @@ components:
     404:
       description: Master Key System not found
         or the logged user is not authorised to Domain from which he wants to perform operation
-        or the entity does not exist
+        or the entity does not exist (including deleted or deactivated)
         or not sufficient permissions to perform this operation.
     404_basic:
       description: Master Key System not found or user account does not exist.
@@ -5253,7 +5083,7 @@ components:
       description: Master Key System not found
         or Master Key System is not multi-tenant
         or the logged user is not authorised to Domain from which he wants to perform operation
-        or the entity does not exist
+        or the entity does not exist (including deleted or deactivated)
         or not sufficient permissions to perform this operation.
     406:
       description: Not acceptable - incorrect 'Accept' header e.g. requested version not supported.
@@ -5271,15 +5101,17 @@ components:
 tags:
   - name: authentication
     description: These endpoints relate to Authentication.
-  - name: key-holders
-    description: Key holders (Employees/Visitors) management
   - name: landlord-ui
     description: Endpoints for Landlord UI
   - name: key
     description: Keys management
   - name: cylinder
     description: Cylinders management
+  - name: key-holder
+    description: Key Holders (Employees and/or Visitors) mangement
   - name: system-settings
     description: Master Key System settings
   - name: local-pd
     description: Interactions with Local PD
+  - name: c-key
+    description: C-keys management

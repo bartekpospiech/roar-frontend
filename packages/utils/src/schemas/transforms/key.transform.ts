@@ -10,7 +10,7 @@ const convertSearch = ({ key, value }: TableSingleSearch) => {
     case KeyColumn.NAME:
       return { name: value }
     case KeyColumn.HANDED_OUT:
-      return { handedOutTo: { firstName: value } }
+      return { handedOutTo: { displayName: value } }
     default:
       return {}
   }
