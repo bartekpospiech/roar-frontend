@@ -13,7 +13,8 @@
     "@roar/api": "*",
     "@roar/typescript-config": "*",
     "fishery": "^2.3.1",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "zod": "^4.1.12"
   },
   "repository": {
     "type": "git",
@@ -21,6 +22,8 @@
   },
   "type": "module",
   "devDependencies": {
+    "@faker-js/faker": "^10.1.0",
+    "@msw/data": "^1.1.2",
     "msw": "^2.11.6"
   },
   "msw": {

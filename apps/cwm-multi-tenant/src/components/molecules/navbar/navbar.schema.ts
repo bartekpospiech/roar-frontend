@@ -41,6 +41,12 @@ export const navbarSchema: NavbarSchemaProps = [
             id: crypto.randomUUID(),
             requiredPermissions: ['KEY', PermissionLevel.LIST],
           },
+          {
+            name: 'key_holders',
+            path: AppRoute.KEYHOLDER_LIST,
+            id: crypto.randomUUID(),
+            requiredPermissions: ['EMPLOYEE', PermissionLevel.LIST],
+          },
         ],
       },
       {

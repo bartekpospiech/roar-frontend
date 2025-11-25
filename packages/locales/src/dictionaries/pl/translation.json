@@ -578,5 +578,23 @@
   "key_holder_details": "Szczegóły pracownika",
   "tenant": "Najemca",
   "landlord": "Wynajmujący",
-  "search_placeholder": "Szukaj..."
+  "search_placeholder": "Szukaj...",
+  "keyholder_search_form": {
+    "identifier": "Identyfikator",
+    "first_name": "Imię",
+    "last_name": "Nazwisko",
+    "company": "Firma",
+    "department": "Departament",
+    "location": "Lokalizacja",
+    "street": "Ulica",
+    "zip_code": "Kod pocztowy",
+    "city": "Miasto",
+    "phone": "Telefon",
+    "email": "E-mail"
+  },
+  "show_deactivated": "Pokaż dezaktyowanych",
+  "last_remote_update": "Najnowsze aktualizacje zdalne",
+  "key_holder_list": "Lista pracowników",
+  "no_key": "Brak klucza",
+  "create_new": "Dodaj nowego"
 }

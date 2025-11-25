@@ -1,5 +1,5 @@
 import { PermissionLevel, Permissions } from '@roar/api'
-import { CogWheelMenuIcon, KeyIcon, LockIcon, PropertyIcon } from '@roar/icons'
+import { CogWheelMenuIcon, KeyholderIcon, KeyIcon, LockIcon, PropertyIcon } from '@roar/icons'
 import { FC } from 'react'
 
 import { AppRoute } from '@/utils'
@@ -41,5 +41,12 @@ export const shortcuts: ShortcutsProps = [
     id: crypto.randomUUID(),
     icon: CogWheelMenuIcon,
     requiredPermissions: ['SYSTEM_SETTING', PermissionLevel.LIST],
+  },
+  {
+    label: 'key_holders',
+    link: AppRoute.KEYHOLDER_LIST,
+    id: crypto.randomUUID(),
+    icon: KeyholderIcon,
+    requiredPermissions: ['EMPLOYEE', PermissionLevel.LIST],
   },
 ]

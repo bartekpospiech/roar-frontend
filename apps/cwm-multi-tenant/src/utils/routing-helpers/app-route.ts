@@ -24,4 +24,5 @@ export const AppRoute = {
     SETTINGS: '/user/settings',
   },
   KEYHOLDER_DETAILS: '/keyholders/:uuid',
+  KEYHOLDER_LIST: '/keyholders',
 }

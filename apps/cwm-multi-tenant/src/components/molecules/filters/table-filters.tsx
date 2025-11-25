@@ -1,6 +1,6 @@
-import { TableSingleFilter } from '@roar/api'
 import { useTranslation } from '@roar/locales'
 import { Box, Button, Checkbox, CheckboxGroup, Flex, Text } from '@roar/ui'
+import { TableSingleFilter } from '@roar/utils'
 
 type TableFiltersProps = {
   options: {

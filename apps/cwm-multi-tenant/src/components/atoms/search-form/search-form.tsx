@@ -9,24 +9,34 @@ type SearchFormProps = {
     id: string
     label: string
     value: string
+    isHidden?: boolean
   }[]
   onFilterClick?: () => void
   onSearchChange: (search: TableSingleSearch[]) => void
   activeSearch: TableSingleSearch[]
+  activeFiltersCount: number
 }
 
-export const SearchForm = ({ optionsSchema, onFilterClick, onSearchChange, activeSearch }: SearchFormProps) => {
+export const SearchForm = ({
+  optionsSchema,
+  onFilterClick,
+  onSearchChange,
+  activeSearch,
+  activeFiltersCount,
+}: SearchFormProps) => {
   const { t } = useTranslation()
   const [searchValue, setSearchValue] = useState('')
   const [selectedOptionValue, setSelectedOptionValue] = useState(optionsSchema[0].value)
   const inputRef = useRef<HTMLInputElement>(null)
 
-  const options = optionsSchema.map(option => ({
-    ...option,
-    isDisabled: activeSearch.some(({ key }) => key === option.value),
-  }))
+  const displayedOptions = optionsSchema
+    .filter(({ isHidden }) => !isHidden)
+    .map(option => ({
+      ...option,
+      isDisabled: activeSearch.some(({ key }) => key === option.value),
+    }))
 
-  const searchDisabled = options.every(option => option.isDisabled)
+  const searchDisabled = displayedOptions.every(option => option.isDisabled)
 
   const handleClearAllSearch = () => onSearchChange([])
   const handleClearSingleSearch = (key: string) => onSearchChange(activeSearch.filter(single => single.key !== key))
@@ -41,7 +51,7 @@ export const SearchForm = ({ optionsSchema, onFilterClick, onSearchChange, activ
     }
   }
 
-  const getOptionLabel = (value: string) => options.find(option => option.value === value)?.label
+  const getOptionLabel = (value: string) => optionsSchema.find(option => option.value === value)?.label
 
   return (
     <Box maxW="container.lg" w={{ base: '100%', lg: '75%', '2xl': '50%' }}>
@@ -52,7 +62,12 @@ export const SearchForm = ({ optionsSchema, onFilterClick, onSearchChange, activ
             borderRadius="full"
             startAddonProps={{ unstyled: true, zIndex: 9 }}
             startAddon={
-              <Menu onChange={setSelectedOptionValue} options={options} value={selectedOptionValue} type="radio">
+              <Menu
+                onChange={setSelectedOptionValue}
+                options={displayedOptions}
+                value={selectedOptionValue}
+                type="radio"
+              >
                 <Button variant="plain" borderLeftRadius="full" height="40px" px={8} bg="blackAlpha.100">
                   <Flex direction="row" justify="space-between" align="center">
                     <Text color="brand.600" textTransform="capitalize" fontSize="md">
@@ -101,6 +116,20 @@ export const SearchForm = ({ optionsSchema, onFilterClick, onSearchChange, activ
           >
             <FilterIcon flexShrink={0} color="primary.light" fill="primary.light" />
             {t('filter')}
+            {activeFiltersCount > 0 && (
+              <Tag
+                size="sm"
+                borderRadius="full"
+                ml="auto"
+                fontWeight="700"
+                bgColor="{colors.primary.light}"
+                color="white"
+                borderColor="{colors.primary.light}"
+                boxShadow="none"
+              >
+                {activeFiltersCount}
+              </Tag>
+            )}
           </Button>
         </Stack>
       </Form>

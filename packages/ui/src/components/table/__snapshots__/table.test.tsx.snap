@@ -63,168 +63,172 @@ exports[`renders correctly and matches snapshot 1`] = `
         Customize
       </button>
       <div
-        class="css-zkeo2f"
+        class="css-1kg0ao"
       >
-        <table
-          class="chakra-table__root css-i2byn7"
+        <div
+          class="css-1v8x7dw"
         >
-          <thead
-            class="chakra-table__header css-1yt3nlf"
+          <table
+            class="chakra-table__root css-i2byn7"
           >
-            <tr
-              class="chakra-table__row css-cmovnv"
+            <thead
+              class="chakra-table__header css-1yt3nlf"
             >
-              <th
-                class="chakra-table__columnHeader css-1xlg0su"
-                colspan="1"
+              <tr
+                class="chakra-table__row css-cmovnv"
               >
-                <button
-                  class="chakra-button css-18nml8y"
-                  type="button"
+                <th
+                  class="chakra-table__columnHeader css-1dr7iw7"
+                  colspan="1"
                 >
-                  First name
-                  <svg
-                    aria-hidden="true"
-                    class="chakra-icon css-otywvx"
-                    fill="none"
-                    focusable="false"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    viewBox="0 0 24 24"
+                  <button
+                    class="chakra-button css-18nml8y"
+                    type="button"
                   >
-                    <path
-                      d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </button>
-              </th>
-              <th
-                class="chakra-table__columnHeader css-1xlg0su"
-                colspan="1"
-              >
-                <button
-                  class="chakra-button css-18nml8y"
-                  type="button"
+                    First name
+                    <svg
+                      aria-hidden="true"
+                      class="chakra-icon css-otywvx"
+                      fill="none"
+                      focusable="false"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </th>
+                <th
+                  class="chakra-table__columnHeader css-1dr7iw7"
+                  colspan="1"
                 >
-                  Last name
-                  <svg
-                    aria-hidden="true"
-                    class="chakra-icon css-otywvx"
-                    fill="none"
-                    focusable="false"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    viewBox="0 0 24 24"
+                  <button
+                    class="chakra-button css-18nml8y"
+                    type="button"
                   >
-                    <path
-                      d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </button>
-              </th>
-              <th
-                class="chakra-table__columnHeader css-1xlg0su"
-                colspan="1"
-              >
-                <button
-                  class="chakra-button css-18nml8y"
-                  type="button"
+                    Last name
+                    <svg
+                      aria-hidden="true"
+                      class="chakra-icon css-otywvx"
+                      fill="none"
+                      focusable="false"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </th>
+                <th
+                  class="chakra-table__columnHeader css-1dr7iw7"
+                  colspan="1"
                 >
-                  Age
-                  <svg
-                    aria-hidden="true"
-                    class="chakra-icon css-otywvx"
-                    fill="none"
-                    focusable="false"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    viewBox="0 0 24 24"
+                  <button
+                    class="chakra-button css-18nml8y"
+                    type="button"
                   >
-                    <path
-                      d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </button>
-              </th>
-            </tr>
-          </thead>
-          <tbody
-            class="chakra-table__body css-abkl0s"
-          >
-            <tr
-              class="chakra-table__row css-1g1uoss"
-              data-testid="row-2e975e86-9a5d-4d6b-99cb-405cb41d02dc"
-              role="button"
-              tabindex="0"
+                    Age
+                    <svg
+                      aria-hidden="true"
+                      class="chakra-icon css-otywvx"
+                      fill="none"
+                      focusable="false"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </th>
+              </tr>
+            </thead>
+            <tbody
+              class="chakra-table__body css-abkl0s"
             >
-              <td
-                class="chakra-table__cell css-zng24a"
+              <tr
+                class="chakra-table__row css-1g1uoss"
+                data-testid="row-2e975e86-9a5d-4d6b-99cb-405cb41d02dc"
+                role="button"
+                tabindex="0"
               >
-                tanner
-              </td>
-              <td
-                class="chakra-table__cell css-zng24a"
+                <td
+                  class="chakra-table__cell css-zng24a"
+                >
+                  tanner
+                </td>
+                <td
+                  class="chakra-table__cell css-zng24a"
+                >
+                  linsley
+                </td>
+                <td
+                  class="chakra-table__cell css-zng24a"
+                >
+                  24
+                </td>
+              </tr>
+              <tr
+                class="chakra-table__row css-1g1uoss"
+                data-testid="row-cdb64c85-169c-4dfe-99fd-4fbe9cfac130"
+                role="button"
+                tabindex="0"
               >
-                linsley
-              </td>
-              <td
-                class="chakra-table__cell css-zng24a"
+                <td
+                  class="chakra-table__cell css-zng24a"
+                >
+                  tandy
+                </td>
+                <td
+                  class="chakra-table__cell css-zng24a"
+                >
+                  miller
+                </td>
+                <td
+                  class="chakra-table__cell css-zng24a"
+                >
+                  40
+                </td>
+              </tr>
+              <tr
+                class="chakra-table__row css-1g1uoss"
+                data-testid="row-24c6fbf3-8868-460b-8a8e-8764150eda1d"
+                role="button"
+                tabindex="0"
               >
-                24
-              </td>
-            </tr>
-            <tr
-              class="chakra-table__row css-1g1uoss"
-              data-testid="row-cdb64c85-169c-4dfe-99fd-4fbe9cfac130"
-              role="button"
-              tabindex="0"
-            >
-              <td
-                class="chakra-table__cell css-zng24a"
-              >
-                tandy
-              </td>
-              <td
-                class="chakra-table__cell css-zng24a"
-              >
-                miller
-              </td>
-              <td
-                class="chakra-table__cell css-zng24a"
-              >
-                40
-              </td>
-            </tr>
-            <tr
-              class="chakra-table__row css-1g1uoss"
-              data-testid="row-24c6fbf3-8868-460b-8a8e-8764150eda1d"
-              role="button"
-              tabindex="0"
-            >
-              <td
-                class="chakra-table__cell css-zng24a"
-              >
-                joe
-              </td>
-              <td
-                class="chakra-table__cell css-zng24a"
-              >
-                dirte
-              </td>
-              <td
-                class="chakra-table__cell css-zng24a"
-              >
-                45
-              </td>
-            </tr>
-          </tbody>
-        </table>
+                <td
+                  class="chakra-table__cell css-zng24a"
+                >
+                  joe
+                </td>
+                <td
+                  class="chakra-table__cell css-zng24a"
+                >
+                  dirte
+                </td>
+                <td
+                  class="chakra-table__cell css-zng24a"
+                >
+                  45
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
     <button

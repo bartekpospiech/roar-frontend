@@ -45,6 +45,8 @@ const KeyList = () => {
     { defaultSortBy: KeyColumn.MARKING }
   )
 
+  const filtersCount = filter.reduce((count, { values }) => count + values.length, 0)
+
   const searchFormOptions = keySearchOptions(t)
   const filterOptions = keyFilterOptions(t)
 
@@ -61,6 +63,7 @@ const KeyList = () => {
             onFilterClick={onOpen}
             onSearchChange={setSearch}
             activeSearch={search}
+            activeFiltersCount={filtersCount}
           />
           <Box mt={4}>
             {data?.keys.length === 0 ? (

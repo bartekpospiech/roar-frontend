@@ -15,7 +15,7 @@ export const KeyholderInformationTab = () => {
   const { data: systemSettings } = useSuspenseQuery(systemSettingsQuery())
   const { data } = useSuspenseQuery(singleKeyholderQuery(uuid))
 
-  const markAsDeletedEnabled = systemSettings?.administrationSettings?.permanentlyDeleteKeyHoldersEnabled ?? false
+  const markAsDeletedEnabled = !!systemSettings?.administrationSettings?.permanentlyDeleteKeyHoldersEnabled
 
   const isDeactivateDisabled = data.hasKeys || data.ldapEmployee || data.connectPlusUser
   const deactivateDisabledMessage = data.ldapEmployee

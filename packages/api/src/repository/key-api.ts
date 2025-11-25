@@ -1,7 +1,7 @@
 import { keyListUrl, keyUrl, reportKeyBrokenUrl, reportKeyFoundUrl } from '../constants'
 
 import { request } from '../utils'
-import { DynamicKey, KeyDetails, KeyUpdate, Methods, SearchKeysResponse } from '../types'
+import { DynamicKey, KeyDetails, KeyUpdate, Methods, SearchKeyResponse } from '../types'
 import { keyTableTransform, TableState } from '@roar/utils'
 
 type KeyDetailsResponse = KeyDetails &
@@ -11,7 +11,7 @@ type KeyDetailsResponse = KeyDetails &
     }
   }
 
-type KeyListResponse = SearchKeysResponse & {
+type KeyListResponse = SearchKeyResponse & {
   headers: {
     'x-total-count': number
   }

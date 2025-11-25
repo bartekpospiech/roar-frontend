@@ -949,6 +949,71 @@ paths:
         - OpenId:
             - CKEY:LIST
 
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/c-key/{ckey_id}:
+    get:
+      tags:
+        - c-key
+      summary: Gets c-key details
+      description: Allows to get c-key details. Currently logged-in administrator must have at least CKEY:VIEW permission.
+      operationId: administrator.ckeyDetails
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/CKeyIdentifier'
+      responses:
+        200:
+          description: Successful operation.
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+          content:
+            'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json':
+              schema:
+                $ref: '#/components/schemas/CKeyDetails'
+              examples:
+                Submaster C-key details:
+                  value:
+                    {
+                      'uuid': '9502fcae-709e-4179-b977-efef7fc55663',
+                      'type': 'SUBMASTER',
+                      'marking': 'PN01',
+                      'name': 'PN01',
+                      'secondMarking': 'PN01_second_marking',
+                      'group': { 'uuid': '63dcd468-9893-44f4-b044-96a435dbcd61', 'name': 'Key Group-1' },
+                      'status': 'HANDED_OUT',
+                      'handedOutTo': { 'uuid': '3432187a-b9b8-4b06-b122-11887f35fb52', 'displayName': 'John Smith' },
+                      'firmwareVersion': '18.1.1',
+                      'validityType': 'ALWAYS',
+                      'blocked': false,
+                      'bluetoothSupported': true,
+                      'remoteProgrammingSupported': true,
+                      'cylinderReprogrammingSupported': true,
+                      'cylinderGroupProgrammingSupported': true,
+                      'cylinderFirmwareUpgradeSupported': true,
+                      'enrolmentStatus': 'ALLOWED_ONCE',
+                      'roles':
+                        [
+                          { 'uuid': '8a2c6573-9639-4802-b0ae-f73dda08bd6c', 'name': 'Administrator' },
+                          { 'uuid': 'de8e3603-2502-4d57-8bbb-7e714483b0b9', 'name': 'Receptionist' },
+                          { 'uuid': '39f9bda0-2e60-4f8e-a5e2-4dd9fdce1479', 'name': 'Super administrator' },
+                        ],
+                    }
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          $ref: '#/components/responses/404'
+        415:
+          $ref: '#/components/responses/415'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - OpenId:
+            - CKEY:VIEW
+
   /administrator/operating-company/{operating_company_code}/system/{system_name}/cylinder/search:
     post:
       tags:
@@ -1045,6 +1110,9 @@ paths:
       responses:
         200:
           description: Successful operation.
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
           content:
             'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json':
               schema:
@@ -2351,6 +2419,16 @@ components:
         format: uuid
         minLength: 36
         maxLength: 36
+    CKeyIdentifier:
+      name: ckey_id
+      in: path
+      description: Unique identifier of c-key.
+      required: true
+      schema:
+        type: string
+        format: uuid
+        minLength: 36
+        maxLength: 36
     CylinderIdentifier:
       name: cylinder_id
       in: path
@@ -2739,11 +2817,7 @@ components:
           minLength: 36
           maxLength: 36
         type:
-          type: string
-          enum:
-            - MASTER
-            - SUBMASTER
-            - NORMAL
+          $ref: '#/components/schemas/CKeyType'
         marking:
           type: string
           minLength: 1
@@ -2891,6 +2965,12 @@ components:
         - QUARTZ
         - DYNAMIC
         - MECHANICAL
+    CKeyType:
+      type: string
+      enum:
+        - MASTER
+        - SUBMASTER
+        - NORMAL
     BluetoothKeys:
       type: string
       enum:
@@ -2928,6 +3008,18 @@ components:
           minLength: 0
           maxLength: 100
     CylinderGroup:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+        name:
+          type: string
+          minLength: 0
+          maxLength: 100
+    KeyGroup:
       type: object
       properties:
         uuid:
@@ -4622,6 +4714,81 @@ components:
         - required:
             - currentLoalSize
             - maxLoalSize
+
+    CKeyDetails:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+        type:
+          $ref: '#/components/schemas/CKeyType'
+        marking:
+          type: string
+          minLength: 0
+          maxLength: 255
+        name:
+          type: string
+          minLength: 0
+          maxLength: 100
+        secondMarking:
+          type: string
+          minLength: 0
+          maxLength: 255
+        group:
+          $ref: '#/components/schemas/KeyGroup'
+        status:
+          $ref: '#/components/schemas/Status'
+        handedOutTo:
+          $ref: '#/components/schemas/EmployeeKeyHolder'
+        firmwareVersion:
+          type: string
+          pattern: '^([0-9]+\.[0-9]+\.[0-9]+)$'
+          example: '16.3.3'
+        validityType:
+          type: string
+          enum: [ALWAYS, NEVER]
+        blocked:
+          type: boolean
+        bluetoothSupported:
+          type: boolean
+        remoteProgrammingSupported:
+          type: boolean
+        cylinderReprogrammingSupported:
+          type: boolean
+        cylinderGroupProgrammingSupported:
+          type: boolean
+        cylinderFirmwareUpgradeSupported:
+          type: boolean
+        enrolmentStatus:
+          type: string
+          enum: [DISABLED, ALLOWED, ALLOWED_ONCE, NOT_APPLICABLE]
+          description: NOT_APPLICABLE - dedicated status for Master c-key
+        roles:
+          $ref: '#/components/schemas/Roles'
+          description: 'Only active roles (sorted by name)'
+      required:
+        - uuid
+        - type
+        - marking
+        - name
+        - secondMarking
+        - group
+        - status
+        - handedOutTo
+        - firmwareVersion
+        - validityType
+        - blocked
+        - bluetoothSupported
+        - remoteProgrammingSupported
+        - cylinderReprogrammingSupported
+        - cylinderGroupProgrammingSupported
+        - cylinderFirmwareUpgradeSupported
+        - enrolmentStatus
+        - roles
+
     CylinderDetails:
       type: object
       allOf:
@@ -4799,6 +4966,23 @@ components:
           properties:
             managedBy:
               $ref: '#/components/schemas/PropertyManagedBy'
+    Roles:
+      type: array
+      items:
+        $ref: '#/components/schemas/Role'
+
+    Role:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+        name:
+          type: string
+          minLength: 0
+          maxLength: 100
 
     KeyPendingUpdates:
       type: object

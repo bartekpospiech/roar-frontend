@@ -3,6 +3,7 @@ import i18n from '@roar/locales/src/i18n'
 
 import { formatDistanceToNow } from 'date-fns'
 import { TableState, tableStateSchema } from '../schemas'
+import { TZDate } from '@date-fns/tz'
 
 export const getNotificationDetails = (
   code: string,
@@ -102,4 +103,17 @@ export const noPropertyTextStyle = (property?: unknown) =>
 export const validateSearchWithDeafults = (deafults: TableState) => (search: Record<string, unknown>) => {
   const result = tableStateSchema.safeParse(search)
   return result.success ? result.data : tableStateSchema.parse(deafults)
+}
+
+export const formatUTCDateWithTimeZone = (language: string, timeZone: string, dateStr: string) => {
+  const options = {
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: 'numeric',
+    second: 'numeric',
+  } as const
+  const date = new TZDate(dateStr, 'UTC')
+  return new Intl.DateTimeFormat(language, options).format(date.withTimeZone(timeZone))
 }

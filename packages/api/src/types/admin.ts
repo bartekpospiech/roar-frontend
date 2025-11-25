@@ -86,6 +86,50 @@ export enum BluetoothKeys {
   NON_BLUETOOTH_KEY = 'NON_BLUETOOTH_KEY',
 }
 
+export interface CKeyDetails {
+  blocked: boolean
+  bluetoothSupported: boolean
+  cylinderFirmwareUpgradeSupported: boolean
+  cylinderGroupProgrammingSupported: boolean
+  cylinderReprogrammingSupported: boolean
+  /** NOT_APPLICABLE - dedicated status for Master c-key */
+  enrolmentStatus: 'DISABLED' | 'ALLOWED' | 'ALLOWED_ONCE' | 'NOT_APPLICABLE'
+  /**
+   * @pattern ^([0-9]+\.[0-9]+\.[0-9]+)$
+   * @example "16.3.3"
+   */
+  firmwareVersion: string
+  group: KeyGroup
+  handedOutTo: EmployeeKeyHolder
+  /**
+   * @minLength 0
+   * @maxLength 255
+   */
+  marking: string
+  /**
+   * @minLength 0
+   * @maxLength 100
+   */
+  name: string
+  remoteProgrammingSupported: boolean
+  /** Only active roles (sorted by name) */
+  roles: Roles
+  /**
+   * @minLength 0
+   * @maxLength 255
+   */
+  secondMarking: string
+  status: Status
+  type: CKeyType
+  /**
+   * @format uuid
+   * @minLength 36
+   * @maxLength 36
+   */
+  uuid: string
+  validityType: 'ALWAYS' | 'NEVER'
+}
+
 export interface CKeyHandedOutToSearch {
   /**
    * StartsWith criteria for Employee firstName, surname, or their combination (firstName + ' ' + surname).
@@ -127,13 +171,19 @@ export interface CKeyResult {
    */
   secondMarking: string | null
   status: Status
-  type: 'MASTER' | 'SUBMASTER' | 'NORMAL'
+  type: CKeyType
   /**
    * @format uuid
    * @minLength 36
    * @maxLength 36
    */
   uuid: string
+}
+
+export enum CKeyType {
+  MASTER = 'MASTER',
+  SUBMASTER = 'SUBMASTER',
+  NORMAL = 'NORMAL',
 }
 
 export type CLIQKey = BasicKey & {
@@ -548,6 +598,20 @@ export enum JobStatus {
 }
 
 export type KeyDetails = DynamicKey | BasicKey | CLIQKey
+
+export interface KeyGroup {
+  /**
+   * @minLength 0
+   * @maxLength 100
+   */
+  name?: string
+  /**
+   * @format uuid
+   * @minLength 36
+   * @maxLength 36
+   */
+  uuid?: string
+}
 
 export interface KeyHolder {
   /**
@@ -1234,6 +1298,22 @@ export enum PropertyStatus {
   HANDED_OUT = 'HANDED_OUT',
   IN_STOCK = 'IN_STOCK',
 }
+
+export interface Role {
+  /**
+   * @minLength 0
+   * @maxLength 100
+   */
+  name?: string
+  /**
+   * @format uuid
+   * @minLength 36
+   * @maxLength 36
+   */
+  uuid?: string
+}
+
+export type Roles = Role[]
 
 export interface SearchCKeyRequest {
   handedOutTo?: CKeyHandedOutToSearch

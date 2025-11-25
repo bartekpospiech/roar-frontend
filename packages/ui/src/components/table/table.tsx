@@ -14,6 +14,13 @@ import { TableCustomize } from './table-customize'
 import { TableHeader } from './table-header'
 import { TableSkeleton } from './table-skeleton'
 
+declare module '@tanstack/react-table' {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  interface ColumnMeta<TData extends RowData, TValue> {
+    optional?: boolean
+  }
+}
+
 type TableProps<TData> = {
   data: TData[]
   columns: ColumnDef<TData>[]
@@ -68,7 +75,7 @@ export const Table = <TData extends RowData & { uuid: string }>({
   const [columnVisibility, setColumnVisibility] = useState(
     columns.reduce(
       (acc, column) => {
-        acc[column.id as string] = column.id === 'uuid' ? false : true
+        acc[column.id as string] = column.id !== 'uuid' && !column.meta?.optional
         return acc
       },
       {} as Record<string, boolean>
@@ -127,11 +134,17 @@ export const Table = <TData extends RowData & { uuid: string }>({
             {customizeString}
           </Button>
         )}
-        <Box shadow="md" border="1px solid" borderColor="blackAlpha.400" borderRadius={6} overflow="auto">
-          <ChakraTable.Root size={density} {...ChakraTableProps}>
-            <TableHeader getHeaderGroups={getHeaderGroups} />
-            <TableBody isNavigate={isNavigate} getRowModel={getRowModel} onRowClick={onRowClick} />
-          </ChakraTable.Root>
+        <Box shadow="md" border="1px solid" borderColor="blackAlpha.400" borderRadius={6}>
+          <Box overflow="auto">
+            <ChakraTable.Root size={density} {...ChakraTableProps}>
+              <TableHeader getHeaderGroups={getHeaderGroups} />
+              <TableBody
+                isNavigate={isNavigate}
+                getRowModel={getRowModel}
+                onRowClick={isNavigate ? onRowClick : () => {}}
+              />
+            </ChakraTable.Root>
+          </Box>
           {paginationVisible && (
             <Pagination
               page={page}

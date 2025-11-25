@@ -17,6 +17,7 @@ import { Route as AppNoAccessRouteImport } from './routes/_app/no-access'
 import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
 import { Route as AppPropertiesIndexRouteImport } from './routes/_app/properties/index'
 import { Route as AppKeysIndexRouteImport } from './routes/_app/keys/index'
+import { Route as AppKeyholdersIndexRouteImport } from './routes/_app/keyholders/index'
 import { Route as AppCylindersIndexRouteImport } from './routes/_app/cylinders/index'
 import { Route as AppPropertiesUuidRouteImport } from './routes/_app/properties/$uuid'
 import { Route as AppKeysUuidRouteImport } from './routes/_app/keys/$uuid'
@@ -62,6 +63,11 @@ const AppKeysIndexRoute = AppKeysIndexRouteImport.update({
   path: '/keys/',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const AppKeyholdersIndexRoute = AppKeyholdersIndexRouteImport.update({
+  id: '/keyholders/',
+  path: '/keyholders/',
+  getParentRoute: () => AppRouteRoute,
+} as any)
 const AppCylindersIndexRoute = AppCylindersIndexRouteImport.update({
   id: '/cylinders/',
   path: '/cylinders/',
@@ -99,6 +105,7 @@ export interface FileRoutesByFullPath {
   '/keys/$uuid': typeof AppKeysUuidRoute
   '/properties/$uuid': typeof AppPropertiesUuidRoute
   '/cylinders': typeof AppCylindersIndexRoute
+  '/keyholders': typeof AppKeyholdersIndexRoute
   '/keys': typeof AppKeysIndexRoute
   '/properties': typeof AppPropertiesIndexRoute
 }
@@ -113,6 +120,7 @@ export interface FileRoutesByTo {
   '/keys/$uuid': typeof AppKeysUuidRoute
   '/properties/$uuid': typeof AppPropertiesUuidRoute
   '/cylinders': typeof AppCylindersIndexRoute
+  '/keyholders': typeof AppKeyholdersIndexRoute
   '/keys': typeof AppKeysIndexRoute
   '/properties': typeof AppPropertiesIndexRoute
 }
@@ -129,6 +137,7 @@ export interface FileRoutesById {
   '/_app/keys/$uuid': typeof AppKeysUuidRoute
   '/_app/properties/$uuid': typeof AppPropertiesUuidRoute
   '/_app/cylinders/': typeof AppCylindersIndexRoute
+  '/_app/keyholders/': typeof AppKeyholdersIndexRoute
   '/_app/keys/': typeof AppKeysIndexRoute
   '/_app/properties/': typeof AppPropertiesIndexRoute
 }
@@ -145,6 +154,7 @@ export interface FileRouteTypes {
     | '/keys/$uuid'
     | '/properties/$uuid'
     | '/cylinders'
+    | '/keyholders'
     | '/keys'
     | '/properties'
   fileRoutesByTo: FileRoutesByTo
@@ -159,6 +169,7 @@ export interface FileRouteTypes {
     | '/keys/$uuid'
     | '/properties/$uuid'
     | '/cylinders'
+    | '/keyholders'
     | '/keys'
     | '/properties'
   id:
@@ -174,6 +185,7 @@ export interface FileRouteTypes {
     | '/_app/keys/$uuid'
     | '/_app/properties/$uuid'
     | '/_app/cylinders/'
+    | '/_app/keyholders/'
     | '/_app/keys/'
     | '/_app/properties/'
   fileRoutesById: FileRoutesById
@@ -241,6 +253,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppKeysIndexRouteImport
       parentRoute: typeof AppRouteRoute
     }
+    '/_app/keyholders/': {
+      id: '/_app/keyholders/'
+      path: '/keyholders'
+      fullPath: '/keyholders'
+      preLoaderRoute: typeof AppKeyholdersIndexRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
     '/_app/cylinders/': {
       id: '/_app/cylinders/'
       path: '/cylinders'
@@ -289,6 +308,7 @@ interface AppRouteRouteChildren {
   AppKeysUuidRoute: typeof AppKeysUuidRoute
   AppPropertiesUuidRoute: typeof AppPropertiesUuidRoute
   AppCylindersIndexRoute: typeof AppCylindersIndexRoute
+  AppKeyholdersIndexRoute: typeof AppKeyholdersIndexRoute
   AppKeysIndexRoute: typeof AppKeysIndexRoute
   AppPropertiesIndexRoute: typeof AppPropertiesIndexRoute
 }
@@ -303,18 +323,15 @@ const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppKeysUuidRoute: AppKeysUuidRoute,
   AppPropertiesUuidRoute: AppPropertiesUuidRoute,
   AppCylindersIndexRoute: AppCylindersIndexRoute,
+  AppKeyholdersIndexRoute: AppKeyholdersIndexRoute,
   AppKeysIndexRoute: AppKeysIndexRoute,
   AppPropertiesIndexRoute: AppPropertiesIndexRoute,
 }
 
-const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
-  AppRouteRouteChildren,
-)
+const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(AppRouteRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRouteRoute: AppRouteRouteWithChildren,
 }
-export const routeTree = rootRouteImport
-  ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>()
+export const routeTree = rootRouteImport._addFileChildren(rootRouteChildren)._addFileTypes<FileRouteTypes>()

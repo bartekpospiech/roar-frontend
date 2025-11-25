@@ -1,10 +1,10 @@
 import { cylinderListUrl, cylinderUrl, editCylinderUrl } from '../constants'
 
 import { request } from '../utils'
-import { CylinderDetails, CylinderDetailsUpdate, Methods, SearchCylindersResponse } from '../types'
+import { CylinderDetails, CylinderDetailsUpdate, Methods, SearchCylinderResponse } from '../types'
 import { cylinderTableTransform, TableState } from '@roar/utils'
 
-type CylinderResponse = SearchCylindersResponse & {
+type CylinderResponse = SearchCylinderResponse & {
   headers: {
     'x-total-count': number
   }
