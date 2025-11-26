@@ -25,6 +25,7 @@ export const KeyEditForm = ({ errors, register, touchedFields }: KeyEditFormProp
         {...register('name')}
         touched={'name' in touchedFields}
         error={errors.name && errors.name.message}
+        data-testid="key-edit-name-input"
       />
     </Flex>
   )

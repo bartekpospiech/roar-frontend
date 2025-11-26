@@ -561,7 +561,7 @@
   "resend_email_error": "There was an error sending email.",
   "resend_email_loading_text": "Sending...",
   "resend_email_success": "Email has been sent.",
-  "no_other_information": "No other informatZion",
+  "no_other_information": "No other information",
   "cannot_deactivate_ldap_employee": "LDAP keyholder cannot be deactivated.",
   "cannot_deactivate_employee_with_keys": "Keyholder with handed out keys cannot be deactivated.",
   "cannot_deactivate_connect_plus_employee": "Connect+ keyholder cannot be deactivated.",

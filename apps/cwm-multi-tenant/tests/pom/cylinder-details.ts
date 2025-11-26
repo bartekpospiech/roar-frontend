@@ -17,7 +17,7 @@ export class CylinderDetails {
   readonly inputLocation: Locator
   readonly inputLengthSideA: Locator
   readonly inputLengthSideB: Locator
-  readonly cylinderList: Locator
+  readonly cylinderAccesses: Locator
 
   constructor(page: Page) {
     this.page = page
@@ -32,7 +32,7 @@ export class CylinderDetails {
     this.inputLocation = page.getByTestId('cylinder-location-input')
     this.inputLengthSideA = page.getByTestId('cylinder-length-side-a-input')
     this.inputLengthSideB = page.getByTestId('cylinder-length-side-b-input')
-    this.cylinderList = page.getByRole('link', { name: 'Cylinder list' })
+    this.cylinderAccesses = this.page.getByText('Accesses', { exact: true })
   }
 
   async goto() {
