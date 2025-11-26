@@ -103,7 +103,7 @@ export const KeyInformationTab = () => {
           {keyEditMode ? (
             <KeyEditForm register={register} errors={errors} touchedFields={touchedFields} />
           ) : (
-            <Heading fontSize="lg" mb={2}>
+            <Heading fontSize="lg" mb={2} data-testid="key-edit-name-field">
               {data?.name}
             </Heading>
           )}
@@ -152,6 +152,7 @@ export const KeyInformationTab = () => {
                     onClick={handleSubmit(data => handleEditKey(data))}
                     disabled={!isDirty}
                     loading={editKeyPending}
+                    data-testid="save-key-button"
                   >
                     {t('save')}
                   </Button>
@@ -172,6 +173,7 @@ export const KeyInformationTab = () => {
                     px={5}
                     onClick={() => setKeyEditMode(true)}
                     disabled={propertyManageByTenant}
+                    data-testid="edit-key-button"
                   >
                     <EditIcon color="transparent" /> {t('edit')}
                   </Button>
