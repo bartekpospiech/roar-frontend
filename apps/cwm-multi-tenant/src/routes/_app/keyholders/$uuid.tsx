@@ -9,10 +9,10 @@ import { KeyholderDetailsTabs } from '@/components'
 
 const KeyHolder = () => {
   const { uuid } = useParams({ from: '/_app/keyholders/$uuid' })
-  const { data } = useSuspenseQuery(singleKeyholderQuery(uuid))
+  const {
+    data: { identifier, firstName, surname },
+  } = useSuspenseQuery(singleKeyholderQuery(uuid))
   const { t } = useTranslation()
-
-  const { identifier, firstName, lastName } = data
 
   return (
     <Container p={4}>
@@ -24,7 +24,7 @@ const KeyHolder = () => {
         ]}
       />
       <Heading as="h1" fontSize="xl" mt={4}>
-        {identifier} - {firstName} {lastName}
+        {identifier} - {firstName} {surname}
       </Heading>
       <KeyholderDetailsTabs />
     </Container>

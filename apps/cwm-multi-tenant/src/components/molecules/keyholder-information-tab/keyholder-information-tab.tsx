@@ -16,24 +16,25 @@ export const KeyholderInformationTab = () => {
   const { data } = useSuspenseQuery(singleKeyholderQuery(uuid))
 
   const markAsDeletedEnabled = !!systemSettings?.administrationSettings?.permanentlyDeleteKeyHoldersEnabled
+  const deactivateAndDeleteDisabled = data.hasKeys || data.source === 'LDAP' || data.connectPlusStatus === 'ACTIVE'
 
-  const isDeactivateDisabled = data.hasKeys || data.ldapEmployee || data.connectPlusUser
-  const deactivateDisabledMessage = data.ldapEmployee
-    ? t('cannot_deactivate_ldap_employee')
-    : data.hasKeys
-      ? t('cannot_deactivate_employee_with_keys')
-      : data.connectPlusUser
-        ? t('cannot_deactivate_connect_plus_employee')
-        : ''
+  const deactivateDisabledMessage =
+    data.source === 'LDAP'
+      ? t('cannot_deactivate_ldap_employee')
+      : data.hasKeys
+        ? t('cannot_deactivate_employee_with_keys')
+        : data.connectPlusStatus === 'ACTIVE'
+          ? t('cannot_deactivate_connect_plus_employee')
+          : ''
 
-  const isDeleteDisabled = data.hasKeys || data.ldapEmployee || data.connectPlusUser
-  const deleteDisabledMessage = data.ldapEmployee
-    ? t('cannot_delete_ldap_employee')
-    : data.hasKeys
-      ? t('cannot_delete_employee_with_keys')
-      : data.connectPlusUser
-        ? t('cannot_delete_connect_plus_employee')
-        : ''
+  const deleteDisabledMessage =
+    data.source === 'LDAP'
+      ? t('cannot_delete_ldap_employee')
+      : data.hasKeys
+        ? t('cannot_delete_employee_with_keys')
+        : data.connectPlusStatus === 'ACTIVE'
+          ? t('cannot_delete_connect_plus_employee')
+          : ''
 
   return (
     <Stack direction="row" gap={6} w="full" my={6} alignItems="stretch">
@@ -65,7 +66,7 @@ export const KeyholderInformationTab = () => {
           zIndex={1}
         >
           <Heading fontSize="lg" mb={2}>
-            {data.firstName} {data.lastName}
+            {data.firstName} {data.surname}
           </Heading>
           <Text fontSize="lg" mb={4}>
             {data.identifier}
@@ -78,14 +79,14 @@ export const KeyholderInformationTab = () => {
             </ProtectedComponent>
             <ProtectedComponent requiredPermissions={['KEY_HOLDER_DEACTIVATION', PermissionLevel.FULL]}>
               {markAsDeletedEnabled && (
-                <Tooltip content={deactivateDisabledMessage} placement="bottom" disabled={!isDeactivateDisabled}>
-                  <Button size="md" mb={4} fontWeight={400} variant="outline" disabled={isDeactivateDisabled}>
+                <Tooltip content={deactivateDisabledMessage} placement="bottom" disabled={!deactivateAndDeleteDisabled}>
+                  <Button size="md" mb={4} fontWeight={400} variant="outline" disabled={deactivateAndDeleteDisabled}>
                     {t('deactivate')}
                   </Button>
                 </Tooltip>
               )}
             </ProtectedComponent>
-            <Tooltip content={deleteDisabledMessage} placement="bottom" disabled={!isDeleteDisabled}>
+            <Tooltip content={deleteDisabledMessage} placement="bottom" disabled={!deactivateAndDeleteDisabled}>
               <Button
                 size="md"
                 mb={4}
@@ -99,7 +100,7 @@ export const KeyholderInformationTab = () => {
                   backgroundColor: 'red.100',
                 }}
                 backgroundColor="red.100"
-                disabled={isDeleteDisabled}
+                disabled={deactivateAndDeleteDisabled}
               >
                 {t('delete')}
               </Button>
@@ -162,20 +163,20 @@ export const KeyholderInformationTab = () => {
             <Heading fontSize="sm" mb={2}>
               {t('street')}
             </Heading>
-            <Text mb={4} wordBreak="break-all" overflowWrap="break-word" {...noPropertyTextStyle(data.street)}>
-              {data.street || t('no_street')}
+            <Text mb={4} wordBreak="break-all" overflowWrap="break-word" {...noPropertyTextStyle(data.address.street)}>
+              {data.address.street || t('no_street')}
             </Text>
             <Heading fontSize="sm" mb={2}>
               {t('postcode')}
             </Heading>
-            <Text mb={4} wordBreak="break-all" overflowWrap="break-word" {...noPropertyTextStyle(data.zipCode)}>
-              {data.zipCode || t('no_postcode')}
+            <Text mb={4} wordBreak="break-all" overflowWrap="break-word" {...noPropertyTextStyle(data.address.zipCode)}>
+              {data.address.zipCode || t('no_postcode')}
             </Text>
             <Heading fontSize="sm" mb={2}>
               {t('city')}
             </Heading>
-            <Text mb={4} wordBreak="break-all" overflowWrap="break-word" {...noPropertyTextStyle(data.city)}>
-              {data.city || t('no_city')}
+            <Text mb={4} wordBreak="break-all" overflowWrap="break-word" {...noPropertyTextStyle(data.address.city)}>
+              {data.address.city || t('no_city')}
             </Text>
           </Flex>
         </Stack>

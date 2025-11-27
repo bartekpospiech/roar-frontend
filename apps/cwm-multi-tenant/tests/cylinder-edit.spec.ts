@@ -186,7 +186,7 @@ test.describe('Unsaved changes dialog', () => {
   test('Navigating away from modified form results in a warning dialog', async ({ cylinderDetails }) => {
     await cylinderDetails.gotoCylinderEdit()
     await cylinderDetails.fillEditInputs({ name: 'New cylinder name' })
-    await cylinderDetails.cylinderList.click()
+    await cylinderDetails.cylinderAccesses.click()
     await testUnsavedChangesDialogVisible(cylinderDetails)
   })
 

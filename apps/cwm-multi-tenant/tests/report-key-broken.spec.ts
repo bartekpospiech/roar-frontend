@@ -8,11 +8,11 @@ import {
   systemSessionMock,
 } from '@roar/mocks'
 
-import { ReportKey } from './pom/key-details'
+import { KeyDetails } from './pom/key-details'
 
-const test = base.extend<{ reportKey: ReportKey }>({
+const test = base.extend<{ reportKey: KeyDetails }>({
   reportKey: async ({ page }, use) => {
-    use(new ReportKey(page))
+    use(new KeyDetails(page))
   },
 })
 
@@ -27,7 +27,7 @@ test.afterEach(async ({ context }) => {
   await context.clearCookies()
 })
 
-const testReportBrokenDialog = async (reportKey: ReportKey) => {
+const testReportBrokenDialog = async (reportKey: KeyDetails) => {
   await reportKey.goto()
   await expect(reportKey.button).toBeVisible()
   await reportKey.button.click()
@@ -69,7 +69,7 @@ test("'Report broken' dialog is closed without changes", async ({ reportKey }) =
 })
 
 test.describe("'Report key' button does not contain 'Broken' option", () => {
-  const testBrokenOptionNotVisible = async (reportKey: ReportKey) => {
+  const testBrokenOptionNotVisible = async (reportKey: KeyDetails) => {
     await reportKey.goto()
     await reportKey.button.click()
     await expect(reportKey.brokenOption).not.toBeVisible()

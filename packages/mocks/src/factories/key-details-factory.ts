@@ -65,6 +65,11 @@ class KeyDetailsFactory extends Factory<object> {
       status: 'LOST',
     })
   }
+  name(name: string) {
+    return this.params({
+      name,
+    })
+  }
 }
 
 export const keyDetailsFactory = KeyDetailsFactory.define(() => keyDetailsMock)
