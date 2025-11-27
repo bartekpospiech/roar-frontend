@@ -4,7 +4,6 @@ import { CylinderColumn, KeyColumn, KeyholderColumn, PropertyColumn } from './ta
 export const propertySearchOptions = (t: (typeof i18n)['t']) => [
   { id: crypto.randomUUID(), label: t('property_search_form.identifier'), value: PropertyColumn.IDENTIFIER },
   { id: crypto.randomUUID(), label: t('property_search_form.name'), value: PropertyColumn.NAME },
-  { id: crypto.randomUUID(), label: t('property_search_form.city'), value: PropertyColumn.CITY },
   { id: crypto.randomUUID(), label: t('property_search_form.location'), value: PropertyColumn.LOCATION },
   { id: crypto.randomUUID(), label: t('property_search_form.street'), value: PropertyColumn.STREET },
   { id: crypto.randomUUID(), label: t('property_search_form.zip_code'), value: PropertyColumn.ZIP_CODE },

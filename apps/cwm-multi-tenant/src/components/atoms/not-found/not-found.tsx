@@ -13,7 +13,7 @@ export const NotFound = ({ title = 'not_found', description }: NotFoundProps) =>
   return (
     <Center>
       <Stack pt={10}>
-        <Image src={`/${basePath}/not_found.png`} alt={t('not_found')} />
+        <Image src={`/${basePath}/assets/no_results.svg`} alt={t('not_found')} />
         <Heading size="md" textAlign="center">
           {t(title)}
         </Heading>
