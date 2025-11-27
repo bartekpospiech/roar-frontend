@@ -1,6 +1,6 @@
 import { keyholderTableTransform, TableState } from '@roar/utils'
 import { keyholderListUrl, keyholderUrl } from '../constants'
-import { KeyholderMockResponse, Methods, SearchKeyHolderResponse } from '../types'
+import { KeyHolderDetails, Methods, SearchKeyHolderResponse } from '../types'
 import { request } from '../utils'
 
 type KeyholderResponse = SearchKeyHolderResponse & {
@@ -9,8 +9,8 @@ type KeyholderResponse = SearchKeyHolderResponse & {
   }
 }
 
-export const fetchKeyholder = async ({ uuid }: { uuid: string }): Promise<KeyholderMockResponse> =>
-  await request<unknown, KeyholderMockResponse>({
+export const fetchKeyholder = async ({ uuid }: { uuid: string }): Promise<KeyHolderDetails> =>
+  await request<unknown, KeyHolderDetails>({
     method: Methods.get,
     url: keyholderUrl({ uuid }),
     withCredentials: true,

@@ -15,32 +15,32 @@ export interface Address {
    * @minLength 0
    * @maxLength 100
    */
-  city?: string
+  city?: string | null
   /**
    * @minLength 0
    * @maxLength 100
    */
-  country?: string
+  country?: string | null
   /**
    * @minLength 0
    * @maxLength 100
    */
-  region?: string
+  region?: string | null
   /**
    * @minLength 0
    * @maxLength 100
    */
-  state?: string
+  state?: string | null
   /**
    * @minLength 0
    * @maxLength 100
    */
-  street?: string
+  street?: string | null
   /**
    * @minLength 0
    * @maxLength 100
    */
-  zipCode?: string
+  zipCode?: string | null
 }
 
 export interface AdministratorSession {
@@ -101,6 +101,8 @@ export interface CKeyDetails {
   firmwareVersion: string
   group: KeyGroup
   handedOutTo: EmployeeKeyHolder
+  /** Indicates whether all required conditions are met for this key to be used for login. */
+  loginAllowed?: boolean
   /**
    * @minLength 0
    * @maxLength 255
@@ -637,6 +639,93 @@ export interface KeyHolder {
   type?: KeyHolderType
 }
 
+/** @example {"uuid":"ac6df71d-cce2-4c55-895b-cb91bc2e6db1","source":"CWM","type":"EMPLOYEE","status":"ACTIVE","connectPlusStatus":"INACTIVE","hasKeys":true,"identifier":"jankowalski","firstName":"Jan","surname":"Kowalski","title":"Mr.","domain":{"uuid":"ac6df711-ace2-4c55-895b-cb91bbbe6db1","name":"Employees Domain"},"address":{"street":"Aleja Słowackiego","zipCode":"11-111","city":"Kraków","region":"Powiat Krakowski","state":"Małopolska","country":"Poland"},"email":"jan.kowalski@example.com","phone":48123456789,"mobilePhone":48987654321,"language":"Polish","company":"Sample Company","department":"Electrical Infrastructure Department","job":"Receptionist","companyAddress":"Aleja Słowackiego","location":"Aleja Mickiewicza","otherInformation":"Some text"} */
+export interface KeyHolderDetails {
+  address: Address
+  /**
+   * @minLength 0
+   * @maxLength 100
+   */
+  company: string | null
+  /**
+   * @minLength 0
+   * @maxLength 100
+   */
+  companyAddress: string | null
+  connectPlusStatus: 'ACTIVE' | 'INACTIVE' | 'EMAIL_NOT_UNIQUE'
+  /**
+   * @minLength 0
+   * @maxLength 100
+   */
+  department: string | null
+  domain: Domain
+  /**
+   * @format email
+   * @minLength 0
+   * @maxLength 100
+   */
+  email: string | null
+  /**
+   * @minLength 1
+   * @maxLength 49
+   */
+  firstName: string
+  hasKeys: boolean
+  /**
+   * @minLength 1
+   * @maxLength 256
+   */
+  identifier: string
+  /**
+   * @minLength 0
+   * @maxLength 100
+   */
+  job: string | null
+  /**
+   * @minLength 0
+   * @maxLength 100
+   */
+  language: string | null
+  /**
+   * @minLength 0
+   * @maxLength 100
+   */
+  location: string | null
+  /**
+   * @minLength 0
+   * @maxLength 100
+   */
+  mobilePhone: string | null
+  /**
+   * @minLength 0
+   * @maxLength 100
+   */
+  otherInformation: string | null
+  /**
+   * @minLength 0
+   * @maxLength 100
+   */
+  phone: string | null
+  source: 'CWM' | 'LDAP'
+  status: KeyHolderStatus
+  /**
+   * @minLength 1
+   * @maxLength 49
+   */
+  surname: string
+  /**
+   * @minLength 0
+   * @maxLength 100
+   */
+  title: string | null
+  type: KeyHolderType
+  /**
+   * @minLength 36
+   * @maxLength 36
+   */
+  uuid: string
+}
+
 export interface KeyHolderKey {
   /** @default false */
   bluetoothSupported: boolean
@@ -704,23 +793,24 @@ export interface KeyHolderNotificationSettings {
 }
 
 export interface KeyHolderResult {
-  address: SimpleAddress
+  address?: Address
   /**
    * @minLength 0
    * @maxLength 100
    */
-  company: string
+  company?: string
   /**
    * @minLength 0
    * @maxLength 100
    */
-  department: string
+  department?: string
+  domain: Domain
   /**
    * @format email
    * @minLength 0
    * @maxLength 100
    */
-  email: string
+  email?: string
   /**
    * @minLength 1
    * @maxLength 49
@@ -735,22 +825,22 @@ export interface KeyHolderResult {
    * Latest date and time of interaction key holder's key with a remote PD
    * @format date-time
    */
-  lastRemoteUpdateDateTime: string
+  lastRemoteUpdateDateTime?: string
   /**
    * @minLength 0
    * @maxLength 100
    */
-  location: string
+  location?: string
   /**
    * @minLength 0
    * @maxLength 100
    */
-  mobilePhone: string
+  mobilePhone?: string
   /**
    * @minLength 0
    * @maxLength 100
    */
-  phone: string
+  phone?: string
   status: KeyHolderStatus
   /**
    * @minLength 1
@@ -906,12 +996,30 @@ export interface KeyRevalidation {
   timeIntervalInMinutes: number
 }
 
+/** If revalidation is not included in the request, revalidation will be disabled. */
+export interface KeyRevalidationRequest {
+  /** @example true */
+  oneTimeUpdate: boolean
+  /**
+   * Must be at least 5 minutes and no more than 730 days.
+   * @min 5
+   * @max 1051200
+   * @example 15
+   */
+  timeIntervalInMinutes: number
+}
+
 /**
  * Available for quartz and dynamic keys. Schedule with empty timeIntervals list means that the schedule for this key is never valid. No schedule property means that the key does not support schedule feature (i.e. it may be mechanical key or C-Key).
  * @example {"alwaysActiveSchedule":false,"timeIntervals":[{"timeInterval":"R/-W-5T01:39/T16:39"},{"timeInterval":"R/-W-3-5T08:20/T16:40"},{"timeInterval":"R/-W-7-5T01:28/T14:48","cylinderPlugUuid":"aea13eef-e1e3-45c3-bacb-2170842ed973"},{"timeInterval":"R/-W-2-6T00:00/T23:59","cylinderPlugUuid":"ac6df71d-cce2-4c55-895b-cb91bc2e6db3"}]}
  */
 export interface KeySchedule {
   alwaysActiveSchedule: boolean
+  timeIntervals: TimeInterval[]
+}
+
+/** Must be set for quartz and dynamic keys. Should not be set for normal keys. For the SEVEN_PERIODS schedule type, each time period must fall within a single day of the week. If a day does not have a time period defined for this schedule type, the schedule is considered never valid for that day. */
+export interface KeyScheduleRequest {
   timeIntervals: TimeInterval[]
 }
 
@@ -939,8 +1047,6 @@ export interface KeyValidity {
    * @format date-time
    */
   endDateTime?: string
-  /** No revalidation in response means that revalidation is disabled for the key. */
-  revalidation?: KeyRevalidation
   /**
    * The date and time in UTC. Only applies to DATES validity type.
    * @format date-time
@@ -948,6 +1054,11 @@ export interface KeyValidity {
   startDateTime?: string
   /** @example "DATES" */
   validityType: 'ALWAYS' | 'DATES' | 'NEVER'
+}
+
+export type KeyValidityResponse = KeyValidity & {
+  /** No revalidation in response means that revalidation is disabled for the key. */
+  revalidation?: KeyRevalidation
 }
 
 /** @example {"status":"SUCCESS","key1":{"status":"SUCCESS","uuid":"0abcdef0-9563-4a25-9026-f9ffeefc0170","marking":"1.3.31","name":"Master CKey","type":"MASTER_CKEY","bluetoothSupported":"false"},"key2":{"status":"SUCCESS","uuid":"abcdef01-9563-4a25-9026-f9ffeefc0170","marking":"1.3.31","type":"DYNAMIC","bluetoothSupported":"true"}} */
@@ -1891,16 +2002,41 @@ export interface TimeInterval {
   timeInterval: string
 }
 
-/** @example {"validity":{"validityType":"DATES","startDateTime":"2059-12-30T23:54:00.000Z","endDateTime":"2060-01-01T00:00:00.000Z","revalidation":{"timeIntervalInMinutes":10080,"expirationDateTime":"2024-12-30T23:54:00.000Z","oneTimeUpdate":"CONSUMED"}},"schedule":{"timeIntervals":[{"timeInterval":"R/-W-1-5T02:03/T20:34"},{"timeInterval":"R/-W-7-3T11:06/T23:40","cylinderPlugUuid":"9f32191b-7172-497c-b10b-79de14d1f1e2"}]},"pendingValidity":{"validityType":"ALWAYS"},"pendingSchedule":{"timeIntervals":[{"timeInterval":"R/-W-1-6T02:03/T20:34"},{"timeInterval":"R/-W-7-3T22:06/T23:40","cylinderPlugUuid":"9f32191b-7172-497c-b10b-79de14d1f1e2"}]}} */
+/** @example {"validity":{"validityType":"DATES","startDateTime":"2059-12-30T23:54:00.000Z","endDateTime":"2060-01-01T00:00:00.000Z","revalidation":{"timeIntervalInMinutes":10080,"expirationDateTime":"2024-12-30T23:54:00.000Z","oneTimeUpdate":"CONSUMED"}},"schedule":{"scheduleType":"CUSTOM_PERIODS","timeIntervals":[{"timeInterval":"R/-W-1-5T02:03/T20:34"},{"timeInterval":"R/-W-7-3T11:06/T23:40","cylinderPlugUuid":"9f32191b-7172-497c-b10b-79de14d1f1e2"}]},"pendingValidity":{"validityType":"ALWAYS"},"pendingSchedule":{"timeIntervals":[{"timeInterval":"R/-W-1-6T02:03/T20:34"},{"timeInterval":"R/-W-7-3T22:06/T23:40","cylinderPlugUuid":"9f32191b-7172-497c-b10b-79de14d1f1e2"}]}} */
 export interface TimeSettings {
   /** Available for quartz and dynamic keys. Schedule with empty timeIntervals list means that the schedule for this key is never valid. No schedule property means that the key does not support schedule feature (i.e. it may be mechanical key or C-Key). */
   pendingSchedule?: KeySchedule
-  /** Available for Normal, Quartz and Dynamic keys. No validity means that the key does not support this feature (i.e. it may be mechanical key or C-key). */
-  pendingValidity?: KeyValidity
-  /** Available for quartz and dynamic keys. Schedule with empty timeIntervals list means that the schedule for this key is never valid. No schedule property means that the key does not support schedule feature (i.e. it may be mechanical key or C-Key). */
-  schedule?: KeySchedule
-  /** Available for Normal, Quartz and Dynamic keys. No validity means that the key does not support this feature (i.e. it may be mechanical key or C-key). */
-  validity?: KeyValidity
+  pendingValidity?: KeyValidityResponse
+  schedule?: KeySchedule & {
+    /**
+     * Schedule type depends on the key generation and firmware version and could not be changed.
+     * SEVEN_PERIODS - Schedule with one time period for each day of the week.
+     *   No time periods may be added or removed but can be edited.
+     *   No time period for day with this scheduleType means that schedule is never valid for that day.
+     *   Cylinder specific time periods are not supported by this schedule type.
+     * CUSTOM_PERIODS - Schedule with time periods that may be added or removed as needed.
+     *   Time period may start and end on different day of the week.
+     */
+    scheduleType: 'SEVEN_PERIODS' | 'CUSTOM_PERIODS'
+  }
+  validity?: KeyValidityResponse
+}
+
+export interface TimeSettingsRequest {
+  /** Must be set for quartz and dynamic keys. Should not be set for normal keys. For the SEVEN_PERIODS schedule type, each time period must fall within a single day of the week. If a day does not have a time period defined for this schedule type, the schedule is considered never valid for that day. */
+  schedule?: KeyScheduleRequest
+  /**
+   * The fields 'startDateTime' and 'endDateTime' can only be specified when 'validityType' is set to DATES.
+   * The key must be a quartz or dynamic to set 'validityType' to DATES.
+   * The field revalidation can only be specified when:
+   * * validityType is set to DATES or ALWAYS
+   * * key is a quartz key
+   * * system has the REVALIDATION licensed feature.
+   */
+  validity: KeyValidity & {
+    /** If revalidation is not included in the request, revalidation will be disabled. */
+    revalidation?: KeyRevalidationRequest
+  }
 }
 
 /** Notification indicating that the system will enter maintenance mode on the date specified by the parameter. */

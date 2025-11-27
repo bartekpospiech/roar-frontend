@@ -62,6 +62,6 @@ export const localPdExtendedInfoUrl = () =>
   `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/local-pd/key2-extended-info`
 
 export const keyholderUrl = ({ uuid }: { uuid: string }) =>
-  `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/keyholder/${uuid}`
+  `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/key-holder/${uuid}`
 export const keyholderListUrl = () =>
   `administrator/operating-company/${aaCompanyCode()}/system/${mksName()}/key-holder/search`

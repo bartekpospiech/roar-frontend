@@ -437,6 +437,214 @@ paths:
         - OpenId:
             - EMPLOYEE:FULL # For create employee
             - VISITOR:FULL # For create visitor
+  /administrator/operating-company/{operating_company_code}/system/{system_name}/key-holder/{key_holder_id}:
+    get:
+      tags:
+        - key-holder
+      summary: Get details information about the Key Holder (either Employee or Visitor)
+      description:
+        Get Key Holder details returns information about an Employee or Visitor identified by the provided uuid path parameter.
+        The logged-in user can request details for Employees or Visitors that belong to Domains authorised for that user.
+        In multi-tenant systems, only Employee information can be returned. Requests for Visitor or Property details will result in an error response.
+      operationId: administrator.getKeyHolderDetails
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/KeyHolderIdentifier'
+      responses:
+        200:
+          description: Successful operation.
+          content:
+            'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json':
+              schema:
+                $ref: '#/components/schemas/KeyHolderDetails'
+              examples:
+                Get Employee with minimal set of fields:
+                  value:
+                    uuid: ac6df71d-cce2-4c55-895b-cb91bc2e6db1
+                    source: CWM
+                    type: EMPLOYEE
+                    status: ACTIVE
+                    connectPlusStatus: INACTIVE
+                    hasKeys: true
+                    identifier: 202305011700:11
+                    firstName: Jan
+                    surname: Kowalski
+                    title: null
+                    address:
+                      street: null
+                      zipCode: null
+                      city: null
+                      region: null
+                      state: null
+                      country: null
+                    domain:
+                      uuid: ac6df711-ace2-4c55-895b-cb91bbbe6db1
+                      name: Employees Domain
+                    email: null
+                    phone: null
+                    mobilePhone: null
+                    company: null
+                    department: null
+                    job: null
+                    language: null
+                    companyAddress: null
+                    location: null
+                    otherInformation: null
+                Get Visitor with minimal set of fields:
+                  value:
+                    uuid: ac6df71d-cce2-4c55-895b-cb91bc2e6db1
+                    source: CWM
+                    type: VISITOR
+                    status: ACTIVE
+                    connectPlusStatus: INACTIVE
+                    hasKeys: true
+                    identifier: 202305011700:11
+                    firstName: Jan
+                    surname: Kowalski
+                    title: null
+                    address:
+                      street: null
+                      zipCode: null
+                      city: null
+                      region: null
+                      state: null
+                      country: null
+                    domain:
+                      uuid: ac6df711-ace2-4c55-895b-cb91bbbe6db1
+                      name: Visitors Domain
+                    email: null
+                    phone: null
+                    mobilePhone: null
+                    language: null
+                    company: null
+                    department: null
+                    job: null
+                    companyAddress: null
+                    location: null
+                    otherInformation: null
+                Get Employee that is marked as deleted:
+                  value:
+                    uuid: ac6df71d-cce2-4c55-895b-cb91bc2e6db1
+                    source: CWM
+                    type: EMPLOYEE
+                    status: MARKED_AS_DELETED
+                    connectPlusStatus: INACTIVE
+                    hasKeys: false
+                    identifier: 202305011700:11
+                    firstName: Jan
+                    surname: Kowalski
+                    title: null
+                    address:
+                      street: null
+                      zipCode: null
+                      city: null
+                      region: null
+                      state: null
+                      country: null
+                    domain:
+                      uuid: ac6df711-ace2-4c55-895b-cb91bbbe6db1
+                      name: Employees Domain
+                    email: null
+                    phone: null
+                    mobilePhone: null
+                    language: null
+                    company: null
+                    department: null
+                    job: null
+                    companyAddress: null
+                    location: null
+                    otherInformation: null
+                Get Employee with all fields:
+                  value:
+                    uuid: ac6df71d-cce2-4c55-895b-cb91bc2e6db1
+                    source: CWM
+                    type: EMPLOYEE
+                    status: ACTIVE
+                    connectPlusStatus: ACTIVE
+                    hasKeys: true
+                    identifier: jankowalski
+                    firstName: Jan
+                    surname: Kowalski
+                    title: Mr.
+                    address:
+                      street: Aleja Słowackiego
+                      zipCode: 11-111
+                      city: Kraków
+                      region: Powiat Krakowski
+                      state: Małopolska
+                      country: Poland
+                    domain:
+                      uuid: ac6df711-ace2-4c55-895b-cb91bbbe6db1
+                      name: Employees Domain
+                    email: jan.kowalski@example.com
+                    phone: '+48123456789'
+                    mobilePhone: '+48987654321'
+                    language: Polish
+                    company: Sample Company
+                    department: Electrical Infrastructure Department
+                    job: Receptionist
+                    companyAddress: Aleja Słowackiego
+                    location: Aleja Mickiewicza
+                    otherInformation: Some text
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          description: Master Key System not found
+            or the logged user is not authorised to Domain from which he wants to perform operation
+            or the Key Holder does not exist
+            or the Key Holder is deactivated and information cannot be returned
+            or not sufficient permissions to perform this operation
+            or performing this operation on Property in multi-tenant MKS.
+        406:
+          $ref: '#/components/responses/406'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - MutualTLS: []
+        - OpenId:
+            - EMPLOYEE:VIEW
+            - VISITOR:VIEW
+    delete:
+      tags:
+        - key-holder
+      summary: ⚠️ This endpoint is not implemented. Deletes the Visitor
+      description: Deletes the Visitor with given as path parameter uuid.
+        The logged user can delete Visitor that belong to Domains that are authorised Domains for the user.
+      operationId: administrator.deleteVisitor
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - name: visitor_id
+          in: path
+          description: Unique identifier of Visitor
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        204:
+          description: Successful operation.
+        400:
+          $ref: '#/components/responses/400'
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          $ref: '#/components/responses/404'
+        409:
+          description: Visitor cannot be deleted because he has key(s) handed out to him.
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - MutualTLS: []
+        - OpenId:
+            - VISITOR:FULL
 
   /administrator/operating-company/{operating_company_code}/system/{system_name}/property/{property_id}/tenant:
     post:
@@ -475,6 +683,7 @@ paths:
         default:
           $ref: '#/components/responses/GeneralError'
       security:
+        - MutualTLS: []
         - OpenId:
             - VISITOR:FULL
 
@@ -695,6 +904,9 @@ paths:
                         email: mail@mail.com
                         type: EMPLOYEE
                         status: ACTIVE
+                        domain:
+                          uuid: ac6df711-ace2-4c55-895b-cb91bbbe6db1
+                          name: Employees Domain
                         lastRemoteUpdateDateTime: '2024-12-30T23:54:00.000Z'
                 Deactivated Employee and Visitor:
                   value:
@@ -704,35 +916,20 @@ paths:
                         firstName: John
                         surname: Smith
                         company: Company 1
-                        department: Department 1
-                        location: Location 1
-                        address:
-                          street: street 1
-                          zipCode: 30-256
-                          city: Cracow
-                        phone: '123456789'
-                        mobilePhone: '987654321'
-                        email: mail@mail.com
                         type: EMPLOYEE
                         status: DEACTIVATED
-                        lastRemoteUpdateDateTime: '2024-12-30T23:54:00.000Z'
+                        domain:
+                          uuid: ac6df711-ace2-4c55-895b-cb91bbbe6db1
+                          name: Employees Domain
                       - uuid: 88f36c13-9a16-4b51-baf3-e367a914f9bc
                         identifier: 1.2.5457
                         firstName: Joe
                         surname: Doe
-                        company: Company 1
-                        department: Department 1
-                        location: Location 1
-                        address:
-                          street: street 1
-                          zipCode: 30-256
-                          city: Cracow
-                        phone: '113456789'
-                        mobilePhone: '987654311'
-                        email: mail@mail.com
                         type: VISITOR
                         status: DEACTIVATED
-                        lastRemoteUpdateDateTime: '2024-12-30T23:54:00.000Z'
+                        domain:
+                          uuid: ac6df711-ace2-4c55-895b-cb91bbbe6db1
+                          name: Employees Domain
         400:
           $ref: '#/components/responses/400'
         401:
@@ -985,6 +1182,7 @@ paths:
                       'firmwareVersion': '18.1.1',
                       'validityType': 'ALWAYS',
                       'blocked': false,
+                      'loginAllowed': true,
                       'bluetoothSupported': true,
                       'remoteProgrammingSupported': true,
                       'cylinderReprogrammingSupported': true,
@@ -1330,6 +1528,9 @@ paths:
       responses:
         200:
           description: Successful operation.
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
           content:
             'application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json':
               schema:
@@ -1342,6 +1543,7 @@ paths:
                       'schedule':
                         {
                           'alwaysActiveSchedule': false,
+                          'scheduleType': 'CUSTOM_PERIODS',
                           'timeIntervals': [{ 'timeInterval': 'R/-W-1-6T00:00/T23:59' }],
                         },
                     }
@@ -1357,6 +1559,7 @@ paths:
                       'schedule':
                         {
                           'alwaysActiveSchedule': false,
+                          'scheduleType': 'CUSTOM_PERIODS',
                           'timeIntervals': [{ 'timeInterval': 'R/-W-1-6T00:00/T23:59' }],
                         },
                     }
@@ -1367,6 +1570,7 @@ paths:
                       'schedule':
                         {
                           'alwaysActiveSchedule': false,
+                          'scheduleType': 'CUSTOM_PERIODS',
                           'timeIntervals': [{ 'timeInterval': 'R/-W-1-6T00:00/T23:59' }],
                         },
                     }
@@ -1381,6 +1585,7 @@ paths:
                       'schedule':
                         {
                           'alwaysActiveSchedule': false,
+                          'scheduleType': 'CUSTOM_PERIODS',
                           'timeIntervals': [{ 'timeInterval': 'R/-W-1-6T00:00/T23:59' }],
                         },
                     }
@@ -1400,6 +1605,7 @@ paths:
                       'schedule':
                         {
                           'alwaysActiveSchedule': false,
+                          'scheduleType': 'CUSTOM_PERIODS',
                           'timeIntervals': [{ 'timeInterval': 'R/-W-1-6T00:00/T23:59' }],
                         },
                     }
@@ -1410,6 +1616,7 @@ paths:
                       'schedule':
                         {
                           'alwaysActiveSchedule': false,
+                          'scheduleType': 'CUSTOM_PERIODS',
                           'timeIntervals': [{ 'timeInterval': 'R/-W-1-6T00:00/T23:59' }],
                         },
                     }
@@ -1425,6 +1632,7 @@ paths:
                       'schedule':
                         {
                           'alwaysActiveSchedule': false,
+                          'scheduleType': 'CUSTOM_PERIODS',
                           'timeIntervals': [{ 'timeInterval': 'R/-W-1-6T00:00/T23:59' }],
                         },
                     }
@@ -1442,6 +1650,7 @@ paths:
                       'schedule':
                         {
                           'alwaysActiveSchedule': false,
+                          'scheduleType': 'CUSTOM_PERIODS',
                           'timeIntervals': [{ 'timeInterval': 'R/-W-1-6T00:00/T23:59' }],
                         },
                     }
@@ -1452,6 +1661,7 @@ paths:
                       'schedule':
                         {
                           'alwaysActiveSchedule': false,
+                          'scheduleType': 'CUSTOM_PERIODS',
                           'timeIntervals': [{ 'timeInterval': 'R/-W-1-6T00:00/T23:59' }],
                         },
                     }
@@ -1464,7 +1674,8 @@ paths:
                           'startDateTime': '2024-08-29T12:19:00.000Z',
                           'endDateTime': '2026-08-29T12:19:00.000Z',
                         },
-                      'schedule': { 'alwaysActiveSchedule': false, 'timeIntervals': [] },
+                      'schedule':
+                        { 'alwaysActiveSchedule': false, 'scheduleType': 'CUSTOM_PERIODS', 'timeIntervals': [] },
                     }
                 A Key with no Schedules support:
                   value:
@@ -1483,6 +1694,7 @@ paths:
                       'schedule':
                         {
                           'alwaysActiveSchedule': true,
+                          'scheduleType': 'SEVEN_PERIODS',
                           'timeIntervals':
                             [
                               { 'timeInterval': 'R/-W-1T00:00/T23:59' },
@@ -1499,7 +1711,8 @@ paths:
                   value:
                     {
                       'validity': { 'validityType': 'ALWAYS' },
-                      'schedule': { 'alwaysActiveSchedule': true, 'timeIntervals': [] },
+                      'schedule':
+                        { 'scheduleType': 'CUSTOM_PERIODS', 'alwaysActiveSchedule': true, 'timeIntervals': [] },
                     }
                 A Key is active from Monday to Tuesday, at all times:
                   value:
@@ -1508,6 +1721,7 @@ paths:
                       'schedule':
                         {
                           'alwaysActiveSchedule': false,
+                          'scheduleType': 'CUSTOM_PERIODS',
                           'timeIntervals': [{ 'timeInterval': 'R/-W-1-2T00:00/T23:59' }],
                         },
                     }
@@ -1518,6 +1732,7 @@ paths:
                       'schedule':
                         {
                           'alwaysActiveSchedule': false,
+                          'scheduleType': 'CUSTOM_PERIODS',
                           'timeIntervals':
                             [
                               { 'timeInterval': 'R/-W-1T09:00/T17:00' },
@@ -1535,6 +1750,7 @@ paths:
                       'schedule':
                         {
                           'alwaysActiveSchedule': false,
+                          'scheduleType': 'CUSTOM_PERIODS',
                           'timeIntervals':
                             [
                               {
@@ -1551,6 +1767,7 @@ paths:
                       'schedule':
                         {
                           'alwaysActiveSchedule': false,
+                          'scheduleType': 'CUSTOM_PERIODS',
                           'timeIntervals':
                             [
                               { 'timeInterval': 'R/-W-7-6T00:00/T23:59' },
@@ -1565,6 +1782,8 @@ paths:
                   value:
                     {
                       'pendingValidity': { 'validityType': 'ALWAYS' },
+                      'schedule':
+                        { 'alwaysActiveSchedule': false, 'scheduleType': 'CUSTOM_PERIODS', 'timeIntervals': [] },
                       'pendingSchedule':
                         {
                           'alwaysActiveSchedule': false,
@@ -1597,6 +1816,69 @@ paths:
             - KEY_SCHEDULE:FULL
               KEY_VALIDITY:FULL
             - KEY_SCHEDULE:VIEW
+              KEY_VALIDITY:FULL
+    post:
+      tags:
+        - key
+      summary: Edit validity and schedule
+      description: |
+        Allows to edit time settings for specific key including validity and schedule.  
+        Time settings can only be edited for a key that:
+        - is not mechanical
+        - support remote updates
+        - is not managed by the tenant  
+
+        If there are any pending validity or schedule update jobs, those jobs will be canceled, and a new job will be created based on the provided data.
+        If there are no changes in the validity or schedule section, no job for this feature will be created.
+        Use the `force-update=true` query parameter to create jobs even when there are no changes in time-settings.
+      operationId: administrator.timeSettings.edit
+      parameters:
+        - $ref: '#/components/parameters/OperatingCompanyCode'
+        - $ref: '#/components/parameters/SystemName'
+        - $ref: '#/components/parameters/KeyIdentifier'
+        - $ref: '#/components/parameters/TimeSettingsForceUpdate'
+        - $ref: '#/components/parameters/IfMatchHeader'
+      requestBody:
+        content:
+          application/vnd.assaabloy.cliq-web-manager.administrator-0.1+json:
+            schema:
+              $ref: '#/components/schemas/TimeSettingsRequest'
+
+      responses:
+        201:
+          description: Successful operation. Time settings has been changed. Validity and/or schedule remote update jobs has been created.
+        204:
+          description: There were no changes to the validation or the schedule, and no job has been created.
+        401:
+          $ref: '#/components/responses/401'
+        404:
+          $ref: '#/components/responses/404_multiTenant'
+        406:
+          $ref: '#/components/responses/406'
+        412:
+          $ref: '#/components/responses/412'
+        415:
+          $ref: '#/components/responses/415'
+        422:
+          description: >
+            This error indicates that the request body contains invalid data. It may occur in the following cases:
+            -CWM.00.001
+            -CWM.00.002
+            -CWM.06.004
+          headers:
+            X-Error-Code:
+              $ref: '#/components/headers/X-Error-Code'
+            X-Error-Message:
+              $ref: '#/components/headers/X-Error-Message'
+        428:
+          $ref: '#/components/responses/428_if_match_header_missing'
+        503:
+          $ref: '#/components/responses/503'
+        default:
+          $ref: '#/components/responses/GeneralError'
+      security:
+        - OpenId:
+            - KEY_SCHEDULE:FULL
               KEY_VALIDITY:FULL
 
   /administrator/operating-company/{operating_company_code}/system/{system_name}/key/{key_id}/report-found:
@@ -2378,6 +2660,14 @@ components:
       schema:
         type: string
         enum: [ASC, DESC]
+    TimeSettingsForceUpdate:
+      name: force-update
+      in: query
+      description: Specify if validity and schedule jobs should be created even if there was no change to time settings.
+      required: false
+      schema:
+        type: boolean
+        default: false
     PropertyIdentifier:
       name: property_id
       in: path
@@ -3052,7 +3342,151 @@ components:
           maxLength: 99
         type:
           $ref: '#/components/schemas/KeyHolderType'
-
+    KeyHolderDetails:
+      type: object
+      properties:
+        uuid:
+          type: string
+          minLength: 36
+          maxLength: 36
+        source:
+          type: string
+          enum: [CWM, LDAP]
+        type:
+          $ref: '#/components/schemas/KeyHolderType'
+        status:
+          $ref: '#/components/schemas/KeyHolderStatus'
+        connectPlusStatus:
+          type: string
+          enum: [ACTIVE, INACTIVE, EMAIL_NOT_UNIQUE]
+        hasKeys:
+          type: boolean
+        identifier:
+          type: string
+          minLength: 1
+          maxLength: 256
+        firstName:
+          type: string
+          minLength: 1
+          maxLength: 49
+        surname:
+          type: string
+          minLength: 1
+          maxLength: 49
+        title:
+          type: string
+          minLength: 0
+          maxLength: 100
+          nullable: true
+        domain:
+          $ref: '#/components/schemas/Domain'
+        address:
+          $ref: '#/components/schemas/Address'
+        email:
+          type: string
+          format: email
+          minLength: 0
+          maxLength: 100
+          nullable: true
+        phone:
+          type: string
+          minLength: 0
+          maxLength: 100
+          nullable: true
+        mobilePhone:
+          type: string
+          minLength: 0
+          maxLength: 100
+          nullable: true
+        language:
+          type: string
+          minLength: 0
+          maxLength: 100
+          nullable: true
+        company:
+          type: string
+          minLength: 0
+          maxLength: 100
+          nullable: true
+        department:
+          type: string
+          minLength: 0
+          maxLength: 100
+          nullable: true
+        job:
+          type: string
+          minLength: 0
+          maxLength: 100
+          nullable: true
+        companyAddress:
+          type: string
+          minLength: 0
+          maxLength: 100
+          nullable: true
+        location:
+          type: string
+          minLength: 0
+          maxLength: 100
+          nullable: true
+        otherInformation:
+          type: string
+          minLength: 0
+          maxLength: 100
+          nullable: true
+      required:
+        - uuid
+        - source
+        - type
+        - status
+        - connectPlusStatus
+        - hasKeys
+        - identifier
+        - firstName
+        - surname
+        - title
+        - address
+        - domain
+        - email
+        - phone
+        - mobilePhone
+        - language
+        - company
+        - department
+        - job
+        - companyAddress
+        - location
+        - otherInformation
+      example:
+        uuid: ac6df71d-cce2-4c55-895b-cb91bc2e6db1
+        source: CWM
+        type: EMPLOYEE
+        status: ACTIVE
+        connectPlusStatus: INACTIVE
+        hasKeys: true
+        identifier: jankowalski
+        firstName: Jan
+        surname: Kowalski
+        title: Mr.
+        domain:
+          uuid: ac6df711-ace2-4c55-895b-cb91bbbe6db1
+          name: Employees Domain
+        address:
+          street: Aleja Słowackiego
+          zipCode: 11-111
+          city: Kraków
+          region: Powiat Krakowski
+          state: Małopolska
+          country: Poland
+        email: jan.kowalski@example.com
+        phone: +48123456789
+        mobilePhone: +48987654321
+        language: Polish
+        company: Sample Company
+        department: Electrical Infrastructure Department
+        job: Receptionist
+        companyAddress: Aleja Słowackiego
+        location: Aleja Mickiewicza
+        otherInformation: Some text
     EmployeeKeyHolder:
       type: object
       properties:
@@ -3068,7 +3502,6 @@ components:
       required:
         - uuid
         - displayName
-
     KeyResult:
       type: object
       properties:
@@ -4124,26 +4557,32 @@ components:
           type: string
           minLength: 0
           maxLength: 100
+          nullable: true
         zipCode:
           type: string
           minLength: 0
           maxLength: 100
+          nullable: true
         city:
           type: string
           minLength: 0
           maxLength: 100
+          nullable: true
         state:
           type: string
           minLength: 0
           maxLength: 100
+          nullable: true
         region:
           type: string
           minLength: 0
           maxLength: 100
+          nullable: true
         country:
           type: string
           minLength: 0
           maxLength: 100
+          nullable: true
     PropertyStatus:
       type: string
       enum:
@@ -4294,7 +4733,7 @@ components:
           minLength: 0
           maxLength: 100
         address:
-          $ref: '#/components/schemas/SimpleAddress'
+          $ref: '#/components/schemas/Address'
         phone:
           type: string
           minLength: 0
@@ -4312,6 +4751,8 @@ components:
           $ref: '#/components/schemas/KeyHolderStatus'
         type:
           $ref: '#/components/schemas/KeyHolderType'
+        domain:
+          $ref: '#/components/schemas/Domain'
         lastRemoteUpdateDateTime:
           type: string
           format: 'date-time'
@@ -4321,16 +4762,9 @@ components:
         - identifier
         - firstName
         - surname
-        - company
-        - department
-        - location
-        - address
-        - phone
-        - mobilePhone
-        - email
         - status
         - type
-        - lastRemoteUpdateDateTime
+        - domain
     AdministratorSession:
       type: object
       properties:
@@ -4481,11 +4915,28 @@ components:
       type: object
       properties:
         validity:
-          $ref: '#/components/schemas/KeyValidity'
+          $ref: '#/components/schemas/KeyValidityResponse'
         schedule:
-          $ref: '#/components/schemas/KeySchedule'
+          allOf:
+            - $ref: '#/components/schemas/KeySchedule'
+            - type: object
+              properties:
+                scheduleType:
+                  type: string
+                  enum: [SEVEN_PERIODS, CUSTOM_PERIODS]
+                  description: |
+                    Schedule type depends on the key generation and firmware version and could not be changed.
+                    SEVEN_PERIODS - Schedule with one time period for each day of the week. 
+                      No time periods may be added or removed but can be edited.
+                      No time period for day with this scheduleType means that schedule is never valid for that day.
+                      Cylinder specific time periods are not supported by this schedule type.  
+                    CUSTOM_PERIODS - Schedule with time periods that may be added or removed as needed. 
+                      Time period may start and end on different day of the week.
+              required:
+                - scheduleType
+
         pendingValidity:
-          $ref: '#/components/schemas/KeyValidity'
+          $ref: '#/components/schemas/KeyValidityResponse'
         pendingSchedule:
           $ref: '#/components/schemas/KeySchedule'
       example:
@@ -4504,6 +4955,7 @@ components:
             },
           'schedule':
             {
+              'scheduleType': 'CUSTOM_PERIODS',
               'timeIntervals':
                 [
                   { 'timeInterval': 'R/-W-1-5T02:03/T20:34' },
@@ -4527,6 +4979,28 @@ components:
             },
         }
 
+    TimeSettingsRequest:
+      type: object
+      properties:
+        validity:
+          description: |
+            The fields 'startDateTime' and 'endDateTime' can only be specified when 'validityType' is set to DATES.  
+            The key must be a quartz or dynamic to set 'validityType' to DATES.  
+            The field revalidation can only be specified when:
+            * validityType is set to DATES or ALWAYS
+            * key is a quartz key
+            * system has the REVALIDATION licensed feature.
+          allOf:
+            - $ref: '#/components/schemas/KeyValidity'
+            - type: object
+              properties:
+                revalidation:
+                  $ref: '#/components/schemas/KeyRevalidationRequest'
+        schedule:
+          $ref: '#/components/schemas/KeyScheduleRequest'
+      required:
+        - validity
+
     KeyValidity:
       type: object
       description: Available for Normal, Quartz and Dynamic keys. No validity means that the key does not support this
@@ -4544,10 +5018,16 @@ components:
           type: string
           format: 'date-time'
           description: The date and time in UTC. Only applies to DATES validity type. No endDateTime means that the key is valid without upper time limit.
-        revalidation:
-          $ref: '#/components/schemas/KeyRevalidation'
       required:
         - validityType
+
+    KeyValidityResponse:
+      allOf:
+        - $ref: '#/components/schemas/KeyValidity'
+        - type: object
+          properties:
+            revalidation:
+              $ref: '#/components/schemas/KeyRevalidation'
 
     KeyRevalidation:
       type: object
@@ -4568,6 +5048,24 @@ components:
           example: 'CONSUMED'
       required:
         - timeIntervalInMinutes
+
+    KeyRevalidationRequest:
+      type: object
+      description: If revalidation is not included in the request, revalidation will be disabled.
+      properties:
+        timeIntervalInMinutes:
+          description: Must be at least 5 minutes and no more than 730 days.
+          type: integer
+          minimum: 5
+          maximum: 1051200
+          example: 15
+        oneTimeUpdate:
+          type: boolean
+          description:
+          example: true
+      required:
+        - timeIntervalInMinutes
+        - oneTimeUpdate
 
     KeySchedule:
       type: object
@@ -4595,6 +5093,19 @@ components:
               { 'timeInterval': 'R/-W-2-6T00:00/T23:59', 'cylinderPlugUuid': 'ac6df71d-cce2-4c55-895b-cb91bc2e6db3' },
             ],
         }
+
+    KeyScheduleRequest:
+      type: object
+      description: Must be set for quartz and dynamic keys. Should not be set for normal keys.
+        For the SEVEN_PERIODS schedule type, each time period must fall within a single day of the week.
+        If a day does not have a time period defined for this schedule type, the schedule is considered never valid for that day.
+      properties:
+        timeIntervals:
+          type: array
+          items:
+            $ref: '#/components/schemas/TimeInterval'
+      required:
+        - timeIntervals
 
     TimeInterval:
       type: object
@@ -4752,6 +5263,9 @@ components:
           enum: [ALWAYS, NEVER]
         blocked:
           type: boolean
+        loginAllowed:
+          type: boolean
+          description: Indicates whether all required conditions are met for this key to be used for login.
         bluetoothSupported:
           type: boolean
         remoteProgrammingSupported:
