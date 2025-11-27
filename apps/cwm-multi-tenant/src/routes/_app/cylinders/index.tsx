@@ -48,6 +48,8 @@ const CylinderList = () => {
     { defaultSortBy: CylinderColumn.MARKING }
   )
 
+  const filtersCount = filter.reduce((count, { values }) => count + values.length, 0)
+
   const searchFormOptions = cylinderSearchOptions(t)
   const filterOptions = cylinderFilterOptions(t)
 
@@ -64,6 +66,7 @@ const CylinderList = () => {
             onFilterClick={onOpen}
             onSearchChange={setSearch}
             activeSearch={search}
+            activeFiltersCount={filtersCount}
           />
           <Box mt={4}>
             {data?.cylinders.length === 0 ? (
