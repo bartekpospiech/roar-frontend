@@ -1,9 +1,7 @@
 import { exitAuthenticated, logout } from '@roar/api'
 import { createFileRoute } from '@tanstack/react-router'
 
-const LogoutPage = () => {
-  return <></>
-}
+const LogoutPage = () => <></>
 
 export const Route = createFileRoute('/logout')({
   component: LogoutPage,
