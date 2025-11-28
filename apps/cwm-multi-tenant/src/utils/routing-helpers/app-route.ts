@@ -1,6 +1,7 @@
 export const AppRoute = {
   AUTH: {
     LOGIN: '/',
+    LOGOUT: '/logout',
   },
   CYLINDERS: {
     CYLINDER_LIST: '/cylinders',
