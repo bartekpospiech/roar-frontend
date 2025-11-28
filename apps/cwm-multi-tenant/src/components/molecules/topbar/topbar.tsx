@@ -1,12 +1,11 @@
 import { LogoutIcon, UserIcon } from '@roar/icons'
 import { loadLanguage, useTranslation } from '@roar/locales'
-import { Box, Button, Flex, IconButton, LanguagePicker, Popover, Separator, Spinner, Stack, Text } from '@roar/ui'
-import { Link, useRouteContext } from '@tanstack/react-router'
+import { Box, Flex, IconButton, LanguagePicker, Popover, Separator, Stack, Text } from '@roar/ui'
+import { Link, useLocation, useRouteContext } from '@tanstack/react-router'
 import { useAtom } from 'jotai'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 import { KeyBox } from '@/components'
-import { useLogout } from '@/hooks'
 import { languageAtom } from '@/store'
 import { AppRoute } from '@/utils'
 import { optionsLang } from '@/utils'
@@ -14,13 +13,18 @@ import { optionsLang } from '@/utils'
 export const Topbar = () => {
   const { t } = useTranslation()
   const [selectedOption, setSelectedOption] = useAtom(languageAtom)
+  const location = useLocation()
+  const [open, setOpen] = useState(false)
 
-  const { handleLogout, isLoggingOut } = useLogout()
   const user = useRouteContext({ from: '/_app', select: context => context.user })
 
   useEffect(() => {
     loadLanguage(selectedOption)
   }, [])
+
+  useEffect(() => {
+    setOpen(false)
+  }, [location.pathname])
 
   const handleChange = async (value: string | string[]) => {
     const lang = Array.isArray(value) ? value[0] : value
@@ -62,6 +66,8 @@ export const Topbar = () => {
           size="sm"
           placement="bottom"
           contentMargin={2}
+          open={open}
+          onOpenChange={(e: { open: boolean }) => setOpen(e.open)}
           buttonTrigger={
             <Box>
               <IconButton
@@ -91,25 +97,9 @@ export const Topbar = () => {
             <Text>{t('account_settings')}</Text>
           </Link>
           <Separator my={4} />
-          <Button
-            variant="ghost"
-            size="md"
-            color="{colors.brand.600}"
-            fontWeight="normal"
-            fontSize="sm"
-            onClick={() => handleLogout()}
-          >
-            {isLoggingOut ? (
-              <>
-                <Spinner size="xs" color="primary.light" />
-                {t('logging_out')}
-              </>
-            ) : (
-              <>
-                <LogoutIcon color="{colors.primary.light}" /> {t('log_out')}
-              </>
-            )}
-          </Button>
+          <Link to={AppRoute.AUTH.LOGOUT}>
+            <LogoutIcon color="{colors.primary.light}" /> {t('log_out')}
+          </Link>
         </Popover>
       </Flex>
     </Stack>
