@@ -1,4 +1,4 @@
-import { exitAuthenticated, logout } from '@roar/api'
+import { exitAuthenticated, logout, refreshToken } from '@roar/api'
 import { createFileRoute } from '@tanstack/react-router'
 
 const LogoutPage = () => <></>
@@ -6,7 +6,10 @@ const LogoutPage = () => <></>
 export const Route = createFileRoute('/logout')({
   component: LogoutPage,
   beforeLoad: async () => {
-    await logout()
+    await logout().catch(() => {
+      refreshToken()
+      logout()
+    })
     exitAuthenticated()
   },
 })
