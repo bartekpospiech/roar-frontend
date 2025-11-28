@@ -6,9 +6,9 @@ const LogoutPage = () => <></>
 export const Route = createFileRoute('/logout')({
   component: LogoutPage,
   beforeLoad: async () => {
-    await logout().catch(() => {
-      refreshToken()
-      logout()
+    await logout().catch(async () => {
+      await refreshToken()
+      await logout()
     })
     exitAuthenticated()
   },
