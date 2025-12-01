@@ -1,4 +1,4 @@
-import { keyholderTableTransform, TableState } from '@roar/utils'
+import { KeyholderColumn, keyholderTableTransform, TableState } from '@roar/utils'
 import { keyholderListUrl, keyholderUrl } from '../constants'
 import { KeyHolderDetails, Methods, SearchKeyHolderResponse } from '../types'
 import { request } from '../utils'
@@ -20,6 +20,14 @@ export const fetchKeyholder = async ({ uuid }: { uuid: string }): Promise<KeyHol
   })
 
 export const fetchKeyholderList = async (tableState: TableState): Promise<KeyholderResponse> => {
+  const statusFilter = tableState.filter.find(({ name }) => name === KeyholderColumn.STATUS)
+
+  if (!statusFilter || statusFilter.values.length === 0) {
+    const nextStatusFilter = { name: KeyholderColumn.STATUS, values: ['ACTIVE'] }
+    const nextFilter = [...tableState.filter.filter(({ name }) => name !== KeyholderColumn.STATUS), nextStatusFilter]
+    tableState.filter = nextFilter
+  }
+
   const { params, data } = keyholderTableTransform.parse(tableState)
 
   return await request<unknown, KeyholderResponse>({

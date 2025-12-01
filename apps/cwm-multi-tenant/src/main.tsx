@@ -1,6 +1,6 @@
 import '@roar/locales/src/i18n'
 
-import { Spinner } from '@roar/ui'
+import { Provider, Spinner } from '@roar/ui'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { createRouter, RouterProvider } from '@tanstack/react-router'
@@ -9,6 +9,7 @@ import ReactDOM from 'react-dom/client'
 
 import { basePath } from '@/constants'
 
+import { NotFoundPage } from './components'
 import { routeTree } from './routeTree.gen'
 import { createUserIdentity } from './utils'
 
@@ -28,6 +29,7 @@ const router = createRouter({
   },
   defaultPreloadStaleTime: 0,
   defaultPendingComponent: () => <Spinner size="xs" m={4} color="primary.default" />,
+  defaultNotFoundComponent: () => <NotFoundPage />,
 })
 
 declare module '@tanstack/react-router' {
@@ -55,7 +57,9 @@ enableMocking().then(() => {
     root.render(
       <StrictMode>
         <QueryClientProvider client={queryClient}>
-          <RouterProvider router={router} basepath={basePath} />
+          <Provider>
+            <RouterProvider router={router} basepath={basePath} />
+          </Provider>
           <ReactQueryDevtools initialIsOpen={false} />
         </QueryClientProvider>
       </StrictMode>

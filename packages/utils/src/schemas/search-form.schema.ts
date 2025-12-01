@@ -24,8 +24,8 @@ export const cylinderSearchOptions = (t: (typeof i18n)['t']) => [
 
 export const keyholderSearchOptions = (t: (typeof i18n)['t']) => [
   { id: crypto.randomUUID(), label: t('keyholder_search_form.identifier'), value: KeyholderColumn.IDENTIFIER },
-  { id: crypto.randomUUID(), label: t('keyholder_search_form.first_name'), value: KeyholderColumn.FIRSTNAME },
-  { id: crypto.randomUUID(), label: t('keyholder_search_form.last_name'), value: KeyholderColumn.LASTNAME },
+  { id: crypto.randomUUID(), label: t('keyholder_search_form.first_name'), value: KeyholderColumn.FIRST_NAME },
+  { id: crypto.randomUUID(), label: t('keyholder_search_form.last_name'), value: KeyholderColumn.SURNAME },
   { id: crypto.randomUUID(), label: t('keyholder_search_form.company'), value: KeyholderColumn.COMPANY },
   { id: crypto.randomUUID(), label: t('keyholder_search_form.department'), value: KeyholderColumn.DEPARTMENT },
   { id: crypto.randomUUID(), label: t('keyholder_search_form.location'), value: KeyholderColumn.LOCATION },

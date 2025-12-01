@@ -24,6 +24,7 @@ export async function loadLanguage(lng: string) {
       console.error(`Failed to load translations for ${lng}:`, err)
     }
   }
+  await i18n.changeLanguage(lng)
 }
 
 export default i18n

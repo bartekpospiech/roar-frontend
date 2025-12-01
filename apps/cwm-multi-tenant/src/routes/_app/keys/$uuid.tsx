@@ -1,11 +1,11 @@
-import { PermissionLevel, singleKeyQuery } from '@roar/api'
+import { NotFoundError, PermissionLevel, singleKeyQuery } from '@roar/api'
 import { useTranslation } from '@roar/locales'
 import { Breadcrumb, Container, Heading } from '@roar/ui'
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { createFileRoute, redirect, useParams } from '@tanstack/react-router'
+import { createFileRoute, notFound, redirect, useParams } from '@tanstack/react-router'
 import z from 'zod'
 
-import { KeyDetailsTabs } from '@/components'
+import { KeyDetailsTabs, NotFoundPage } from '@/components'
 
 const Key = () => {
   const { t } = useTranslation()
@@ -39,7 +39,14 @@ export const Route = createFileRoute('/_app/keys/$uuid')({
     }
   },
   loader: async ({ context: { queryClient }, params: { uuid } }) => {
-    await queryClient.prefetchQuery(singleKeyQuery(uuid))
+    try {
+      await queryClient.fetchQuery(singleKeyQuery(uuid))
+    } catch (error) {
+      if (error instanceof NotFoundError) {
+        throw notFound()
+      }
+    }
   },
   component: Key,
+  notFoundComponent: () => <NotFoundPage insideLayout />,
 })

@@ -21,7 +21,7 @@ export const keyholderIdentifierColumn = (t: typeof i18n.t) => ({
 export const keyholderFirstNameColumn = (t: typeof i18n.t) => ({
   header: t('first_name'),
   accessorKey: 'firstName',
-  id: KeyholderColumn.FIRSTNAME,
+  id: KeyholderColumn.FIRST_NAME,
   cell: ({ getValue }: { getValue: () => string }) => (
     <Text lineClamp={1} fontSize="sm" minWidth="max-content">
       {getValue()}
@@ -32,7 +32,7 @@ export const keyholderFirstNameColumn = (t: typeof i18n.t) => ({
 export const keyholderLastNameColumn = (t: typeof i18n.t) => ({
   header: t('last_name'),
   accessorKey: 'surname',
-  id: KeyholderColumn.LASTNAME,
+  id: KeyholderColumn.SURNAME,
   cell: ({ getValue }: { getValue: () => string }) => (
     <Text lineClamp={1} fontSize="sm" minWidth="max-content">
       {getValue()}
@@ -43,7 +43,7 @@ export const keyholderLastNameColumn = (t: typeof i18n.t) => ({
 export const keyholderLastRemoteUpdateColumn = (t: typeof i18n.t) => ({
   header: t('last_remote_update'),
   accessorKey: 'lastRemoteUpdateDateTime',
-  id: KeyholderColumn.LASTREMOTEUPDATEDATETIME,
+  id: KeyholderColumn.LAST_REMOTE_UPDATE,
   cell: ({ getValue }: { getValue: () => string }) => {
     const language = useAtomValue(languageAtom)
     const { data: systemTimeZone } = useSuspenseQuery({

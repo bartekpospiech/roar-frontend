@@ -14,8 +14,8 @@ export type PropertyColumnType = z.infer<typeof propertyColumnSchema>
 
 export const keyholderColumnSchema = z.enum([
   'IDENTIFIER',
-  'FIRSTNAME',
-  'LASTNAME',
+  'FIRST_NAME',
+  'SURNAME',
   'COMPANY',
   'DEPARTMENT',
   'LOCATION',
@@ -27,7 +27,7 @@ export const keyholderColumnSchema = z.enum([
   'EMAIL',
   'STATUS',
   'TYPE',
-  'LASTREMOTEUPDATEDATETIME',
+  'LAST_REMOTE_UPDATE',
 ])
 export const KeyholderColumn = keyholderColumnSchema.enum
 export type KeyholderColumnType = z.infer<typeof keyholderColumnSchema>

@@ -1,11 +1,11 @@
-import { PermissionLevel, singlePropertyQuery } from '@roar/api'
+import { NotFoundError, PermissionLevel, singlePropertyQuery } from '@roar/api'
 import { useTranslation } from '@roar/locales'
 import { Breadcrumb, Container, Heading } from '@roar/ui'
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { createFileRoute, redirect, useParams } from '@tanstack/react-router'
+import { createFileRoute, notFound, redirect, useParams } from '@tanstack/react-router'
 import z from 'zod'
 
-import { PropertyDetailsTabs } from '@/components'
+import { NotFoundPage, PropertyDetailsTabs } from '@/components'
 
 const Property = () => {
   const { t } = useTranslation()
@@ -43,7 +43,14 @@ export const Route = createFileRoute('/_app/properties/$uuid')({
     }
   },
   loader: async ({ context: { queryClient }, params: { uuid } }) => {
-    await queryClient.prefetchQuery(singlePropertyQuery(uuid))
+    try {
+      await queryClient.fetchQuery(singlePropertyQuery(uuid))
+    } catch (error) {
+      if (error instanceof NotFoundError) {
+        throw notFound()
+      }
+    }
   },
   component: Property,
+  notFoundComponent: () => <NotFoundPage insideLayout />,
 })

@@ -2,6 +2,7 @@ import axios, { AxiosError, AxiosRequestConfig } from 'axios'
 import { AxiosRequestHeaders, Methods } from '../types'
 import { refreshToken } from '../repository'
 import { refreshTokenUrl } from '../constants'
+import { NotFoundError } from './auth-utils'
 
 const getApiBaseUrl = window.RUNTIME_CONFIG?.BASE_API_URL
 
@@ -27,6 +28,8 @@ axiosInstance.interceptors.response.use(
   (error: AxiosError) => {
     if (error.response?.status === 401 && !isRefreshRequest(error.response.config)) {
       refreshToken()
+    } else if (error.response?.status === 404) {
+      return Promise.reject(new NotFoundError(error.message))
     }
 
     return Promise.reject(error)
