@@ -1,20 +1,45 @@
+import { CylinderDetails, CylinderStatus, type CylinderType } from '@roar/api'
 import { Factory } from 'fishery'
 
 import { cylinderDetailsMock } from '../constants'
 
-class CylinderFactory extends Factory<object> {
+class CylinderFactory extends Factory<CylinderDetails> {
   single() {
     return this.params({
-      cylinderDetailsMock,
+      ...cylinderDetailsMock,
     })
   }
   double() {
     return this.params({
       plugB: {
         type: 'ELECTRONIC',
-        lengthSideB: '120',
       },
       lengthSideB: '',
+    })
+  }
+  location(location: string | null) {
+    return this.params({
+      location,
+    })
+  }
+  name(name: string) {
+    return this.params({
+      name,
+    })
+  }
+  model(cylinderModel: string | null) {
+    return this.params({
+      cylinderModel,
+    })
+  }
+  marking(marking: string) {
+    return this.params({
+      marking,
+    })
+  }
+  status(status: CylinderStatus) {
+    return this.params({
+      status: status as CylinderStatus,
     })
   }
   lengthSideA(lengthSideA: string) {
@@ -27,16 +52,39 @@ class CylinderFactory extends Factory<object> {
       lengthSideB,
     })
   }
-  location(location: string) {
+  plugA(type: CylinderType, domainName?: string, groupName?: string, firmware?: string) {
+    const plugA = {
+      domain: {
+        name: domainName,
+        uuid: crypto.randomUUID(),
+      },
+      type: type as CylinderType,
+      group: {
+        name: groupName,
+        uuid: crypto.randomUUID(),
+      },
+      firmware,
+    }
     return this.params({
-      location,
+      plugA,
     })
   }
-  name(name: string) {
+  plugB(type: CylinderType, domainName?: string, groupName?: string, firmware?: string) {
+    const plugB = {
+      domain: {
+        name: domainName,
+        uuid: crypto.randomUUID(),
+      },
+      type: type as CylinderType,
+      group: {
+        name: groupName,
+        uuid: crypto.randomUUID(),
+      },
+      firmware,
+    }
     return this.params({
-      name,
+      plugB,
     })
   }
 }
-
 export const cylinderFactory = CylinderFactory.define(() => cylinderDetailsMock)

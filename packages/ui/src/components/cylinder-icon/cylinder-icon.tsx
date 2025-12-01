@@ -37,21 +37,21 @@ export const CylinderIcon = ({
 }: CylinderIconProps): React.JSX.Element => {
   if (doubleCylinder && sideB) {
     if (sideA === 'ELECTRONIC' && sideB === 'ELECTRONIC') {
-      return <CylinderDoubleEEIcon color={color} w={w} h={h} />
+      return <CylinderDoubleEEIcon color={color} w={w} h={h} data-testid="cylinder-double-EE-icon" />
     }
     if (sideA === 'ELECTRONIC' && sideB === 'MECHANICAL') {
-      return <CylinderDoubleEMIcon color={color} w={w} h={h} />
+      return <CylinderDoubleEMIcon color={color} w={w} h={h} data-testid="cylinder-double-EM-icon" />
     }
     if (sideA === 'MECHANICAL' && sideB === 'ELECTRONIC') {
-      return <CylinderDoubleMEIcon color={color} w={w} h={h} />
+      return <CylinderDoubleMEIcon color={color} w={w} h={h} data-testid="cylinder-double-ME-icon" />
     }
-    return <CylinderDoubleMMIcon color={color} w={w} h={h} />
+    return <CylinderDoubleMMIcon color={color} w={w} h={h} data-testid="cylinder-double-MM-icon" />
   }
 
   return sideA === 'ELECTRONIC' ? (
-    <CylinderEIcon color={color} w={w} h={h} />
+    <CylinderEIcon color={color} w={w} h={h} data-testid="cylinder-single-E-icon" />
   ) : (
-    <CylinderMIcon color={color} w={w} h={h} />
+    <CylinderMIcon color={color} w={w} h={h} data-testid="cylinder-single-M-icon" />
   )
 }
 
@@ -66,26 +66,26 @@ export const CylinderSideIcon = ({
   // SIDE A
   if (side === 'LEFT') {
     if (sideA === 'ELECTRONIC' && sideB === 'ELECTRONIC') {
-      return <CylinderEELeftIcon color={color} w={w} h={h} />
+      return <CylinderEELeftIcon color={color} w={w} h={h} data-testid="cylinder-EE-sideA-icon" />
     }
     if (sideA === 'ELECTRONIC' && sideB === 'MECHANICAL') {
-      return <CylinderEMElectricalIcon color={color} w={w} h={h} />
+      return <CylinderEMElectricalIcon color={color} w={w} h={h} data-testid="cylinder-EM-sideA-icon" />
     }
     if (sideA === 'MECHANICAL' && sideB === 'ELECTRONIC') {
-      return <CylinderMEMechanicalIcon color={color} w={w} h={h} />
+      return <CylinderMEMechanicalIcon color={color} w={w} h={h} data-testid="cylinder-ME-sideA-icon" />
     }
-    return <CylinderMIcon color={color} w={w} h={h} />
+    return <CylinderMIcon color={color} w={w} h={h} data-testid="cylinder-M-sideA-icon" />
   }
 
   // SIDE B
   if (sideA === 'ELECTRONIC' && sideB === 'ELECTRONIC') {
-    return <CylinderEERightIcon color={color} w={w} h={h} />
+    return <CylinderEERightIcon color={color} w={w} h={h} data-testid="cylinder-EE-sideB-icon" />
   }
   if (sideA === 'ELECTRONIC' && sideB === 'MECHANICAL') {
-    return <CylinderEMMechanicalIcon color={color} w={w} h={h} />
+    return <CylinderEMMechanicalIcon color={color} w={w} h={h} data-testid="cylinder-EM-sideB-icon" />
   }
   if (sideA === 'MECHANICAL' && sideB === 'ELECTRONIC') {
-    return <CylinderMEElectricalIcon color={color} w={w} h={h} />
+    return <CylinderMEElectricalIcon color={color} w={w} h={h} data-testid="cylinder-ME-sideB-icon" />
   }
-  return <CylinderMIcon color={color} w={w} h={h} />
+  return <CylinderMIcon color={color} w={w} h={h} data-testid="cylinder-M-sideB-icon" />
 }

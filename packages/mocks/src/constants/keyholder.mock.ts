@@ -1,10 +1,10 @@
-import { KeyHolderDetails, KeyHolderStatus, KeyHolderType } from '@roar/api'
+import { KeyHolderDetails, type KeyHolderStatus, type KeyHolderType } from '@roar/api'
 
 export const keyholderMock: KeyHolderDetails = {
   uuid: 'c0f066c1-3f4e-44fa-870c-171f710e553a',
   identifier: '123456',
   firstName: 'David',
-  lastName: 'Burton',
+  surname: 'Burton',
   email: 'dawid@gmail.com',
   phone: '+46704419837',
   company: 'ASSA ABLOY',
@@ -28,6 +28,6 @@ export const keyholderMock: KeyHolderDetails = {
     uuid: '5099a855-f117-47ce-9007-2bbca2faf13e',
     name: 'Default',
   },
-  status: KeyHolderStatus.ACTIVE,
-  type: KeyHolderType.EMPLOYEE,
+  status: 'ACTIVE' as KeyHolderStatus,
+  type: 'EMPLOYEE' as KeyHolderType,
 }

@@ -8,11 +8,11 @@ import {
   systemSessionMock,
 } from '@roar/mocks'
 
-import { CylinderDetails } from './pom'
+import { CylinderDetailsPage } from './pom'
 
-const test = base.extend<{ cylinderDetails: CylinderDetails }>({
+const test = base.extend<{ cylinderDetails: CylinderDetailsPage }>({
   cylinderDetails: async ({ page }, use) => {
-    use(new CylinderDetails(page))
+    use(new CylinderDetailsPage(page))
   },
 })
 
@@ -163,7 +163,7 @@ test("Clicking 'Save' shows the confirmation toast", async ({ cylinderDetails })
 })
 
 test.describe('Unsaved changes dialog', () => {
-  const testUnsavedChangesDialogVisible = async (cylinderDetails: CylinderDetails) => {
+  const testUnsavedChangesDialogVisible = async (cylinderDetails: CylinderDetailsPage) => {
     await expect(cylinderDetails.unsavedChangesDialog).toBeVisible()
     await expect(cylinderDetails.unsavedChangesDialog.getByRole('heading')).toHaveText('Leave this page?')
     await expect(cylinderDetails.unsavedChangesDialog.getByRole('paragraph')).toHaveText(

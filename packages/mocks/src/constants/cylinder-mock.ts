@@ -1,7 +1,9 @@
+import { CylinderDetails, type CylinderType, type CylinderStatus } from '@roar/api'
+
 export const cylinderDetailsMock = {
-  cylinderModel: null,
-  lengthSideA: '',
-  lengthSideB: null,
+  cylinderModel: 'Cylinder Model',
+  lengthSideA: '12',
+  lengthSideB: '13',
   lineNumber: null,
   location: 'Entrance',
   marking: 'property-cylinder-plug',
@@ -17,7 +19,8 @@ export const cylinderDetailsMock = {
     },
     pendingUpdates: [],
     timeZoneOffset: 0,
-    type: 'ELECTRONIC',
+    type: 'ELECTRONIC' as CylinderType,
+    firmware: '21.1.5',
   },
-  status: 'IN_STOCK',
-}
+  status: 'IN_STOCK' as CylinderStatus,
+} as CylinderDetails
