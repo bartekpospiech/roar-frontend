@@ -23,3 +23,5 @@ export const fetchSystemInfoLoader = async () => {
     sessionStorage.setItem('mksType', data.mksType.toString())
   }
 }
+
+export class NotFoundError extends Error {}

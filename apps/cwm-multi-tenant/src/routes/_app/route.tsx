@@ -1,6 +1,6 @@
 import { sessionQuery } from '@roar/api'
 import { Flex } from '@roar/ui'
-import { createFileRoute, Outlet } from '@tanstack/react-router'
+import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
 
 import { Footer, Navbar, Topbar } from '@/components'
 
@@ -23,8 +23,13 @@ const AppLayout = () => {
 
 export const Route = createFileRoute('/_app')({
   beforeLoad: async ({ context: { queryClient, user } }) => {
-    const session = await queryClient.fetchQuery(sessionQuery())
-    user.setAdministratorSession(session)
+    try {
+      const session = await queryClient.fetchQuery(sessionQuery())
+      user.setAdministratorSession(session)
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    } catch (error) {
+      throw redirect({ to: '/' })
+    }
   },
   component: AppLayout,
 })

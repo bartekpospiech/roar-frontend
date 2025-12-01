@@ -94,7 +94,7 @@ const KeyholderList = () => {
 
   const shouldHideSearchOption = (value: string) =>
     deactivatedFilterActive &&
-    !([KeyholderColumn.IDENTIFIER, KeyholderColumn.FIRSTNAME, KeyholderColumn.LASTNAME] as string[]).includes(value)
+    !([KeyholderColumn.IDENTIFIER, KeyholderColumn.FIRST_NAME, KeyholderColumn.SURNAME] as string[]).includes(value)
 
   const searchFormOptions = keyholderSearchOptions(t).map(option => ({
     ...option,

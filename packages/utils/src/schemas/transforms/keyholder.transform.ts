@@ -7,9 +7,9 @@ const convertSearch = ({ key, value }: TableSingleSearch) => {
   switch (key) {
     case KeyholderColumn.IDENTIFIER:
       return { identifier: value }
-    case KeyholderColumn.FIRSTNAME:
+    case KeyholderColumn.FIRST_NAME:
       return { firstName: value }
-    case KeyholderColumn.LASTNAME:
+    case KeyholderColumn.SURNAME:
       return { surname: value }
     case KeyholderColumn.COMPANY:
       return { company: value }

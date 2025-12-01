@@ -1,11 +1,11 @@
-import { PermissionLevel, singleCylinderQuery } from '@roar/api'
+import { NotFoundError, PermissionLevel, singleCylinderQuery } from '@roar/api'
 import { useTranslation } from '@roar/locales'
 import { Breadcrumb, Container, Heading } from '@roar/ui'
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { createFileRoute, redirect, useParams } from '@tanstack/react-router'
+import { createFileRoute, notFound, redirect, useParams } from '@tanstack/react-router'
 import z from 'zod'
 
-import { CylinderDetailsTabs } from '@/components'
+import { CylinderDetailsTabs, NotFoundPage } from '@/components'
 
 const Cylinder = () => {
   const { t } = useTranslation()
@@ -43,7 +43,14 @@ export const Route = createFileRoute('/_app/cylinders/$uuid')({
     }
   },
   loader: async ({ context: { queryClient }, params: { uuid } }) => {
-    await queryClient.prefetchQuery(singleCylinderQuery(uuid))
+    try {
+      await queryClient.fetchQuery(singleCylinderQuery(uuid))
+    } catch (error) {
+      if (error instanceof NotFoundError) {
+        throw notFound()
+      }
+    }
   },
   component: Cylinder,
+  notFoundComponent: () => <NotFoundPage insideLayout />,
 })
